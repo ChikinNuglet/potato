@@ -54,7 +54,7 @@ h1.glitch{transform:translateX(3px) skewX(-5deg);color:var(--lilac)}
 @media (prefers-reduced-motion:reduce){h1.tear{animation:none}}
 </style></head><body>
 <canvas id="orb"></canvas>
-<h1 id="name" aria-label="project potato, trademark"><span class="w"><span class="t" data-t="project"></span></span> <span class="w"><span class="t" data-t="potat"></span><span class="o" id="seat">o</span><span class="tm">™</span></span></h1>
+<h1 id="name" aria-label="project potato, trademark"><span class="w"><span class="t" data-t="project"></span></span> <span class="w"><span class="t" data-t="pot△t"></span><span class="o" id="seat">o</span><span class="tm">™</span></span></h1>
 <script src="orb.js"></script>
 <script>
 (function () {
@@ -69,7 +69,7 @@ h1.glitch{transform:translateX(3px) skewX(-5deg);color:var(--lilac)}
     for (var p = 0; p < parts.length; p++) { var el = parts[p], t = el.dataset.t; el.textContent = '';
       for (var i = 1; i <= t.length; i++) { el.textContent = t.slice(0, i - 1) + JUNK[Math.floor(Math.random() * JUNK.length)]; await sleep(40); el.textContent = t.slice(0, i); await sleep(30); } } }
   // his glitch letters (the old door's set): a few letters swap, hold, snap back; sometimes the whole word goes glitch
-  var GL = { a: '@4', e: '3', i: '1!', o: '0', s: '5$', t: '7', u: 'ü', p: 'þ', c: '(', h: '#', r: '®', n: 'ñ', d: 'Ð', j: 'ʝ' }, WHOLE = { project: 'pr0j3c7', potat: 'p0t@7' };
+  var GL = { a: '@4', e: '3', i: '1!', o: '0', s: '5$', t: '7', u: 'ü', p: 'þ', c: '(', h: '#', r: '®', n: 'ñ', d: 'Ð', j: 'ʝ' }, WHOLE = { project: 'pr0j3c7', 'pot△t': 'p0t△7' };
   parts.forEach(function (el) { el.dataset.cur = el.dataset.t; });
   function show(el) { if (!el.dataset.hold) el.textContent = el.dataset.cur; }
   function morph() {   // his lettering keeps changing shape: capitals and small letters flip while you read
