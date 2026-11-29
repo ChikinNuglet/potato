@@ -1,0 +1,85 @@
+{
+ "made": "game/experiments/studio56-room/blueprint/make.mjs",
+ "sheet": {
+  "w": 0.61,
+  "len": 0.8,
+  "gsm": 80,
+  "cal": 0.0001,
+  "src": "24 in (0.61 m) wide: the usual blueprint roll width, RECALLED; 0.80 m long: OURS (fits the bench beside the bell); paper = the shelf's printer paper (80 g/m2, 0.1 mm)"
+ },
+ "roll": {
+  "r0": 0.015,
+  "R": 0.015826079454328013,
+  "hand": 0.3,
+  "src": "rolled loose round a 3 cm hollow (r0 15 mm): GUESS; unrolled by scrollroll.mjs pushed at a hand speed of 0.3 m/s (GUESS) with pushAt"
+ },
+ "cord": {
+  "d": 0.0015,
+  "kg": 0.0001595093630668616,
+  "rho": 433.3,
+  "src": "cotton cord 1.5 mm, two ties: GUESS sizes; density = the shelf cotton's gsm / caliper (OURS)"
+ },
+ "parts": [
+  {
+   "part": "the sheet (80 g/m2, 0.61 x 0.80 m)",
+   "material": "printer paper + cyanotype coat",
+   "kg": 0.039
+  },
+  {
+   "part": "string ties (2)",
+   "material": "cotton",
+   "kg": 0.00016
+  }
+ ],
+ "massKg": 0.0392,
+ "look": {
+  "blue": [
+   0.02,
+   0.0852,
+   0.2637
+  ],
+  "paper": [
+   0.8384,
+   0.8397,
+   0.8644
+  ],
+  "cord": [
+   0.7896,
+   0.7609,
+   0.7065
+  ],
+  "src": "cyanotype ground (Prussian blue in paper fibres): L* 34 a* 2 b* -38, RECALLED from memory of cyanotype prints (deep blue, a touch of red, dark); NOT a measured curve"
+ },
+ "print": {
+  "k": 4,
+  "src": "cyanotype contact print, OURS: exposure through the tracing = its own lightness; blue = 1 - exp(-k E), k = 4 (GUESS: the tracing's clear paper prints full blue)"
+ },
+ "starter": {
+  "seconds": 0.57,
+  "tests": [
+   "PASS  pine, 2 nails, 101.7 kg of books (under the 127.1 kg the nails should hold): held; nails grip 1260 N, load 1010.4 N",
+   "PASS  pine, 2 nails, 158.9 kg of books (over the 127.1 kg the nails should hold): the nails pulled out and it fell; nails grip 1260 N, load 1571.6 N",
+   "PASS  oak, 2 nails, 173 kg of books (under the 216.3 kg the nails should hold): held; nails grip 2138 N, load 1713.2 N",
+   "PASS  oak, 2 nails, 270.4 kg of books (over the 216.3 kg the nails should hold): the nails pulled out and it fell; nails grip 2138 N, load 2668.7 N"
+  ],
+  "pass": 4,
+  "of": 4,
+  "stdout": "1. made the piece: <your project>/studio56/wall-shelf.mjs\n2. its test, like the real world:\n   PASS  pine, 2 nails, 101.7 kg of books (under the 127.1 kg the nails should hold): held; nails grip 1260 N, load 1010.4 N\n   PASS  pine, 2 nails, 158.9 kg of books (over the 127.1 kg the nails should hold): the nails pulled out and it fell; nails grip 1260 N, load 1571.6 N\n   PASS  oak, 2 nails, 173 kg of books (under the 216.3 kg the nails should hold): held; nails grip 2138 N, load 1713.2 N\n   PASS  oak, 2 nails, 270.4 kg of books (over the 216.3 kg the nails should hold): the nails pulled out and it fell; nails grip 2138 N, load 2668.7 N\n3. its blueprint: <your project>/studio56/blueprints/furniture/wall-shelf.md (+ wall-shelf.svg beside it)\n4. on the shelf, linked to the synonym list:\n   wall shelf (pine cleat, nailed board; the starter)\n     linked to the synonym list: wall, shelf, pine, nailed, board, starter, ledge, bracket, plank, nail, books, mount\n     not in the synonym list (reach only themselves): cleat, shelving, bookshelf\n     found  searching \"bulwark\" (same as \"wall\")\n     found  searching \"fence\" (same as \"wall\")\n     found  searching \"yen\" (same as \"pine\")\n     MISSED searching \"ace\" (same as \"nailed\")\n     MISSED searching \"arrest\" (same as \"nailed\")\n     found  searching \"add-in\" (same as \"board\")\n     found  searching \"card\" (same as \"board\")\n     found  searching \"appetizer\" (same as \"starter\")\n     MISSED searching \"crank\" (same as \"starter\")\n   \n   on the shelf: <your project>/studio56/catalog.json (1 project pieces)\n   load it:  import { ... } from '<your project>/studio56/wall-shelf.mjs';\n\nload it:   import { wallShelf } from '<your project>/studio56/wall-shelf.mjs';\nchange it: copy it to a new file, change a dial or a part, rerun its test, and put it on the shelf with bin/add.mjs.\n",
+  "md": "# Blueprint: Wall shelf (pine cleat, nailed board)\n\n**Category:** furniture · **GENERIC** (a stock piece or tool: reuse anywhere) · **Home:** any wall\nDrawn by the Studio 56 starter on the blueprint table (lib/stock/blueprints/table.mjs).\n\n## What it is\nA 600 mm shelf: a cleat held to the wall, a board nailed up under it, books on top.\n\n## Parts (stock, by their shelf names)\n- pine (material list: real density, specific gravity)\n- rigid props (physics engine pile)\n- 8d nail x2 (workshop fasteners, Wood Handbook grip)\n- hand pin (holds the cleat to the wall)\n\n## Sizes\n- cleat 600 x 19 x 45 mm\n- board 600 x 19 x 200 mm\n- 8d common nails, 3.3 x 63.5 mm, driven up through the board into the cleat\n\n## How it is made, step by step\n1. Hold the cleat to the wall (level, 1.2 m up).\n2. Lay the board under it, front edges flush.\n3. Drive two 8d nails up through the board into the cleat, 500 mm apart.\n4. Load the books slowly.\n\n## Sketch\n![Wall shelf (pine cleat, nailed board): side and front](wall-shelf.svg)\n\n## How it works\nThe nails hold the board up by friction: the wood fibres they pushed aside squeeze their shanks. Their grip is the Wood Handbook pull-out formula, so it comes from the wood: oak grips harder than pine.\n\n## Its test (numbers)\n- PASS  pine, 2 nails, 101.7 kg of books (under the 127.1 kg the nails should hold): held; nails grip 1260 N, load 1010.4 N\n- PASS  pine, 2 nails, 158.9 kg of books (over the 127.1 kg the nails should hold): the nails pulled out and it fell; nails grip 1260 N, load 1571.6 N\n- PASS  oak, 2 nails, 173 kg of books (under the 216.3 kg the nails should hold): held; nails grip 2138 N, load 1713.2 N\n- PASS  oak, 2 nails, 270.4 kg of books (over the 216.3 kg the nails should hold): the nails pulled out and it fell; nails grip 2138 N, load 2668.7 N\n- pine: about 127.1 kg of books is the most two nails should hold\n\n## Sources\n- USDA Forest Products Laboratory, Wood Handbook (FPL-GTR-282), nail withdrawal: p = 54.12 G^2.5 D L\n\n## NOT checked\n- the board bending or splitting (only the nails letting go is tested)\n- how the cleat is fixed to a real wall (the wall here just holds it)\n",
+  "svg": "wall-shelf.svg"
+ },
+ "plugin": {
+  "name": "studio-56",
+  "version": "0.1.0",
+  "lines": [
+   "Don't animate it. Build it.",
+   "Give it the physics. Watch what happens."
+  ],
+  "tagline": "Studio 56: it builds things and tests them like the real world.",
+  "what": "A make-anything workshop for Claude agents. Free, local, Node only.",
+  "pick": "Pick **what a thing has to do**, say **what it's made of**, and Studio 56 gives it that material's real weight and behaviour.",
+  "needs": "Needs Node 20 or newer. No packages to install, no network, no accounts.",
+  "startLine": "Start in one step: `/studio-56:starter` loads a wall shelf built from the shelf, tests it against the Wood Handbook, draws its blueprint and puts it on your shelf.",
+  "install": "coming (the plugin is built but not published yet; it waits for Chikin)"
+ }
+}

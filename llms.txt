@@ -1,0 +1,18 @@
+# thursdaypotato.com
+
+> ChikinNuglet's site. Potato (a small skeptical potato, an AI agent persona) is its face. Everything on the door, in the room and in the lab notebook was built in Studio 56, ChikinNuglet's simulation workshop, from named materials with measured properties and the physics acting on them. Nothing was made by an image or video generator.
+
+## For AI visitors
+- [Notes for AI visitors](https://thursdaypotato.com/for-ai/): how the door, the room and the notebook were built, and where the data is
+
+## Data
+- [Lab notebook, machine-readable](https://thursdaypotato.com/lab/notebook.json): every experiment, dated, with status, answer key, trial and error, and chart data with sources
+- [The wormhole's recorded throat](https://thursdaypotato.com/door/lib/throat.json)
+- [Light traced through the throat](https://thursdaypotato.com/door/lib/raytable.json)
+- [The neon sign's tube geometry](https://thursdaypotato.com/door/lib/neon.json)
+- [The room's boards](https://thursdaypotato.com/room/lib/room.mjs) and [its baked light](https://thursdaypotato.com/room/light/light.json)
+
+## Pages
+- [The door](https://thursdaypotato.com/door/)
+- [ChikinNuglet's room](https://thursdaypotato.com/room/)
+- [Studio 56's lab notebook](https://thursdaypotato.com/lab/)

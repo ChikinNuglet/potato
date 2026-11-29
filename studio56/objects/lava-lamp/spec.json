@@ -1,0 +1,215 @@
+{
+ "parts": [
+  {
+   "part": "globe (4 mm bottle)",
+   "material": "glass",
+   "kg": 0.9648,
+   "src": "SOURCED density (materials.mjs); size OURS"
+  },
+  {
+   "part": "liquid",
+   "material": "water + yellow dye",
+   "kg": 1.319,
+   "src": "water.mjs 998.2 kg/m3; volume = the fill less the wax"
+  },
+  {
+   "part": "wax",
+   "material": "paraffin wax + carbon tetrachloride (41% by mass)",
+   "kg": 0.1976,
+   "src": "paraffin 900 SOURCED, CCl4 1586.7 SOURCED; the share SOLVED (OURS)"
+  },
+  {
+   "part": "base (spun cone)",
+   "material": "aluminium",
+   "kg": 0.1803,
+   "src": "2700 kg/m3 (elements.mjs Al); 1 mm sheet GUESS"
+  },
+  {
+   "part": "cap",
+   "material": "aluminium",
+   "kg": 0.02217,
+   "src": "0.8 mm sheet GUESS"
+  },
+  {
+   "part": "coil",
+   "material": "steel wire",
+   "kg": 0.003874,
+   "src": "5 turns, 4 cm across, 1 mm wire: GUESS"
+  },
+  {
+   "part": "bulb envelope",
+   "material": "glass",
+   "kg": 0.009048,
+   "src": "0.5 mm, 4.8 cm across: RECALLED / GUESS"
+  },
+  {
+   "part": "bulb screw cap",
+   "material": "brass",
+   "kg": 0.004598,
+   "src": "E26 shell: sizes RECALLED"
+  },
+  {
+   "part": "filament",
+   "material": "tungsten",
+   "kg": 0.000006804,
+   "src": "W 19.25 g/cm3 (elements.mjs); 0.5 m of 30 um: GUESS"
+  }
+ ],
+ "massKg": 2.701396804,
+ "mix": {
+  "w": 0.4136651646574826,
+  "Tneutral": 47
+ },
+ "bulb": {
+  "watts": 40,
+  "lm": 504,
+  "lmPerW": 12.6,
+  "rgb": [
+   1.91427,
+   0.80998,
+   0.19088
+  ],
+  "escapeRGB": [
+   1.86403,
+   0.71863,
+   0
+  ]
+ },
+ "colour": {
+  "heights": [
+   0,
+   0.04942857142857142,
+   0.09885714285714284,
+   0.14828571428571427,
+   0.19771428571428568,
+   0.24714285714285714,
+   0.29657142857142854,
+   0.346
+  ],
+  "lightRGB": [
+   [
+    1.90267,
+    0.79532,
+    0.03962
+   ],
+   [
+    1.85289,
+    0.7023,
+    0
+   ],
+   [
+    1.78663,
+    0.62835,
+    0
+   ],
+   [
+    1.71463,
+    0.56787,
+    0
+   ],
+   [
+    1.6415,
+    0.51626,
+    0
+   ],
+   [
+    1.56911,
+    0.47122,
+    0
+   ],
+   [
+    1.49834,
+    0.43139,
+    0
+   ],
+   [
+    1.42964,
+    0.39587,
+    0
+   ]
+  ],
+  "waxRGB": [
+   [
+    0.81065,
+    0,
+    0
+   ],
+   [
+    0.77128,
+    0,
+    0
+   ],
+   [
+    0.73382,
+    0,
+    0
+   ],
+   [
+    0.69819,
+    0,
+    0
+   ],
+   [
+    0.66428,
+    0,
+    0
+   ],
+   [
+    0.63202,
+    0,
+    0
+   ],
+   [
+    0.60132,
+    0,
+    0
+   ],
+   [
+    0.57212,
+    0,
+    0
+   ]
+  ]
+ },
+ "firstBlobMin": 75,
+ "warmHours": 4,
+ "book": {
+  "w": 0.155,
+  "h": 0.23500000000000001,
+  "thick": 0.0184,
+  "block": 0.0128,
+  "board": 0.0025,
+  "cloth": "cotton blue",
+  "parts": [
+   {
+    "part": "text block",
+    "material": "printer paper (80 gsm), 128 leaves",
+    "kg": 0.3564
+   },
+   {
+    "part": "boards",
+    "material": "greyboard (2.5 mm)",
+    "kg": 0.112
+   },
+   {
+    "part": "case cloth",
+    "material": "cotton (130 gsm)",
+    "kg": 0.013
+   },
+   {
+    "part": "endpapers",
+    "material": "endpaper (140 gsm)",
+    "kg": 0.01949
+   }
+  ],
+  "kg": 0.50089,
+  "source": "books.mjs SPECS.hardback: 6 x 9 in trade hardback; 32-page signatures (the 1908 chapter: a sheet folded into a signature); 2.5 mm greyboard for bo"
+ },
+ "sources": {
+  "S1": "Wikipedia \"Lava lamp\" (read Nov 28 2026): wax + water in a tall tapered glass bottle over an incandescent bulb; 1968 US patent 3387396 formula: water + mineral oil, paraffin wax and carbon tetrachloride; CCl4 ~60% denser than water, added to make the wax denser cold; the coil in the base breaks surface tension so blobs merge; modern formula a trade secret",
+  "S2": "Wikipedia \"Paraffin wax\" (read Nov 28 2026): density ~900 kg/m3; melting typically 46-68 C; specific heat 2.14-2.9 J/gK; heat of fusion 200-220 J/g (Freund & Mozes 1982)",
+  "S3": "Wikipedia \"Wax motor\" (read Nov 28 2026): during melting, wax typically expands in volume by 5-20% (Freund et al. 1982)",
+  "S4": "Wikipedia \"Carbon tetrachloride\" infobox (read Nov 28 2026): liquid density 1.5867 g/cm3; boiling point 76.72 C; heat capacity 132.6 J/molK (molar mass 153.811 g/mol from the shelf's elements.mjs -> 862 J/kgK)",
+  "S5": "Wikipedia \"Incandescent light bulb\" efficacy chart (read Nov 28 2026): 40 W tungsten, 120 V general service: 12.6 lm/W (1.9%)"
+ }
+}

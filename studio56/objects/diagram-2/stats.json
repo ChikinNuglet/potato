@@ -1,0 +1,40 @@
+{
+ "strokes": 12034,
+ "ink_m": 32.4,
+ "dips": 62,
+ "mm": [
+  594,
+  420
+ ],
+ "px": [
+  3508,
+  2480
+ ],
+ "dpi": 150,
+ "gsm": 140,
+ "ink_abs_per_band": [
+  1.307,
+  1.844,
+  2.43
+ ],
+ "strip_strokes": 8637,
+ "example": {
+  "segments": 15,
+  "cells_per_row": [
+   8,
+   8,
+   4
+  ],
+  "period_ms": 200.0,
+  "delay_ms_per_seg": 4.0
+ },
+ "fast_over_slow": 4.57,
+ "tiles": [
+  "tile-1.webp",
+  "tile-2.webp",
+  "tile-3.webp",
+  "tile-4.webp",
+  "tile-5.webp",
+  "tile-6.webp"
+ ]
+}

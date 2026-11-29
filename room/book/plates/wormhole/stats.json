@@ -1,0 +1,112 @@
+{
+ "slug": "wormhole",
+ "title": "the throat, and two studios joined by it",
+ "report": "wormholes",
+ "intro": "A Morris-Thorne wormhole built from the 1988 paper and drawn as a surface: our side above, the far side below, the throat between, with the two light rays the run recorded laid on it. Around it: the negative matter it needs, its cheaper shapes, what a poke does, what a throw gets through, and two separate programs passing one ball through a mouth each.",
+ "page": "page.webp",
+ "print": "print.webp",
+ "tiles": [
+  {
+   "file": "tile-1.webp",
+   "caption": "the throat drawn as a surface, our side above and the far side below, with the two recorded light rays on it.",
+   "box_mm": [
+    20,
+    96,
+    324,
+    320
+   ]
+  },
+  {
+   "file": "tile-2.webp",
+   "caption": "what holds it open: negative energy at every probe, the run against the paper's formula.",
+   "box_mm": [
+    320,
+    30,
+    476,
+    130
+   ]
+  },
+  {
+   "file": "tile-3.webp",
+   "caption": "cheaper shapes: the negative matter can be squeezed toward the throat, never removed.",
+   "box_mm": [
+    320,
+    122,
+    476,
+    228
+   ]
+  },
+  {
+   "file": "tile-4.webp",
+   "caption": "poke it: left alone it drifts, with less ghost it pinches into a horizon, with more it blows open.",
+   "box_mm": [
+    320,
+    222,
+    594,
+    330
+   ]
+  },
+  {
+   "file": "tile-5.webp",
+   "caption": "a throw: below the critical kick everything gets through; above it the far door closes first.",
+   "box_mm": [
+    470,
+    30,
+    594,
+    140
+   ]
+  },
+  {
+   "file": "tile-6.webp",
+   "caption": "two studios, two programs, one ball: what a enters, b lets out, with the books tied to the last joule.",
+   "box_mm": [
+    20,
+    318,
+    594,
+    420
+   ]
+  }
+ ],
+ "sources": [
+  "  the throat's surface z = b0 arccosh(r / b0), b0 = 1 m ... wormhole/record.json 'embedding' (r, z; drawn from it, mirrored for the far side)",
+  "  the two light rays (impact 0.5 m goes through; impact 2 m turns at 1.73210 m) ... wormhole/record.json paths light_B0.5, light_B2",
+  "                                        (columns: affine, proper distance l, angle phi; r = sqrt(l^2 + b0^2), side = sign of l)",
+  "  sqrt 3 = 1.73205 (derived in the run) ... reports/wormholes.md 3",
+  "  energy density at 7 probes and the paper's rho = b'/(8 pi r^2) = -b0^2/(8 pi r^4) ... wormhole/record.json probes (geometric units)",
+  "  -4.8e42 J/m^3 at the throat, tension 5e37 atmospheres, total about -1.1 Jupiter masses ... reports/wormholes.md abstract + 3",
+  "  shapes b = b0 (b0/r)^n: no-pull M1 = -4.19, -3.14, -2.59, -2.30, -2.15 b0 for n 0.5, 1, 2, 4, 8; best with a pull -0.83 b0 ... reports/wormholes.md 3",
+  "  (the profiles drawn for each n are integrated here from z' = 1/sqrt(r/b - 1), the embedding of that same b(r))",
+  "  throat size over time: unpoked, less ghost 1 %, ordinary pulse 0.005, more ghost 1 % (harmonic clock) ... wormhole-poke/record-full.json",
+  "  share out of mouth 2 by kick (1e-4 .. 1.3 x critical) ... reports/wormholes.md 3 (the throw table, seat 1)",
+  "  two studios: the ball's positions in A and B by tick; throat 0.621-4.162 s ... wormhole-two-studios/results/A-main.jsonl.gz, B-main.jsonl.gz",
+  "  8,380 moments one ball; 0.150457 J sent = received; 2.1e-12 m; replay 0 of 1,049 / 957 ... wormhole-two-studios/results/check-main.json,",
+  "                                        reports/wormholes.md 3",
+  "  \"a portal with energy bookkeeping on top\" ... reports/wormholes.md 4 (the honest name)"
+ ],
+ "pen": {
+  "strokes": 4325,
+  "metres_of_line": 25.1,
+  "dips": 53
+ },
+ "sheet": {
+  "mm": [
+   594,
+   420
+  ],
+  "px": [
+   3508,
+   2480
+  ],
+  "dpi": 150,
+  "paper": "endpaper, 140 gsm (materials.mjs), made by pen.py",
+  "ink": "ink black (optics.mjs) with rust's brown for thin strokes; iron-gall ink is a GAP"
+ },
+ "drawn_by": "the studio's pen (game/experiments/studio56-room/diagrams/pen.py), script game/experiments/davinci-plates/draw_wormhole.py",
+ "weak": [
+  "The surface is the throat's embedding (a picture of the geometry), not something a traveller would see.",
+  "The rays are placed on the surface by their recorded distance and angle; their starting angle on the page is turned to be seen.",
+  "The shapes study draws each shape's profile from its formula; the numbers beside them are the run's.",
+  "The two rooms and the tube between them are drawn; the ball never travels bent space there (the report says so too).",
+  "Everything rests on negative energy that exists here only as numbers."
+ ]
+}

@@ -1,0 +1,127 @@
+/* ░▒▓1▓▒░
+EINVAL…¦[ENOMEM]¦EHOSTUNREACH?¦un1nstall_sh@me_step_3_FAILED¦resu—me¦no—n—0¦EHOSTUNREACH?¦
+[ENOMEM]¦un1nstall_sh@me_step_3_FAILED¦[E_VIBES_UNVERIFIED]¦wh@t—EIO::¦!?_##¦h0ld—¦0xBEEF?!¦
+[ENOMEM]¦EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦0xAC1D?!¦[ENOMEM]¦[HTTP_404]¦ERR:418¦
+un1nstall_sh@me_step_3_FAILED¦[E_VIBES_UNVERIFIED]¦wh@t—EIO::¦h0ld—¦0xBABE~¦EFAULT//¦[HTTP_404]¦
+h0ld—¦0xDEAD_7¦EIO::?¦ERR:418¦h0ld—¦73%??¦[ENOMEM]¦EFAULT//¦[EPIPE]¦h0ld—¦42//0¦[ENOMEM]¦
+EFAULT//¦EHOSTUNREACH?¦ERR:418¦[E_SNARK_OVERRUN]¦EHOSTUNREACH?¦un1nstall_sh@me_step_3_FAILED¦
+[E_VIBES_UNVERIFIED]¦wh@t—EIO::¦h0ld—¦0xBABE~¦EBUSY_?¦ERR:418¦h0ld—¦EHOSTUNREACH?¦EIO::?¦
+ERR:418¦h0ld—¦[ETIMEDOUT]¦[HTTP_404]¦ERR:418¦0xBABE~¦[EOVERFLOW]¦h0ld—¦[ENOMEM]¦<HTTP 503?>¦
+h0ld—¦42//0¦EIO::?¦[ETIMEDOUT]¦[ENOBUFS]¦[ETIMEDOUT]¦EFAULT//¦0007?!¦[ENETDOWN]¦[EPIPE]¦
+EAGAIN?!¦ERR:418¦EHOSTUNREACH?¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦EHOSTUNREACH?¦EIO::?¦[ENETDOWN]¦
+EBUSY_?¦[EOVERFLOW]¦[HTTP_404]¦0xBABE~¦ATTITUDE_CHECKSUM?!¦EINVAL…¦[ENOMEM]¦EHOSTUNREACH?¦
+0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦:_:#¦0xAC1D?!¦[ENOMEM]¦[EINTR]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦
+think—ink…¦hmm_73?!¦h0ld—¦@_@?!¦__%__¦@_@?!¦#:#?!¦h0ld—¦42//0¦EIO::?¦[ETIMEDOUT]¦[ENOBUFS]¦
+[ETIMEDOUT]¦EFAULT//¦0007?!¦[ENETDOWN]¦[EPIPE]¦EAGAIN?!¦ERR:418¦EHOSTUNREACH?¦h0ld—¦think—ink…¦
+hmm—mm//¦h0ld—¦ERR:418¦EILSEQ::¦ERR:418¦EBUSY_?¦ATTITUDE_CHECKSUM?!¦h0ld—¦0xBEEF?!¦[ENOMEM]¦
+EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦h0ld—¦[ETIMEDOUT]¦[EOVERFLOW]¦h0ld—¦0xBABE~¦h0ld—¦
+0xAC1D?!¦EAGAIN?!¦[ENOMEM]¦EFAULT//¦ERR:418¦h0ld—¦[ENOMEM]¦<HTTP 503?>¦h0ld—¦0xBEEF?!¦[ENOMEM]¦
+EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[ECONNABORTED]¦
+EIO::?¦ERR:418¦EFAULT//¦h0ld—¦@_@?!¦__%__¦@_@?!¦#:#?!¦%%/?!¦#//?!¦#//?!¦%%/?!¦@_@?!¦@#/_¦
+0xDEAD_7¦__%__¦^^::#¦—%—¦@_@?!¦#//?!¦—%—¦^^::#¦__%__¦0x0B__¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦
+[ECONNABORTED]¦EIO::?¦0xBABE~¦EHOSTUNREACH?¦h0ld—¦<HTTP 503?>¦[ETIMEDOUT]¦EAGAIN?!¦ERR:418¦
+h0ld—¦0xB00_7¦[ENOMEM]¦[ENOMEM]¦[ENOBUFS]¦:_:#¦0xAC1D?!¦[EOVERFLOW]¦[EOVERFLOW]¦h0ld—¦
+think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦!?%~¦0xAC1D?!¦0xB00_7¦0xBABE~¦
+[HTTP_404]¦0xAC1D?!¦@#/_¦0xB00_7¦@_@?!¦::?!::¦@_@?!¦ERR:418¦0x00__?¦bzzrpt¦0xFADE_?¦0—1—0—?
+░▒▓█ */
+/* book.css: the Studio 56 book's reader (reader.mjs). Paper = the shelf's 'printer paper lamplit' (#ececef); cloth = 'cotton' (#e6e2db);
+   ink = the lab's dark (#1b140d). Page 520 x 780 px (royal octavo at 3.33 px/mm), scaled to the screen by reader.mjs. */
+.bk-shade{position:fixed;inset:0;z-index:40;background:#0b0806e8;display:flex;flex-direction:column;align-items:center;font:400 14px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#1b140d;transition:opacity .2s}
+.bk-shade.bk-out{opacity:0}
+.bk-alone{background:#0b0806}
+.bk-bar{flex:0 0 auto;display:flex;gap:8px;align-items:center;justify-content:flex-end;width:100%;padding:8px 10px;box-sizing:border-box}
+.bk-bar a,.bk-bar button{font:500 12px 'IBM Plex Mono',ui-monospace,monospace;color:#d8cdb9;background:transparent;border:1px solid #3a3128;border-radius:4px;padding:6px 10px;cursor:pointer;text-decoration:none}
+.bk-bar .bk-room{margin-right:auto}
+.bk-bar .bk-x{font-size:15px;padding:3px 10px}
+.bk-stage{flex:1 1 auto;width:100%;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+.bk-book{position:relative;transform-origin:top center;flex:0 0 auto;perspective:2400px}
+.bk-page{position:absolute;top:0;width:520px;height:780px;background:#ececef;box-shadow:0 2px 18px #0008}
+.bk-L{left:0;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#ececef 88%,#dcdcdf)}
+.bk-R{left:520px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#d9d9dc,#ececef 12%)}
+.bk-single .bk-L{border-radius:3px;background:#ececef}.bk-single .bk-R{display:none}
+.bk-foot{position:absolute;left:40px;right:46px;bottom:20px;display:flex;justify-content:space-between;align-items:center;font:400 11px 'IBM Plex Mono',ui-monospace,monospace;color:#6d655a}
+.bk-R .bk-foot{left:46px;right:40px}
+.bk-mark{font:inherit;color:#8a2a1f;background:none;border:0;border-bottom:1px solid #8a2a1f55;padding:2px 0;cursor:pointer}
+.bk-R.bk-blank .bk-mark{visibility:visible}
+.bk-ribbon{position:absolute;top:-6px;left:500px;width:16px;height:110px;background:#8a2a1f;border:0;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);z-index:3}
+.bk-single .bk-ribbon{left:470px}
+.bk-win{position:absolute;top:46px;height:674px;overflow:hidden;z-index:1}
+.bk-flow{width:434px;height:674px;column-width:434px;column-gap:92px;column-fill:auto;transition:none;will-change:transform}
+.bk-prev,.bk-next{position:absolute;top:0;bottom:0;width:36px;background:transparent;border:0;cursor:pointer;z-index:2}
+.bk-prev{left:0;cursor:w-resize}.bk-next{right:0;cursor:e-resize}
+/* the leaf: paper turning on the spine (0.5 s) */
+.bk-leaf{position:absolute;top:0;width:520px;height:780px;background:linear-gradient(90deg,#e2e2e5,#ececef 30%,#f3f3f5);z-index:5;transition:transform .5s cubic-bezier(.4,.1,.3,1),filter .5s;box-shadow:0 0 12px #0004;backface-visibility:visible;pointer-events:none}
+.bk-leaf.fwd{left:520px;transform-origin:0 50%}.bk-leaf.fwd.go{transform:rotateY(-180deg);filter:brightness(.85)}
+.bk-leaf.back{left:0;transform-origin:100% 50%}.bk-leaf.back.go{transform:rotateY(180deg);filter:brightness(.85)}
+.bk-leaf.one.fwd{left:0;transform-origin:0 50%}.bk-leaf.one.back{left:0;transform-origin:0 50%;transform:rotateY(-180deg)}.bk-leaf.one.back.go{transform:rotateY(0)}
+/* type on the page */
+.bk-flow h1,.bk-flow h2,.bk-flow h3,.bk-flow h4{font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1b140d;break-after:avoid;line-height:1.2}
+.bk-flow h1{font-size:24px;margin:0 0 12px}.bk-flow h2{font-size:19px;margin:14px 0 8px}.bk-flow h3{font-size:14px;margin:14px 0 6px;text-transform:lowercase;letter-spacing:.02em}.bk-flow h4{font-size:13px;margin:10px 0 4px}
+.bk-flow p,.bk-flow li{font-size:13.5px;line-height:1.5;margin:0 0 7px;orphans:2;widows:2;hyphens:auto}
+.bk-flow ul,.bk-flow ol{padding-left:18px;margin:0 0 8px}
+.bk-flow a{color:#5a2fb0}
+.bk-flow code{font:400 12px 'IBM Plex Mono',ui-monospace,monospace;background:#0000000d;padding:0 2px}
+.bk-flow blockquote{margin:8px 0;padding-left:10px;border-left:2px solid #c7c2b8;color:#3d342a}
+.bk-flow table{border-collapse:collapse;font:400 11px 'IBM Plex Mono',ui-monospace,monospace;margin:6px 0 10px;width:100%}
+.bk-flow tr{break-inside:avoid}
+.bk-flow td,.bk-flow th{border-bottom:1px solid #cfc9bd;padding:2px 4px;text-align:left;vertical-align:top}
+.bk-flow .run{font:500 10.5px 'IBM Plex Mono',ui-monospace,monospace;color:#8a7f70;text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+.bk-flow figure{margin:8px 0 12px;break-inside:avoid}
+.bk-flow figure img{display:block;width:100%;height:300px;object-fit:contain;background:#e2e2e5}
+.bk-flow figure video{display:block;width:100%;height:244px;background:#1b140d}
+.bk-flow figcaption,.bk-flow .cap{font:400 11px/1.4 'IBM Plex Sans',sans-serif!important;color:#5e564b}
+.bk-flow figure.chart svg{width:100%;height:auto;display:block}
+.bk-flow figure.chart svg text[fill="#e9dfcf"]{fill:#1b140d}
+.bk-flow figure.chart svg line[stroke="#2b241c"]{stroke:#d6d2ca}
+.bk-flow .ct{font:600 12px 'IBM Plex Sans',sans-serif;margin:0 0 4px}
+.bk-flow .legend{display:flex;flex-wrap:wrap;gap:4px 10px;font:400 10.5px 'IBM Plex Mono',monospace;color:#5e564b}.bk-flow .legend i{display:inline-block;width:10px;height:3px;margin-right:4px;vertical-align:middle}
+.bk-flow .fig{break-inside:avoid}
+/* notebook entries (lab/render.mjs entryHTML) on paper */
+.bk-flow .nbk{list-style:none;padding:0;margin:0}
+.bk-flow .entry .when{font:500 11px 'IBM Plex Mono',monospace;color:#8a7f70;margin-bottom:4px}.bk-flow .entry .when b{margin-right:4px}
+.bk-flow .meta{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.bk-flow .pill{font:500 10px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em;border:1px solid currentColor;border-radius:3px;padding:1px 5px}
+.bk-flow .pill.pass{color:#2f7d46}.bk-flow .pill.fail{color:#b2382b}.bk-flow .pill.partial{color:#9a6a10}.bk-flow .pill.running{color:#6b3fc0}.bk-flow .pill.built{color:#2d62a8}.bk-flow .pill.paused,.bk-flow .pill.notrun{color:#6d655a}
+.bk-flow .area{font:400 10.5px 'IBM Plex Mono',monospace;color:#8a7f70}
+.bk-flow .q{font-style:italic;color:#4a4036}
+.bk-flow .note{font-size:12px;color:#5e564b;border-top:1px solid #d6d2ca;padding-top:6px}
+.bk-flow .tw{font:400 10.5px 'IBM Plex Mono',monospace;color:#8a7f70}
+/* the title page and the contents */
+.bk-flow .tp{height:674px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.bk-flow .tp-k{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.3em;text-transform:uppercase;color:#8a7f70}
+.bk-flow .tp h1{font-size:30px;margin:10px 0}.bk-flow .tp-s{font-size:15px;color:#4a4036}.bk-flow .tp-n,.bk-flow .tp-f{font:400 11.5px 'IBM Plex Mono',monospace;color:#6d655a;margin-top:18px}
+.bk-flow .toc{list-style:none;padding:0;margin:0 0 12px}
+.bk-flow .toc li{margin:0;font-size:12.5px;line-height:1.35}
+.bk-flow .toc a{display:flex;gap:6px;align-items:baseline;color:#1b140d;text-decoration:none;padding:3px 0;cursor:pointer}
+.bk-flow .toc a:hover .t{color:#5a2fb0;text-decoration:underline}
+.bk-flow .toc .t{flex:0 1 auto}.bk-flow .toc .t small{color:#8a7f70;font:400 10px 'IBM Plex Mono',monospace}
+.bk-flow .toc .d{flex:1 1 auto;border-bottom:1px dotted #b8b2a6;min-width:16px;transform:translateY(-3px)}
+.bk-flow .toc .p{flex:0 0 auto;font:400 11px 'IBM Plex Mono',monospace;color:#4a4036}
+.bk-flow .plate img{height:auto;max-height:310px}
+.bk-flow .tile img{height:220px}
+.bk-flow .pt{font-size:18px}
+/* a plate across the spread: the image is wider than its page and runs on over the gutter onto the facing page; the next page is left to it */
+.bk-flow .spread{height:674px;width:960px;break-after:column;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.bk-flow .spread img{display:block;height:600px;width:auto;max-width:960px;box-shadow:0 1px 6px #0003}
+.bk-flow .sp-cap{font:400 11.5px 'IBM Plex Sans',sans-serif;color:#5e564b;margin:10px 0 0}.bk-flow .sp-cap span{color:#8a7f70}
+.bk-flow .plate-gap{break-before:column;height:674px}
+.bk-single .bk-flow .spread{width:434px}.bk-single .bk-flow .spread img{height:auto;width:434px}
+.bk-flow .tile img{height:200px}
+.bk-flow pre.src{font:400 9.5px/1.35 'IBM Plex Mono',monospace;white-space:pre-wrap;color:#4a4036;margin:0}
+.bk-flow .toc-h{font-size:22px}
+/* the opening: the title spread, the AI's opinion and its signature at the foot of the page */
+.bk-flow .tp-big{font:400 54px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.04em;margin:0 0 14px}
+.bk-flow .op p{font-size:13.5px}
+.bk-sig{position:absolute;left:46px;right:40px;bottom:44px;margin:0;font:400 12px/1.4 'IBM Plex Sans',sans-serif;color:#3d342a;text-align:right}
+.bk-L .bk-sig{left:40px;right:46px}
+.bk-flow .plate-gap2{break-before:column;height:0}
+.bk-flow figure.loop svg{display:block;width:100%;height:auto;font-family:'IBM Plex Sans',sans-serif}
+/* chapters */
+.bk-flow .chap{height:674px;display:flex;flex-direction:column;justify-content:center}
+.bk-flow .chap h1{font-size:30px;margin:6px 0 18px}
+.bk-flow .chap-parts{padding-left:18px}.bk-flow .chap-parts li{font-size:13px;margin:0 0 6px}
+.bk-flow .toc-ch{margin-top:10px}.bk-flow .toc li.ch .t{font-size:13.5px}
+.bk-flow .toc li.in1 a{padding-left:14px}.bk-flow .toc li.in2 a{padding-left:28px}
+.bk-flow .toc li.sub-h{padding:4px 0 2px 28px;font:500 10px 'IBM Plex Mono',monospace;color:#8a7f70;text-transform:uppercase;letter-spacing:.1em}
+.bk-flow .nb-h{font:600 15px 'IBM Plex Sans',sans-serif;margin:0 0 14px;padding-bottom:6px;border-bottom:1px solid #cfc9bd}
+.bk-flow .more-h{margin-top:22px;padding-top:10px;border-top:1px solid #cfc9bd}

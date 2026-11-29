@@ -1,0 +1,377 @@
+{
+ "what": "Chikin's riff wall: his DECISIONS.md words in the studio's pen (riffwall.py). u = metres along the left wall from the sheet's left edge (rightwards as you face it = toward Potato's door), v = metres up.",
+ "wall": "left (x = 0)",
+ "sheet": {
+  "z1": 2.85,
+  "z0": 1.25,
+  "y0": 1.0,
+  "y1": 1.88
+ },
+ "notes": [
+  {
+   "id": "n00",
+   "words": "we do steam power",
+   "from": "D-20261120-12",
+   "status": "APPROVED",
+   "crossed": false,
+   "mm": [
+    152,
+    102
+   ],
+   "u": 0.283,
+   "v": 1.434,
+   "tilt_deg": -11.8,
+   "curl": 0
+  },
+  {
+   "id": "n01",
+   "words": "we need heat as well",
+   "from": "D-20261120-11",
+   "status": "APPROVED",
+   "crossed": false,
+   "mm": [
+    127,
+    76
+   ],
+   "u": 0.673,
+   "v": 1.712,
+   "tilt_deg": 2.8,
+   "curl": 0.093
+  },
+  {
+   "id": "n02",
+   "words": "instead of a spread out factory, think stacked",
+   "from": "D-20261120-53",
+   "status": "APPROVED",
+   "crossed": false,
+   "mm": [
+    127,
+    76
+   ],
+   "u": 0.942,
+   "v": 1.19,
+   "tilt_deg": 26.4,
+   "curl": 0
+  },
+  {
+   "id": "n03",
+   "words": "studio is scale, potato is scale",
+   "from": "D-20261119-15",
+   "status": "RULE",
+   "crossed": false,
+   "mm": [
+    127,
+    76
+   ],
+   "u": 0.301,
+   "v": 2.006,
+   "tilt_deg": 2.1,
+   "curl": 0.122
+  },
+  {
+   "id": "n04",
+   "words": "humans cannot copy and paste chairs",
+   "from": "D-20261119-05",
+   "status": "RULE",
+   "crossed": false,
+   "mm": [
+    102,
+    76
+   ],
+   "u": 1.096,
+   "v": 1.449,
+   "tilt_deg": -6.2,
+   "curl": 0
+  },
+  {
+   "id": "n05",
+   "words": "tell the story in the background",
+   "from": "D-20261118-64",
+   "status": "RULE",
+   "crossed": false,
+   "mm": [
+    127,
+    76
+   ],
+   "u": 0.382,
+   "v": 1.149,
+   "tilt_deg": -10.8,
+   "curl": 0
+  },
+  {
+   "id": "n06",
+   "words": "the base is underground, the usb is the maze",
+   "from": "D-20261122-67",
+   "status": "APPROVED",
+   "crossed": false,
+   "mm": [
+    127,
+    76
+   ],
+   "u": 0.581,
+   "v": 1.441,
+   "tilt_deg": -8.2,
+   "curl": 0
+  },
+  {
+   "id": "n07",
+   "words": "and it runs on electricity and plumbing",
+   "from": "D-20261122-69",
+   "status": "APPROVED",
+   "crossed": false,
+   "mm": [
+    102,
+    76
+   ],
+   "u": 0.403,
+   "v": 1.727,
+   "tilt_deg": -11.5,
+   "curl": 0
+  },
+  {
+   "id": "n08",
+   "words": "we cant call them blueprints, its a datapack",
+   "from": "D-20261122-05",
+   "status": "APPROVED",
+   "crossed": false,
+   "mm": [
+    127,
+    76
+   ],
+   "u": 0.665,
+   "v": 1.145,
+   "tilt_deg": 8.0,
+   "curl": 0
+  },
+  {
+   "id": "n09",
+   "words": "i like the orb, i think this is the canon",
+   "from": "D-20261120-59",
+   "status": "APPROVED",
+   "crossed": false,
+   "mm": [
+    127,
+    76
+   ],
+   "u": 1.534,
+   "v": 1.778,
+   "tilt_deg": -9.6,
+   "curl": 0
+  },
+  {
+   "id": "n10",
+   "words": "if you run out of tokens, you die",
+   "from": "D-20261119-32",
+   "status": "APPROVED",
+   "crossed": false,
+   "mm": [
+    76,
+    76
+   ],
+   "u": 1.381,
+   "v": 1.451,
+   "tilt_deg": -23.8,
+   "curl": 0
+  },
+  {
+   "id": "n11",
+   "words": "potatocode ... it is the key to everything",
+   "from": "D-20261111-02",
+   "status": "RULE",
+   "crossed": false,
+   "mm": [
+    102,
+    76
+   ],
+   "u": 1.397,
+   "v": 2.031,
+   "tilt_deg": 11.9,
+   "curl": 0
+  },
+  {
+   "id": "n12",
+   "words": "i like how he squishes in the levels",
+   "from": "D-20261120-22",
+   "status": "APPROVED",
+   "crossed": false,
+   "mm": [
+    76,
+    76
+   ],
+   "u": -0.021,
+   "v": 2.025,
+   "tilt_deg": 8.9,
+   "curl": 0
+  },
+  {
+   "id": "n13",
+   "words": "lets call mana tokens",
+   "from": "D-20261127-04",
+   "status": "APPROVED",
+   "crossed": false,
+   "mm": [
+    127,
+    76
+   ],
+   "u": 1.272,
+   "v": 1.143,
+   "tilt_deg": -26.0,
+   "curl": 0.026
+  },
+  {
+   "id": "n14",
+   "words": "woods then village then castle",
+   "from": "D-20261120-37",
+   "status": "APPROVED",
+   "crossed": false,
+   "mm": [
+    76,
+    76
+   ],
+   "u": 1.239,
+   "v": 1.778,
+   "tilt_deg": -11.3,
+   "curl": 0.006
+  },
+  {
+   "id": "n15",
+   "words": "one potato per customer",
+   "from": "D-20261112-11",
+   "status": "APPROVED",
+   "crossed": false,
+   "mm": [
+    127,
+    76
+   ],
+   "u": 0.135,
+   "v": 1.22,
+   "tilt_deg": -7.0,
+   "curl": 0
+  },
+  {
+   "id": "n16",
+   "words": "head cut off, little spouts of blood",
+   "from": "D-20261105-17",
+   "status": "SUPERSEDED",
+   "crossed": true,
+   "mm": [
+    127,
+    76
+   ],
+   "u": 0.993,
+   "v": 1.724,
+   "tilt_deg": 9.9,
+   "curl": 0
+  },
+  {
+   "id": "n17",
+   "words": "pixelate the dragon instead of blood, it goes back to binary",
+   "from": "D-20261105-20",
+   "status": "SUPERSEDED",
+   "crossed": true,
+   "mm": [
+    127,
+    76
+   ],
+   "u": 0.849,
+   "v": 2.009,
+   "tilt_deg": 2.4,
+   "curl": 0.114
+  },
+  {
+   "id": "n18",
+   "words": "the pumpkin",
+   "from": "D-20261105-15",
+   "status": "SUPERSEDED",
+   "crossed": true,
+   "mm": [
+    152,
+    102
+   ],
+   "u": 0.841,
+   "v": 1.43,
+   "tilt_deg": -0.1,
+   "curl": 0
+  },
+  {
+   "id": "n19",
+   "words": "ghost first",
+   "from": "D-20261101-18",
+   "status": "SUPERSEDED",
+   "crossed": true,
+   "mm": [
+    102,
+    76
+   ],
+   "u": 1.549,
+   "v": 1.174,
+   "tilt_deg": 13.9,
+   "curl": 0
+  },
+  {
+   "id": "n20",
+   "words": "last lights should be the ai agent credits",
+   "from": "D-20261103-29",
+   "status": "SCRAPPED",
+   "crossed": true,
+   "mm": [
+    127,
+    76
+   ],
+   "u": 0.542,
+   "v": 2.035,
+   "tilt_deg": 1.6,
+   "curl": 0
+  },
+  {
+   "id": "n21",
+   "words": "leave room for a sticker for a qr code",
+   "from": "D-20261115-07",
+   "status": "SUPERSEDED",
+   "crossed": true,
+   "mm": [
+    102,
+    76
+   ],
+   "u": 1.131,
+   "v": 2.006,
+   "tilt_deg": 5.0,
+   "curl": 0.004
+  }
+ ],
+ "arrows": [
+  [
+   "n08",
+   "n06"
+  ],
+  [
+   "n06",
+   "n07"
+  ],
+  [
+   "n00",
+   "n01"
+  ],
+  [
+   "n01",
+   "n07"
+  ],
+  [
+   "n10",
+   "n13"
+  ],
+  [
+   "n05",
+   "n09"
+  ],
+  [
+   "n18",
+   "n14"
+  ],
+  [
+   "n19",
+   "n05"
+  ]
+ ],
+ "pen": "game/experiments/studio56-room/diagrams/pen.py (unchanged)"
+}

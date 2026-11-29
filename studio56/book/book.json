@@ -1,0 +1,600 @@
+{
+ "trim_mm": [
+  156,
+  234
+ ],
+ "page_px": [
+  520,
+  780
+ ],
+ "pages": 638,
+ "leaves": 319,
+ "sections": [
+  {
+   "id": "intro",
+   "kind": "title",
+   "title": "studio 56",
+   "pages": 2,
+   "start": 0
+  },
+  {
+   "id": "studio-56",
+   "kind": "about",
+   "title": "Studio 56: what it does and how it's used",
+   "pages": 6,
+   "start": 2
+  },
+  {
+   "id": "plate-tree",
+   "kind": "plate",
+   "title": "plate: the studio, as it grows",
+   "pages": 6,
+   "start": 8
+  },
+  {
+   "id": "plate-helmet",
+   "kind": "plate",
+   "title": "plate: the brain hat, how to wear it",
+   "pages": 8,
+   "start": 14
+  },
+  {
+   "id": "an-ais-opinion",
+   "kind": "opinion",
+   "title": "an AI's opinion",
+   "pages": 2,
+   "start": 22
+  },
+  {
+   "id": "contents",
+   "kind": "contents",
+   "title": "contents",
+   "pages": 6,
+   "start": 24
+  },
+  {
+   "id": "the-studios-basics",
+   "kind": "chapter",
+   "title": "1. the studio's basics",
+   "pages": 2,
+   "start": 30
+  },
+  {
+   "id": "materials",
+   "kind": "report",
+   "title": "Materials on the shelf: 68 substances, their numbers, and how sure each one is",
+   "pages": 20,
+   "start": 32
+  },
+  {
+   "id": "elements",
+   "kind": "report",
+   "title": "The periodic table on the shelf: 118 elements, CIAAW 2024 weights, one source for every element number",
+   "pages": 8,
+   "start": 52
+  },
+  {
+   "id": "light-and-colour",
+   "kind": "report",
+   "title": "Light as a spectrum: why the copper coil looks pale, and a steel spanner that rusts on the time dial",
+   "pages": 18,
+   "start": 60
+  },
+  {
+   "id": "water-flow",
+   "kind": "report",
+   "title": "The studio's water passes the cylinder test: flow past a cylinder at Re 100, a blurred solid edge that failed and a sharp one that passed",
+   "pages": 8,
+   "start": 78
+  },
+  {
+   "id": "gases-and-fire",
+   "kind": "report",
+   "title": "Heat a sheet of paper and watch what rises: gas, fire and a clay control",
+   "pages": 10,
+   "start": 86
+  },
+  {
+   "id": "power-room",
+   "kind": "report",
+   "title": "The power room: fire to steam to light, with every joule on the books",
+   "pages": 12,
+   "start": 96
+  },
+  {
+   "id": "resource-loop",
+   "kind": "report",
+   "title": "Grow, cut, stock, build, grow back: a house made only from items that were each made once",
+   "pages": 8,
+   "start": 108
+  },
+  {
+   "id": "garage",
+   "kind": "report",
+   "title": "The Lit Garage: a room lit by its own lamps, then one copper coil made by hand",
+   "pages": 16,
+   "start": 116
+  },
+  {
+   "id": "the-fish",
+   "kind": "chapter",
+   "title": "2. the fish",
+   "pages": 2,
+   "start": 132
+  },
+  {
+   "id": "larva-build",
+   "kind": "report",
+   "title": "The larval zebrafish's first build: a body that escapes on time but over-bends, a see-through look made from light, a gut that gets hungry, and a hunt that rarely catches",
+   "pages": 24,
+   "start": 134
+  },
+  {
+   "id": "fish-spinal-cord",
+   "kind": "report",
+   "title": "A larval zebrafish spinal cord built from measured parts: turn-taking, a head-first wave and bouts, but a beat three times too slow",
+   "pages": 40,
+   "start": 158
+  },
+  {
+   "id": "plate-fish",
+   "kind": "plate",
+   "title": "plate: the larva, and the cord that swims it",
+   "pages": 6,
+   "start": 198
+  },
+  {
+   "id": "larva-eye",
+   "kind": "report",
+   "title": "A larval zebrafish eye built from optics and retina: it sees a swimming paramecium at 1 mm after six rounds, but not at 2-3 mm, and cannot yet say where",
+   "pages": 18,
+   "start": 204
+  },
+  {
+   "id": "larva-steering",
+   "kind": "report",
+   "title": "A simulated larva steers toward a moving lamp in 12 of 16 runs (results only)",
+   "pages": 2,
+   "start": 222
+  },
+  {
+   "id": "fish-look",
+   "kind": "entry",
+   "title": "The glass fry: the larva's look made from light, not paint",
+   "pages": 8,
+   "start": 224
+  },
+  {
+   "id": "fish-hunger",
+   "kind": "entry",
+   "title": "Hunger: a body that runs low",
+   "pages": 4,
+   "start": 232
+  },
+  {
+   "id": "fish-hunt",
+   "kind": "entry",
+   "title": "The hunt: eyes converge, J-turns, strikes",
+   "pages": 6,
+   "start": 236
+  },
+  {
+   "id": "fish-join",
+   "kind": "entry",
+   "title": "The join as material: one synapse, tested before it is used anywhere",
+   "pages": 4,
+   "start": 242
+  },
+  {
+   "id": "fish-brain-map",
+   "kind": "entry",
+   "title": "The mapped brain: waiting on a sign-in",
+   "pages": 2,
+   "start": 246
+  },
+  {
+   "id": "fish-spinal-trial",
+   "kind": "entry",
+   "title": "The spinal cord trial: wiring from cell-type papers, runs 1-4",
+   "pages": 6,
+   "start": 248
+  },
+  {
+   "id": "fish-cord-no-rhythm",
+   "kind": "entry",
+   "title": "The cord, runs 5-16: measured parts, and no rhythm",
+   "pages": 4,
+   "start": 254
+  },
+  {
+   "id": "fish-eye",
+   "kind": "entry",
+   "title": "The eye: can the fish see a paramecium?",
+   "pages": 8,
+   "start": 258
+  },
+  {
+   "id": "fish-cord-in-step",
+   "kind": "entry",
+   "title": "The cord, runs 17-32: a rhythm at last, but both sides together",
+   "pages": 8,
+   "start": 266
+  },
+  {
+   "id": "fish-cord-lock",
+   "kind": "entry",
+   "title": "The lock: one side wins and keeps winning",
+   "pages": 6,
+   "start": 274
+  },
+  {
+   "id": "fish-cord-water",
+   "kind": "entry",
+   "title": "Water, sodium and a pump in every cell; a shared outside fluid",
+   "pages": 6,
+   "start": 280
+  },
+  {
+   "id": "fish-cord-alternation",
+   "kind": "entry",
+   "title": "First clean turn-taking: the drivers' own burst clock",
+   "pages": 6,
+   "start": 286
+  },
+  {
+   "id": "fish-cord-speed",
+   "kind": "entry",
+   "title": "How far from real time: from 9 minutes to 7 seconds per second of swimming",
+   "pages": 4,
+   "start": 292
+  },
+  {
+   "id": "fish-cord-turns",
+   "kind": "entry",
+   "title": "Shorter turns: the driver recovery clock, the V1 brake, half the hush",
+   "pages": 6,
+   "start": 296
+  },
+  {
+   "id": "fish-cord-parts",
+   "kind": "entry",
+   "title": "Stop the knob sweeps: the part-speed audit, the full body, measured wiring",
+   "pages": 6,
+   "start": 302
+  },
+  {
+   "id": "fish-bouts",
+   "kind": "entry",
+   "title": "Beat and glide: the fish swims in bouts, from its own parts",
+   "pages": 6,
+   "start": 308
+  },
+  {
+   "id": "fish-readouts",
+   "kind": "entry",
+   "title": "Testing the rulers: read-outs on fake spike trains with known answers",
+   "pages": 2,
+   "start": 314
+  },
+  {
+   "id": "fish-beat-307",
+   "kind": "entry",
+   "title": "Speed up the beat, step 1: a faster driver clock on the bouts build",
+   "pages": 4,
+   "start": 316
+  },
+  {
+   "id": "fish-beat-313",
+   "kind": "entry",
+   "title": "What sets the beat: a live probe, three refills and drives, and the hindbrain cells that tire",
+   "pages": 8,
+   "start": 320
+  },
+  {
+   "id": "the-moor",
+   "kind": "chapter",
+   "title": "3. the moor",
+   "pages": 2,
+   "start": 328
+  },
+  {
+   "id": "moor",
+   "kind": "report",
+   "title": "The photoreal moor: 27 rounds of granite, lichen and time, judged beside one photo",
+   "pages": 38,
+   "start": 330
+  },
+  {
+   "id": "moor-r1-clay",
+   "kind": "entry",
+   "title": "Round 1: the whole moor in clay, then each material switched on",
+   "pages": 6,
+   "start": 368
+  },
+  {
+   "id": "moor-r2-sky-tors",
+   "kind": "entry",
+   "title": "Round 2: the horizon bug, varied tors, a labelled camera",
+   "pages": 4,
+   "start": 374
+  },
+  {
+   "id": "moor-r3-r4-bear",
+   "kind": "entry",
+   "title": "Rounds 3-4: the bear, rebuilt, then its outline (\"that's a cow\")",
+   "pages": 6,
+   "start": 378
+  },
+  {
+   "id": "moor-r5-tone-shapes-lichen",
+   "kind": "entry",
+   "title": "Round 5: camera tone, rock shape by process, lichen on perches, the bothy, the glitter",
+   "pages": 6,
+   "start": 384
+  },
+  {
+   "id": "moor-r6-r7-sourced-rounding",
+   "kind": "entry",
+   "title": "Rounds 6-7: the tors' rounding and sheets tied to sources",
+   "pages": 6,
+   "start": 390
+  },
+  {
+   "id": "moor-r8-r9-where-tors-stand",
+   "kind": "entry",
+   "title": "Rounds 8-9: let the weather decide where tors stand; rounding by water",
+   "pages": 6,
+   "start": 396
+  },
+  {
+   "id": "moor-r10-r11-camera-surface",
+   "kind": "entry",
+   "title": "Rounds 10-11: stand back, see whole stones; blind look I",
+   "pages": 4,
+   "start": 402
+  },
+  {
+   "id": "moor-r12-r14-lichen",
+   "kind": "entry",
+   "title": "Rounds 12-14: lichen that arrives over time, crust colours, Rhizocarpon",
+   "pages": 6,
+   "start": 406
+  },
+  {
+   "id": "moor-r15-aspect",
+   "kind": "entry",
+   "title": "Round 15: lichen by which way a face looks",
+   "pages": 4,
+   "start": 412
+  },
+  {
+   "id": "moor-r16-ground",
+   "kind": "entry",
+   "title": "Round 16: ground contact: the stones land, the grus under them stays",
+   "pages": 4,
+   "start": 416
+  },
+  {
+   "id": "moor-r17-r18-frost-fall",
+   "kind": "entry",
+   "title": "Rounds 17-18: frost breaks the stone, then gravity finishes the job",
+   "pages": 6,
+   "start": 420
+  },
+  {
+   "id": "moor-r19-r20-fracture-books",
+   "kind": "entry",
+   "title": "Rounds 19-20: fracture along the stone's own joints, and books that keep every gram",
+   "pages": 6,
+   "start": 426
+  },
+  {
+   "id": "moor-r21-statics",
+   "kind": "entry",
+   "title": "Round 21: frost amount FITTED, statics, irregular pieces",
+   "pages": 6,
+   "start": 432
+  },
+  {
+   "id": "moor-time-dial",
+   "kind": "entry",
+   "title": "Round 22: the time dial, nothing molded",
+   "pages": 4,
+   "start": 438
+  },
+  {
+   "id": "moor-dial-phillips",
+   "kind": "entry",
+   "title": "Rounds 23-24: the time dial on sourced erosion and emergence rates",
+   "pages": 6,
+   "start": 442
+  },
+  {
+   "id": "moor-rind-bracket",
+   "kind": "entry",
+   "title": "Rounds 25-27: the rind rate bracket on a fair-sized block",
+   "pages": 8,
+   "start": 448
+  },
+  {
+   "id": "moor-aged-set",
+   "kind": "entry",
+   "title": "The aged set: every good dial rock placed on one hill",
+   "pages": 4,
+   "start": 456
+  },
+  {
+   "id": "the-little-universe",
+   "kind": "chapter",
+   "title": "4. the little universe",
+   "pages": 2,
+   "start": 460
+  },
+  {
+   "id": "little-universe",
+   "kind": "report",
+   "title": "The little universe, rounds 1-5: a box of gas makes stars, metals and one planet",
+   "pages": 20,
+   "start": 462
+  },
+  {
+   "id": "little-universe-part-two",
+   "kind": "entry",
+   "title": "The little universe, part two: coming with its paper",
+   "pages": 2,
+   "start": 482
+  },
+  {
+   "id": "the-wormhole",
+   "kind": "chapter",
+   "title": "5. the wormhole",
+   "pages": 2,
+   "start": 484
+  },
+  {
+   "id": "wormholes",
+   "kind": "report",
+   "title": "Five wormhole experiments: a static throat, its cheapest shapes, a poke, a throw, and two studios joined by one",
+   "pages": 20,
+   "start": 486
+  },
+  {
+   "id": "plate-wormhole",
+   "kind": "plate",
+   "title": "plate: the throat, and two studios joined by it",
+   "pages": 6,
+   "start": 506
+  },
+  {
+   "id": "wormhole-throw",
+   "kind": "entry",
+   "title": "Throw something through: what comes out?",
+   "pages": 6,
+   "start": 512
+  },
+  {
+   "id": "wormhole-poke",
+   "kind": "entry",
+   "title": "Poke the wormhole: hold, collapse or blow open?",
+   "pages": 4,
+   "start": 518
+  },
+  {
+   "id": "wormhole-shapes",
+   "kind": "entry",
+   "title": "Which throat shape needs the least exotic matter?",
+   "pages": 4,
+   "start": 522
+  },
+  {
+   "id": "wormhole-two-studios",
+   "kind": "entry",
+   "title": "Two studios joined by the wormhole",
+   "pages": 6,
+   "start": 526
+  },
+  {
+   "id": "the-cyclotron",
+   "kind": "chapter",
+   "title": "6. the cyclotron",
+   "pages": 2,
+   "start": 532
+  },
+  {
+   "id": "cyclotron",
+   "kind": "report",
+   "title": "A small cyclotron, checked against Lawrence and Livingston's first machine",
+   "pages": 8,
+   "start": 534
+  },
+  {
+   "id": "plate-cyclotron",
+   "kind": "plate",
+   "title": "plate: the little cyclotron",
+   "pages": 6,
+   "start": 542
+  },
+  {
+   "id": "the-processor-and-memory-chip",
+   "kind": "chapter",
+   "title": "7. the processor and memory chip",
+   "pages": 2,
+   "start": 548
+  },
+  {
+   "id": "drawn-processor",
+   "kind": "report",
+   "title": "The drawn processor and its memory chip: a NAND computer drawn in pencil, swapped to silicon, run on the power room",
+   "pages": 16,
+   "start": 550
+  },
+  {
+   "id": "plate-processor",
+   "kind": "plate",
+   "title": "plate: the drawn processor, and the memory made from its parts",
+   "pages": 8,
+   "start": 566
+  },
+  {
+   "id": "memory-chip",
+   "kind": "report",
+   "title": "A DRAM column built from silicon switches, and what storing bits costs the Mac",
+   "pages": 12,
+   "start": 574
+  },
+  {
+   "id": "the-site",
+   "kind": "chapter",
+   "title": "8. the site",
+   "pages": 2,
+   "start": 586
+  },
+  {
+   "id": "front-door",
+   "kind": "report",
+   "title": "The site's front door: a neon sign that falls and breaks, and a traced wormhole throat",
+   "pages": 14,
+   "start": 588
+  },
+  {
+   "id": "chikins-room",
+   "kind": "report",
+   "title": "Chikin's room, first build: boards of named materials lit by a light bake",
+   "pages": 10,
+   "start": 602
+  },
+  {
+   "id": "ooze-potato",
+   "kind": "report",
+   "title": "Ooze Potato: his outline filled with oobleck, dropped and punched",
+   "pages": 10,
+   "start": 612
+  },
+  {
+   "id": "plugin",
+   "kind": "report",
+   "title": "Studio 56 as a free Claude plugin: what it holds, its one rule, and its starter",
+   "pages": 8,
+   "start": 622
+  },
+  {
+   "id": "door-sound",
+   "kind": "entry",
+   "title": "The door crackles because the gas breaks down",
+   "pages": 4,
+   "start": 630
+  },
+  {
+   "id": "bell",
+   "kind": "entry",
+   "title": "A brass bell that rings from its own metal and shape",
+   "pages": 4,
+   "start": 634
+  }
+ ],
+ "reports": 22,
+ "entries": 43,
+ "plates": 6,
+ "measured": "2026-11-28 18:37",
+ "how": "game/experiments/studio56-book/measure.py: every part laid out at 520 x 780 px pages (156 x 234 mm), each part from a new spread"
+}

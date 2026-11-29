@@ -1,0 +1,61 @@
+{
+ "drive": 0,
+ "gNaP": 0,
+ "tauH": 30,
+ "crossW": 4,
+ "fadeI": 7.6,
+ "jitter": 2,
+ "v2aAdapt": 20,
+ "crossRefill": 0.0431,
+ "gIh": 1,
+ "kick": 4,
+ "noV0vCrossIn": true,
+ "hbN": 20,
+ "hbDrive": 0.06,
+ "hbSelf": 10,
+ "hbTire": 0.3,
+ "hbToCord": 4,
+ "water": true,
+ "v2aCrossW": 5,
+ "T": 3,
+ "body3": true,
+ "chemDt": 1,
+ "joinExact": true,
+ "cordDt": 9.999999999999999e-05,
+ "hbHold": {
+  "w": 33,
+  "fade": 15,
+  "taper": 0.9,
+  "even": 0.5
+ },
+ "v2aIIV1": true,
+ "v2aV1W": 0.07,
+ "v2aV1Pr": 1,
+ "v2aV1Refill": 0.5,
+ "v2aBurst": {
+  "a": 0.08,
+  "c": -45,
+  "d": 40
+ },
+ "v2aGap": {
+  "w": 1,
+  "only": "I"
+ },
+ "v2aSelfPr": 0.5,
+ "v2aSelfRefill": 25,
+ "v1Pr": 1,
+ "v1Refill": 0.5,
+ "v1W": 6,
+ "seed": 7,
+ "hbLag": 0.8,
+ "stopDeg": 17,
+ "fullBody": true,
+ "v2aOdds": true,
+ "hbRecipe": {
+  "a": 0.004,
+  "c": -50,
+  "d": 1.2
+ },
+ "hbOffset": 20,
+ "hbOffsetAlt": true
+}

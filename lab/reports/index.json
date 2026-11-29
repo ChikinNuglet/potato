@@ -1,0 +1,158 @@
+{
+ "reports": [
+  {
+   "id": "chikins-room",
+   "title": "Chikin's room, first build: boards of named materials lit by a light bake",
+   "date": "2026-11-28",
+   "status": "BUILT",
+   "entries": "chikins-room"
+  },
+  {
+   "id": "fish-spinal-cord",
+   "title": "A larval zebrafish spinal cord built from measured parts: turn-taking, a head-first wave and bouts, but a beat three times too slow",
+   "date": "2026-11-28",
+   "status": "PARTIAL",
+   "entries": "fish-cord-overview, fish-join, fish-spinal-trial, fish-cord-no-rhythm, fish-cord-in-step, fish-cord-lock, fish-cord-water, fish-cord-alternation, fish-cord-turns, fish-cord-speed, fish-cord-parts, fish-bouts, fish-readouts, fish-beat-307, fish-beat-313"
+  },
+  {
+   "id": "front-door",
+   "title": "The site's front door: a neon sign that falls and breaks, and a traced wormhole throat",
+   "date": "2026-11-28",
+   "status": "BUILT",
+   "entries": "site-door"
+  },
+  {
+   "id": "larva-steering",
+   "title": "A simulated larva steers toward a moving lamp in 12 of 16 runs (results only)",
+   "date": "2026-11-28",
+   "status": "PARTIAL",
+   "entries": ""
+  },
+  {
+   "id": "little-universe",
+   "title": "The little universe, rounds 1-5: a box of gas makes stars, metals and one planet",
+   "date": "2026-11-28",
+   "status": "PARTIAL",
+   "entries": "little-universe"
+  },
+  {
+   "id": "materials",
+   "title": "Materials on the shelf: 68 substances, their numbers, and how sure each one is",
+   "date": "2026-11-28",
+   "status": "BUILT",
+   "entries": "materials, element-table, resource-loop"
+  },
+  {
+   "id": "plugin",
+   "title": "Studio 56 as a free Claude plugin: what it holds, its one rule, and its starter",
+   "date": "2026-11-28",
+   "status": "BUILT",
+   "entries": "plugin"
+  },
+  {
+   "id": "elements",
+   "title": "The periodic table on the shelf: 118 elements, CIAAW 2024 weights, one source for every element number",
+   "date": "2026-11-27",
+   "status": "PASS",
+   "entries": "element-table"
+  },
+  {
+   "id": "garage",
+   "title": "The Lit Garage: a room lit by its own lamps, then one copper coil made by hand",
+   "date": "2026-11-27",
+   "status": "PARTIAL",
+   "entries": "garage, full-spectrum, rust-and-colour, element-table"
+  },
+  {
+   "id": "light-and-colour",
+   "title": "Light as a spectrum: why the copper coil looks pale, and a steel spanner that rusts on the time dial",
+   "date": "2026-11-27",
+   "status": "PARTIAL",
+   "entries": "rust-and-colour, full-spectrum"
+  },
+  {
+   "id": "moor",
+   "title": "The photoreal moor: 27 rounds of granite, lichen and time, judged beside one photo",
+   "date": "2026-11-27",
+   "status": "FAIL",
+   "entries": "photoreal-moor, moor-r1-clay, moor-r2-sky-tors, moor-r3-r4-bear, moor-r5-tone-shapes-lichen, moor-r6-r7-sourced-rounding, moor-r8-r9-where-tors-stand, moor-r10-r11-camera-surface, moor-r12-r14-lichen, moor-r15-aspect, moor-r16-ground, moor-r17-r18-frost-fall, moor-r19-r20-fracture-books, moor-r21-statics, moor-time-dial, moor-dial-phillips, moor-rind-bracket, moor-aged-set"
+  },
+  {
+   "id": "resource-loop",
+   "title": "Grow, cut, stock, build, grow back: a house made only from items that were each made once",
+   "date": "2026-11-27",
+   "status": "BUILT",
+   "entries": "resource-loop"
+  },
+  {
+   "id": "larva-eye",
+   "title": "A larval zebrafish eye built from optics and retina: it sees a swimming paramecium at 1 mm after six rounds, but not at 2-3 mm, and cannot yet say where",
+   "date": "2026-11-26",
+   "status": "PARTIAL",
+   "entries": "fish-eye"
+  },
+  {
+   "id": "wormholes",
+   "title": "Five wormhole experiments: a static throat, its cheapest shapes, a poke, a throw, and two studios joined by one",
+   "date": "2026-11-26",
+   "status": "PARTIAL",
+   "entries": "wormhole, wormhole-shapes, wormhole-poke, wormhole-throw, wormhole-two-studios"
+  },
+  {
+   "id": "cyclotron",
+   "title": "A small cyclotron, checked against Lawrence and Livingston's first machine",
+   "date": "2026-11-25",
+   "status": "PASS",
+   "entries": "cyclotron"
+  },
+  {
+   "id": "drawn-processor",
+   "title": "The drawn processor and its memory chip: a NAND computer drawn in pencil, swapped to silicon, run on the power room",
+   "date": "2026-11-25",
+   "status": "PARTIAL",
+   "entries": "drawn-processor, memory-chip"
+  },
+  {
+   "id": "larva-build",
+   "title": "The larval zebrafish's first build: a body that escapes on time but over-bends, a see-through look made from light, a gut that gets hungry, and a hunt that rarely catches",
+   "date": "2026-11-25",
+   "status": "PARTIAL",
+   "entries": "fish-larva-build, fish-look, fish-hunger, fish-hunt"
+  },
+  {
+   "id": "memory-chip",
+   "title": "A DRAM column built from silicon switches, and what storing bits costs the Mac",
+   "date": "2026-11-25",
+   "status": "PARTIAL",
+   "entries": "memory-chip"
+  },
+  {
+   "id": "water-flow",
+   "title": "The studio's water passes the cylinder test: flow past a cylinder at Re 100, a blurred solid edge that failed and a sharp one that passed",
+   "date": "2026-11-25",
+   "status": "PASS",
+   "entries": "water-flow"
+  },
+  {
+   "id": "gases-and-fire",
+   "title": "Heat a sheet of paper and watch what rises: gas, fire and a clay control",
+   "date": "2026-11-21",
+   "status": "BUILT",
+   "entries": "gases"
+  },
+  {
+   "id": "ooze-potato",
+   "title": "Ooze Potato: his outline filled with oobleck, dropped and punched",
+   "date": "2026-11-21",
+   "status": "PARTIAL",
+   "entries": "ooze-potato"
+  },
+  {
+   "id": "power-room",
+   "title": "The power room: fire to steam to light, with every joule on the books",
+   "date": "2026-11-21",
+   "status": "PASS",
+   "entries": "power-room"
+  }
+ ]
+}

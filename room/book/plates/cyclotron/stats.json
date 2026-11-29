@@ -1,0 +1,109 @@
+{
+ "slug": "cyclotron",
+ "title": "the little cyclotron",
+ "report": "cyclotron",
+ "intro": "A small cyclotron built from the studio's new charges piece, drawn as a machine page. From above: the two dees and the ion's spiral, every half-circle sized from the run's own energies. Around it: the magnet cut through, why a magnet turns an ion, the ruler against the law, the first attempt that failed and why, and the radio that drives it.",
+ "page": "page.webp",
+ "print": "print.webp",
+ "tiles": [
+  {
+   "file": "tile-1.webp",
+   "caption": "the dees seen from above with the ion's 79 half-turns: each half-circle from the run's own energy and law.",
+   "box_mm": [
+    20,
+    78,
+    290,
+    330
+   ]
+  },
+  {
+   "file": "tile-2.webp",
+   "caption": "the magnet cut through: yoke, poles, coils round each pole, and the thin vacuum box between, field straight up.",
+   "box_mm": [
+    290,
+    26,
+    470,
+    160
+   ]
+  },
+  {
+   "file": "tile-3.webp",
+   "caption": "why it turns: the push is always square to the speed, so it bends the path into a circle. a proton in 1 t, timed.",
+   "box_mm": [
+    470,
+    26,
+    594,
+    160
+   ]
+  },
+  {
+   "file": "tile-4.webp",
+   "caption": "the ruler against the law (0.20 % from half-turn 3), and the energies at the collector against lawrence's.",
+   "box_mm": [
+    290,
+    160,
+    594,
+    280
+   ]
+  },
+  {
+   "file": "tile-5.webp",
+   "caption": "attempt 1 failed by measuring from the machine's middle, not the spiral's; and one crossing of the gap.",
+   "box_mm": [
+    290,
+    270,
+    594,
+    360
+   ]
+  },
+  {
+   "file": "tile-6.webp",
+   "caption": "the radio that drives it, one wave of 75.65 m, and what the spiral starts from.",
+   "box_mm": [
+    20,
+    330,
+    594,
+    420
+   ]
+  }
+ ],
+ "sources": [
+  "  the spiral: 79 half-turns; half-turn n's energy = 488.07 eV + (n - 1) x 993.45 eV (the run's first half-turn and its mean gain per",
+  "  crossing) and its radius = the run's own law value scaled by sqrt(energy) (r_law 3.4732 mm at 488.07 eV) ... cyclotron/results.json 'spiral'",
+  "  (the ruler matched that law to 0.20 % from half-turn 3: so the drawn spiral is the law, which the run's ruler agrees with)",
+  "  ruler vs law table (n, eV, ruler mm, law mm) ... cyclotron/results.json spiral.sample",
+  "  1.3 T (13,000 G), 0.52 T (5,200 G) RECALLED (likely primary: Lawrence & Livingston, Phys. Rev. 38, 834 (1931), not checked); 1,000 V gap (memoir: 'just 1 keV'; AIP: 1,800 V); 1 mm gap (OURS) ... reports/cyclotron.md 2",
+  "  proton spin 15.245174 vs 15.245186 MHz, error 8e-7, speed drift 8e-15 ... cyclotron/results.json spin",
+  "  993.5 eV per crossing vs 1,000 ............ cyclotron/results.json spiral.mean_gain_eV_per_crossing",
+  "  attempt 1: 73.9 keV, 10.5 keV (FAIL); attempt 2: 81.1 keV (40.5 turns), 13.4 keV (6.5 turns); reported 80 and 13 keV ...",
+  "                                               cyclotron/results.json lawrence, results-3b.json",
+  "  resonance wavelength 75.65 m vs ~76 m (RECALLED, as above) cyclotron/results.json lawrence.resonance_wavelength_m",
+  "  collector radius 4.447 cm (FITTED from the 80 keV), chamber ~4-4.5 in (10-11 cm) reported ... results.json / results-3b.json, reports/cyclotron.md"
+ ],
+ "pen": {
+  "strokes": 4369,
+  "metres_of_line": 44.6,
+  "dips": 81
+ },
+ "sheet": {
+  "mm": [
+   594,
+   420
+  ],
+  "px": [
+   3508,
+   2480
+  ],
+  "dpi": 150,
+  "paper": "endpaper, 140 gsm (materials.mjs), made by pen.py",
+  "ink": "ink black (optics.mjs) with rust's brown for thin strokes; iron-gall ink is a GAP"
+ },
+ "drawn_by": "the studio's pen (game/experiments/studio56-room/diagrams/pen.py), script game/experiments/davinci-plates/draw_cyclotron.py",
+ "weak": [
+  "The spiral is drawn from the law the run used, at the run's energies; the run's ruler matched it to 0.2 %, but the drawn path is not the stepped path itself.",
+  "The dees, chamber, yoke and coils are drawn to look right, not from measured plans.",
+  "The collector radius was fitted to the 80 keV, so that match is partly built in.",
+  "The field is perfectly even: the focusing a real cyclotron needs was never tested.",
+  "The \"two middles\" sketch exaggerates the offset so it can be seen."
+ ]
+}

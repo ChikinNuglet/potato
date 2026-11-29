@@ -1,0 +1,25 @@
+{
+ "plates": [
+  {
+   "slug": "fish",
+   "title": "the larva, and the cord that swims it",
+   "report": "fish-spinal-cord"
+  },
+  {
+   "slug": "processor",
+   "title": "the drawn processor, and the memory made from its parts",
+   "report": "drawn-processor"
+  },
+  {
+   "slug": "cyclotron",
+   "title": "the little cyclotron",
+   "report": "cyclotron"
+  },
+  {
+   "slug": "wormhole",
+   "title": "the throat, and two studios joined by it",
+   "report": "wormholes"
+  }
+ ],
+ "note": "da Vinci plates, drawn by the studio's pen; each sits beside the lab report named in \"report\""
+}

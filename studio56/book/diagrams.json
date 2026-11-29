@@ -1,0 +1,84 @@
+{
+ "tree": {
+  "slug": "tree",
+  "dir": "studio56/objects/diagram-1/",
+  "title": "diagram 1: the studio, as it grows",
+  "intro": "Studio 56 drawn as a tree. The synonym list is the trunk: a word asked for at the roots climbs it by the words that mean the same until it reaches the branch that can make the thing. Every tool is a branch. On the right, the power room that pays for it all, and what the Mac pays to run it.",
+  "tiles": [
+   {
+    "file": "tile-1.webp",
+    "caption": "The title and the left branches: the substances (one dial each, drawn as a dial) and the materials (67 when this was drawn, 68 on the shelf now: a pine block, a brick, a steel I-section: say the word, get the stuff)."
+   },
+   {
+    "file": "tile-2.webp",
+    "caption": "The top of the tree: the physics engine (a pendulum and its ghosts: the same moment always gives the same picture), the cosmos (gas to stars to the elements) and the laws, as eight small things: heat, water, wind, fire, light, breaking, electricity, curved space."
+   },
+   {
+    "file": "tile-3.webp",
+    "caption": "The test bench (a ball over clay: the 22-28 mm dent every material is measured against) and the 30 lamps the power room lights."
+   },
+   {
+    "file": "tile-4.webp",
+    "caption": "Hands and the workbench (a hammer, a pin), the time dial (a brick wall wearing from the top corner), and soak, seen close inside the trunk: its 14 links, as the list has them (yes, pawn)."
+   },
+   {
+    "file": "tile-5.webp",
+    "caption": "The trunk and the roots. Real routes from the finder: sopping ~ soak to the wet law, lumber ~ timber to oak and pine, blaze to fire, twister ~ storm to wind. Pencil found nothing: that root ends in a cross, and the gap is logged."
+   },
+   {
+    "file": "tile-6.webp",
+    "caption": "The power room: one match, a brick firebox, a boiler half full, steam to an impulse wheel, a generator; the waste heat and light fed back to the fire; the books that always balance; the tiny star; and an hourglass for what the Mac pays."
+   }
+  ],
+  "pages": [
+   "<h4>What the drawing says, and where each number comes from</h4><table>\n        <tr><th>the trunk</th><td>71,056 words, 120,945 same-meaning links: studio56-plugin/lib/words/metadata.json (Wordset, CC BY-SA 4.0, with the Princeton WordNet 3.0 notice)</td></tr>\n        <tr><th>soak</th><td>its 14 links, read straight from wordset-synonyms.json: douse, dowse, drench, hit it up, hock, imbue, inebriate, intoxicate, pawn, pluck, soakage, soaking, sop, souse</td></tr>\n        <tr><th>the roots</th><td>routes printed by <code>tools/studio56.py find</code> on Nov 28: sopping ~ soak (wetness, wet.mjs), lumber ~ timber (oak, pine), blaze (fire), twister ~ storm (wind); pencil: nothing on any shelf</td></tr>\n        <tr><th>branches</th><td>substances, materials, hands + workbench, laws, physics engine, test bench, blueprint table, time dial, cosmos, energy: studio56-plugin/README.md and game/assets3d/stock/STUDIO-WHOLE.md (public parts only)</td></tr>\n        <tr><th>materials</th><td>67 = the count of the shelf's materials.mjs when the plate was drawn on Nov 28; one row was added later that day, so the shelf now holds 68 (the README says ~70)</td></tr>\n        <tr><th>clay control</th><td>a 22-28 mm dent that stays: STUDIO-WHOLE.md section 6</td></tr>\n        <tr><th>power room</th><td>fire -> steam -> wheel -> generator -> 30 lamps; books 0.000% unaccounted in every run; waste loops 3.3 -> 7.2 lamp-hours per kg of wood; 100 kg of wood: 30 lamps 52 h, wax 124 h; ~0.03-0.1 ms of Mac time per world second, 120 world hours in ~12 s: game/experiments/power-room/DONE.md</td></tr></table>",
+   "<h4>What is weak</h4><p>The paper's tone is the shelf's copy paper under lamplight, cooler than an old rag sheet: rag, unbleached and aged paper are not on the shelf (GAP logged). Iron-gall ink has no numbers on the shelf either (GAP logged): its brown is borrowed from the shelf's rust. The pen's reservoir, flex and tremor are guesses, said in pen.py. The drawing is a picture of the studio's parts from their notes, not a run of them.</p>"
+  ],
+  "pen": {
+   "strokes": 7580,
+   "metres_of_line": 37.4,
+   "dips": 88
+  }
+ },
+ "helmet": {
+  "slug": "helmet",
+  "dir": "studio56/objects/diagram-2/",
+  "title": "diagram 2: the brain hat, how to wear it",
+  "intro": "The brain hat shows which cells fire, made from nothing but a run's own spike record: every spike lights its cell's lamp, the lamp fades with a 50 ms time constant, and the lamps are sorted into rows you can read. Four steps, how the glow works, and how to read the strips.",
+  "tiles": [
+   {
+    "file": "tile-1.webp",
+    "caption": "Step 1: run your creature. A larva swims in its tank; the run writes down every spike, which cell and when (to the microsecond), on a tape. That file is all the hat needs."
+   },
+   {
+    "file": "tile-2.webp",
+    "caption": "Step 2: put the hat on, on the record, not on the creature. The tape winds onto a reel with the hat sitting on it; nothing touches the fish. The strips come out from under the brim."
+   },
+   {
+    "file": "tile-3.webp",
+    "caption": "Step 3: sort the lamps into rows. 15 segments head to tail, three rows each: left side, right side, the cells that cross the middle. A row is the average of its cells. On screen they glow cyan, orange and magenta; in ink, glow is ink, hatched one way, the other way, or both."
+   },
+   {
+    "file": "tile-4.webp",
+    "caption": "How the glow works: one spike lights the lamp at once and it fades by itself, to about a third at 50 ms and a twentieth by 150 ms (four lamps, fading). Below, the start of the strip: dark before the swim."
+   },
+   {
+    "file": "tile-5.webp",
+    "caption": "Fast against slow, on one scale: a spike every 10 ms piles up and sits high (busy, uncountable); the strip's stripes lean, because the head lights first and the light slides down to the tail."
+   },
+   {
+    "file": "tile-6.webp",
+    "caption": "A spike every 120 ms: each its own small flash, dark between, about 4.6 times lower than the busy row. And how to read the strip: which side, which rows, when; one cell alone is a faint smudge."
+   }
+  ],
+  "pages": [
+   "<h4>The hat's method (hat.py, re-done line for line in draw2.py)</h4><table>\n        <tr><th>input</th><td>the run's spike file: each spike's time (microseconds) and cell number, plus the list of cells (type, side, segment)</td></tr>\n        <tr><th>bins</th><td>1 ms</td></tr>\n        <tr><th>the glow</th><td>each cell's spikes run through exp(-t / 50 ms), cut at 300 ms: it jumps on a spike and fades by itself (37% at 50 ms, 14% at 100, 5% at 150)</td></tr>\n        <tr><th>rows</th><td>15 segments x 3: left side, right side, the cells that cross the midline; each row the average of its cells</td></tr>\n        <tr><th>scale</th><td>the picture is divided by its 99.5th percentile, so a slow row next to a busy one reads faint</td></tr>\n        <tr><th>on screen</th><td>left cyan, right orange, crossing magenta (hat.py colours); here in ink: left \"/\", right \"\\\", crossing both</td></tr></table>",
+   "<h4>What the substance means for reading it</h4><p>The glow keeps about 50 ms of memory. A cell firing much faster than once per 50 ms piles its flashes into one steady bright row: you can see that it is busy but not count its spikes (the fast graph: a spike every 10 ms sits about 4.6 times higher than the slow one's flashes). A cell firing slower than that shows each spike as its own flash with dark between. A stripe's back edge is dragged out by about 50 ms, so a burst looks longer than it was.</p>\n       <h4>The example on the sheet</h4><p>Made up for the page (OURS, not a run): 15 segments, 8 left cells, 8 right cells and 4 crossing cells per segment; bends every 200 ms, the wave 4 ms per segment head to tail, swimming from 80 to 480 ms; three spikes per cell per burst (85% each; crossing cells 35%, in both sides' bursts); one lone cell in row 37 at 560 ms. Nothing here comes from the brain kit or from Third Eye.</p>"
+  ],
+  "pen": {
+   "strokes": 12034,
+   "metres_of_line": 32.4,
+   "dips": 62
+  }
+ }
+}

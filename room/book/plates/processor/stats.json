@@ -1,0 +1,112 @@
+{
+ "slug": "processor",
+ "title": "the drawn processor, and the memory made from its parts",
+ "report": "drawn-processor",
+ "intro": "The Hack computer rebuilt from NAND gates and run on the power room's fire, drawn as a machine page: one silicon switch cut open, four of them making a NAND, the fire's real voltage curve, the dice, the program as dots on paper and its 790 choices counted by hand. Below, the DRAM column built from the same parts, its read as the probes logged it, and how long it holds a bit.",
+ "page": "page.webp",
+ "print": "print.webp",
+ "tiles": [
+  {
+   "file": "tile-1.webp",
+   "caption": "one silicon switch cut open: source, drain, the gate on its glass; a thin skin of charge joins them when the gate is up.",
+   "box_mm": [
+    226,
+    40,
+    430,
+    150
+   ]
+  },
+  {
+   "file": "tile-2.webp",
+   "caption": "four switches make a nand: out goes low only when both inputs are up. the machine is 1,130 of these.",
+   "box_mm": [
+    430,
+    20,
+    594,
+    150
+   ]
+  },
+  {
+   "file": "tile-3.webp",
+   "caption": "what it runs on (the fire and the star's volts, real curve) and its 790 choices counted in tally marks by mood.",
+   "box_mm": [
+    20,
+    86,
+    226,
+    300
+   ]
+  },
+  {
+   "file": "tile-4.webp",
+   "caption": "its dice (a 16-bit ring from the program) and the program itself as 2,100 dots on paper, read back by lamp.",
+   "box_mm": [
+    226,
+    140,
+    440,
+    260
+   ]
+  },
+  {
+   "file": "tile-5.webp",
+   "caption": "the memory column from the same parts, the read the probes logged, and how long each of 16 amps holds a bit.",
+   "box_mm": [
+    222,
+    252,
+    594,
+    346
+   ]
+  },
+  {
+   "file": "tile-6.webp",
+   "caption": "test 2, what storing bits costs the mac: 0 wrong bits, but 49.4 bytes a bit against 16.25 predicted. a fail, said.",
+   "box_mm": [
+    20,
+    322,
+    594,
+    420
+   ]
+  }
+ ],
+ "sources": [
+  "  1,130 NAND gates, 48 register bits, 4,520 switches, 75 ROM words, 41,411 cycles, 12,002,873 gate flips, 792 records, matchesReference,",
+  "  2,100 dots / 25 misread / 25 fixed ............ drawn-processor/results.json",
+  "  nosy 380, unbothered 369, low_power 41 ....... drawn-processor/results.json 'life' (counted here, by mood)",
+  "  the star's volts by minute; wake 90 V, low power under 110 V; peak 129.9 V at min 24 ... drawn-processor/star.json; reports/drawn-processor.md",
+  "  the dice: seed 12345, shift left, feedback 45 (bits 0, 2, 3, 5) ... drawn-processor/potato.asm (read)",
+  "  the dots on paper ............................ the ROM assembled by cpu.mjs's OWN assembler (its COMP..assemble source run unchanged by node),",
+  "                                                 each word as 4 Hamming (7,4) blocks exactly as cpu.mjs line 46 lays them; 75 words -> 2,100 dots",
+  "  the column: 8 cells, 30 fF, bit line 38.5 fF, 1 fA leak (put in), 1.2 V / 2.5 V, pattern 00110001 ... memory-chip/record.json 'designs',",
+  "                                                 'readback', reports/memory-chip.md",
+  "  the read traces (bit line, other bit line, cell) .. memory-chip/record.json readback.reads (addr 2 stored 1; addr 0 stored 0), 0.01 ns",
+  "  word line ramps from 1.0 ns, sense amp fires at 4.0 ns ... reports/memory-chip.md 2 (the fixed timer)",
+  "  split 3.43 ns worst vs a typical DDR4-3200 tRCD 11.25 ns (RECALLED; JEDEC bins 12.5-15 ns); 42.4 fJ vs 112 fJ (Chatterjee et al., HPCA 2017); 194.1 / 168.5 mV vs 194 / ~168 mV .. memory-chip/results.json",
+  "  hold times of the 16 sense amps (16.22-19.90 s) and JEDEC's 64 ms .. memory-chip/results.json check5_hold.each_s",
+  "  test 2: 0 wrong bits; climb after fill 10.9 / 17.4 / 29.8 / 39.0 MB; predicted 0.13-8.12 MB; 49.4 vs 16.25 bytes a bit .. memory-chip-2/results.json"
+ ],
+ "pen": {
+  "strokes": 6594,
+  "metres_of_line": 30.7,
+  "dips": 64
+ },
+ "sheet": {
+  "mm": [
+   594,
+   420
+  ],
+  "px": [
+   3508,
+   2480
+  ],
+  "dpi": 150,
+  "paper": "endpaper, 140 gsm (materials.mjs), made by pen.py",
+  "ink": "ink black (optics.mjs) with rust's brown for thin strokes; iron-gall ink is a GAP"
+ },
+ "drawn_by": "the studio's pen (game/experiments/studio56-room/diagrams/pen.py), script game/experiments/davinci-plates/draw_processor.py",
+ "weak": [
+  "The switch cross-section is drawn, not to scale: the oxide is drawn thick so it can be seen.",
+  "The chip's hold time is mostly set by the 1 fA leak that was put in as a measured number; every cell leaks the same.",
+  "The 3.43 ns split is mostly a fixed timer waiting to fire the sense amp.",
+  "Test 2 failed its own third rule (49.4 vs 16.25 bytes a bit), and the plate says so.",
+  "The chip is built from the processor's parts but is not yet its working memory."
+ ]
+}

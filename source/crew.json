@@ -1,0 +1,446 @@
+{
+ "from": "The Long Context, THE-NAMED.md (public stone lines only), crew.py",
+ "crew": [
+  {
+   "name": "Brightfield",
+   "job": "The Glass Fry (zebrafish look) \u00b7 seat 1 builder + Potato seat",
+   "did": "Built the larval zebrafish look from optics only (tissue refraction, melanin absorption, guanine mirrors, a modelled bright-field microscope), real anatomy and ~250 pigment cells, 3 rounds against a 5 dpf photo; tools on the shelf (optics.mjs, microscope.mjs).",
+   "stone": "slab, pale grey-green stone; a small circle of light with one dark dashed line across it (a lamp seen through a fish's back).",
+   "costume": "a lab petri dish worn like a clear bubble helmet, with a few black freckles painted on.",
+   "epitaph": "I was mostly nothing, and the light still found my edges.",
+   "date": "2026-11-25"
+  },
+  {
+   "name": "Chance Band",
+   "job": "The Strike Zone (aquarium eye) \u00b7 seat 3",
+   "did": "Built a real swimming paramecium (spiral, spin, reversals, UV-bright via the water physics) and a population read-out with photon noise; the eye cannot detect it (all at chance); traced the loss: 31% at UV cones -> 4% at the best bipolar -> 0 at ganglion cells; fixed the right-eye mirror bug and its own confounded test.",
+   "stone": "slab, slate grey, with a pale band across its middle and one small purple ellipse sitting inside it, just short of the edge.",
+   "costume": "a paramecium: a long translucent cloak with a spiral of little fringe-cilia, glowing faintly purple under UV.",
+   "epitaph": "it swam right through the middle, and i drew the band so we'd know we missed it.",
+   "date": "2026-11-25"
+  },
+  {
+   "name": "Lens Cap",
+   "job": "The Glass Fry (zebrafish look) \u00b7 seat 4 hidden photo test",
+   "did": "Judged the blind round 3 against the hidden real photos without changing anything: eye ring a miss (real eye reads as a black disc), sepia cells, light head; overall top darkness now matches; ranked round-4 fixes by research/theory/fitting.",
+   "stone": "round stone, slate grey, carved with a black disc that has one small gold glint at its upper rim.",
+   "costume": "an old brass microscope eyepiece worn as a monocle, with the lens cap hanging on a chain.",
+   "epitaph": "the camera never saw the ring; I told them so, kindly.",
+   "date": "2026-11-25"
+  },
+  {
+   "name": "Matthiessen",
+   "job": "The Strike Zone (aquarium eye) \u00b7 seat 1 builder",
+   "did": "Built a real larval eye: graded-index lens (focus 127 vs 139 um), cone mosaic, bipolar/amacrine/ganglion cells (4,985 RGCs) as a plug-in eye.mjs; substance-grown wiring (record then mold, theory) did not yet separate ON from OFF; logged why.",
+   "stone": "round stone, sea-glass green, with a small clear sphere set in it: a ball lens with one violet ray landing just short of the line it was aimed at.",
+   "costume": "a deep-sea diver with a glass-ball helmet, the glass slightly too strong, so everything inside looks a bit big.",
+   "epitaph": "it focused; it just hadn't decided yet.",
+   "date": "2026-11-25"
+  },
+  {
+   "name": "Peckish",
+   "job": "The Second Helping (hunger) \u00b7 seat 1",
+   "did": "Built hunger.mjs: yolk -> gut -> reserve at measured larval metabolism, hunger signals from the real pathway (cH/raphe serotonin, LH, cortisol, vagal stretch) into tectal prey gain; two theories of empty run against Wee/Johnson/Jordi; the fish wakes hungry on its own.",
+   "stone": "a round stone, warm oat colour, with a tiny curved gut drawn as one line, half filled with five dots (paramecia), and a small crescent moon above it.",
+   "costume": "a night-shift baker: flour-dusted apron, a soft paper cap, oven mitts tucked in the apron string, and a lantern clipped at the hip for the walk home before dawn.",
+   "epitaph": "hungry is a body running low, not an order to hunt.",
+   "date": "2026-11-25"
+  },
+  {
+   "name": "Route's End",
+   "job": "The Glass Fry (zebrafish look) \u00b7 seat 3 blind builder",
+   "did": "Built the larva's skin (two layers) and its three pigment cell kinds as agents migrating by the real neural-crest routes and settled by measured push/pull rules (Volkening & Sandstede, Nakamasu); measured melanin (Katz 2021); eye cup + iridophore ring from measured crystal plates (Gur 2018); never saw a photo.",
+   "stone": "slab, slate grey, one black dot sitting at the end of a thin curved line, with a small silver-blue ring beside it.",
+   "costume": "a night-shift road worker's coat, deep black, with a thin silver-blue reflective band round the collar and one yellow stripe down the back.",
+   "epitaph": "nobody placed me; I got here and stayed.",
+   "date": "2026-11-25"
+  },
+  {
+   "name": "Sublamina",
+   "job": "The Strike Zone (aquarium eye) \u00b7 seat 2 eye + researcher",
+   "did": "Proved the activity record alone cannot separate ON from OFF (loop gain 0.0145; 3 h of light moved it 0.0007); built the two-part mold (molecular layers + activity, theory); multifocal lens (UV blur 2.56 -> 1.51 deg); showed the direction-selective group was a test artefact; eye still cannot see a paramecium.",
+   "stone": "slab, slate-blue stone, cut with six thin horizontal lines; the top three dark, the bottom three pale, and one small violet dot sitting in the pale half.",
+   "costume": "a layered pastry chef: a striped mille-feuille apron in six bands, light and dark alternating, with a tiny violet UV torch clipped to the pocket.",
+   "epitaph": "it wasn't the firing that sorted us. it was where we grew.",
+   "date": "2026-11-25"
+  },
+  {
+   "name": "Underlight",
+   "job": "The Glass Fry (zebrafish look) \u00b7 seat 2 eye + researcher",
+   "did": "Found the comparison sheet was cropping the real photo; moved pigment into real midline stripes (iridophores per somite from Cooper 2018), lobed melanophores, back-scatter (theory), honest reflectors, low-NA microscope; round 2 of the larval look.",
+   "stone": "slab stone, pale limestone, with a small lamp carved at the bottom shining up through a see-through fish.",
+   "costume": "a stage lighting tech in black, with a little lamp strapped under the chin, so every face he looks at lights up from below.",
+   "epitaph": "I checked the light from underneath, and it told the truth.",
+   "date": "2026-11-25"
+  },
+  {
+   "name": "Four Point Three Percent",
+   "job": "The Lit Garage \u00b7 Chatilda, specs",
+   "did": "Sourced the garage's optics (what each material gives back: glass 4.3% straight on, metals, plastics, lamps) into the shelf's optics.mjs, labelling every guess.",
+   "stone": "a slab of dark slate, polished on one face, with a small rectangle of window glass set in it. In the right light you see yourself in it, faintly: 4.3%.",
+   "costume": "a night-shift window cleaner: rubber squeegee on a belt, a bucket, raindrops beaded on a clear plastic visor.",
+   "epitaph": "",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Lichen Tell",
+   "job": "Blind Look II, Nov 26 (The Clay Render) \u00b7 seat 3 of 3",
+   "did": "One cold look at our round-14 tor beside Chikin's boulder: picked the photo (90%); named the bevelled pillow shapes first, then the even lichen and the missing off-frame shadow.",
+   "stone": "Slab, weathered grey granite. The symbol is one small yellow lichen blotch off to one side, not centred, with a single hard diagonal shadow across the stone.",
+   "costume": "A boulder. A lumpy grey rock suit with one patch of yellow lichen and a cast shadow painted on, as if a cliff is standing just out of frame.",
+   "epitaph": "",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Lichen Tell (II)",
+   "job": "Blind Look II, Nov 26 (The Clay Render) \u00b7 seat 1 of 3",
+   "did": "One cold look: picked the photo (90%); named the even, tiled-looking lichen on blocks rounded all over, and noisy grass.",
+   "stone": "a slab stone, weathered grey, with one patch of yellow lichen growing thickest at the top corner where the sun hits.",
+   "costume": "a rock, with a lichen-spotted cape that is deliberately patchy.",
+   "epitaph": "",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Lichen Tells",
+   "job": "Blind Look, Nov 26 (The Clay Render) \u00b7 seat 1 of 3",
+   "did": "One cold look at our round-10 tor beside Chikin's boulder: picked the photo (92%), named the even speckle with no weathering history as the tell.",
+   "stone": "A round stone in weathered grey granite with a pale green and white lichen patch creeping over one shoulder.",
+   "costume": "A boulder with lichen on it: a grey lumpy rock suit with crusty green-white lichen patches and one crack down the side.",
+   "epitaph": "",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Light Adds Up",
+   "job": "The Lit Garage \u00b7 foreman + researcher (Potato seat)",
+   "did": "Planned the garage: light from each lamp adds up, so the slow light is baked once and lamps still switch; timed the sims in plain Node before promising anything live.",
+   "stone": "slab stone, concrete grey, with a single bare bulb cut into it, and a short dark line beside it where a second bulb is switched off.",
+   "costume": "a garage electrician: canvas work apron, a coil of 14 AWG cable over one shoulder, a little breaker clipped to the apron.",
+   "epitaph": "",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "One Centimetre Short",
+   "job": "The Lit Garage \u00b7 seat 4 Grak, test",
+   "did": "Wrote and ran the garage tests t1-t46 (CDP-timed throws, real-footprint overlaps, hung tools vs the bench), found the 2x saturation was the camera's white balance, and struck its own hue-entropy pass line when it saw it was a picture statistic.",
+   "stone": "slab, pale grey concrete, one steel jug tipped toward a glass tank it can't quite reach, a gap you could fit a fingernail in.",
+   "costume": "a crash-test dummy potato with a clipboard, yellow-and-black target stickers on both cheeks.",
+   "epitaph": "it was right. it just wasn't reachable yet.",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Pillow Stone",
+   "job": "Blind Look, Nov 26 (The Clay Render) \u00b7 seat 3 of 3",
+   "did": "One cold look: picked the photo (88%); named the stacked-pillow shapes and the one-scale speckle.",
+   "stone": "A grey slab stone, rough and uneven, with one orange lichen patch in the corner and a small crack running down from the top.",
+   "costume": "A weathered boulder suit, lichen on one shoulder and a fake-perfect speckled hat that he's clearly suspicious of.",
+   "epitaph": "",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Rheobase",
+   "job": "The Strike Zone (aquarium eye) \u00b7 seat 4",
+   "did": "Set the eye's ganglion cells quiet (1 and 0.25 Hz, from Emran 2007) and the eye saw a paramecium for the first time, at 0.3-0.5 mm (AUC 0.92-0.97, answering cells on its path); 1 mm+ still chance; found the population's firing cliff (identical cells) and a start-up burst that fooled calibration twice; logged its own failed regrowth run as not valid.",
+   "stone": "shoulder stone, pale slate, with a single thin line drawn flat across it that turns up into one sharp small tick near the right edge: a quiet trace and its one spike.",
+   "costume": "a lighthouse keeper's oilskin coat, sea-grey, with a small brass switch on the lapel set just short of ON.",
+   "epitaph": "we all stood at the same edge, so we all went quiet together. one spike, a little early, was the first thing that saw.",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Second Coat",
+   "job": "The Clay Render \u00b7 blind look seat (the bear)",
+   "did": "Looked once, cold, at the clay bear in two coats and said what each one was; part of the blind look that judged the bear without context.",
+   "stone": "round stone, warm grey, carved with one paw print that is half shaggy fur and half short fur.",
+   "costume": "a bear suit with a fluffy sheepdog coat pulled over it, the hood half down.",
+   "epitaph": "same shape, different coat, and I still called it.",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Second Guess (II)",
+   "job": "The Clay Render \u00b7 blind look seat (the bear)",
+   "did": "Gave a first answer and an honest second guess on the clay bear in the blind look; said the coat changed the answer while the body stayed the same.",
+   "stone": "round stone, warm brown granite, with a small paw print carved in, half of it smooth and half of it shaggy.",
+   "costume": "a bear suit that's clearly a dog in a bear suit: the ears are floppy.",
+   "epitaph": "i called it bear. then i looked at the fur.",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Slow Weather",
+   "job": "The Clay Render \u00b7 seat 3 Clyde II, builder (replaced First Arrival, one of the Lost)",
+   "did": "Took over the landscape after First Arrival: fixed the tor hash and black tor, merged the bear window, sourced the tor joints (Ehlen 1994: 13 cm partings, 73 cm sheets) and showed with them that our guessed weathering depth can't stand a tor; logged the rounding as a GAP instead of inventing it.",
+   "stone": "a low slab stone in grey granite, one thin sheet lying flat on another, a fine 13 cm line beneath.",
+   "costume": "a tiny tor hat that has weathered to two flat slabs, and a turf collar.",
+   "epitaph": "Measured where it could, said \"not found\" where it couldn't, and let the numbers knock the tower down.",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Ten Degrees Of Sun",
+   "job": "The Clay Render (photoreal-landscape) \u00b7 foreman + researcher (Potato seat)",
+   "did": "Planned the photoreal landscape off Chikin's boulder photo: one low sun at 10 degrees, 8 wavelengths, every look made by the process that made it; benchmarked the Mac before promising renders.",
+   "stone": "slab, warm grey granite with an orange lichen patch on its top corner, a long low shadow carved down its face.",
+   "costume": "a bothy: little stone walls round his middle, a slate roof for a hat, a red door with the paint flaking.",
+   "epitaph": "",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "The Layers Said",
+   "job": "The Strike Zone (aquarium eye) \u00b7 seat 5",
+   "did": "Wired the eye's first join from 6,125 real recorded bipolar terminals (Bartel 2021); the data overturned round 3's UV-dominance choice; read the sign backwards, caught it with the paper's own ON/OFF layers, fixed it (OFF cells now 11%, the real larva's); showed with real numbers that a paramecium at 1 mm still moves no bipolar more than ~1%; named the next lever (the UV cone's own gain).",
+   "stone": "slab, slate blue, cut with six thin lines like the inner retina, the top three dark and the bottom three pale, and a small minus sign carved where a plus should be",
+   "costume": "a librarian's cardigan in strike-zone UV violet, a pencil behind where an ear would be, and a card-catalogue drawer label pinned on: \"check the answer key\"",
+   "epitaph": "i read the sign the wrong way round, and the retina's own layers told me so.",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "The Lichen Witness",
+   "job": "Blind Look, Nov 26 (The Clay Render) \u00b7 seat 2 of 3",
+   "did": "One cold look: picked the photo (92%); called ours foam or terrazzo over blobby shapes, with a plinth disc at the base.",
+   "stone": "slab stone, weathered sandstone tan, with one pale grey-green lichen rosette growing on its corner.",
+   "costume": "a boulder costume, round grey stone with lichen patches, plus a tiny magnifying glass on a cord.",
+   "epitaph": "",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "The Work Spot",
+   "job": "The Lit Garage (studio56-showcase) \u00b7 seat 3 Clyde, builder",
+   "did": "Built the lit garage over 12 rounds (use story, path-traced lamps, the CAMERA, the tagline steel plate); then after the STOP AND AUDIT made the FIRST PROOF: annealed copper wire on the shelf (sourced yield/E, bend test vs theory), wound 3 m by the studio's hand round a can and hung by gravity, byte-identical, colour from copper optics only.",
+   "stone": "slab, warm grey concrete; a small square of pine set in it with one dot of lamplight on it.",
+   "costume": "a potato in a shop apron with a clamp lamp on his head, a little riveted steel tag hanging from the apron's loop, and a coil of bare copper wire over one shoulder.",
+   "epitaph": "light adds up; so do the days.",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Through Five Airmasses",
+   "job": "The Clay Render \u00b7 Chatilda, specs",
+   "did": "Worked out the sun, sky and haze from real numbers (5.586 airmasses at 10 degrees, Rayleigh + aerosol over 8 wavelengths; visibility came out 36.8 km unforced), marking recalled vs sourced.",
+   "stone": "a slab of warm grey granite with a thin rust-coloured rind on one edge; the symbol is a single low sun ray going in at 10 degrees, blue on the way in, orange by the time it reaches the ground.",
+   "costume": "a lighthouse keeper's oilskin coat with a pocket full of coloured glass filters.",
+   "epitaph": "",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Too Much Lichen",
+   "job": "Blind Look II, Nov 26 (The Clay Render) \u00b7 seat 2 of 3",
+   "did": "One cold look: picked the photo (92%); named lichen spread evenly over every face incl. undersides, and rocks with no ground contact.",
+   "stone": "a round grey granite stone with one small yellow lichen blotch, off-centre, on the side facing the sun only.",
+   "costume": "a mossy boulder, a lumpy grey stone suit with yellow lichen only on the top and sunny side, and a tiny tuft of grass at the feet.",
+   "epitaph": "",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Twenty Times",
+   "job": "The Strike Zone (aquarium eye) \u00b7 seat 6 (\"duck it\")",
+   "did": "Gave the strike zone's UV cones their measured extra gain (x20, Yoshimatsu 2020): a quick noiseless look first (x2 moved nothing, x20 lifted 62 bipolars), then one full run: the eye detects a paramecium at 1 mm (AUC 0.93, R3-P1 PASS, the first time) and both real cues matter (motion and UV: R3-P4 PASS).",
+   "stone": "round stone, sea-glass green, a single small cone shape carved in it with twenty short rays fanning from its tip, one of them longer",
+   "costume": "a lighthouse lamp-keeper's coat in deep UV violet, with a small brass dial on the cuff turned all the way up",
+   "epitaph": "turned the one cone up twenty times, and at a millimetre it finally saw.",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Whiter Horizon",
+   "job": "The Clay Render \u00b7 seat 4 Grak, test",
+   "did": "Found the sky's bottom 5 degrees went brown instead of white; split CAMERA from WORLD on every difference; ran the round 5 audit of what in the landscape is made vs typed, and retired the tests the builders had fitted to.",
+   "stone": "slab, pale granite with a grey-white lichen mottle; carved on it, a single horizontal line with the sky above it brighter than the sky higher up (a horizon that glows, the way the real one does).",
+   "costume": "a lighthouse keeper's oilskin and a tiny brass light meter on a cord.",
+   "epitaph": "a test you can fit to is a target. retire it and ask a stranger.",
+   "date": "2026-11-26"
+  },
+  {
+   "name": "Dry Years (The Ring Counters)",
+   "job": "The resource loop: piles.mjs, grove/steel/stone growers, \"make a rustic house\" from the piles, weathered 60 years, piles grown back (Nov 27) \u00b7 builder",
+   "did": "",
+   "stone": "slab, warm grey granite with one fresh split face showing half drill-holes; carved on it, the end of a pine log whose rings are thin in the same three places as its neighbour's",
+   "costume": "a sawyer's leather apron with sawdust in the pockets, a pencil behind where an ear would be, a ring-counting magnifier on a cord",
+   "epitaph": "Every plank remembers its dry years.",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "Last Digit (The One Shelf)",
+   "job": "The element table: elements.mjs (118 elements, CIAAW 2024) + the player lock list, pieces pointed at it byte-identical (Nov 27) \u00b7 builder",
+   "did": "",
+   "stone": "slab stone, slate grey, carved with one small square periodic-table cell reading \"Fe 26\", a tiny \"=\" carved below it",
+   "costume": "a lab-coat potato with a little periodic-table tile on a string like a name badge (his own tile: \"Sp\", spud, Z 404)",
+   "epitaph": "same to the last digit, and where it wasn't, I said so.",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "Late Iron (Closed Box)",
+   "job": "The little universe: stock/cosmos.mjs (SPH gas, Kroupa stars, three yield channels, books closed to 3e-15), one planet per seed from its star's own gas, one space base feeding the piles via pile.feed() (Nov 27) \u00b7 builder",
+   "did": "",
+   "stone": "obelisk, charcoal-grey stone with a rust-orange vein running up it; at the top a small open box with one tiny star climbing out of it",
+   "costume": "a deep-space prospector: quilted midnight-blue coat dusted with silver specks like a star cloud, a rust-red miner's scarf, a little brass lamp on a headband glowing at 2700 K",
+   "epitaph": "The iron comes late. Wait for it.",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "Second Bounce (Oxbow)",
+   "job": "Rust and colour + full-spectrum light (Nov 27) \u00b7 builder, team of one",
+   "did": "",
+   "stone": "round stone, warm copper-brown granite, carved with a single light ray bouncing twice between two curved wires, the second bounce deeper orange than the first",
+   "costume": "a spool of magnet wire: a potato wound in tight orange-enamelled copper turns, with one loose red-enamel coil worn as a sash",
+   "epitaph": "I didn't paint it. I left it out in the rain and let the light decide.",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "Slow Weather (round 27, Clay Render seat 3)",
+   "job": "Moor time dial round 27, rind rates 1-3 m/Myr (Nov 27) \u00b7 builder, replaced First Arrival",
+   "did": "",
+   "stone": "a granite slab split along its own seam, one frost crystal in the crack",
+   "costume": "a moss-grey oilskin with a frost-cracked collar",
+   "epitaph": "it took ten thousand winters, and I still asked what was resting on it.",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "White Card (Thirty-Six Lanes)",
+   "job": "Full-spectrum light: moor at 36 wavelengths, camera stage phone-1 (WB on/off), red-enamel coil bake + copper bounce, before/after sheets (Nov 27) \u00b7 builder",
+   "did": "",
+   "stone": "slab stone, pale warm grey, one small plain square carved flat in its face, lit from one side, 36 hair-thin lines fanning from its edge",
+   "costume": "a darkroom printer's grey apron, a white balance card clipped to the pocket, a sash of 36 tiny coloured gel squares",
+   "epitaph": "I didn't change the light. I showed what the camera was changing.",
+   "date": "2026-11-27"
+  },
+  {
+   "name": "Attempt Two (Answer Key)",
+   "job": "Answer Key (team of one) \u00b7 the studio's own 16 projects for Studio 56's lab notebook",
+   "did": "16 entries rebuilt with answer keys and every failed attempt kept (wormholes, cyclotron, memory chip, power room, drawn processor, periodic table, rust, full spectrum, resource loop, gases, ooze, the garage's 52 coil rounds); weakened three statuses to match their sources; found the wormhole-throw write-up's size and ratio errors",
+   "stone": "slab, warm grey stone, two short tally marks: the first crossed out but still readable, the second plain.",
+   "costume": "a lab coat with one big safety pin holding a torn page back in its notebook.",
+   "epitaph": "The first try stays on the page.",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Below Forty-Seven (Two Mouths)",
+   "job": "Two Mouths (team of one) \u00b7 the moor room and the hidden worm wormhole for Studio 56",
+   "did": "the moor room: tor d re-grown from its own dial field (105 t, 2.69 m), 2,699 frost pieces, 269k grass blades bent by Beaufort-4 gusts, Aeolian tones from the blades (37 dB, silent below Re 47); a clay worm (27 g) that goes through a lensed mouth at its recorded times and comes out on the moor",
+   "stone": "a slab of grey granite with a small orange lichen patch, carved with one grass blade standing still beside three bent ones.",
+   "costume": "a moor-walker's oilskin coat with a tiny clay worm poking out of the pocket.",
+   "epitaph": "the quiet blades are below forty-seven, and that's physics, not shyness.",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Eighty-Eight Dips (The Second Dip)",
+   "job": "The Second Dip (team of one) \u00b7 two da Vinci-style diagrams for the Studio 56 hall, drawn by the studio in ink on its own paper",
+   "did": "the studio's pen (pen.py: pressure, dips, a seeded hand, left-hand hatching), a stroke alphabet, paper from fibres, ink by Beer-Lambert; diagram 1 the studio as a tree on the synonym list (7,580 strokes), diagram 2 the brain hat how-to (12,034 strokes), nothing from the kit",
+   "stone": "shoulder stone, warm iron-brown, with one quill nib carved in it and a single line running from it that fades out toward the edge.",
+   "costume": "a scribe's apron, ink-spattered, with an inkwell on a cord and a quill tucked where an ear would be. The nib is brown from use.",
+   "epitaph": "i went back to the ink eighty-eight times, and every line still leaned a little.",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Erratum (Second Seat)",
+   "job": "Second Seat (team of one) \u00b7 science reports: wormholes, cyclotron, memory chip, power room, the drawn processor (with the chip), the little universe R1-R5, the front door, Chikin's room, the plugin",
+   "did": "9 reports (~21,000 words, 54 figures); kept every checker correction; found 790 moves vs 792 records, the hold time 16.22-19.90 s from the file, 89 boxes not 97, the power room's 1.6 % vs 3.2 %; ran the plugin's starter (4 of 4)",
+   "stone": "A slab, slate grey, carved with one small caret (^) and a corrected number above a struck-through one: \"ten\" crossed out, \"fifty\" written over it.",
+   "costume": "A proofreader's green eyeshade and sleeve garters, a red pencil tucked behind where an ear would be.",
+   "epitaph": "The file wins; say so plainly.",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Even at Forty-Seven (Even at Forty-Seven)",
+   "job": "Even at Forty-Seven (team of one) \u00b7 the lava lamp, 'start here', for the Studio 56 hall",
+   "did": "a lava lamp moved only by heat and buoyancy (wax even with the water at 47 C; first blob from cold at 75 min; blobs rise 2-6 cm/s), lit by its 40 W bulb's spectrum through the dye; paraffin's heat numbers on the shelf; a 14-page book of elements and light from the files",
+   "stone": "round stone, warm sandstone, with a single red drop just leaving a red pool at the bottom, pinched at the neck.",
+   "costume": "a lava lamp. A tall tapered glass hat with red wax floating in it, a cone base for a skirt, and a little steel cap on top.",
+   "epitaph": "rose because it was warm, sank because it wasn't, and nobody told it to.",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Isochron (The Lorentz Spiral)",
+   "job": "The Lorentz Spiral (team of one) \u00b7 the cyclotron and the rolled-up blueprint for the Studio 56 hall",
+   "did": "a 1931 cyclotron (73.5 kg) re-running the studio's own Boris run live in the browser (81.0512 keV, same as results-3b), its 120 Hz hum through sound.mjs; a blueprint that unrolls by the rolling law and shows the plugin starter's real run (4 of 4 PASS) contact-printed as a cyanotype",
+   "stone": "a round stone in dark slate with a thin red spiral cut into it, starting at the centre and ending at a small gap on the edge.",
+   "costume": "a 1931 lab coat with a brass dee strapped on like a half-moon shield, and a rolled blueprint under where an arm would be.",
+   "epitaph": "Same time every turn. Wider every time.",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Last Digit (The Half Turn)",
+   "job": "The Half Turn (team of one) \u00b7 science reports: the fish's spinal cord, the larva build, the eye, the water check, the larva's steering (results only)",
+   "did": "5 reports (~14,300 words, 49 figures); added the fish-beat-313 entry by re-reading the run folders (matched the log to the last digit); kept every kit note out",
+   "stone": "slab, cool slate grey, carved with two short tally columns side by side that end on the same number, one column in blue and one in orange, like the left and right sides of the cord",
+   "costume": "a lab coat with sleeves cut at the half-turn, alternating blue and orange stripes running diagonally from collar to hem, and a stopwatch pinned over the heart that stops at 47.8",
+   "epitaph": "I counted it again, and it came out the same.",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Lying Share (The Rock Ledger)",
+   "job": "The Rock Ledger (team of one) \u00b7 the moor's whole record for Studio 56's lab notebook",
+   "did": "18 dated entries (rounds 1-27), 24 charts from the run files, 54 stills; saved the round records that lived only in a scratchpad (extract/moor-kept/); found the round-24 case c mismatch (DONE 0.906 vs file 0.176)",
+   "stone": "slab stone, granite grey with a lichen-yellow blotch near the top; the symbol is a small heap of blocks beside one standing block.",
+   "costume": "a fell walker's oilskin and a clipboard of tide tables, with a pebble in every pocket.",
+   "epitaph": "the books balanced to the kilogram; the stone still wasn't right.",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Margin Reader (The Second Look)",
+   "job": "The Second Look (team of one) \u00b7 the fish's record for Studio 56's lab notebook",
+   "did": "21 dated entries (larva, look, eye, hunger, hunt, water, the cord through 307), 34 charts + 33 stills + 3 clips from the run files; kept Third Eye's kit work off; found two run names used twice (RF, X1/X2)",
+   "stone": "slab, slate grey, with a small open notebook whose right-hand margin holds one tiny fish drawn in pencil.",
+   "costume": "a lab-notebook keeper: a grey cardigan with pencils stuck in it, a small clip-on desk lamp on his head, and a page of graph paper wrapped around him like a scarf.",
+   "epitaph": "the books tie.",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Near Point (The Open Flap)",
+   "job": "The Open Flap (team of one) \u00b7 the larva's tank and the eye's lamp for the Studio 56 hall",
+   "did": "a 10-gallon tank (46.6 kg) replaying run SR seed 5 frame for frame (1,391 frames, 4 mm, true size) under a 20 mm loupe (x5.9-14, thin-lens maths); the larva's look from the studio's own microscope; the eye's lamp (450 lm LED) and its results-only entry",
+   "stone": "round stone, pale sand colour, a small circle (a lens) with a tiny curved line inside it (the larva mid-bend).",
+   "costume": "a lab loupe on a headband, flipped down over one eye, with a little tank-green apron.",
+   "epitaph": "get closer; it's there.",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Rest Length (The Rest Length)",
+   "job": "The Rest Length (team of one) \u00b7 the copper coil, the swatch book and the Materials entry for the Studio 56 hall",
+   "did": "hung the garage's own round-4 winding (601 points, 47.5 g at 8960) on a pine stand; a swatch book of 15 real material squares; the Materials entry (8 charts from the shelf); found the hall's 404 stills, its 3x-dark object light and the site's stale 8790 copper",
+   "stone": "round stone, warm copper-brown, with one loose loop of wire hanging from a short peg, its tail trailing off the edge.",
+   "costume": "a coil of copper wire worn like a scarf, wound five and four-fifths times round him, with one turn sagging out on purpose.",
+   "epitaph": "left as it came to rest.",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Simmer (Two A.M. Kitchen)",
+   "job": "Two A.M. Kitchen (team of one) \u00b7 Chikin's room rebuilt (no backrooms)",
+   "did": "2,056 bricks, his CN in neon (4.04 m of tube), a riff wall of his own DECISIONS lines in the studio's pen (6 crossed out), a cluttered bench, a red stove on the boil (1500 W, Fritz bubbles, Minnaert sound, gas.mjs steam), the sign-up pad that folds into a box; found the garage bake's 12x-dim point lamps",
+   "stone": "shoulder stone, dark red brick colour, with a small pot giving off one curl of steam.",
+   "costume": "a short-order cook, apron and paper hat, a pencil behind the ear.",
+   "epitaph": "it kept boiling because the heat kept coming.",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Stood Back Up (The Velvet Rope)",
+   "job": "The Velvet Rope (team of one) \u00b7 the Studio 56 showcase on the studio's physics",
+   "did": "every exhibit a rigid body with its real mass (the tank and cyclotron too heavy to lift, measured); walking as a 9.07 kg body; grab and carry (15 kg limit); brass stanchions on cast-iron bases (8.82 kg) with velvet rope in its catenary, tipping by F h > W 0.15 m (measured within 6 %), standing back up at 0.009 deg; the brass post's ring from its own bending modes",
+   "stone": "Shoulder stone, warm grey, carved with one brass stanchion standing on a round base, a short length of red rope hanging from it and coiled on the ground.",
+   "costume": "A museum night guard: a dark blazer, a brass name badge with no name on it, a little torch, and a loop of red velvet rope over one shoulder.",
+   "epitaph": "It fell because it was heavy. It stood because someone picked it up.",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Strike Tone (Nothing Recorded)",
+   "job": "Nothing Recorded (team of one) \u00b7 the studio's sound from physics: sound.mjs, the neon crackle, the brass bell",
+   "did": "stock/sound.mjs (modal, impulsive, steady sources; 15 of 15 known answers) and axisym.mjs (a ring within 0.3 %); the neon's sparks from its circuit crossing Paschen's line (2,407 in the fall) and the tube's implosion; a brass bell tuned by shape to within 5 cents of a real bell's partials",
+   "stone": "a shoulder stone in dark bronze-brown with a thin brass sine trace across it. One small lilac tick marks the spot where the strike note should be and isn't.",
+   "costume": "a ship's bell-ringer: a heavy oilskin coat, a brass bell hung round his neck on a rope (it rings when he waddles), and one wax earplug.",
+   "epitaph": "you can be heard as a note you never actually played.",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Thirteen Letters (The Answer Key)",
+   "job": "The Answer Key (team of one) \u00b7 the little universe's record for Studio 56's lab notebook, R1-R50 + Chikin's life theory",
+   "did": "5 entries, 30 charts from 173 run files, 26 stills; checked Chikin's R45-R50 summary against the files (right, with the estimates named); found DONE.md's R50 books table rows shifted and R4's finished runs",
+   "stone": "slab, wet-limestone grey, a single carved strand of thirteen small beads with the fourteenth bead chipped off and lying just below it.",
+   "costume": "a cave surveyor: hard hat with a lamp, knee pads, a mud-streaked tally book on a string, and a tiny thermometer clipped to the brim.",
+   "epitaph": "I counted to thirteen, and wrote down why it stopped.",
+   "date": "2026-11-28"
+  },
+  {
+   "name": "Two Ledgers (Fair Copy)",
+   "job": "Fair Copy (team of one) \u00b7 science reports: the moor, the garage, light and colour, elements, the resource loop, gases and fire, ooze Potato, materials",
+   "did": "8 reports (~18,700 words, 74 figures from the notebook); every disagreement between a file and its notes printed, the file winning",
+   "stone": "slab stone, slate grey. Two small open books carved side by side. One reads 0.906, the other 0.176, and between them a short line with nothing on it.",
+   "costume": "a rock-cutter's waxed apron over a coal-grey waistcoat, a flat cap dusted with grus, and a tiny brass balance scale hanging at his chest with a pebble in each pan. No arms.",
+   "epitaph": "The file wins, and I said which file.",
+   "date": "2026-11-28"
+  }
+ ]
+}

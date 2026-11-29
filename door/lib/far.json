@@ -1,0 +1,39 @@
+{
+ "from": "pushwork/potato-site/room (Chikin's room, its own page, metered once on its first view), game/experiments/site-door/farside.py",
+ "eye": {
+  "x": 1.8,
+  "y": 1.55,
+  "z": 3.55
+ },
+ "fov": 90,
+ "size": 768,
+ "frozen": {
+  "exposure": 0.014023205467359655
+ },
+ "faces": {
+  "nz": {
+   "yaw": 0,
+   "pitch": 0
+  },
+  "px": {
+   "yaw": -1.5707963,
+   "pitch": 0
+  },
+  "pz": {
+   "yaw": 3.1415927,
+   "pitch": 0
+  },
+  "nx": {
+   "yaw": 1.5707963,
+   "pitch": 0
+  },
+  "py": {
+   "yaw": 0,
+   "pitch": 1.5707963
+  },
+  "ny": {
+   "yaw": 0,
+   "pitch": -1.5707963
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "um": 6,
+ "made": "zebrafish-look round 3 (grow + dress + microscope.mjs render, STRAIGHT pose, expansion 0.55), re-run by larva-tank/look.mjs",
+ "views": {
+  "top": {
+   "W": 847,
+   "H": 181,
+   "x0": -0.54,
+   "y0": -0.54,
+   "y1": 0.54,
+   "bg": [
+    222,
+    219,
+    216
+   ]
+  },
+  "side": {
+   "W": 847,
+   "H": 167,
+   "x0": -0.54,
+   "y0": -0.58,
+   "y1": 0.42,
+   "bg": [
+    222,
+    219,
+    216
+   ]
+  }
+ }
+}

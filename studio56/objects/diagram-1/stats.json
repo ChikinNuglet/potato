@@ -1,0 +1,28 @@
+{
+ "strokes": 7580,
+ "ink_m": 37.4,
+ "dips": 88,
+ "mm": [
+  594,
+  420
+ ],
+ "px": [
+  3508,
+  2480
+ ],
+ "dpi": 150,
+ "gsm": 140,
+ "ink_abs_per_band": [
+  1.307,
+  1.844,
+  2.43
+ ],
+ "tiles": [
+  "tile-1.webp",
+  "tile-2.webp",
+  "tile-3.webp",
+  "tile-4.webp",
+  "tile-5.webp",
+  "tile-6.webp"
+ ]
+}

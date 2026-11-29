@@ -1,0 +1,113 @@
+{
+ "slug": "fish",
+ "title": "the larva, and the cord that swims it",
+ "report": "fish-spinal-cord",
+ "intro": "The aquarium larva drawn opened, from the lead build's own saved run: the body, its 30-segment spinal cord, and how the cells in one stretch push and hush each other. Around it, one real bout frame by frame, every motor spike of that bout as a pen stroke, the bouts and glides, the beat it still misses, and the water test it passed first.",
+ "page": "page.webp",
+ "print": "print.webp",
+ "tiles": [
+  {
+   "file": "tile-1.webp",
+   "caption": "the larva opened from above, 84 times life: skin and muscle cut back over the cord, its cells in pairs, segment by segment.",
+   "box_mm": [
+    22,
+    40,
+    236,
+    160
+   ]
+  },
+  {
+   "file": "tile-2.webp",
+   "caption": "one stretch of cord opened: drivers push their own side tailward, the brake hushes headward, the crossing cells hush the other side.",
+   "box_mm": [
+    22,
+    160,
+    200,
+    318
+   ]
+  },
+  {
+   "file": "tile-3.webp",
+   "caption": "one real bout, every 20 ms: the body shapes from the run's own frames. the bend starts at the head.",
+   "box_mm": [
+    420,
+    20,
+    594,
+    232
+   ]
+  },
+  {
+   "file": "tile-4.webp",
+   "caption": "every motor spike of that bout, one pen stroke each (2,895): the sides take turns and each stripe leans head to tail.",
+   "box_mm": [
+    196,
+    160,
+    414,
+    318
+   ]
+  },
+  {
+   "file": "tile-5.webp",
+   "caption": "bouts and glides over 1.5 s: the hindbrain fires in clumps, the cord swims under each one, then the long glide.",
+   "box_mm": [
+    22,
+    318,
+    300,
+    420
+   ]
+  },
+  {
+   "file": "tile-6.webp",
+   "caption": "the beat on a ruler (the miss: 47.8 ms against a real 11-19 ms) beside the water's cylinder test it passed first.",
+   "box_mm": [
+    300,
+    300,
+    594,
+    420
+   ]
+  }
+ ],
+ "sources": [
+  "  body shape at rest + the bout, frame by frame ... aquarium-fish/SR-s5/d01-frames.bin (every 2 ms, 41 nodes, um), read as render_bout.py does",
+  "  body width 0.30 mm tapering to 30 %, rounded snout, eyes at 0.12 / 0.11 / 0.055 mm ... render_bout.py (the larva's profile from fish.mjs)",
+  "  4 mm long ................................ the same frames (head to tail 3.97-4.00 mm)",
+  "  6,680 cells, 30 cord segments (40 with the head) ... aquarium-fish/SR-s5/cells.json; reports/fish-spinal-cord.md 3.9",
+  "  every spike mark in the firing strip ........ aquarium-fish/SR-s5/d01-spikes.bin.gz + cells.json (motor neurons MN + MN2, hindbrain HB)",
+  "  swim vs glide strip, 1.40-2.90 s ............ the same spike file: motor spikes per 10 ms; a glide = 100 ms+ under 3 spikes a bin",
+  "                                                 (quiet297.py's definition, reports/fish-spinal-cord.md 2.4)",
+  "  counts per hemisegment: crossing V0d 24 + dI6 24, 22 V2a, ~25 secondary motor, V1 ~9-19 ... reports/fish-spinal-cord.md 2.1",
+  "  turns: SR per seed (46.8 44.2 42.8 51.2 62.6 42.0 43.8 49.2, mean 47.83) ... aquarium-fish/self311.out (time_weighted_turn_ms)",
+  "  X1 / X0 per seed .............................. game/experiments/lab-notebook/extract/fish-kept/read313.json (turn)",
+  "  HS 42.21 ms; X1 31.1; X0 27.32; real 11-19 ms (26-45 Hz); phase 0.44-0.51 on 8 of 8; head first 15 of 16 sides; books tie ...",
+  "                                                 reports/fish-spinal-cord.md 3.12, 4",
+  "  the water test: St 0.172 vs 0.164, Cd 1.34 vs ~1.35, blurred edge 0.112 / 0.138 ... water-flow-check/results-sharp-D16.json, reports/water-flow.md",
+  "  the wake trace ................................ water-flow-check/record-sharp-D16.json (column 3: cross-flow 3 diameters behind), last 40 %",
+  "  swirl spacing = D / St (5.8 D) ................ derived from the measured St; the swirls' shapes are drawn, not computed (said on the sheet)"
+ ],
+ "pen": {
+  "strokes": 10128,
+  "metres_of_line": 34.8,
+  "dips": 72
+ },
+ "sheet": {
+  "mm": [
+   594,
+   420
+  ],
+  "px": [
+   3508,
+   2480
+  ],
+  "dpi": 150,
+  "paper": "endpaper, 140 gsm (materials.mjs), made by pen.py",
+  "ink": "ink black (optics.mjs) with rust's brown for thin strokes; iron-gall ink is a GAP"
+ },
+ "drawn_by": "the studio's pen (game/experiments/studio56-room/diagrams/pen.py), script game/experiments/davinci-plates/draw_fish.py",
+ "weak": [
+  "The beat is the miss and the plate says so: a turn of 47.8 ms against a real 11-19 ms.",
+  "The wiring study is a drawn diagram of the cell types and directions from the report, not every link the run made.",
+  "The opened cord in the big drawing shows its parts in place; cell positions inside a segment are drawn, not measured.",
+  "The swirls behind the cylinder are drawn at the measured spacing; their shapes are not computed."
+ ],
+ "spikes_drawn": 2895
+}

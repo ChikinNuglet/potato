@@ -1,0 +1,229 @@
+{
+ "made": "game/experiments/studio56-room/cyclotron/make.mjs",
+ "geom": {
+  "chamber": {
+   "rOut": 0.05715,
+   "wall": 0.003,
+   "plate": 0.0015,
+   "y0": 0.111,
+   "y1": 0.133,
+   "src": "diameter 4.5 in: DONE.md / AIP history (~4-4.5 in); wall 3 mm, plates 1.5 mm, 22 mm tall: GUESS"
+  },
+  "dee": {
+   "r": 0.05,
+   "h": 0.012,
+   "sheet": 0.0005,
+   "gap": 0.001,
+   "src": "radius 50 mm fills the chamber (GUESS); gap 1 mm = the run's; 12 mm tall, 0.5 mm sheet: GUESS"
+  },
+  "pole": {
+   "r": 0.0635,
+   "h": 0.06,
+   "src": "5 in poles, just wider than the chamber; 60 mm long: GUESS"
+  },
+  "gap": {
+   "y0": 0.11,
+   "y1": 0.134,
+   "src": "pole faces 24 mm apart (the chamber + 1 mm each side): OURS from the chamber"
+  },
+  "coil": {
+   "ri": 0.068,
+   "ro": 0.115,
+   "h": 0.055,
+   "fill": 0.65,
+   "src": "pancake coils round each pole; sizes GUESS; 65% copper by volume (the rest insulation, not drawn): GUESS"
+  },
+  "plate": {
+   "w": 0.16,
+   "t": 0.05,
+   "z0": -0.19,
+   "z1": 0.07,
+   "src": "C-yoke plates 160 x 50 mm: GUESS"
+  },
+  "leg": {
+   "w": 0.16,
+   "d": 0.06,
+   "z0": -0.19,
+   "src": "C-yoke back leg: GUESS"
+  },
+  "cut": {
+   "deg": 120,
+   "src": "OURS: a 120 deg wedge facing you is left out of the top half so you can see in (a cutaway); the real magnet is whole"
+  },
+  "pump": {
+   "od": 0.01,
+   "wall": 0.001,
+   "len": 0.27,
+   "hoseOd": 0.014,
+   "hoseId": 0.009,
+   "hoseLen": 0.9,
+   "src": "copper line 10 mm, rubber hose 14 mm: GUESS; the pump is a GAP"
+  },
+  "rf": {
+   "d": 0.004,
+   "len": 0.21,
+   "postD": 0.012,
+   "postH": 0.13,
+   "src": "oscillator lead 4 mm copper rod to the +x dee, 12 mm brass terminal post: GUESS"
+  },
+  "height": 0.244,
+  "midY": 0.122
+ },
+ "parts": [
+  {
+   "part": "magnet poles (2)",
+   "material": "steel",
+   "kg": 11.933,
+   "vol_m3": 0.0015201224372924933,
+   "src": "5 in poles, just wider than the chamber; 60 mm long: GUESS"
+  },
+  {
+   "part": "magnet yoke (2 plates + back leg)",
+   "material": "steel",
+   "kg": 43.5078,
+   "vol_m3": 0.0055424,
+   "src": "C-yoke plates 160 x 50 mm: GUESS"
+  },
+  {
+   "part": "magnet windings (2 coils)",
+   "material": "copper",
+   "kg": 17.3106,
+   "vol_m3": 0.0019319899465670956,
+   "src": "pancake coils round each pole; sizes GUESS; 65% copper by volume (the rest insulation, not drawn): GUESS"
+  },
+  {
+   "part": "vacuum chamber (brass box)",
+   "material": "brass",
+   "kg": 0.4326,
+   "vol_m3": 0.000050713057308812014,
+   "src": "diameter 4.5 in: DONE.md / AIP history (~4-4.5 in); wall 3 mm, plates 1.5 mm, 22 mm tall: GUESS"
+  },
+  {
+   "part": "the two dees",
+   "material": "copper",
+   "kg": 0.0873,
+   "vol_m3": 0.00000973893722612836,
+   "src": "radius 50 mm fills the chamber (GUESS); gap 1 mm = the run's; 12 mm tall, 0.5 mm sheet: GUESS"
+  },
+  {
+   "part": "pump line (copper pipe)",
+   "material": "copper",
+   "kg": 0.0684,
+   "vol_m3": 0.0000076340701482232,
+   "src": "copper line 10 mm, rubber hose 14 mm: GUESS; the pump is a GAP"
+  },
+  {
+   "part": "pump hose",
+   "material": "rubber",
+   "kg": 0.0772,
+   "vol_m3": 0.00008128870991163593,
+   "src": "copper line 10 mm, rubber hose 14 mm: GUESS; the pump is a GAP"
+  },
+  {
+   "part": "oscillator lead",
+   "material": "copper",
+   "kg": 0.0236,
+   "vol_m3": 0.000002638937829015426,
+   "src": "oscillator lead 4 mm copper rod to the +x dee, 12 mm brass terminal post: GUESS"
+  },
+  {
+   "part": "terminal post",
+   "material": "brass",
+   "kg": 0.1254,
+   "vol_m3": 0.000014702653618800232,
+   "src": "oscillator lead 4 mm copper rod to the +x dee, 12 mm brass terminal post: GUESS"
+  }
+ ],
+ "massKg": 73.566,
+ "size_m": [
+  0.23,
+  0.244,
+  0.305
+ ],
+ "run": {
+  "kind": "H2+",
+  "B": 1.3,
+  "volts": 1000,
+  "gap": 0.001,
+  "stepsPerTurn": 4000,
+  "collector_cm": 4.4467,
+  "f_MHz": 9.9067,
+  "wavelength_m": 30.26,
+  "end": {
+   "keV": 81.05117981128137,
+   "r_cm": 4.47544192852302,
+   "turns": 40.52099999995333
+  },
+  "small": {
+   "keV": 13.428639552211274,
+   "r_cm": 4.554238084031586,
+   "turns": 6.50950000000094
+  },
+  "showTurnSeconds": 0.5,
+  "slowdown": 4953337,
+  "src": "game/experiments/cyclotron/run-3b.mjs (attempt 2, PASS), re-run live with charges.mjs unchanged"
+ },
+ "reported": {
+  "big_keV": 80,
+  "small_keV": 13,
+  "wavelength_small_m": 76,
+  "src": "Lawrence & Livingston 1931 (AIP \"The First Cyclotron\"; National Academies memoir of Livingston), as read by game/experiments/cyclotron/DONE.md"
+ },
+ "look": {
+  "brass": [
+   0.864,
+   0.789,
+   0.493
+  ],
+  "copper": [
+   0.869,
+   0.624,
+   0.55
+  ],
+  "iron": [
+   0.525,
+   0.512,
+   0.5
+  ],
+  "rubber": [
+   0.04,
+   0.04,
+   0.04
+  ],
+  "hydrogen": [
+   1,
+   0,
+   0
+  ],
+  "hydrogen_hue": 0,
+  "hydrogen_why": "the whole Balmer glow is hue 292 (Potato's purple, his alone): drawn in H-alpha alone",
+  "hydrogen_full_hue": 291.6,
+  "cloth": [
+   0.3316,
+   0.0384,
+   0.0399
+  ],
+  "paper": [
+   0.8384,
+   0.8397,
+   0.8644
+  ],
+  "src": "metals: F0 from n + ik (optics.mjs: brass Querry 1985, copper Johnson & Christy 1972, iron Johnson & Christy 1974); rubber hose = char (carbon black filler, GAP: no rubber optics); hydrogen: gaslight.mjs gasRGB of the Balmer lines"
+ },
+ "buzz": {
+  "line": 60,
+  "src": "US mains 60 Hz (Berkeley): RECALLED",
+  "what": "the oscillator's plate-supply transformer hums at 120 Hz + harmonics by magnetostriction (sound.mjs mainsHum). The magnet itself was DC-fed (RECALLED): a DC magnet does not hum. The RF it drives is 9.91 MHz, ~495 times above the top of hearing (20 kHz): not played.",
+  "dBA1m": 38,
+  "dBA_src": "GUESS: a small dry transformer (sound.mjs: NEMA ST 20 allows ~40 dB for 0-9 kVA, RECALLED); the transformer itself is not built (it sits in the oscillator rack)",
+  "r": 1.338,
+  "r_src": "where the hall walks you: 1.25 m back, eye 1.55 m, the chamber at 1.07 m"
+ },
+ "magnet": {
+  "NI": 24828,
+  "J_A_mm2": 7.39,
+  "P_W": 1818,
+  "dT_C_per_min": 16.4,
+  "src": "NI = B g / mu0 (the iron's own share left out: an under-estimate); P = rho J^2 V with rho 1.7241e-8 ohm m (annealed copper, RECALLED, as the coil uses); copper heat 385 J/kg K (RECALLED)"
+ }
+}

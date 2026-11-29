@@ -1,0 +1,243 @@
+{
+ "made": "game/experiments/chikins-room/bake.mjs (the garage bake, any room; plain Node, 3 bands 610/550/465 nm) on game/experiments/studio56-room/room.mjs, 2026-11-29T00:34",
+ "optics": "stock/optics.mjs",
+ "packing": "per file: Uint16 half floats (low 4 mantissa bits dropped: 1.6 %; under 0.05 lux = 0), channel-planar [R..., G..., B...], delta-coded, deflate-raw",
+ "units": "lux per band (bands weighted 0.2126/0.7152/0.0722 sum to lux); half floats, RGB; page: radiance = albedo x sum(gain x E) / pi",
+ "atlas": {
+  "W": 1024,
+  "H": 293,
+  "texels": 93128
+ },
+ "bytes": 2913294,
+ "albedo": {
+  "concrete": [
+   0.33,
+   0.32,
+   0.29
+  ],
+  "red oxide paint": [
+   0.1875,
+   0.0637,
+   0.05
+  ],
+  "slate": [
+   0.1,
+   0.1,
+   0.1
+  ],
+  "steel painted": [
+   0.2006,
+   0.2029,
+   0.1896
+  ],
+  "wool carpet": [
+   0.12,
+   0.09,
+   0.07
+  ],
+  "brass": [
+   0.864,
+   0.789,
+   0.493
+  ],
+  "steel": [
+   0.525,
+   0.512,
+   0.5
+  ]
+ },
+ "lamps": [
+  {
+   "id": "lava",
+   "lm": 800,
+   "K": 2700,
+   "bands": [
+    1149.6,
+    746.6,
+    300.2
+   ]
+  },
+  {
+   "id": "coil",
+   "lm": 800,
+   "K": 2700,
+   "bands": [
+    1149.6,
+    746.6,
+    300.2
+   ]
+  },
+  {
+   "id": "swatch",
+   "lm": 800,
+   "K": 2700,
+   "bands": [
+    1149.6,
+    746.6,
+    300.2
+   ]
+  },
+  {
+   "id": "bell",
+   "lm": 800,
+   "K": 2700,
+   "bands": [
+    1149.6,
+    746.6,
+    300.2
+   ]
+  },
+  {
+   "id": "print",
+   "lm": 800,
+   "K": 2700,
+   "bands": [
+    1149.6,
+    746.6,
+    300.2
+   ]
+  },
+  {
+   "id": "tank",
+   "lm": 800,
+   "K": 2700,
+   "bands": [
+    1149.6,
+    746.6,
+    300.2
+   ]
+  },
+  {
+   "id": "lamp",
+   "lm": 800,
+   "K": 2700,
+   "bands": [
+    1149.6,
+    746.6,
+    300.2
+   ]
+  },
+  {
+   "id": "cyclo",
+   "lm": 800,
+   "K": 2700,
+   "bands": [
+    1149.6,
+    746.6,
+    300.2
+   ]
+  },
+  {
+   "id": "worm",
+   "lm": 800,
+   "K": 2700,
+   "bands": [
+    1149.6,
+    746.6,
+    300.2
+   ]
+  },
+  {
+   "id": "drawA",
+   "lm": 600,
+   "K": 2700,
+   "bands": [
+    862.2,
+    559.9,
+    225.2
+   ]
+  },
+  {
+   "id": "drawB",
+   "lm": 600,
+   "K": 2700,
+   "bands": [
+    862.2,
+    559.9,
+    225.2
+   ]
+  },
+  {
+   "id": "panel-coil",
+   "lm": 8.3,
+   "K": 6500,
+   "bands": [
+    6.7,
+    8.8,
+    8.2
+   ]
+  },
+  {
+   "id": "panel-swatch",
+   "lm": 79,
+   "K": 6500,
+   "bands": [
+    63.4,
+    83.7,
+    78.4
+   ]
+  },
+  {
+   "id": "panel-bell",
+   "lm": 339.2,
+   "K": 6500,
+   "bands": [
+    272.1,
+    359.4,
+    336.8
+   ]
+  },
+  {
+   "id": "panel-tank",
+   "lm": 14,
+   "K": 6500,
+   "bands": [
+    11.2,
+    14.8,
+    13.9
+   ]
+  },
+  {
+   "id": "panel-lamp",
+   "lm": 14,
+   "K": 6500,
+   "bands": [
+    11.2,
+    14.8,
+    13.9
+   ]
+  },
+  {
+   "id": "panel-cyclo",
+   "lm": 6.2,
+   "K": 6500,
+   "bands": [
+    5,
+    6.6,
+    6.2
+   ]
+  }
+ ],
+ "probes": {
+  "o": [
+   0.4,
+   0.3,
+   0.4
+  ],
+  "step": 0.8,
+  "n": [
+   13,
+   5,
+   15
+  ],
+  "layout": "probe, lamp, dir(+x -x +y -y +z -z), rgb"
+ },
+ "samples": [],
+ "rays": {
+  "direct": 24,
+  "bounce": 128,
+  "bounces": 3,
+  "probe": 96
+ },
+ "seconds": 64.394
+}

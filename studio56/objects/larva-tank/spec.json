@@ -1,0 +1,217 @@
+{
+ "tank": {
+  "w": 0.508,
+  "d": 0.254,
+  "h": 0.305,
+  "glass": 0.0048,
+  "src": "a standard \"10 gallon\" tank 20 x 10 x 12 in (RECALLED), 3/16 in glass (RECALLED for this size)"
+ },
+ "angle": {
+  "leg": 0.02,
+  "t": 0.002
+ },
+ "lid": {
+  "w": 0.498,
+  "d": 0.244,
+  "t": 0.004
+ },
+ "bead": 0.006,
+ "inner": {
+  "w": 0.4984,
+  "d": 0.2444
+ },
+ "sand": {
+  "h": 0.03,
+  "bulk": 1600,
+  "porosity": 0.4,
+  "src": "bulk 1600 kg/m3 (ground.mjs sand, memory); porosity 0.4 (GUESS, loose quartz sand 0.35-0.45 RECALLED)"
+ },
+ "waterTop": 0.275,
+ "waterCol": 0.2402,
+ "rhoW": 996,
+ "Vwater_L": 30.72,
+ "heater": {
+  "od": 0.02,
+  "wall": 0.0015,
+  "L": 0.2
+ },
+ "heaterW": 75,
+ "heat": {
+  "U": 10,
+  "Aout": 0.723,
+  "dT": 8.5,
+  "Qloss_W": 61.4,
+  "src": "U 10 W/m2K GUESS (natural convection + radiation to still 20 C air, RECALLED ranges); the heater cycles to cover it"
+ },
+ "bub": {
+  "a": 0.001,
+  "rise": 0.25,
+  "flowLmin": 0.5,
+  "gamma": 1.4,
+  "src": "radius 1 mm (GUESS: air stones make ~0.5-2 mm bubbles); rise 0.25 m/s (RECALLED: clean-water terminal speed for ~2 mm bubbles, Clift, Grace & Weber range 0.2-0.3); pump 0.5 L/min (GUESS, a small aquarium pump)",
+  "depth": 0.228,
+  "p": 103555,
+  "minnaert_Hz": 3326,
+  "rate_per_s": 1989,
+  "column_s": 0.96
+ },
+ "stone": {
+  "d": 0.025,
+  "h": 0.025
+ },
+ "line": {
+  "od": 0.004,
+  "id": 0.002,
+  "L": 0.8
+ },
+ "pump": {
+  "w": 0.1,
+  "d": 0.06,
+  "h": 0.05,
+  "wall": 0.002
+ },
+ "lens": {
+  "f": 0.02,
+  "D": 0.028,
+  "R": 0.0208,
+  "sag": 0.0054,
+  "edge": 0.001,
+  "power": 12.5,
+  "powerPlus": 13.5,
+  "n": 1.52
+ },
+ "ring": {
+  "w": 0.003,
+  "h": 0.014
+ },
+ "arm": {
+  "r": 0.003,
+  "L": 0.42
+ },
+ "mbase": {
+  "r": 0.04,
+  "h": 0.015
+ },
+ "parts": [
+  {
+   "part": "glass walls + bottom (4.8 mm)",
+   "material": "glass",
+   "kg": 6.9693
+  },
+  {
+   "part": "silicone seams (6 mm beads)",
+   "material": "silicone",
+   "kg": 0.0556
+  },
+  {
+   "part": "frame: steel angle 20 x 20 x 2 mm, two rings",
+   "material": "steel",
+   "kg": 1.8184
+  },
+  {
+   "part": "lid (4 mm)",
+   "material": "glass",
+   "kg": 1.2151
+  },
+  {
+   "part": "sand bed (3 cm, dry weight)",
+   "material": "sand (quartz)",
+   "kg": 5.8468
+  },
+  {
+   "part": "water at 28.5 C (30.7 L)",
+   "material": "water",
+   "kg": 30.5973
+  },
+  {
+   "part": "heater tube (75 W; its element not weighed)",
+   "material": "glass",
+   "kg": 0.0436
+  },
+  {
+   "part": "air stone (bonded sand; binder a GAP)",
+   "material": "sand (quartz)",
+   "kg": 0.0196
+  },
+  {
+   "part": "air line (4 mm)",
+   "material": "silicone",
+   "kg": 0.0087
+  },
+  {
+   "part": "air pump case (motor not weighed)",
+   "material": "abs plastic",
+   "kg": 0.0588
+  },
+  {
+   "part": "the larva",
+   "material": "larval tissue (~1050, GUESS)",
+   "kg": 1.97e-7
+  }
+ ],
+ "massKg": 46.633,
+ "magnifier": {
+  "parts": [
+   {
+    "part": "loupe lens (f 20 mm)",
+    "material": "glass",
+    "kg": 0.0103
+   },
+   {
+    "part": "lens ring",
+    "material": "steel",
+    "kg": 0.0321
+   },
+   {
+    "part": "arm (6 mm rod)",
+    "material": "steel",
+    "kg": 0.0932
+   },
+   {
+    "part": "base",
+    "material": "cast iron",
+    "kg": 0.5429
+   }
+  ],
+  "massKg": 0.678
+ },
+ "book": {
+  "w": 0.155,
+  "h": 0.23500000000000001,
+  "thick": 0.0184,
+  "block": 0.0128,
+  "board": 0.0025,
+  "cloth": "cotton blue",
+  "parts": [
+   {
+    "part": "text block",
+    "material": "printer paper (80 gsm), 128 leaves",
+    "kg": 0.3564
+   },
+   {
+    "part": "boards",
+    "material": "greyboard (2.5 mm)",
+    "kg": 0.112
+   },
+   {
+    "part": "case cloth",
+    "material": "cotton (130 gsm)",
+    "kg": 0.013
+   },
+   {
+    "part": "endpapers",
+    "material": "endpaper (140 gsm)",
+    "kg": 0.01949
+   }
+  ],
+  "kg": 0.50089,
+  "source": "books.mjs SPECS.hardback: 6 x 9 in trade hardback; 32-page signatures (the 1908 chapter: a sheet folded into a signature); 2.5 mm greyboard for bo"
+ },
+ "densities": {
+  "glass": 2500,
+  "silicone": 1150,
+  "steel": 7850,
+  "abs": 1050,
+  "castIron": 7200
+ }
+}

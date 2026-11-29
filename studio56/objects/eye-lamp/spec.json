@@ -1,0 +1,63 @@
+{
+ "base": {
+  "r": 0.07,
+  "h": 0.012
+ },
+ "stem": {
+  "od": 0.012,
+  "wall": 0.001,
+  "L": 0.3
+ },
+ "arm": {
+  "L": 0.25
+ },
+ "shade": {
+  "r1": 0.07,
+  "r0": 0.02,
+  "h": 0.1,
+  "t": 0.0006
+ },
+ "bulb": {
+  "r": 0.03,
+  "glass": 0.0005,
+  "depth": 0.06
+ },
+ "led": {
+  "w": 6,
+  "lm": 450,
+  "src": "electric.mjs LEDS['40W-eq'] (6 W, 450 lm)"
+ },
+ "half_deg": 49.4,
+ "omega_sr": 2.194,
+ "outShare": 0.8,
+ "cd": 164.1,
+ "bulb_nits": 12665,
+ "parts": [
+  {
+   "part": "base (painted)",
+   "material": "cast iron",
+   "kg": 1.33
+  },
+  {
+   "part": "stem (12 mm tube)",
+   "material": "steel",
+   "kg": 0.0814
+  },
+  {
+   "part": "arm (12 mm tube)",
+   "material": "steel",
+   "kg": 0.0678
+  },
+  {
+   "part": "shade (0.6 mm spun sheet, painted outside)",
+   "material": "steel",
+   "kg": 0.1548
+  },
+  {
+   "part": "bulb envelope (LED driver and base not weighed)",
+   "material": "glass",
+   "kg": 0.0141
+  }
+ ],
+ "massKg": 1.648
+}

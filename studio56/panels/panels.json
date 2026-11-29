@@ -1,0 +1,41 @@
+{
+ "white_nits": 150,
+ "note": "a backlit print / LED panel at 150 cd/m2 for white (OURS; 300 blew the bell's white-background chart out)",
+ "panels": {
+  "lava": {
+   "entry": "element-table",
+   "media": 0,
+   "meanY": 0.014327484562804043
+  },
+  "coil": {
+   "entry": "materials",
+   "media": 2,
+   "meanY": 0.010956549705987929
+  },
+  "swatch": {
+   "entry": "materials",
+   "media": 5,
+   "meanY": 0.10483379665432196
+  },
+  "bell": {
+   "entry": "bell",
+   "media": 0,
+   "meanY": 0.44993134326570083
+  },
+  "tank": {
+   "entry": "fish-cord-overview",
+   "media": 0,
+   "meanY": 0.018565224259513888
+  },
+  "lamp": {
+   "entry": "fish-eye",
+   "media": 0,
+   "meanY": 0.018525759432644756
+  },
+  "cyclo": {
+   "entry": "cyclotron",
+   "media": 0,
+   "meanY": 0.008200358954426763
+  }
+ }
+}
