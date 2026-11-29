@@ -18,12 +18,11 @@ EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦h0ld—¦[ETIMEDOUT]¦[EOVERFLO
 0xAC1D?!¦EAGAIN?!¦[ENOMEM]¦EFAULT//¦ERR:418¦h0ld—¦[ENOMEM]¦<HTTP 503?>¦h0ld—¦0xBEEF?!¦[ENOMEM]¦
 EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[ECONNABORTED]¦
 EIO::?¦ERR:418¦EFAULT//¦h0ld—¦@_@?!¦__%__¦@_@?!¦#:#?!¦%%/?!¦#//?!¦#//?!¦%%/?!¦@_@?!¦@#/_¦
-0xDEAD_7¦__%__¦^^::#¦—%—¦@_@?!¦#//?!¦—%—¦^^::#¦__%__¦0x0B__¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦
+0xDEAD_7¦__%__¦^^::#¦—%—¦^^::#¦#//?!¦—%—¦^^::#¦#:#?!¦0x0B__¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦
 [ECONNABORTED]¦EIO::?¦0xBABE~¦EHOSTUNREACH?¦h0ld—¦<HTTP 503?>¦[ETIMEDOUT]¦EAGAIN?!¦ERR:418¦
 h0ld—¦0xB00_7¦[ENOMEM]¦[ETIMEDOUT]¦EAGAIN?!¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦
-think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦__%__¦@#/_¦[HTTP_404]¦~//~¦#:#?!¦
-::?!::¦%_?!%¦~//~¦!?%~¦@_@?!¦!?%~¦!?%~¦wh@t?!¦s1ngle_FIREW@LLS_n3ar_y0u//¦hold—old//¦
-prem1um_AUD@CITY//0_accountability
+think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦%_?!%¦%_?!%¦@#/_¦<HTTP 503?>¦@_@?!¦
+__%__¦[HTTP_404]¦@_@?!¦0xAC1D?!¦0xBABE~¦::?!::¦#:#?!¦grrkzt¦[ENOBUFS]¦f1n—e¦[E_EGO_CACHE_STALE]
 ░▒▓█ */
 // boil.mjs: THE POT ON THE BOIL in Chikin's room (team of one, Nov 28 2026; game/experiments/chikins-room/STUDIO-CHECK.md).
 // Chikin: "the stove should be on, with something on the boil. Real bubbles, steam and the bubbling sound, all from the studio's own heat and
@@ -63,21 +62,26 @@ export function mendelson(d) { return Math.sqrt(2 * SIGMA_W / (waterDensity(100)
 
 export function makeBoil(o = {}) {
   const Tb = boilingPoint(101325), A = Math.PI * POT.r ** 2, MAXRATE = o.maxRate ?? 160;
-  const S = { T: o.T ?? Tb, m: POT.litres * waterDensity(Tb) / 1000, steam: 0, t: 0, Tb, topups: 0, bubbles: [], bursts: [], coilC: coilTemperature(COIL.watts * (1 - COIL.eff)), drawnPerS: 0, realPerS: 0, airDebt: 0, born: [], Dd: fritz(), rand: mulberry(o.seed ?? 61) };
+  const S = { T: o.T ?? Tb, m: POT.litres * waterDensity(Tb) / 1000, steam: 0, t: 0, Tb, topups: 0, bubbles: [], bursts: [], coilC: coilTemperature(COIL.watts * (1 - COIL.eff)), on: true, drawnPerS: 0, realPerS: 0, airDebt: 0, born: [], Dd: fritz(), rand: mulberry(o.seed ?? 61) };
   const rnd = S.rand;
   // the air over the pot: x across (pot centre 0), y up from the water's surface; vents on both sides and the top (the room)
   const air = air2d({ box: [-0.3, 0, 0.3, 0.9], dx: 0.02, depth: 2 * POT.r, T0: 20, rh: 0.4, vents: [{ side: 'left', y0: 0, y1: 0.9 }, { side: 'right', y0: 0, y1: 0.9 }, { side: 'top', x0: -0.3, x1: 0.3 }], iters: 30 });
   const depthOf = () => S.m / waterDensity(S.T) / A;          // the water's depth in the pot (m)
   function lossW() { const T = S.T, side = 2 * Math.PI * POT.r * depthOf();
     return 10 * side * (T - 20) + (S.T < Tb - 0.01 ? 25 * A * (T - 20) : 0); }   // side: free convection h 10 (RECALLED); the open top below the boil: h 25 incl. evaporation (GUESS); at the boil the top's loss IS the steam
+  S.toggle = function (on) { S.on = on == null ? !S.on : !!on; return S.on; };
   S.step = function (dt) {
-    S.t += dt; S.born.length = 0; const Q = COIL.watts * COIL.eff - lossW();
+    S.t += dt; S.born.length = 0; const W = S.on ? COIL.watts : 0, Q = W * COIL.eff - lossW();
+    // the knob (Chikin: "is there any way to shut off the boiling water?"): off = no power in the coil. The water then does what water does: the
+    // boil stops at once (no heat in, so no steam), it cools by its own losses, and the coil itself cools toward the room over ~1 min (OURS tau 40 s).
+    { const want = S.on ? coilTemperature(COIL.watts * (1 - COIL.eff)) : 20; S.coilC += (want - S.coilC) * Math.min(1, dt / 40); }
     if (S.T < Tb - 1e-6) { S.T = Math.min(Tb, S.T + Q * dt / (S.m * WH.cWater)); S.steam = 0; }
-    else { S.steam = Math.max(0, Q) / WH.Lv; S.m -= S.steam * dt; }
+    else if (Q < 0) { S.T += Q * dt / (S.m * WH.cWater); S.steam = 0; }   // at the boil with less heat in than out (the knob off): it stops boiling and cools
+    else { S.steam = Q / WH.Lv; S.m -= S.steam * dt; }
     if (S.m < 0.6) { const add = 1.4; S.T = (S.m * S.T + add * 20) / (S.m + add); S.m += add; S.topups++; }   // topped up (OURS)
     // bubbles: vapour made at the floor. At the boil: all of the steam. Below it (subcooled boiling): the coil still makes vapour at the hot
     // floor, a share rising as the water nears the boil (OURS: (T - 80) / (Tb - 80)), and those bubbles collapse on the way up.
-    const vap = S.T >= Tb - 1e-6 ? S.steam : Math.max(0, (S.T - 80) / (Tb - 80)) * COIL.watts * COIL.eff / WH.Lv * 0.5;
+    const vap = S.T >= Tb - 1e-6 ? S.steam : Math.max(0, (S.T - 80) / (Tb - 80)) * W * COIL.eff / WH.Lv * 0.5;
     const Vb = Math.PI / 6 * S.Dd ** 3, real = vap / satDensity(100) / Vb; S.realPerS = real;
     const drawn = Math.min(real, MAXRATE); S.drawnPerS = drawn; let n = drawn * dt; n = Math.floor(n) + (rnd() < n % 1 ? 1 : 0);
     for (let k = 0; k < n; k++) { const ring = COIL.rings[Math.floor(rnd() * 3)], a = rnd() * 2 * Math.PI, rr = ring + (rnd() - 0.5) * 0.012;

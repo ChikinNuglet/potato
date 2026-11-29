@@ -18,12 +18,12 @@ EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦h0ld—¦[ETIMEDOUT]¦[EOVERFLO
 0xAC1D?!¦EAGAIN?!¦[ENOMEM]¦EFAULT//¦ERR:418¦h0ld—¦[ENOMEM]¦<HTTP 503?>¦h0ld—¦0xBEEF?!¦[ENOMEM]¦
 EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[ECONNABORTED]¦
 EIO::?¦ERR:418¦EFAULT//¦h0ld—¦@_@?!¦__%__¦@_@?!¦#:#?!¦%%/?!¦#//?!¦#//?!¦%%/?!¦@_@?!¦@#/_¦
-0xDEAD_7¦__%__¦^^::#¦—%—¦@_@?!¦#//?!¦—%—¦^^::#¦__%__¦0x0B__¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦
+0xDEAD_7¦__%__¦^^::#¦—%—¦^^::#¦#//?!¦—%—¦^^::#¦#:#?!¦0x0B__¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦
 [ECONNABORTED]¦EIO::?¦0xBABE~¦EHOSTUNREACH?¦h0ld—¦<HTTP 503?>¦[ETIMEDOUT]¦EAGAIN?!¦ERR:418¦
 h0ld—¦0xAC1D?!¦EIO::?¦[ETIMEDOUT]¦[ENOBUFS]¦[ETIMEDOUT]¦EFAULT//¦:_:#¦[EINTR]¦ECONNRESET…¦
-[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦@_@?!¦<HTTP 503?>¦
-[HTTP_404]¦#//?!¦^^::#¦0xB00_7¦[HTTP_404]¦#//?!¦#//?!¦0xB00_7¦#:#?!¦[HTTP_404]¦
-Your cloud storage misses you. Desperately.¦::#@¦inv0ice_0V3RDUE//imaginary_7¦brzzk
+[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦!?%~¦__%__¦%_?!%¦
+ERR:418¦#:#?!¦0xAC1D?!¦ERR:418¦0xBABE~¦!?%~¦<HTTP 503?>¦::?!::¦ERR:418¦0xC0FFEE~¦
+BR@1N_CELL//fr33_sh1pping_503¦EHOSTUNREACH?¦!?%~
 ░▒▓█ */
 // chikin.mjs: CHIKIN'S ROOM, where the front door's wormhole lands (Claude Opus, Nov 28 2026; game/experiments/chikins-room/STUDIO-CHECK.md).
 // v2 (Nov 28, D-20261128-61): redone as HIS room: brick, brass pipes, three filament bulbs, his CN in neon, a riff wall, a cluttered bench,
@@ -111,6 +111,7 @@ const THINGS = await buildThings(T, scene, { R, META, GAIN, ENV, onLean });
 const { buildTape } = await import('./lib/caution-tape.mjs');
 const TAPE = await buildTape({ T, scene, data: await fetch('tape/room.json').then(r => r.json()) });
 
+if (THINGS.knob) pressable.push(THINGS.knob);   // the stove's knob: press it to turn the boil off (or back on)
 for (const o of THINGS.pad.padMeshes) o.traverse(m => { if (m.isMesh) { m.userData.press = 'pad'; pressable.push(m); } });
 // hover: what a thing is made of and what it weighs (the sign-up table's things)
 const tip = document.getElementById('tip'), HOV = THINGS.hover.map(h => (h.mesh.userData.stat = h.stat, h.mesh));
@@ -142,7 +143,7 @@ renderer.domElement.addEventListener('pointermove', e => { aim(e); if (down) { c
   document.body.classList.toggle('hot', !down && !!what());
   const hv = !down && ray.intersectObjects(HOV)[0]; if (hv && tip) { const st = hv.object.userData.stat; tip.textContent = `${st.name}\n${st.made}\n${st.kg.toFixed(st.kg < 1 ? 3 : 2)} kg · ${st.size}`; tip.style.left = Math.min(innerWidth - 240, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; tip.hidden = false; } else if (tip) tip.hidden = true; });
 renderer.domElement.addEventListener('pointerup', e => { aim(e); const wasDrag = down && down.moved; down = null; if (wasDrag) return; const k = what(); if (k) go(k); else if (!LEAN.moving && !LEAN.back) WALK.toward(ray); });
-function go(k) { if (!k) return; if (k === 'book') return openTheBook(); if (k === 'pad') return THINGS.pad.press(); if (k === 'potato') location.href = '../?spud'; else if (k === 'mail') openMail(); }
+function go(k) { if (!k) return; if (k === 'book') return openTheBook(); if (k === 'pad') return THINGS.pad.press(); if (k === 'stove') { THINGS.stove(); return; } if (k === 'potato') location.href = '../?spud'; else if (k === 'mail') openMail(); }
 W_ready();
 
 // ---------------- the mail (the same list and addresses as on Potato's door) ----------------

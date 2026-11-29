@@ -18,12 +18,12 @@ EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦h0ld—¦[ETIMEDOUT]¦[EOVERFLO
 0xAC1D?!¦EAGAIN?!¦[ENOMEM]¦EFAULT//¦ERR:418¦h0ld—¦[ENOMEM]¦<HTTP 503?>¦h0ld—¦0xBEEF?!¦[ENOMEM]¦
 EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[ECONNABORTED]¦
 EIO::?¦ERR:418¦EFAULT//¦h0ld—¦@_@?!¦__%__¦@_@?!¦#:#?!¦%%/?!¦#//?!¦#//?!¦%%/?!¦@_@?!¦@#/_¦
-0xDEAD_7¦__%__¦^^::#¦—%—¦@_@?!¦#//?!¦—%—¦^^::#¦__%__¦0x0B__¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦
+0xDEAD_7¦__%__¦^^::#¦—%—¦^^::#¦#//?!¦—%—¦^^::#¦#:#?!¦0x0B__¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦
 [ECONNABORTED]¦EIO::?¦0xBABE~¦EHOSTUNREACH?¦h0ld—¦<HTTP 503?>¦[ETIMEDOUT]¦EAGAIN?!¦ERR:418¦
 h0ld—¦EHOSTUNREACH?¦EIO::?¦[ETIMEDOUT]¦EFAULT//¦[EPIPE]¦[EOVERFLOW]¦:_:#¦[EINTR]¦ECONNRESET…¦
-[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦#//?!¦~//~¦::?!::¦
-@_@?!¦@#/_¦::?!::¦@#/_¦ERR:418¦!?%~¦ERR:418¦[HTTP_404]¦#:#?!¦m@yb_e¦prrkz¦[E_EGO_CACHE_STALE]¦
-[EOVERFLOW]
+[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦ERR:418¦::?!::¦
+!?%~¦%_?!%¦<HTTP 503?>¦!?%~¦0xB00_7¦ERR:418¦::?!::¦[HTTP_404]¦<HTTP 503?>¦@#/_¦w3ird?!¦
+Claim your free personality upgrade today.¦krzz—404_?!¦zzrrp::<EGO?>
 ░▒▓█ */
 // things.mjs: everything in Chikin's room that isn't a box (team of one, Nov 28 2026; game/experiments/chikins-room/STUDIO-CHECK.md).
 // Pipes, bulbs, his CN in neon, the riff wall's notes and pins, the cluttered bench, the kitchen, and the pot on the boil.
@@ -227,8 +227,8 @@ export async function buildThings(T, scene, { R, META, GAIN, ENV = null, base = 
   const hot = burner(3.2, 0.78), cold = burner(3.4, 0.52);
   // the coil's colour by its own temperature (boil.mjs: the 26 % that doesn't reach the pot, radiated + convected from its open surface)
   // knobs + the "element on" lamp: a small neon indicator (neon's own colour, ~0.1 lm: RECALLED for an NE-2 type glow lamp)
-  for (const [z, on] of [[0.5, false], [0.62, false], [0.74, true], [0.86, false]]) add(mesh(new T.CylinderGeometry(0.017, 0.017, 0.02, 16), mat('ink black'), [ST.x0 - 0.01, 0.74, z], [0, 0, Math.PI / 2]));
-  { const lum = 0.1 / (Math.PI * 4 * Math.PI * 0.003 ** 2); add(mesh(new T.SphereGeometry(0.003, 10, 8), new T.MeshBasicMaterial({ color: new T.Color(...R.NEON_BAND.map(v => v * lum)) }), [ST.x0 - 0.004, 0.79, 0.68])); }
+  let knob = null; for (const [z, on] of [[0.5, false], [0.62, false], [0.74, true], [0.86, false]]) { const k = add(mesh(new T.CylinderGeometry(0.017, 0.017, 0.02, 16), mat('ink black'), [ST.x0 - 0.01, 0.74, z], [0, 0, Math.PI / 2])); if (on) knob = k || null; }
+  let onLamp = null; { const lum = 0.1 / (Math.PI * 4 * Math.PI * 0.003 ** 2); onLamp = add(mesh(new T.SphereGeometry(0.003, 10, 8), new T.MeshBasicMaterial({ color: new T.Color(...R.NEON_BAND.map(v => v * lum)) }), [ST.x0 - 0.004, 0.79, 0.68])); }
   // the stockpot (steel, 20 cm, 14 cm deep, 0.8 mm wall), two loop handles; water inside (its surface ripples where bubbles burst)
   const potG = new T.Group(); potG.position.set(3.2, stoveTop + 0.006, 0.78); scene.add(potG);
   const potM = mat('steel', { roughness: 0.25, side: T.DoubleSide });
@@ -312,5 +312,8 @@ export async function buildThings(T, scene, { R, META, GAIN, ENV = null, base = 
       steamCol.needsUpdate = true; }
     pad.tick(dt, camera);
     sound.feed(boil.born, boil.bursts, boil.realPerS, dt); }
-  return { pad, hover: pad.hover, tick, relight: () => { relight(); relightNotes(); relightSteam(); }, boil, sound, made, lights, steam, surfM, bubbles };
+  // the knob: press it to turn the element off or on (boil.toggle); the "element on" lamp follows it, the knob turns a quarter
+  let knobHit = null; if (knob) { knob.userData.press = 'stove'; knobHit = new T.Mesh(new T.SphereGeometry(0.06, 8, 6), new T.MeshBasicMaterial({ visible: false })); knobHit.position.copy(knob.position); knobHit.userData.press = 'stove'; scene.add(knobHit); }   // (a 12 cm invisible target round the 3 cm knob, so a finger can find it)
+  function stove(on) { const v = boil.toggle(on); if (onLamp) onLamp.visible = v; if (knob) knob.rotation.x = v ? 0 : Math.PI / 2; return v; }
+  return { stove, knob: knobHit || knob, pad, hover: pad.hover, tick, relight: () => { relight(); relightNotes(); relightSteam(); }, boil, sound, made, lights, steam, surfM, bubbles };
 }
