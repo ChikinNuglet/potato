@@ -1,7 +1,50 @@
 {
  "title": "the lab notebook",
- "built": "2026-11-28",
+ "built": "2026-11-29",
  "entries": [
+  {
+   "id": "village-potato-forest",
+   "date": "2026-11-29",
+   "status": "BUILT",
+   "area": "life",
+   "title": "The village: a potato forest in the 404",
+   "question": "Can Potato's home be built only from studio pieces: grass, potato plants, moor rock, his machine, a chop loop and Potato himself, with the shelf's own wind, gravity and light?",
+   "did": [
+    "Five crews in a row (Grows Back, Still Loading, Drawn Round, Third Charm, Times One). STUDIO-CHECK first, every piece from the shelf or made the shelf's way.",
+    "Grass: the turf tool's lawn with each blade cut as a 1 or a 0, bent by the shelf's wind at Beaufort 3; later it glitches (flips, tears, drop-outs) on the gusts.",
+    "Potato plants: moulded and hung under gravity with the tree tool's own method (no potato species on the shelf: logged as a gap). Rock: the moor's own tors and boulders, re-meshed, rounded, then chiselled into flat facets and inked.",
+    "A clone chops a stalk; the stalk falls as a rigid rod on its hinge, theta'' = (3g/2L) sin(theta). Potato himself is the living model, lit from outside and measured against Vega's canon."
+   ],
+   "found": [
+    "Green ash is too stiff for a giant herb: a 4 m stalk rang at 13 Hz and never moved in the wind. Polyethylene's stiffness (0.23 GPa) stands in.",
+    "The turf's real 0.3 mm blade lies flat at knee height in a Beaufort 3 breeze, so the digit blades are cut 3 mm thick.",
+    "Potato's sun-side skin in the village light measures within 4 of Vega's canon on every channel; his feet had been clipped by the camera's far plane on every perspective view.",
+    "Draw calls 1,459 -> 589 after instancing; the starter machine is now most of what's left."
+   ],
+   "weak": [
+    "Soft stem tissue is not on the shelf: the plant sway uses a stand-in stiffness.",
+    "The snap is timed, not decided by the breaking tool.",
+    "Motion (the grass glitch, Potato's glance) was checked in stills only."
+   ],
+   "status_note": "",
+   "files": [
+    "game/experiments/village/BUILD.md",
+    "game/experiments/village/STUDIO-CHECK.md"
+   ],
+   "media": [
+    {
+     "kind": "still",
+     "src": "media/village-wide-potato.webp",
+     "from": "game/stills/village/village-wide-potato.jpg"
+    },
+    {
+     "kind": "still",
+     "src": "media/village-rock-tries.webp",
+     "from": "game/stills/village/village-p4-try-set.jpg"
+    }
+   ],
+   "handed_in": "village.json"
+  },
   {
    "id": "fish-beat-313",
    "date": "2026-11-28",
@@ -4189,7 +4232,7 @@
     "The boil: 1500 W x 0.74 into 2 L by the heat law; held at 100 C, the rest is steam (Lv); bubbles at Fritz size rising at Mendelson speed; steam in gas.mjs air2d; the bubbling sound by each bubble's Minnaert frequency."
    ],
    "found": [
-    "Baked 68,970 texels in 50.1 s (256 rays a texel per bounce, 3 bounces).",
+    "Baked 66,348 texels in 13.8 s for the one-door room (v3, Nov 28: 6 lamps, 3 bounces); the v2 two-door bake was 68,970 texels in 50.1 s.",
     "Lamps: bulbB 800 lm; bulbM 450 lm; bulbK 450 lm; neon 238 lm; purple 53 lm; shop56 4000 lm; void 40 lm.",
     "The pot: 0.48 g of steam a second, ~120,000 bubbles a second at 2.3 mm (drawn: 160 a second, each the merged vapour of ~750); the steam plume rises 0.3-0.6 m/s (line-plume theory: 0.44).",
     "The garage's bake divided point and spot lamps by its sample count (12): they came out 12x too dim. Fixed in this room's copy; the garage's file reported, not touched.",
@@ -14312,7 +14355,7 @@
    "status": "PARTIAL",
    "area": "matter",
    "title": "Rounds 17-18: frost breaks the stone, then gravity finishes the job",
-   "question": "Dartmoor's tors were shaped by frost (the 1962 Dartmoor tor study, Proc. Yorks. Geol. Soc. 33:315, via summaries). Does a frost pass turn the pillows into broken stone?",
+   "question": "Dartmoor's tors were shaped by frost (Palmer & Neilson 1962, via summaries). Does a frost pass turn the pillows into broken stone?",
    "did": [
     "Round 17: plates whose column is too weathered shatter whole and leave as clitter; kept rock meets the break through a 1.2 cm Holocene rind. Rates GUESS (GAPS). Prediction written before the run.",
     "Round 18: kept plates and frost pieces handed to the studio's rigid bodies (touch.mjs); granite friction rows added (Barton & Choubey 1977, RECALLED)."
