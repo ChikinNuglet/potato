@@ -7,8 +7,8 @@
   520,
   780
  ],
- "pages": 638,
- "leaves": 319,
+ "pages": 642,
+ "leaves": 321,
  "sections": [
   {
    "id": "intro",
@@ -590,11 +590,18 @@
    "title": "A brass bell that rings from its own metal and shape",
    "pages": 4,
    "start": 634
+  },
+  {
+   "id": "village-potato-forest",
+   "kind": "entry",
+   "title": "The village: a potato forest in the 404",
+   "pages": 4,
+   "start": 638
   }
  ],
  "reports": 22,
- "entries": 43,
+ "entries": 44,
  "plates": 6,
- "measured": "2026-11-28 18:37",
+ "measured": "2026-12-01 05:09",
  "how": "game/experiments/studio56-book/measure.py: every part laid out at 520 x 780 px pages (156 x 234 mm), each part from a new spread"
 }

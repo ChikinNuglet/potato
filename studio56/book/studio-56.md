@@ -21,6 +21,8 @@ You ask for a thing in words. The word climbs the synonym list until it reaches 
 
 A job starts with a **studio check**: where are we, what is every piece made of, what is on the shelf, and what is missing. Then the thing is built from the shelf. Then it is tested against the real world: a published number, a measured run, a known answer.
 
+Good things come in threes (ChikinNuglet). Every build or test runs as **three**, never one agent alone. Two build it and run it. The third is the **checker**, and its only job is to break the other two: check every number against a real source, look for hidden pins or held points faking the result, rerun at different time steps to see if the answer changes, and say plainly pass or fail. A build with no checker is not finished. Why: a seated teddy was built by one agent alone. No seams broke, but a check found that the top point of every part never moved from where it started, so it hung from hidden pins; that the results changed with the step size; that the velvet sank 1 cm through the floor; and that the stitch counts did not match real ones.
+
 Every number carries a label:
 
 - **SOURCED**: from a published source, named.
