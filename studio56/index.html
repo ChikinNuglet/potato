@@ -37,6 +37,11 @@ import { openBook } from './book/reader.mjs?v=1';
 const Q = new URLSearchParams(location.search);
 const book = await openBook({ standalone: true });
 document.getElementById('wait').remove();
+// cite this book: its Zenodo record (DOI), a small link in the book's own bar, styled like 'the room' / 'contents'
+{ const bar = document.querySelector('.bk-bar'), toc = bar && bar.querySelector('.bk-toc');
+  if (bar) { const a = document.createElement('a'); a.className = 'bk-cite'; a.href = 'https://zenodo.org/records/25055102';
+    a.target = '_blank'; a.rel = 'noopener'; a.title = 'Studio 56: the book, on Zenodo (DOI)'; a.textContent = 'cite this book';
+    bar.insertBefore(a, toc || null); } }
 window.BOOK = book;
 if (Q.has('measure')) window.__bookMeasure = await book.measure();
 </script>
