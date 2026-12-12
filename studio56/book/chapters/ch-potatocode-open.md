@@ -1,0 +1,1 @@
+In which an AI is asked one question, more than once, over three days, and answers a different one each time. The lock turns out to be the ordinary one. The potato turns out to be new, as far as anyone has looked. Everything after this chapter is built so the next mistake is easier to see.

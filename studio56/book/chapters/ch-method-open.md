@@ -1,0 +1,1 @@
+Four habits, each of which began as something going wrong: a checker who only breaks things, a method named after a duck, a rule against starting over, and two minutes of snowballs. The first one's reason is a teddy bear hanging from hidden pins.

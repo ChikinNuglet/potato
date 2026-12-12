@@ -1,0 +1,55 @@
+/* print.css: the Studio 56 book on paper (Dec 9 2026, game/experiments/studio56-zenodo-book-dec9/). book.css sets the type (loaded by
+   reader.mjs); this file sets the PAGE: royal octavo 156 x 234 mm, inner margin wider than the outer, running heads and page numbers in
+   the page margins (CSS @page margin boxes; the right-hand heads come from print.mjs, one named page per chapter). White paper for print. */
+@page{size:156mm 234mm;margin:17mm 14mm 18mm 18mm;
+  @top-left{font:400 8pt 'IBM Plex Mono',ui-monospace,monospace;color:#6d655a;vertical-align:bottom;padding-bottom:4mm}
+  @top-right{font:400 8pt 'IBM Plex Mono',ui-monospace,monospace;color:#6d655a;vertical-align:bottom;padding-bottom:4mm}
+  @bottom-left{font:400 8.5pt 'IBM Plex Mono',ui-monospace,monospace;color:#4a4036;vertical-align:top;padding-top:5mm}
+  @bottom-right{font:400 8.5pt 'IBM Plex Mono',ui-monospace,monospace;color:#4a4036;vertical-align:top;padding-top:5mm}}
+@page :left{margin-left:14mm;margin-right:18mm;@bottom-left{content:counter(page)}}
+@page :right{@bottom-right{content:counter(page)}}
+@page bare{@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}
+@page chap{@top-left{content:none}@top-right{content:none}}
+html,body{margin:0;background:#fff}
+body{font:400 14px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#1b140d;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bk-flow.bk-print{width:auto;height:auto;columns:auto;column-width:auto;column-fill:balance}
+.bk-flow.bk-print section.pp{break-before:page}
+.bk-flow.bk-print section.pp:first-child{break-before:auto}
+.bk-flow.bk-print .blank{break-before:page;height:1px}
+.bk-flow.bk-print .pbreak{break-before:page;height:0}
+/* the title page and the chapter openers fill their page */
+.bk-flow.bk-print .tp{height:196mm;box-sizing:border-box}
+.bk-flow.bk-print .tp-full h2{font-size:44px}
+.bk-flow.bk-print .chap{height:auto;display:block;padding-top:38mm}
+.bk-flow.bk-print .chap h1{font-size:28px}
+/* a plate: the drawing turned a quarter (its top to the left) to fill the page, its caption under it */
+.bk-flow.bk-print .pplate{height:196mm;display:flex;flex-direction:column;align-items:center;justify-content:center;break-after:page}
+.bk-flow.bk-print .pplate .rot{position:relative;width:124mm;height:175.4mm;overflow:hidden}
+.bk-flow.bk-print .pplate .rot img{position:absolute;left:50%;top:50%;width:175.4mm;height:124mm;object-fit:contain;transform:translate(-50%,-50%) rotate(-90deg);box-shadow:none}
+.bk-flow.bk-print .pplate .sp-cap{margin:4mm 0 0;text-align:center}
+.bk-flow.bk-print .plate-text{break-after:page}
+/* the AI's opinion: its signature under the text (on screen it sits at the foot of the page) */
+.bk-flow.bk-print .sig{margin-top:14px;text-align:right;font:400 12px/1.4 'IBM Plex Sans',sans-serif;color:#3d342a}
+/* a video can't play on paper */
+.bk-flow.bk-print p.vid{font:400 11px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:#5e564b;border:1px dashed #b8b2a6;padding:6px 8px;margin:4px 0}
+.bk-flow.bk-print img.vposter{display:block;width:100%;height:244px;object-fit:contain}
+.bk-flow.bk-print figure video{display:none}
+/* links print as text */
+.bk-flow.bk-print a{color:inherit;text-decoration:none}
+.bk-flow.bk-print a[href^="http"]{color:#5a2fb0}
+.bk-flow.bk-print .toc a{color:#1b140d}
+.bk-flow.bk-print figure img{background:none}
+.bk-flow.bk-print h1,.bk-flow.bk-print h2,.bk-flow.bk-print h3,.bk-flow.bk-print h4{break-after:avoid}
+.bk-flow.bk-print figure,.bk-flow.bk-print .fig,.bk-flow.bk-print table tr,.bk-flow.bk-print aside.cbox{break-inside:avoid}
+/* a film's stills plate (films.json): two across, each with its time */
+.bk-flow.bk-print .fplate{display:grid;grid-template-columns:1fr 1fr;gap:3mm 4mm;break-inside:avoid;margin:6px 0 10px}
+.bk-flow.bk-print .fplate figure{margin:0}
+.bk-flow.bk-print .fplate figure img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}
+.bk-flow.bk-print .fplate figcaption{font:400 10px 'IBM Plex Mono',ui-monospace,monospace;color:#4a4036;margin-top:2px}
+.bk-flow.bk-print .fplate .cap,.bk-flow.bk-print .fplate .fline{grid-column:1/-1;margin:2px 0 0}
+.bk-flow.bk-print .fplate .fline{font:italic 400 11.5px 'IBM Plex Sans',sans-serif;color:#3d342a}
+/* the duck drawings (slots duck-it, duck-it-clyde) print flat: no figure shadow round a drawing on white (coordinator, round 2) */
+.bk-flow.bk-print figure.pic img[data-pic^="now/duck-it"]{box-shadow:none}
+/* (Dec 10, round 2) an old id's place: one invisible point the PDF can jump to */
+a.anc.pdf-anc{display:inline-block;width:1px;height:1px;overflow:hidden;color:transparent;text-decoration:none;vertical-align:top}
+figure.plate-r2 img{display:block;margin:0 auto}

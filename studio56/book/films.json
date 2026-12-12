@@ -1,0 +1,72 @@
+{
+ "about": "films in the book (reader.mjs {{film}}); print.mjs prints the stills instead. Made by game/experiments/studio56-zenodo-book-dec9/film.py",
+ "films": {
+  "now/xmas6-galaxy-v2-720p.mp4": {
+   "title": "Xmas 6, the galaxy film (v2, Dec 8 2026)",
+   "source": "~/Downloads/Potato - Videos/xmas6-galaxy-v2-2026-12-08.mp4 (1920x1080, 24 fps, 126.8 s, 261 MB)",
+   "web_copy": "1280x720, H.264 ~1.1 Mb/s + AAC 128k, 18.8 MiB (film.py)",
+   "size": [
+    1280,
+    720
+   ],
+   "poster": "now/galaxy/galaxy-010s.webp",
+   "stills": [
+    {
+     "file": "now/galaxy/galaxy-010s.webp",
+     "t": "0:10",
+     "at": "far swirl",
+     "size": [
+      1280,
+      720
+     ]
+    },
+    {
+     "file": "now/galaxy/galaxy-027s.webp",
+     "t": "0:27",
+     "at": "the dive",
+     "size": [
+      1280,
+      720
+     ]
+    },
+    {
+     "file": "now/galaxy/galaxy-045s.webp",
+     "t": "0:45",
+     "at": "fly-through on a beat",
+     "size": [
+      1280,
+      720
+     ]
+    },
+    {
+     "file": "now/galaxy/galaxy-086s.webp",
+     "t": "1:26",
+     "at": "collision",
+     "size": [
+      1280,
+      720
+     ]
+    },
+    {
+     "file": "now/galaxy/galaxy-099s.webp",
+     "t": "1:39",
+     "at": "the hold on one star",
+     "size": [
+      1280,
+      720
+     ]
+    },
+    {
+     "file": "now/galaxy/galaxy-120s.webp",
+     "t": "2:00",
+     "at": "pull-back",
+     "size": [
+      1280,
+      720
+     ]
+    }
+   ],
+   "line": "The film itself is a separate file in this record (and in the web edition)."
+  }
+ }
+}

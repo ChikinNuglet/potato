@@ -1,0 +1,416 @@
+{
+ "pics": {
+  "pics-r3/moor-r1-clay-row.webp": [
+   736,
+   320
+  ],
+  "pics-r3/moor-r1-bothy-fur.webp": [
+   675,
+   320
+  ],
+  "pics-r3/moor-final-r1-r2.webp": [
+   1600,
+   1062
+  ],
+  "pics-r3/moor-ztor-r1-r2.webp": [
+   488,
+   320
+  ],
+  "pics-r3/moor-bear-rounds.webp": [
+   1098,
+   728
+  ],
+  "pics-r3/moor-r5-tone.webp": [
+   1000,
+   452
+  ],
+  "pics-r3/moor-r5-rocks.webp": [
+   650,
+   730
+  ],
+  "pics-r3/moor-final-r3-r6.webp": [
+   1600,
+   530
+  ],
+  "pics-r3/moor-tor-r6-r7.webp": [
+   968,
+   260
+  ],
+  "pics-r3/moor-tor-r8-r9.webp": [
+   647,
+   520
+  ],
+  "pics-r3/moor-r10-view-crop.webp": [
+   728,
+   480
+  ],
+  "pics-r3/moor-r12-r14.webp": [
+   744,
+   240
+  ],
+  "pics-r3/moor-r14-r15.webp": [
+   368,
+   240
+  ],
+  "pics-r3/moor-r15-r16.webp": [
+   368,
+   240
+  ],
+  "pics-r3/moor-r16-r18.webp": [
+   556,
+   240
+  ],
+  "pics-r3/moor-r19-r20.webp": [
+   370,
+   240
+  ],
+  "pics-r3/moor-r20-r21.webp": [
+   370,
+   240
+  ],
+  "pics-r3/moor-r22.webp": [
+   728,
+   480
+  ],
+  "pics-r3/moor-r24-abc.webp": [
+   1096,
+   480
+  ],
+  "pics-r3/moor-rind-bracket.webp": [
+   1600,
+   349
+  ],
+  "pics-r3/moor-aged-wide.webp": [
+   600,
+   800
+  ],
+  "pics-r3/fish-look-r1-r2.webp": [
+   1400,
+   1172
+  ],
+  "pics-r3/fish-look-pattern.webp": [
+   1000,
+   1020
+  ],
+  "pics-r3/fish-look-eye-bent.webp": [
+   1077,
+   480
+  ],
+  "pics-r3/fish-hunger.webp": [
+   1400,
+   1027
+  ],
+  "pics-r3/fish-hunt-catch-strip.webp": [
+   1400,
+   257
+  ],
+  "pics-r3/fish-cord-tile2.webp": [
+   1051,
+   933
+  ],
+  "pics-r3/fish-spinal-run2-run4.webp": [
+   1100,
+   1048
+  ],
+  "pics-r3/fish-spinal-run6.webp": [
+   1100,
+   520
+  ],
+  "pics-r3/fish-hat-run19-run28.webp": [
+   1408,
+   270
+  ],
+  "pics-r3/fish-hat-lock.webp": [
+   1216,
+   270
+  ],
+  "pics-r3/fish-hat-F1-X1.webp": [
+   808,
+   270
+  ],
+  "pics-r3/fish-map-B1-B5.webp": [
+   1600,
+   522
+  ],
+  "pics-r3/fish-map-B13.webp": [
+   1200,
+   786
+  ],
+  "pics-r3/fish-map-W08.webp": [
+   1200,
+   786
+  ],
+  "pics-r3/fish-bout-1430ms.webp": [
+   1000,
+   546
+  ],
+  "pics-r3/fish-spine-wide-body.webp": [
+   1400,
+   940
+  ],
+  "pics-r3/fish-body-sheet.webp": [
+   1000,
+   1280
+  ],
+  "pics-r3/fish-beat-ruler.webp": [
+   1600,
+   653
+  ],
+  "pics-r3/fish-eye-paramecium.webp": [
+   640,
+   700
+  ],
+  "pics-r3/fish-eye-firing-map.webp": [
+   1000,
+   560
+  ],
+  "pics-r3/fish-eye-r3.webp": [
+   1000,
+   470
+  ],
+  "pics-r3/lamp-all-16.webp": [
+   1240,
+   1310
+  ],
+  "pics-r3/lamp-hit-miss.webp": [
+   1600,
+   796
+  ],
+  "pics-r3/lamp-heading.webp": [
+   1300,
+   760
+  ],
+  "pics-r3/lamp-burst-trail.webp": [
+   960,
+   720
+  ],
+  "pics-r3/materials-coil.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/full-spectrum-moor.webp": [
+   1400,
+   896
+  ],
+  "pics-r3/rust-wrench-dial.webp": [
+   1310,
+   430
+  ],
+  "pics-r3/gases-paper.webp": [
+   1600,
+   780
+  ],
+  "pics-r3/gases-candle-kettle.webp": [
+   1600,
+   414
+  ],
+  "pics-r3/gases-paper-cartoon.webp": [
+   1600,
+   493
+  ],
+  "pics-r3/resource-piles.webp": [
+   1600,
+   1068
+  ],
+  "pics-r3/resource-house.webp": [
+   1600,
+   532
+  ],
+  "pics-r3/garage-r2-traced.webp": [
+   968,
+   300
+  ],
+  "pics-r3/lu-seed1-r1.webp": [
+   1400,
+   882
+  ],
+  "pics-r3/lu-seed1-r2.webp": [
+   1400,
+   882
+  ],
+  "pics-r3/lu-r3.webp": [
+   1264,
+   1600
+  ],
+  "pics-r3/lu-pink-fix.webp": [
+   1400,
+   350
+  ],
+  "pics-r3/lu-r5.webp": [
+   1264,
+   1600
+  ],
+  "pics-r3/wormhole-throat.webp": [
+   1600,
+   1243
+  ],
+  "pics-r3/wormhole-negative.webp": [
+   905,
+   568
+  ],
+  "pics-r3/wormhole-shapes.webp": [
+   958,
+   599
+  ],
+  "pics-r3/wormhole-poke.webp": [
+   1600,
+   631
+  ],
+  "pics-r3/wormhole-throw.webp": [
+   732,
+   650
+  ],
+  "pics-r3/wormhole-two-studios.webp": [
+   1600,
+   284
+  ],
+  "pics-r3/two-studios-crossing.webp": [
+   900,
+   1600
+  ],
+  "pics-r3/cyclotron-magnet.webp": [
+   1063,
+   791
+  ],
+  "pics-r3/cyclotron-turn.webp": [
+   732,
+   791
+  ],
+  "pics-r3/cyclotron-ruler.webp": [
+   1600,
+   682
+  ],
+  "pics-r3/cyclotron-attempt1.webp": [
+   1600,
+   497
+  ],
+  "pics-r3/cyclotron-radio.webp": [
+   1600,
+   228
+  ],
+  "pics-r3/processor-switch.webp": [
+   1268,
+   638
+  ],
+  "pics-r3/processor-dots.webp": [
+   1317,
+   598
+  ],
+  "pics-r3/plugin-poster.webp": [
+   1280,
+   720
+  ],
+  "pics-r3/door-hanging.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/door-falling.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/door-opening.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/door-open.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/door-sound.webp": [
+   1200,
+   1000
+  ],
+  "pics-r3/door-crackle.webp": [
+   1200,
+   560
+  ],
+  "pics-r3/room-arrive.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/room-riff-bench-kitchen.webp": [
+   1600,
+   332
+  ],
+  "pics-r3/ooze-drops.webp": [
+   1400,
+   380
+  ],
+  "pics-r3/ooze-final.webp": [
+   1400,
+   768
+  ],
+  "pics-r3/bell-sound.webp": [
+   1200,
+   1020
+  ],
+  "pics-r3/village-wide.webp": [
+   1400,
+   788
+  ],
+  "pics-r3/village-rocks.webp": [
+   1400,
+   1008
+  ],
+  "pics-r3/pc-test-sheet.webp": [
+   1190,
+   459
+  ],
+  "pics-r3/pc-proven.webp": [
+   1037,
+   268
+  ],
+  "pics-r3/pc-level.webp": [
+   1100,
+   700
+  ],
+  "pics-r3/hw-house.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/hw-canon.webp": [
+   1260,
+   740
+  ],
+  "pics-r3/hw-hall.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/hw-long-context.webp": [
+   780,
+   895
+  ],
+  "pics-r3/mt-clay-checkers.webp": [
+   1567,
+   800
+  ],
+  "pics-r3/mt-tadpole-try2.webp": [
+   1600,
+   764
+  ],
+  "pics-r3/pt-close.webp": [
+   1600,
+   900
+  ],
+  "pics-r3/pt-house.webp": [
+   1280,
+   760
+  ],
+  "pics-r3/pt-glance.webp": [
+   1599,
+   600
+  ],
+  "pics-r3/pt-galaxy.webp": [
+   1280,
+   720
+  ],
+  "pics-r3/pt-seat.webp": [
+   900,
+   900
+  ],
+  "pics-r3/ds-galaxy-beat.webp": [
+   1280,
+   720
+  ]
+ }
+}

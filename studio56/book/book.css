@@ -57,7 +57,7 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦!?%~
 /* type on the page */
 .bk-flow h1,.bk-flow h2,.bk-flow h3,.bk-flow h4{font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1b140d;break-after:avoid;line-height:1.2}
 .bk-flow h1{font-size:24px;margin:0 0 12px}.bk-flow h2{font-size:19px;margin:14px 0 8px}.bk-flow h3{font-size:14px;margin:14px 0 6px;text-transform:lowercase;letter-spacing:.02em}.bk-flow h4{font-size:13px;margin:10px 0 4px}
-.bk-flow p,.bk-flow li{font-size:13.5px;line-height:1.5;margin:0 0 7px;orphans:2;widows:2;hyphens:auto}
+.bk-flow p,.bk-flow li{font-size:13.5px;line-height:1.5;margin:0 0 7px;orphans:2;widows:2;hyphens:auto;overflow-wrap:break-word}
 .bk-flow ul,.bk-flow ol{padding-left:18px;margin:0 0 8px}
 .bk-flow a{color:#5a2fb0}
 .bk-flow code{font:400 12px 'IBM Plex Mono',ui-monospace,monospace;background:#0000000d;padding:0 2px}
@@ -125,3 +125,31 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦!?%~
 .bk-flow .toc li.sub-h{padding:4px 0 2px 28px;font:500 10px 'IBM Plex Mono',monospace;color:#8a7f70;text-transform:uppercase;letter-spacing:.1em}
 .bk-flow .nb-h{font:600 15px 'IBM Plex Sans',sans-serif;margin:0 0 14px;padding-bottom:6px;border-bottom:1px solid #cfc9bd}
 .bk-flow .more-h{margin-top:22px;padding-top:10px;border-top:1px solid #cfc9bd}
+/* {{pic}} (Dec 6): a studio render in the book's own md parts; its width/height come from pics.json (set inline), never taller than a page */
+.bk-flow figure.pic{margin:10px 0 14px;break-inside:avoid}
+.bk-flow figure.pic img{margin:0 auto;max-width:100%;object-fit:contain;background:none;box-shadow:0 1px 4px #0002}
+.bk-flow figure.pic figcaption{margin-top:5px}
+.bk-flow figure.pic a{display:block}
+/* (Dec 9, game/experiments/studio56-zenodo-book-dec9/) the book in chapters: the full title page (front/title.md), a chapter's opener under its
+   name, "(being written)", footnotes at the foot of a part, and the coauthor box ("> [!claude]") signed Claude. Same classes in print (print.css). */
+.bk-flow .tp-full{justify-content:flex-start;text-align:left}
+.bk-flow .tp-full>h2:first-child{margin-top:auto}
+.bk-flow .tp-full h2{font:400 46px/1.05 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.02em;margin:0 0 16px;text-transform:none}
+.bk-flow .tp-full h3{font:600 20px/1.3 'IBM Plex Sans',system-ui,sans-serif;margin:0 0 26px;text-transform:none;letter-spacing:0}
+.bk-flow .tp-full p{font:400 13px 'IBM Plex Mono',ui-monospace,monospace;color:#4a4036}
+.bk-flow .tp-full .fns{margin-top:auto}
+.bk-flow .tp-full .being{margin:auto 0}
+.bk-flow .chap-open{margin:0 0 18px;max-width:400px}.bk-flow .chap-open p{font-size:13.5px;color:#3d342a}
+.bk-flow .being{color:#8a7f70}
+.bk-flow sup.fn{font:500 9px 'IBM Plex Mono',ui-monospace,monospace;color:#5a2fb0;vertical-align:super;line-height:0;margin-left:1px}
+.bk-flow .fns{margin-top:16px;padding-top:6px;border-top:1px solid #cfc9bd;break-inside:avoid}
+.bk-flow .fns .fn-l{font-size:11px;line-height:1.4;color:#4a4036;margin:0 0 4px}.bk-flow .fns .fn-l sup{font:500 9px 'IBM Plex Mono',monospace;margin-right:3px}
+.bk-flow aside.cbox{margin:12px 0 14px;padding:10px 12px 8px;border:1.5px solid #5a2fb0;border-radius:4px;background:#5a2fb00a;break-inside:avoid}
+.bk-flow aside.cbox .cbox-h{font:600 12px 'IBM Plex Sans',sans-serif;color:#5a2fb0;margin:0 0 6px}
+.bk-flow aside.cbox p,.bk-flow aside.cbox li{font-size:12.5px}
+.bk-flow aside.cbox .cbox-sig{font:500 11px 'IBM Plex Mono',ui-monospace,monospace;color:#5a2fb0;text-align:right;margin:4px 0 0}
+.bk-flow aside.cbox .cbox-sig::before{content:"\2014\00a0"}
+.bk-flow figure.film{break-inside:avoid}.bk-flow figure.film video{background:#000}
+.bk-flow p.vid{font:400 11px 'IBM Plex Mono',ui-monospace,monospace;color:#5e564b}
+/* (Dec 10, round 2) anchors for old ids print nothing */
+a.anc{display:none}

@@ -1,0 +1,1229 @@
+{
+ "pics": {
+  "now/latch.png": [
+   1000,
+   633
+  ],
+  "now/mortar.png": [
+   1000,
+   583
+  ],
+  "now/swing.png": [
+   1000,
+   683
+  ],
+  "now/nail-group-4.png": [
+   1000,
+   583
+  ],
+  "now/box-chair.png": [
+   802,
+   420
+  ],
+  "now/box-blaze.png": [
+   1000,
+   859
+  ],
+  "now/fish-math.png": [
+   1000,
+   544
+  ],
+  "now/costume-1.png": [
+   1000,
+   499
+  ],
+  "now/costume-2.png": [
+   1000,
+   427
+  ],
+  "now/fish-brakes.png": [
+   1000,
+   351
+  ],
+  "now/crumble.png": [
+   1000,
+   480
+  ],
+  "now/duck-it-chikin-2026-11-16.png": [
+   1600,
+   900
+  ],
+  "now/duck-it-clyde-2026-11-16.png": [
+   1600,
+   900
+  ],
+  "plates-r2/plate-studio-above.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-potatocode.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-door.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-tree.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-timeline.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-rope.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-ruler.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-hat-how.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-hat-brakes.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-hat-turns.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-join.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-crew.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-adjust.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-planet.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-cave.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-fish-spine.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-brain-pulse.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-moor.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-processor.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-memory.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-bench.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-room-memory.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-game-machine.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-creatures.webp": [
+   1240,
+   1754
+  ],
+  "plates-r2/plate-wall.webp": [
+   1240,
+   1754
+  ],
+  "pics-r2/fish-bout-sheet.webp": [
+   1000,
+   1092
+  ],
+  "pics-r2/fish-eye-raytrace.webp": [
+   900,
+   520
+  ],
+  "pics-r2/fish-hunt-run2-catch-strip.webp": [
+   1400,
+   220
+  ],
+  "pics-r2/fish-larva-run6-head-coiling.webp": [
+   900,
+   600
+  ],
+  "pics-r2/fish-look-side-r3.webp": [
+   1400,
+   276
+  ],
+  "pics-r2/fish-spine-sr-s5-bout.webp": [
+   1400,
+   940
+  ],
+  "pics-r2/materials-swatch-book.webp": [
+   1280,
+   800
+  ],
+  "pics-r2/power-room-tiny-star.webp": [
+   1400,
+   788
+  ],
+  "pics-r2/st-full-spectrum-coil.webp": [
+   1400,
+   650
+  ],
+  "pics-r2/st-garage-coil-r51.webp": [
+   960,
+   720
+  ],
+  "pics-r2/st-garage-r12.webp": [
+   960,
+   720
+  ],
+  "pics-r2/st-resource-loop-sheet.webp": [
+   1400,
+   494
+  ],
+  "pics-r2/st-rust-coil-before-after.webp": [
+   1380,
+   580
+  ],
+  "plates-r3/plate-studio-above.webp": [
+   1240,
+   1754
+  ],
+  "plates-r3/plate-tree.webp": [
+   1240,
+   1754
+  ],
+  "plates-r3/plate-timeline.webp": [
+   1240,
+   1754
+  ],
+  "plates-r3/plate-rope.webp": [
+   1240,
+   1754
+  ],
+  "plates-r3/plate-ruler.webp": [
+   1240,
+   1754
+  ],
+  "plates-r3/plate-join.webp": [
+   1240,
+   1754
+  ],
+  "plates-r3/plate-adjust.webp": [
+   1240,
+   1754
+  ],
+  "plates-r3/plate-planet.webp": [
+   1240,
+   1754
+  ],
+  "plates-r3/plate-cave.webp": [
+   1240,
+   1754
+  ],
+  "plates-r3/plate-fish-spine.webp": [
+   1240,
+   1754
+  ],
+  "plates-r3/plate-brain-pulse.webp": [
+   1240,
+   1754
+  ],
+  "plates-r3/plate-room-memory.webp": [
+   1240,
+   1754
+  ],
+  "plates-r3/plate-game-machine.webp": [
+   1240,
+   1754
+  ],
+  "plates-r3/plate-creatures.webp": [
+   1240,
+   1754
+  ],
+  "pics-r3/moor-r1-clay-row.webp": [
+   736,
+   320
+  ],
+  "pics-r3/moor-r1-bothy-fur.webp": [
+   675,
+   320
+  ],
+  "pics-r3/moor-final-r1-r2.webp": [
+   1600,
+   1062
+  ],
+  "pics-r3/moor-ztor-r1-r2.webp": [
+   488,
+   320
+  ],
+  "pics-r3/moor-bear-rounds.webp": [
+   1098,
+   728
+  ],
+  "pics-r3/moor-r5-tone.webp": [
+   1000,
+   452
+  ],
+  "pics-r3/moor-r5-rocks.webp": [
+   650,
+   730
+  ],
+  "pics-r3/moor-final-r3-r6.webp": [
+   1600,
+   530
+  ],
+  "pics-r3/moor-tor-r6-r7.webp": [
+   968,
+   260
+  ],
+  "pics-r3/moor-tor-r8-r9.webp": [
+   647,
+   520
+  ],
+  "pics-r3/moor-r10-view-crop.webp": [
+   728,
+   480
+  ],
+  "pics-r3/moor-r12-r14.webp": [
+   744,
+   240
+  ],
+  "pics-r3/moor-r14-r15.webp": [
+   368,
+   240
+  ],
+  "pics-r3/moor-r15-r16.webp": [
+   368,
+   240
+  ],
+  "pics-r3/moor-r16-r18.webp": [
+   556,
+   240
+  ],
+  "pics-r3/moor-r19-r20.webp": [
+   370,
+   240
+  ],
+  "pics-r3/moor-r20-r21.webp": [
+   370,
+   240
+  ],
+  "pics-r3/moor-r22.webp": [
+   728,
+   480
+  ],
+  "pics-r3/moor-r24-abc.webp": [
+   1096,
+   480
+  ],
+  "pics-r3/moor-rind-bracket.webp": [
+   1600,
+   349
+  ],
+  "pics-r3/moor-aged-wide.webp": [
+   600,
+   800
+  ],
+  "pics-r3/fish-look-r1-r2.webp": [
+   1400,
+   1172
+  ],
+  "pics-r3/fish-look-pattern.webp": [
+   1000,
+   1020
+  ],
+  "pics-r3/fish-look-eye-bent.webp": [
+   1077,
+   480
+  ],
+  "pics-r3/fish-hunger.webp": [
+   1400,
+   1027
+  ],
+  "pics-r3/fish-hunt-catch-strip.webp": [
+   1400,
+   257
+  ],
+  "pics-r3/fish-cord-tile2.webp": [
+   1051,
+   933
+  ],
+  "pics-r3/fish-spinal-run2-run4.webp": [
+   1100,
+   1048
+  ],
+  "pics-r3/fish-spinal-run6.webp": [
+   1100,
+   520
+  ],
+  "pics-r3/fish-hat-run19-run28.webp": [
+   1408,
+   270
+  ],
+  "pics-r3/fish-hat-lock.webp": [
+   1216,
+   270
+  ],
+  "pics-r3/fish-hat-F1-X1.webp": [
+   808,
+   270
+  ],
+  "pics-r3/fish-map-B1-B5.webp": [
+   1600,
+   522
+  ],
+  "pics-r3/fish-map-B13.webp": [
+   1200,
+   786
+  ],
+  "pics-r3/fish-map-W08.webp": [
+   1200,
+   786
+  ],
+  "pics-r3/fish-bout-1430ms.webp": [
+   1000,
+   546
+  ],
+  "pics-r3/fish-spine-wide-body.webp": [
+   1400,
+   940
+  ],
+  "pics-r3/fish-body-sheet.webp": [
+   1000,
+   1280
+  ],
+  "pics-r3/fish-beat-ruler.webp": [
+   1600,
+   653
+  ],
+  "pics-r3/fish-eye-paramecium.webp": [
+   640,
+   700
+  ],
+  "pics-r3/fish-eye-firing-map.webp": [
+   1000,
+   560
+  ],
+  "pics-r3/fish-eye-r3.webp": [
+   1000,
+   470
+  ],
+  "pics-r3/lamp-all-16.webp": [
+   1240,
+   1310
+  ],
+  "pics-r3/lamp-hit-miss.webp": [
+   1600,
+   796
+  ],
+  "pics-r3/lamp-heading.webp": [
+   1300,
+   760
+  ],
+  "pics-r3/lamp-burst-trail.webp": [
+   960,
+   720
+  ],
+  "pics-r3/materials-coil.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/full-spectrum-moor.webp": [
+   1400,
+   896
+  ],
+  "pics-r3/rust-wrench-dial.webp": [
+   1310,
+   430
+  ],
+  "pics-r3/gases-paper.webp": [
+   1600,
+   780
+  ],
+  "pics-r3/gases-candle-kettle.webp": [
+   1600,
+   414
+  ],
+  "pics-r3/gases-paper-cartoon.webp": [
+   1600,
+   493
+  ],
+  "pics-r3/resource-piles.webp": [
+   1600,
+   1068
+  ],
+  "pics-r3/resource-house.webp": [
+   1600,
+   532
+  ],
+  "pics-r3/garage-r2-traced.webp": [
+   968,
+   300
+  ],
+  "pics-r3/lu-seed1-r1.webp": [
+   1400,
+   882
+  ],
+  "pics-r3/lu-seed1-r2.webp": [
+   1400,
+   882
+  ],
+  "pics-r3/lu-r3.webp": [
+   1264,
+   1600
+  ],
+  "pics-r3/lu-pink-fix.webp": [
+   1400,
+   350
+  ],
+  "pics-r3/lu-r5.webp": [
+   1264,
+   1600
+  ],
+  "pics-r3/wormhole-throat.webp": [
+   1600,
+   1243
+  ],
+  "pics-r3/wormhole-negative.webp": [
+   905,
+   568
+  ],
+  "pics-r3/wormhole-shapes.webp": [
+   958,
+   599
+  ],
+  "pics-r3/wormhole-poke.webp": [
+   1600,
+   631
+  ],
+  "pics-r3/wormhole-throw.webp": [
+   732,
+   650
+  ],
+  "pics-r3/wormhole-two-studios.webp": [
+   1600,
+   284
+  ],
+  "pics-r3/two-studios-crossing.webp": [
+   900,
+   1600
+  ],
+  "pics-r3/cyclotron-magnet.webp": [
+   1063,
+   791
+  ],
+  "pics-r3/cyclotron-turn.webp": [
+   732,
+   791
+  ],
+  "pics-r3/cyclotron-ruler.webp": [
+   1600,
+   682
+  ],
+  "pics-r3/cyclotron-attempt1.webp": [
+   1600,
+   497
+  ],
+  "pics-r3/cyclotron-radio.webp": [
+   1600,
+   228
+  ],
+  "pics-r3/processor-switch.webp": [
+   1268,
+   638
+  ],
+  "pics-r3/processor-dots.webp": [
+   1317,
+   598
+  ],
+  "pics-r3/plugin-poster.webp": [
+   1280,
+   720
+  ],
+  "pics-r3/door-hanging.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/door-falling.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/door-opening.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/door-open.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/door-sound.webp": [
+   1200,
+   1000
+  ],
+  "pics-r3/door-crackle.webp": [
+   1200,
+   560
+  ],
+  "pics-r3/room-arrive.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/room-riff-bench-kitchen.webp": [
+   1600,
+   332
+  ],
+  "pics-r3/ooze-drops.webp": [
+   1400,
+   380
+  ],
+  "pics-r3/ooze-final.webp": [
+   1400,
+   768
+  ],
+  "pics-r3/bell-sound.webp": [
+   1200,
+   1020
+  ],
+  "pics-r3/village-wide.webp": [
+   1400,
+   788
+  ],
+  "pics-r3/village-rocks.webp": [
+   1400,
+   1008
+  ],
+  "pics-r3/one-look-2-photo-vs-built.webp": [
+   1585,
+   900
+  ],
+  "pics-r3/one-look-2-trunk-close.webp": [
+   900,
+   900
+  ],
+  "pics-r3/tad-brainhat-live.webp": [
+   1600,
+   545
+  ],
+  "pics-r3/tad-fish-control-dose.webp": [
+   1600,
+   604
+  ],
+  "pics-r3/tad-headfix-pinned.webp": [
+   1560,
+   1260
+  ],
+  "pics-r3/tad-molded-2.webp": [
+   1200,
+   1600
+  ],
+  "pics-r3/tad-muscle.webp": [
+   1500,
+   1120
+  ],
+  "pics-r3/tad-published.webp": [
+   1600,
+   570
+  ],
+  "pics-r3/tad-swim-molded.webp": [
+   1214,
+   1600
+  ],
+  "pics-r3/tad-try2-fire-once.webp": [
+   1600,
+   764
+  ],
+  "pics-r3/tad-watch.webp": [
+   1500,
+   1330
+  ],
+  "pics-r3/tad-water.webp": [
+   1272,
+   1600
+  ],
+  "pics-r3/charts/fish-beat-313-0.webp": [
+   1302,
+   885
+  ],
+  "pics-r3/charts/fish-beat-313-1.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/fish-beat-313-2.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/fish-beat-307-0.webp": [
+   1302,
+   804
+  ],
+  "pics-r3/charts/fish-beat-307-1.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/fish-bouts-3.webp": [
+   1302,
+   912
+  ],
+  "pics-r3/charts/fish-bouts-4.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/fish-cord-parts-0.webp": [
+   1302,
+   1053
+  ],
+  "pics-r3/charts/fish-cord-parts-1.webp": [
+   1302,
+   915
+  ],
+  "pics-r3/charts/fish-cord-parts-2.webp": [
+   1302,
+   870
+  ],
+  "pics-r3/charts/materials-2.webp": [
+   1302,
+   1164
+  ],
+  "pics-r3/charts/materials-3.webp": [
+   1302,
+   801
+  ],
+  "pics-r3/charts/materials-4.webp": [
+   1302,
+   759
+  ],
+  "pics-r3/charts/materials-5.webp": [
+   1302,
+   846
+  ],
+  "pics-r3/charts/materials-6.webp": [
+   1302,
+   894
+  ],
+  "pics-r3/charts/materials-7.webp": [
+   1302,
+   756
+  ],
+  "pics-r3/charts/materials-8.webp": [
+   1302,
+   1005
+  ],
+  "pics-r3/charts/materials-9.webp": [
+   1302,
+   801
+  ],
+  "pics-r3/charts/site-door-4.webp": [
+   1302,
+   870
+  ],
+  "pics-r3/charts/site-door-5.webp": [
+   1302,
+   966
+  ],
+  "pics-r3/charts/site-door-6.webp": [
+   1302,
+   870
+  ],
+  "pics-r3/charts/chikins-room-4.webp": [
+   1302,
+   756
+  ],
+  "pics-r3/charts/little-universe-7.webp": [
+   1302,
+   1104
+  ],
+  "pics-r3/charts/little-universe-8.webp": [
+   1302,
+   1104
+  ],
+  "pics-r3/charts/little-universe-9.webp": [
+   1302,
+   924
+  ],
+  "pics-r3/charts/little-universe-10.webp": [
+   1302,
+   927
+  ],
+  "pics-r3/charts/little-universe-11.webp": [
+   1302,
+   894
+  ],
+  "pics-r3/charts/fish-cord-turns-0.webp": [
+   1302,
+   1131
+  ],
+  "pics-r3/charts/fish-cord-turns-1.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/fish-cord-speed-0.webp": [
+   1302,
+   771
+  ],
+  "pics-r3/charts/fish-cord-alternation-0.webp": [
+   1302,
+   1011
+  ],
+  "pics-r3/charts/photoreal-moor-0.webp": [
+   1302,
+   1323
+  ],
+  "pics-r3/charts/moor-aged-set-0.webp": [
+   1302,
+   756
+  ],
+  "pics-r3/charts/moor-rind-bracket-0.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/moor-rind-bracket-1.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/moor-rind-bracket-2.webp": [
+   1302,
+   870
+  ],
+  "pics-r3/charts/moor-dial-phillips-0.webp": [
+   1302,
+   756
+  ],
+  "pics-r3/charts/moor-dial-phillips-1.webp": [
+   1302,
+   756
+  ],
+  "pics-r3/charts/moor-time-dial-0.webp": [
+   1302,
+   627
+  ],
+  "pics-r3/charts/moor-r21-statics-0.webp": [
+   1302,
+   960
+  ],
+  "pics-r3/charts/moor-r21-statics-1.webp": [
+   1302,
+   912
+  ],
+  "pics-r3/charts/element-table-0.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/element-table-1.webp": [
+   1302,
+   804
+  ],
+  "pics-r3/charts/rust-and-colour-0.webp": [
+   1302,
+   801
+  ],
+  "pics-r3/charts/rust-and-colour-1.webp": [
+   1302,
+   960
+  ],
+  "pics-r3/charts/rust-and-colour-2.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/rust-and-colour-3.webp": [
+   1302,
+   804
+  ],
+  "pics-r3/charts/full-spectrum-0.webp": [
+   1302,
+   915
+  ],
+  "pics-r3/charts/full-spectrum-1.webp": [
+   1302,
+   756
+  ],
+  "pics-r3/charts/resource-loop-0.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/resource-loop-1.webp": [
+   1302,
+   1065
+  ],
+  "pics-r3/charts/garage-0.webp": [
+   1302,
+   849
+  ],
+  "pics-r3/charts/garage-1.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/garage-2.webp": [
+   1302,
+   612
+  ],
+  "pics-r3/charts/garage-3.webp": [
+   1302,
+   759
+  ],
+  "pics-r3/charts/fish-cord-water-0.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/fish-cord-water-1.webp": [
+   1302,
+   1002
+  ],
+  "pics-r3/charts/fish-cord-lock-0.webp": [
+   1302,
+   1050
+  ],
+  "pics-r3/charts/fish-cord-in-step-0.webp": [
+   1302,
+   849
+  ],
+  "pics-r3/charts/fish-cord-in-step-1.webp": [
+   1302,
+   756
+  ],
+  "pics-r3/charts/fish-eye-0.webp": [
+   1302,
+   1065
+  ],
+  "pics-r3/charts/moor-r19-r20-fracture-books-0.webp": [
+   1302,
+   801
+  ],
+  "pics-r3/charts/moor-r17-r18-frost-fall-0.webp": [
+   1302,
+   759
+  ],
+  "pics-r3/charts/moor-r16-ground-0.webp": [
+   1302,
+   807
+  ],
+  "pics-r3/charts/moor-r15-aspect-0.webp": [
+   1302,
+   804
+  ],
+  "pics-r3/charts/moor-r15-aspect-1.webp": [
+   1302,
+   801
+  ],
+  "pics-r3/charts/moor-r12-r14-lichen-0.webp": [
+   1302,
+   804
+  ],
+  "pics-r3/charts/moor-r10-r11-camera-surface-0.webp": [
+   1302,
+   801
+  ],
+  "pics-r3/charts/moor-r8-r9-where-tors-stand-0.webp": [
+   1302,
+   759
+  ],
+  "pics-r3/charts/moor-r8-r9-where-tors-stand-1.webp": [
+   1302,
+   756
+  ],
+  "pics-r3/charts/moor-r8-r9-where-tors-stand-2.webp": [
+   1302,
+   756
+  ],
+  "pics-r3/charts/moor-r6-r7-sourced-rounding-0.webp": [
+   1302,
+   660
+  ],
+  "pics-r3/charts/moor-r6-r7-sourced-rounding-1.webp": [
+   1302,
+   915
+  ],
+  "pics-r3/charts/moor-r5-tone-shapes-lichen-0.webp": [
+   1302,
+   1317
+  ],
+  "pics-r3/charts/moor-r3-r4-bear-0.webp": [
+   1302,
+   804
+  ],
+  "pics-r3/charts/wormhole-two-studios-0.webp": [
+   1302,
+   1002
+  ],
+  "pics-r3/charts/fish-cord-overview-0.webp": [
+   1302,
+   960
+  ],
+  "pics-r3/charts/fish-cord-no-rhythm-0.webp": [
+   1302,
+   1233
+  ],
+  "pics-r3/charts/fish-spinal-trial-0.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/fish-spinal-trial-1.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/fish-join-0.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/fish-join-1.webp": [
+   1302,
+   912
+  ],
+  "pics-r3/charts/fish-larva-build-0.webp": [
+   1302,
+   801
+  ],
+  "pics-r3/charts/fish-larva-build-1.webp": [
+   1302,
+   1065
+  ],
+  "pics-r3/charts/fish-larva-build-2.webp": [
+   1302,
+   756
+  ],
+  "pics-r3/charts/fish-larva-build-3.webp": [
+   1302,
+   801
+  ],
+  "pics-r3/charts/water-flow-0.webp": [
+   1302,
+   804
+  ],
+  "pics-r3/charts/water-flow-1.webp": [
+   1302,
+   756
+  ],
+  "pics-r3/charts/water-flow-2.webp": [
+   1302,
+   915
+  ],
+  "pics-r3/charts/fish-hunt-0.webp": [
+   1302,
+   756
+  ],
+  "pics-r3/charts/fish-hunt-1.webp": [
+   1302,
+   756
+  ],
+  "pics-r3/charts/fish-hunger-0.webp": [
+   1302,
+   801
+  ],
+  "pics-r3/charts/fish-look-9.webp": [
+   1302,
+   960
+  ],
+  "pics-r3/charts/wormhole-0.webp": [
+   1302,
+   1002
+  ],
+  "pics-r3/charts/wormhole-shapes-0.webp": [
+   1302,
+   1011
+  ],
+  "pics-r3/charts/wormhole-shapes-1.webp": [
+   1302,
+   912
+  ],
+  "pics-r3/charts/wormhole-poke-0.webp": [
+   1302,
+   1011
+  ],
+  "pics-r3/charts/wormhole-poke-1.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/wormhole-throw-0.webp": [
+   1302,
+   1056
+  ],
+  "pics-r3/charts/wormhole-throw-1.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/cyclotron-0.webp": [
+   1302,
+   912
+  ],
+  "pics-r3/charts/cyclotron-1.webp": [
+   1302,
+   801
+  ],
+  "pics-r3/charts/memory-chip-0.webp": [
+   1302,
+   756
+  ],
+  "pics-r3/charts/memory-chip-1.webp": [
+   1302,
+   915
+  ],
+  "pics-r3/charts/memory-chip-2.webp": [
+   1302,
+   912
+  ],
+  "pics-r3/charts/memory-chip-3.webp": [
+   1302,
+   915
+  ],
+  "pics-r3/charts/power-room-0.webp": [
+   1302,
+   849
+  ],
+  "pics-r3/charts/power-room-1.webp": [
+   1302,
+   801
+  ],
+  "pics-r3/charts/power-room-2.webp": [
+   1302,
+   957
+  ],
+  "pics-r3/charts/power-room-3.webp": [
+   1302,
+   804
+  ],
+  "pics-r3/charts/drawn-processor-0.webp": [
+   1302,
+   912
+  ],
+  "pics-r3/charts/drawn-processor-1.webp": [
+   1302,
+   801
+  ],
+  "pics-r3/charts/gases-0.webp": [
+   1302,
+   912
+  ],
+  "pics-r3/charts/gases-1.webp": [
+   1302,
+   870
+  ],
+  "pics-r3/charts/ooze-potato-0.webp": [
+   1302,
+   1002
+  ],
+  "pics-r3/charts/ooze-potato-1.webp": [
+   1302,
+   912
+  ],
+  "pics-r3/cyc-hall.webp": [
+   1100,
+   700
+  ],
+  "pics-r3/cyc-spiral-2.webp": [
+   1100,
+   700
+  ],
+  "pics-r3/hw-canon.webp": [
+   1260,
+   740
+  ],
+  "pics-r3/hw-hall.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/hw-house.webp": [
+   1280,
+   800
+  ],
+  "pics-r3/hw-long-context.webp": [
+   780,
+   895
+  ],
+  "pics-r3/mt-clay-checkers.webp": [
+   1567,
+   800
+  ],
+  "pics-r3/mt-tadpole-try2.webp": [
+   1600,
+   764
+  ],
+  "pics-r3/pc-level.webp": [
+   1100,
+   700
+  ],
+  "pics-r3/pc-proven.webp": [
+   1037,
+   268
+  ],
+  "pics-r3/pc-test-sheet.webp": [
+   1190,
+   459
+  ],
+  "pics-r3/pt-close.webp": [
+   1600,
+   900
+  ],
+  "pics-r3/pt-glance.webp": [
+   1599,
+   600
+  ],
+  "pics-r3/pt-house.webp": [
+   1280,
+   760
+  ],
+  "pics-r3/pt-seat.webp": [
+   900,
+   900
+  ],
+  "pics-r3/rule-of-three-load-path.webp": [
+   1600,
+   518
+  ],
+  "pics-r3/ds-galaxy-beat.webp": [
+   1280,
+   720
+  ],
+  "pics-r3/pt-galaxy.webp": [
+   1280,
+   720
+  ],
+  "pics-r3/dragon-c8-clay.webp": [
+   1600,
+   407
+  ],
+  "pics-r3/dragon-chat-sheet.webp": [
+   1536,
+   1024
+  ],
+  "pics-r3/dragon-misses.webp": [
+   1600,
+   764
+  ],
+  "pics-r3/dragon-clay-turn.webp": [
+   1600,
+   796
+  ],
+  "pics-r3/dragon-shape-memory.webp": [
+   1600,
+   320
+  ],
+  "pics-r3/dragon-painted-memory.webp": [
+   1600,
+   320
+  ],
+  "pics-r3/dragon-night-couch-faucet.webp": [
+   1600,
+   799
+  ]
+ },
+ "how": "game/experiments/studio56-book-dec9/copy_pics.py from PICTURES.md"
+}

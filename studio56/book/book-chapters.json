@@ -1,0 +1,672 @@
+{
+ "about": "Builder A's order (ruling 20), wired by Builder B Dec 9 2026; one duplicate galaxy-film line dropped (A's title kept): the draft's arc (front, Potatocode, how we got here, Studio 56, the method, the studio now, the tests, what failed, case uses*, a Potato, The Long Context, discussion, back). New own parts: how-we-got-here, method, cave, galaxy-film, what-failed, case-uses. 'case uses*' keeps the old id the-site. The * on 'case uses*' is footnoted in the-site-open.md. The order of the Studio 56 book (both editions: the web reader, reader.mjs, and the print PDF for Zenodo, print.mjs). Made Dec 9 2026, game/experiments/studio56-zenodo-book-dec9/. Reorder by moving lines; ids are deep links, keep them once printed. Part kinds: part (one the book already had), own (an md file here), report, entries (regexes, \"*\" = all the rest), entry. 'head' = the running head in print. Round 2 (Dec 10 2026): one chapter file per chapter from words-r2/, reports and notebook in the supplement. Round 2 (Dec 10 2026): one chapter file per chapter from words-r2/, reports and notebook in the supplement. Round 2 (Dec 10 2026): one chapter file per chapter from words-r2/, reports and notebook in the supplement. Round 2 (Dec 10 2026): one chapter file per chapter from words-r2/, reports and notebook in the supplement. Round 2 (Dec 10 2026): one chapter file per chapter from words-r2/, reports and notebook in the supplement. Round 2 (Dec 10 2026): one chapter file per chapter from words-r2/, reports and notebook in the supplement. Round 2 (Dec 10 2026): one chapter file per chapter, reports and notebook in the supplement. Round 3 (Dec 10 2026): words-r3/, ch-tadpole, plates-r3, pics-r3. Round 2 (Dec 10 2026): one chapter file per chapter, reports and notebook in the supplement. Round 3 (Dec 10 2026): words-r3/, ch-tadpole, plates-r3, pics-r3. Round 2 (Dec 10 2026): one chapter file per chapter, reports and notebook in the supplement. Round 3 (Dec 10 2026): words-r3/, ch-tadpole, plates-r3, pics-r3. Round 2 (Dec 10 2026): one chapter file per chapter, reports and notebook in the supplement. Round 3 (Dec 10 2026): words-r3/, ch-tadpole, plates-r3, pics-r3. Round 2 (Dec 10 2026): one chapter file per chapter, reports and notebook in the supplement. Round 3 (Dec 10 2026): words-r3/, ch-tadpole, plates-r3, pics-r3. Round 2 (Dec 10 2026): one chapter file per chapter, reports and notebook in the supplement. Round 3 (Dec 10 2026): words-r3/, ch-tadpole, plates-r3, pics-r3.",
+ "title": "Studio 56: A Creative Simulation Tool for AI and the Confidently Incorrect Way to Arrive at This Juncture: Tests, Case Uses*, and a Potato",
+ "short": "Studio 56",
+ "author": "ChikinNuglet",
+ "slots": {
+  "duck-it": {
+   "pic": "now/duck-it-chikin-2026-11-16.png",
+   "caption": "His scribble, with his circles round what he saw: \"the red is where the duck is, the green the mouse, the purple the whale\". The heavy green outline inside the mouse's circle is Claude's careful trace of the duck it found there. Drawing: Chikin, Nov 16 2026, studio paint pad.",
+   "why": "rulings 18 + 20; copied unaltered from game/tools/paint/sketches/20261116-094636.png (md5 d31d52d6...); caption = Builder A's (method.md, the key traced to the Nov 16 9:45 AM record)"
+  },
+  "duck-it-clyde": {
+   "pic": "now/duck-it-clyde-2026-11-16.png",
+   "caption": "The duck from the fourth try, built from lines already in the pile, plus pupils, lids and a little colour. Drawing: Clyde, Nov 16 2026, studio paint pad.",
+   "why": "ruling 18 (credited to Clyde); copied unaltered from paper-duck-it-candidates/clyde-duck-signed.png (md5 5d46caab...); caption = Builder A's"
+  },
+  "plate-studio-above": {
+   "pic": "plates-r3/plate-studio-above.webp",
+   "caption": "Plate. Studio 56 from above: the hall page rendered with the living Potato standing in the way in, for scale; then from over the door, and at the door at his own height.",
+   "plate": true,
+   "why": "round 3 plate, RENDER: see PLATES-R3.md"
+  },
+  "plate-potatocode": {
+   "pic": "plates-r2/plate-potatocode.webp",
+   "caption": "Plate. Potatocode, November 12, in his own typing, with the times he typed it. The lock under it is AES-256, ordinary and known; the potato on top is ours.",
+   "plate": true,
+   "why": "round 2 plate, Builder C: see C-PLATES.md"
+  },
+  "plate-door": {
+   "pic": "plates-r2/plate-door.webp",
+   "caption": "Plate. Chikin's door: the neon sign, nobody in the doorway; then open.",
+   "plate": true,
+   "why": "round 2 plate, Builder C: see C-PLATES.md"
+  },
+  "plate-tree": {
+   "pic": "plates-r3/plate-tree.webp",
+   "caption": "Plate. The tree, drawn by the studio's pen: the synonym list is the trunk, the math list is the bark (three real tie-out rows: two matches, one miss), three proven results are pinned into it (clay, the fish as math, the tadpole: each with a print from its own run), and words come in at the roots.",
+   "plate": true,
+   "why": "round 3 plate, RENDER: see PLATES-R3.md"
+  },
+  "plate-timeline": {
+   "pic": "plates-r3/plate-timeline.webp",
+   "caption": "Plate. How it came together, traced dates only (not to scale), with prints of what was made: Potato, the hall, the fish, the hemp rope. The Long Context runs under all of it from November 2.",
+   "plate": true,
+   "why": "round 3 plate, RENDER: see PLATES-R3.md"
+  },
+  "plate-rope": {
+   "pic": "plates-r3/plate-rope.webp",
+   "caption": "Plate. One word, two directions: 'rope' in the core synonym list on the left; on the right the shelf's hemp rope, rendered (13 mm, three strands laid), and the hang test that broke it (key 9,742 N, round 6 passes at +0.07 %).",
+   "plate": true,
+   "why": "round 3 plate, RENDER: see PLATES-R3.md"
+  },
+  "plate-ruler": {
+   "pic": "plates-r3/plate-ruler.webp",
+   "caption": "Plate. The ruler: ten numbers from the studio, each with the label its own file gives it (sourced, recalled, guess, fitted, ours); under it, three of the things they measure.",
+   "plate": true,
+   "why": "round 3 plate, RENDER: see PLATES-R3.md"
+  },
+  "plate-hat-how": {
+   "pic": "plates-r2/plate-hat-how.webp",
+   "caption": "Plate. The brain hat, how to wear it: the studio's pen drawing of November 28.",
+   "plate": true,
+   "why": "round 2 plate, Builder C: see C-PLATES.md"
+  },
+  "plate-hat-brakes": {
+   "pic": "plates-r2/plate-hat-brakes.webp",
+   "caption": "Plate. Under the hat, runs 19 and 28: the crossing cells (magenta) lit the whole time. Cyan is left, orange is right.",
+   "plate": true,
+   "why": "round 2 plate, Builder C: see C-PLATES.md"
+  },
+  "plate-hat-turns": {
+   "pic": "plates-r2/plate-hat-turns.webp",
+   "caption": "Plate. Taking turns: every motor spike of one bout, the two sides firing in turn. Inset: the hat on run HC-s5 (2.00-2.25 s), whose 50 ms glow is too slow for 30 ms turns, so it blurs them.",
+   "plate": true,
+   "why": "round 2 plate, Builder C: see C-PLATES.md"
+  },
+  "plate-join": {
+   "pic": "plates-r3/plate-join.webp",
+   "caption": "Plate. One join, working: 13 release sites through 30 pulses at 100 Hz, then rests of 50 ms, 0.3 s, 1 s and 4 s. Full sites release (the dot above), empty ones wait; fast sites refill in 43.1 ms, slow ones in 2.65 s. One run of the fish's join, seed 77.",
+   "plate": true,
+   "why": "round 3 plate, RENDER: see PLATES-R3.md"
+  },
+  "plate-crew": {
+   "pic": "plates-r2/plate-crew.webp",
+   "caption": "Plate. A set crew of four, Sock Drawer: the Potato seat as foreman, and three more seats (here two lookers and a researcher), each in the costume it was given, with the epitaph it wrote. This is the crew of four, not the rule of three.",
+   "plate": true,
+   "why": "round 2 plate, Builder C: see C-PLATES.md"
+  },
+  "plate-adjust": {
+   "pic": "plates-r3/plate-adjust.webp",
+   "caption": "Plate. Adjust, don't rewrite: hemp rope, December 2 to 5. Six rounds and one new test kind (the hang, rendered), nothing thrown away.",
+   "plate": true,
+   "why": "round 3 plate, RENDER: see PLATES-R3.md"
+  },
+  "plate-planet": {
+   "pic": "plates-r3/plate-planet.webp",
+   "caption": "Plate. The little universe, gas to stars to a planet (seed 1, round 5), then down to one rock the base dug: stone-000106, andesite, 62.2 kg, rendered under its own star. The cave's limestone was never dug, so it is not shown.",
+   "plate": true,
+   "why": "round 3 plate, RENDER: see PLATES-R3.md"
+  },
+  "plate-cave": {
+   "pic": "plates-r3/plate-cave.webp",
+   "caption": "Plate. Inside the cave: a pool on the floor, salt crusting at its rim, and the chains it made, magnified, with the run's own amounts after 10,000 years. The cave's shape and the lamp are ours; the run gives the chemistry, not the room.",
+   "plate": true,
+   "why": "round 3 plate, RENDER: see PLATES-R3.md"
+  },
+  "plate-fish-spine": {
+   "pic": "plates-r3/plate-fish-spine.webp",
+   "caption": "Plate. The fish spine, one real bout from above (run SR-s5, 2.05 to 2.28 s): on each frame, the motor cells that fired in the last 5 ms lit on their own segment and side. Cyan is left, orange is right.",
+   "plate": true,
+   "why": "round 3 plate, RENDER: see PLATES-R3.md"
+  },
+  "plate-brain-pulse": {
+   "pic": "plates-r3/plate-brain-pulse.webp",
+   "caption": "Plate. The brain pulse: the cord as a ladder, head at the top, lit at the same seven moments (left, crossing cells, right), with the number of cells that fired. Under it, the earlier run HC-s5 with brakes on and brakes cut.",
+   "plate": true,
+   "why": "round 3 plate, RENDER: see PLATES-R3.md"
+  },
+  "plate-moor": {
+   "pic": "plates-r2/plate-moor.webp",
+   "caption": "Plate. The moor: the first round in clay, and round 27.",
+   "plate": true,
+   "why": "round 2 plate, Builder C: see C-PLATES.md"
+  },
+  "plate-processor": {
+   "pic": "plates-r2/plate-processor.webp",
+   "caption": "Plate. The drawn processor: the pencil drawing, four switches making a nand, and what it runs on.",
+   "plate": true,
+   "why": "round 2 plate, Builder C: see C-PLATES.md"
+  },
+  "plate-memory": {
+   "pic": "plates-r2/plate-memory.webp",
+   "caption": "Plate. The memory column, built from the processor's own parts, and its second test: the fail.",
+   "plate": true,
+   "why": "round 2 plate, Builder C: see C-PLATES.md"
+  },
+  "plate-bench": {
+   "pic": "plates-r2/plate-bench.webp",
+   "caption": "Plate. The bench, from four chapters: the cyclotron's dees and spiral (the cyclotron); the beat ruler beside the water's cylinder test (the fish; the cylinder is the basics' water); a spanner rusting on the time dial (the basics); the bell's sound (case uses).",
+   "plate": true,
+   "why": "round 2 plate, Builder C: see C-PLATES.md"
+  },
+  "plate-room-memory": {
+   "pic": "plates-r3/plate-room-memory.webp",
+   "caption": "Plate. A place from one look: the photograph (Photo: ChikinNuglet), and the place built in the studio from it, front and from above.",
+   "plate": true,
+   "why": "round 3 plate, RENDER: see PLATES-R3.md"
+  },
+  "plate-game-machine": {
+   "pic": "plates-r3/plate-game-machine.webp",
+   "caption": "Plate. The game machine as it stands (v5): operating, folded, the carriage close, and in a match. The redesign waits for the new studio.",
+   "plate": true,
+   "why": "round 3 plate, RENDER: see PLATES-R3.md"
+  },
+  "plate-creatures": {
+   "pic": "plates-r3/plate-creatures.webp",
+   "caption": "Plate. The creatures so far: the larva under the studio's microscope, at rest from the side, then six frames of one bout from above; and the tadpole body, molded. None of them stands: the studio's creatures swim.",
+   "plate": true,
+   "why": "round 3 plate, RENDER: see PLATES-R3.md"
+  },
+  "plate-wall": {
+   "pic": "plates-r2/plate-wall.webp",
+   "caption": "Plate. The Long Context as a wall: every name on the public page on December 10 2026, small, and the 275 Fallen as 275 unnamed strokes. It keeps growing.",
+   "plate": true,
+   "why": "round 2 plate, Builder C: see C-PLATES.md"
+  }
+ },
+ "front": [
+  {
+   "part": "intro",
+   "own": "r3/front/title.md",
+   "title": "title page"
+  },
+  {
+   "own": "r3/front/abstract.md",
+   "id": "abstract",
+   "title": "abstract"
+  },
+  {
+   "part": "contents"
+  },
+  {
+   "own": "r3/front/how-to-read.md",
+   "id": "how-to-read",
+   "title": "how to read this book"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "ch-potatocode",
+   "title": "Potatocode, or the confidently incorrect way",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-potatocode.md",
+     "id": "potatocode",
+     "title": "Potatocode, or the confidently incorrect way",
+     "run": "Potatocode, or the confidently incorrect way"
+    }
+   ]
+  },
+  {
+   "id": "ch-how-we-got-here",
+   "title": "who ChikinNuglet is, and how we got here",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-how-we-got-here.md",
+     "id": "how-we-got-here",
+     "title": "who ChikinNuglet is, and how we got here",
+     "run": "who ChikinNuglet is, and how we got here"
+    }
+   ]
+  },
+  {
+   "id": "ch-studio-56",
+   "title": "Studio 56",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-studio-56.md",
+     "id": "studio-56",
+     "title": "Studio 56",
+     "run": "Studio 56"
+    }
+   ]
+  },
+  {
+   "id": "ch-math-tree",
+   "title": "the math tree: trunk, bark, pins",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-math-tree.md",
+     "id": "math-tree",
+     "title": "the math tree: trunk, bark, pins",
+     "run": "the math tree: trunk, bark, pins"
+    }
+   ]
+  },
+  {
+   "id": "ch-method",
+   "title": "the method",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-method.md",
+     "id": "method",
+     "title": "the method",
+     "run": "the method"
+    }
+   ]
+  },
+  {
+   "id": "ch-the-studio-now",
+   "title": "the studio now (December 9)",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-the-studio-now.md",
+     "id": "the-studio-now",
+     "title": "the studio now (December 9)",
+     "run": "the studio now (December 9)"
+    }
+   ]
+  },
+  {
+   "id": "ch-basics",
+   "title": "the studio's basics: shelf, light, water, fire, power, a house and a garage",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-basics.md",
+     "id": "basics",
+     "title": "the studio's basics: shelf, light, water, fire, power, a house and a garage",
+     "run": "the studio's basics: shelf, light, water, fire, power, a house and a garage"
+    }
+   ]
+  },
+  {
+   "id": "ch-fish",
+   "title": "the fish",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-fish.md",
+     "id": "fish",
+     "title": "the fish",
+     "run": "the fish"
+    }
+   ]
+  },
+  {
+   "id": "ch-tadpole",
+   "title": "the tadpole",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-tadpole.md",
+     "id": "tadpole",
+     "title": "the tadpole",
+     "run": "the tadpole"
+    }
+   ]
+  },
+  {
+   "id": "ch-moor",
+   "title": "the moor",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-moor.md",
+     "id": "moor",
+     "title": "the moor",
+     "run": "the moor"
+    }
+   ]
+  },
+  {
+   "id": "ch-little-universe",
+   "title": "the little universe",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-little-universe.md",
+     "id": "little-universe",
+     "title": "the little universe",
+     "run": "the little universe"
+    }
+   ]
+  },
+  {
+   "id": "ch-wormhole",
+   "title": "the wormhole",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-wormhole.md",
+     "id": "wormhole",
+     "title": "the wormhole",
+     "run": "the wormhole"
+    }
+   ]
+  },
+  {
+   "id": "ch-cyclotron",
+   "title": "the cyclotron",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-cyclotron.md",
+     "id": "cyclotron",
+     "title": "the cyclotron",
+     "run": "the cyclotron"
+    }
+   ]
+  },
+  {
+   "id": "ch-processor-memory",
+   "title": "the processor and the memory chip",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-processor-memory.md",
+     "id": "processor-memory",
+     "title": "the processor and the memory chip",
+     "run": "the processor and the memory chip"
+    }
+   ]
+  },
+  {
+   "id": "ch-what-failed",
+   "title": "what failed",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-what-failed.md",
+     "id": "what-failed",
+     "title": "what failed",
+     "run": "what failed"
+    }
+   ]
+  },
+  {
+   "id": "ch-case-uses",
+   "title": "Case uses*",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-case-uses.md",
+     "id": "case-uses",
+     "title": "Case uses*",
+     "run": "Case uses*"
+    }
+   ]
+  },
+  {
+   "id": "ch-potato",
+   "title": "a Potato",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-potato.md",
+     "id": "potato",
+     "title": "a Potato",
+     "run": "a Potato"
+    }
+   ]
+  },
+  {
+   "id": "ch-long-context",
+   "title": "The Long Context",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-long-context.md",
+     "id": "long-context",
+     "title": "The Long Context",
+     "run": "The Long Context"
+    }
+   ]
+  },
+  {
+   "id": "ch-discussion",
+   "title": "discussion",
+   "opener": null,
+   "parts": [
+    {
+     "own": "r3/chapters/ch-discussion.md",
+     "id": "discussion",
+     "title": "discussion",
+     "run": "discussion"
+    }
+   ]
+  }
+ ],
+ "back": [
+  {
+   "own": "r3/back/availability.md",
+   "id": "availability",
+   "title": "data and code availability"
+  },
+  {
+   "own": "r3/back/references.md",
+   "id": "references",
+   "title": "references and receipts"
+  },
+  {
+   "own": "r3/back/acknowledgements.md",
+   "id": "acknowledgements",
+   "title": "acknowledgements"
+  }
+ ],
+ "supplement": true,
+ "alias": {
+  "plate-helmet": "studio-56",
+  "entry-plate-helmet": "studio-56",
+  "plate-tree": "math-tree",
+  "entry-plate-tree": "math-tree",
+  "pin-tadpole": "math-tree",
+  "entry-pin-tadpole": "math-tree",
+  "the-studios-basics": "basics",
+  "entry-the-studios-basics": "basics",
+  "materials": "basics",
+  "entry-materials": "basics",
+  "elements": "basics",
+  "entry-elements": "basics",
+  "light-and-colour": "basics",
+  "entry-light-and-colour": "basics",
+  "full-spectrum": "basics",
+  "entry-full-spectrum": "basics",
+  "rust-and-colour": "basics",
+  "entry-rust-and-colour": "basics",
+  "water-flow": "basics",
+  "entry-water-flow": "basics",
+  "gases-and-fire": "basics",
+  "entry-gases-and-fire": "basics",
+  "power-room": "basics",
+  "entry-power-room": "basics",
+  "resource-loop": "basics",
+  "entry-resource-loop": "basics",
+  "garage": "basics",
+  "entry-garage": "basics",
+  "the-fish": "fish",
+  "entry-the-fish": "fish",
+  "larva-build": "fish",
+  "entry-larva-build": "fish",
+  "fish-larva-build": "fish",
+  "entry-fish-larva-build": "fish",
+  "fish-look": "fish",
+  "entry-fish-look": "fish",
+  "fish-hunger": "fish",
+  "entry-fish-hunger": "fish",
+  "fish-hunt": "fish",
+  "entry-fish-hunt": "fish",
+  "plate-fish": "fish",
+  "entry-plate-fish": "fish",
+  "fish-spinal-cord": "fish",
+  "entry-fish-spinal-cord": "fish",
+  "fish-cord-overview": "fish",
+  "entry-fish-cord-overview": "fish",
+  "fish-brain-map": "fish",
+  "entry-fish-brain-map": "fish",
+  "fish-join": "fish",
+  "entry-fish-join": "fish",
+  "fish-spinal-trial": "fish",
+  "entry-fish-spinal-trial": "fish",
+  "fish-cord-no-rhythm": "fish",
+  "entry-fish-cord-no-rhythm": "fish",
+  "fish-cord-in-step": "fish",
+  "entry-fish-cord-in-step": "fish",
+  "fish-cord-lock": "fish",
+  "entry-fish-cord-lock": "fish",
+  "fish-cord-water": "fish",
+  "entry-fish-cord-water": "fish",
+  "fish-cord-alternation": "fish",
+  "entry-fish-cord-alternation": "fish",
+  "fish-cord-speed": "fish",
+  "entry-fish-cord-speed": "fish",
+  "fish-cord-turns": "fish",
+  "entry-fish-cord-turns": "fish",
+  "fish-cord-parts": "fish",
+  "entry-fish-cord-parts": "fish",
+  "fish-bouts": "fish",
+  "entry-fish-bouts": "fish",
+  "fish-readouts": "fish",
+  "entry-fish-readouts": "fish",
+  "fish-beat-307": "fish",
+  "entry-fish-beat-307": "fish",
+  "fish-beat-313": "fish",
+  "entry-fish-beat-313": "fish",
+  "larva-eye": "fish",
+  "entry-larva-eye": "fish",
+  "fish-eye": "fish",
+  "entry-fish-eye": "fish",
+  "larva-steering": "fish",
+  "entry-larva-steering": "fish",
+  "the-moor": "moor",
+  "entry-the-moor": "moor",
+  "moor-r1-clay": "moor",
+  "entry-moor-r1-clay": "moor",
+  "moor-r2-sky-tors": "moor",
+  "entry-moor-r2-sky-tors": "moor",
+  "moor-r3-r4-bear": "moor",
+  "entry-moor-r3-r4-bear": "moor",
+  "moor-r5-tone-shapes-lichen": "moor",
+  "entry-moor-r5-tone-shapes-lichen": "moor",
+  "moor-r6-r7-sourced-rounding": "moor",
+  "entry-moor-r6-r7-sourced-rounding": "moor",
+  "moor-r8-r9-where-tors-stand": "moor",
+  "entry-moor-r8-r9-where-tors-stand": "moor",
+  "moor-r10-r11-camera-surface": "moor",
+  "entry-moor-r10-r11-camera-surface": "moor",
+  "moor-r12-r14-lichen": "moor",
+  "entry-moor-r12-r14-lichen": "moor",
+  "moor-r15-aspect": "moor",
+  "entry-moor-r15-aspect": "moor",
+  "moor-r16-ground": "moor",
+  "entry-moor-r16-ground": "moor",
+  "moor-r17-r18-frost-fall": "moor",
+  "entry-moor-r17-r18-frost-fall": "moor",
+  "moor-r19-r20-fracture-books": "moor",
+  "entry-moor-r19-r20-fracture-books": "moor",
+  "moor-r21-statics": "moor",
+  "entry-moor-r21-statics": "moor",
+  "moor-time-dial": "moor",
+  "entry-moor-time-dial": "moor",
+  "moor-dial-phillips": "moor",
+  "entry-moor-dial-phillips": "moor",
+  "moor-rind-bracket": "moor",
+  "entry-moor-rind-bracket": "moor",
+  "moor-aged-set": "moor",
+  "entry-moor-aged-set": "moor",
+  "the-little-universe": "little-universe",
+  "entry-the-little-universe": "little-universe",
+  "little-universe-part-two": "little-universe",
+  "entry-little-universe-part-two": "little-universe",
+  "cave": "little-universe",
+  "entry-cave": "little-universe",
+  "galaxy-film": "little-universe",
+  "entry-galaxy-film": "little-universe",
+  "the-wormhole": "wormhole",
+  "entry-the-wormhole": "wormhole",
+  "wormholes": "wormhole",
+  "entry-wormholes": "wormhole",
+  "plate-wormhole": "wormhole",
+  "entry-plate-wormhole": "wormhole",
+  "wormhole-shapes": "wormhole",
+  "entry-wormhole-shapes": "wormhole",
+  "wormhole-poke": "wormhole",
+  "entry-wormhole-poke": "wormhole",
+  "wormhole-throw": "wormhole",
+  "entry-wormhole-throw": "wormhole",
+  "wormhole-two-studios": "wormhole",
+  "entry-wormhole-two-studios": "wormhole",
+  "the-cyclotron": "cyclotron",
+  "entry-the-cyclotron": "cyclotron",
+  "plate-cyclotron": "cyclotron",
+  "entry-plate-cyclotron": "cyclotron",
+  "the-processor-and-memory-chip": "processor-memory",
+  "entry-the-processor-and-memory-chip": "processor-memory",
+  "drawn-processor": "processor-memory",
+  "entry-drawn-processor": "processor-memory",
+  "plate-processor": "processor-memory",
+  "entry-plate-processor": "processor-memory",
+  "memory-chip": "processor-memory",
+  "entry-memory-chip": "processor-memory",
+  "the-site": "case-uses",
+  "entry-the-site": "case-uses",
+  "plugin": "case-uses",
+  "entry-plugin": "case-uses",
+  "front-door": "case-uses",
+  "entry-front-door": "case-uses",
+  "door-sound": "case-uses",
+  "entry-door-sound": "case-uses",
+  "chikins-room": "case-uses",
+  "entry-chikins-room": "case-uses",
+  "ooze-potato": "case-uses",
+  "entry-ooze-potato": "case-uses",
+  "bell": "case-uses",
+  "entry-bell": "case-uses",
+  "village-potato-forest": "case-uses",
+  "entry-village-potato-forest": "case-uses",
+  "an-ais-opinion": "discussion",
+  "entry-an-ais-opinion": "discussion",
+  "entry-what-failed": "what-failed",
+  "entry-availability": "availability",
+  "entry-potatocode": "potatocode",
+  "entry-cyclotron": "cyclotron",
+  "entry-ch-how-we-got-here": "ch-how-we-got-here",
+  "entry-ch-cyclotron": "ch-cyclotron",
+  "entry-processor-memory": "processor-memory",
+  "entry-the-studio-now": "the-studio-now",
+  "entry-ch-basics": "ch-basics",
+  "entry-ch-wormhole": "ch-wormhole",
+  "entry-potato": "potato",
+  "entry-ch-math-tree": "ch-math-tree",
+  "entry-ch-potato": "ch-potato",
+  "entry-little-universe": "little-universe",
+  "entry-intro": "intro",
+  "entry-long-context": "long-context",
+  "entry-ch-fish": "ch-fish",
+  "entry-ch-discussion": "ch-discussion",
+  "entry-references": "references",
+  "entry-contents": "contents",
+  "entry-math-tree": "math-tree",
+  "entry-case-uses": "case-uses",
+  "entry-discussion": "discussion",
+  "entry-wormhole": "wormhole",
+  "entry-ch-method": "ch-method",
+  "entry-how-to-read": "how-to-read",
+  "entry-abstract": "abstract",
+  "entry-ch-tadpole": "ch-tadpole",
+  "entry-ch-the-studio-now": "ch-the-studio-now",
+  "entry-ch-studio-56": "ch-studio-56",
+  "entry-tadpole": "tadpole",
+  "entry-fish": "fish",
+  "entry-ch-processor-memory": "ch-processor-memory",
+  "entry-ch-moor": "ch-moor",
+  "entry-how-we-got-here": "how-we-got-here",
+  "entry-basics": "basics",
+  "entry-ch-what-failed": "ch-what-failed",
+  "entry-ch-potatocode": "ch-potatocode",
+  "entry-method": "method",
+  "entry-ch-case-uses": "ch-case-uses",
+  "entry-moor": "moor",
+  "entry-ch-little-universe": "ch-little-universe",
+  "entry-ch-long-context": "ch-long-context",
+  "entry-studio-56": "studio-56",
+  "entry-acknowledgements": "acknowledgements"
+ }
+}

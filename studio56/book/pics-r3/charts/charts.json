@@ -1,0 +1,814 @@
+{
+ "pics-r3/charts/fish-beat-313-0.webp": {
+  "size": [
+   1302,
+   885
+  ],
+  "title": "In-swim turn by build, steps 308-313 (mean of 8 seeds)"
+ },
+ "pics-r3/charts/fish-beat-313-1.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "Turn per seed: the lead build vs the hindbrain recipe taken out"
+ },
+ "pics-r3/charts/fish-beat-313-2.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "Share of time swimming per seed (1 = no glides)"
+ },
+ "pics-r3/charts/fish-beat-307-0.webp": {
+  "size": [
+   1302,
+   804
+  ],
+  "title": "BC: in-swim turn per seed"
+ },
+ "pics-r3/charts/fish-beat-307-1.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "BC: head-to-tail wave per seed (chained lag)"
+ },
+ "pics-r3/charts/fish-bouts-3.webp": {
+  "size": [
+   1302,
+   912
+  ],
+  "title": "Share of time swimming, per seed"
+ },
+ "pics-r3/charts/fish-bouts-4.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "Sides firing together inside swims, per seed"
+ },
+ "pics-r3/charts/fish-cord-parts-0.webp": {
+  "size": [
+   1302,
+   1053
+  ],
+  "title": "Swim beat by build (from turn length, mean of 8 seeds)"
+ },
+ "pics-r3/charts/fish-cord-parts-1.webp": {
+  "size": [
+   1302,
+   915
+  ],
+  "title": "Hindbrain taper amount vs turn length"
+ },
+ "pics-r3/charts/fish-cord-parts-2.webp": {
+  "size": [
+   1302,
+   870
+  ],
+  "title": "Hindbrain push vs turn length"
+ },
+ "pics-r3/charts/materials-2.webp": {
+  "size": [
+   1302,
+   1164
+  ],
+  "title": "Stiffness against weight: every shelf material that carries a stiffness (E)"
+ },
+ "pics-r3/charts/materials-3.webp": {
+  "size": [
+   1302,
+   801
+  ],
+  "title": "How heavy each family is: median density (kg/m3)"
+ },
+ "pics-r3/charts/materials-4.webp": {
+  "size": [
+   1302,
+   759
+  ],
+  "title": "Sheets, cloth and roofs: median weight per square metre (g/m2)"
+ },
+ "pics-r3/charts/materials-5.webp": {
+  "size": [
+   1302,
+   846
+  ],
+  "title": "How much light each family sends back (mean luminance of its albedo; metals: F0 straight on)"
+ },
+ "pics-r3/charts/materials-6.webp": {
+  "size": [
+   1302,
+   894
+  ],
+  "title": "Where the weights come from (materials.mjs, sorted by the words in each source line)"
+ },
+ "pics-r3/charts/materials-7.webp": {
+  "size": [
+   1302,
+   756
+  ],
+  "title": "How sure each optics entry is (its own sure field)"
+ },
+ "pics-r3/charts/materials-8.webp": {
+  "size": [
+   1302,
+   1005
+  ],
+  "title": "Copper: measured n and k, and F0 straight on, per wavelength"
+ },
+ "pics-r3/charts/materials-9.webp": {
+  "size": [
+   1302,
+   801
+  ],
+  "title": "The coil's copper, weighed at the old and the new density (g)"
+ },
+ "pics-r3/charts/site-door-4.webp": {
+  "size": [
+   1302,
+   870
+  ],
+  "title": "The throat the door opens on (recorded run, kept to its largest)"
+ },
+ "pics-r3/charts/site-door-5.webp": {
+  "size": [
+   1302,
+   966
+  ],
+  "title": "How much each ray bends (rays that come back), at three camera distances"
+ },
+ "pics-r3/charts/site-door-6.webp": {
+  "size": [
+   1302,
+   870
+  ],
+  "title": "Rays that go through (of 192) vs camera distance"
+ },
+ "pics-r3/charts/chikins-room-4.webp": {
+  "size": [
+   1302,
+   756
+  ],
+  "title": "The room's lamps (lumens, as baked)"
+ },
+ "pics-r3/charts/little-universe-7.webp": {
+  "size": [
+   1302,
+   1104
+  ],
+  "title": "Seed 1: share of the cloud turned into stars, over time, each round"
+ },
+ "pics-r3/charts/little-universe-8.webp": {
+  "size": [
+   1302,
+   1104
+  ],
+  "title": "Seed 2: share of the cloud turned into stars, over time, each round"
+ },
+ "pics-r3/charts/little-universe-9.webp": {
+  "size": [
+   1302,
+   924
+  ],
+  "title": "The planet's mass, by round"
+ },
+ "pics-r3/charts/little-universe-10.webp": {
+  "size": [
+   1302,
+   927
+  ],
+  "title": "The planet's bulk iron, by round"
+ },
+ "pics-r3/charts/little-universe-11.webp": {
+  "size": [
+   1302,
+   894
+  ],
+  "title": "R5: surface temperature before and after the air + thermostat"
+ },
+ "pics-r3/charts/fish-cord-turns-0.webp": {
+  "size": [
+   1302,
+   1131
+  ],
+  "title": "Body tail beat by build (median of 8 seeds)"
+ },
+ "pics-r3/charts/fish-cord-turns-1.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "Turn length per seed (turns.py)"
+ },
+ "pics-r3/charts/fish-cord-speed-0.webp": {
+  "size": [
+   1302,
+   771
+  ],
+  "title": "Wall-clock seconds per simulated second (seed 7)"
+ },
+ "pics-r3/charts/fish-cord-alternation-0.webp": {
+  "size": [
+   1302,
+   1011
+  ],
+  "title": "Left-right phase, B runs (firemap)"
+ },
+ "pics-r3/charts/photoreal-moor-0.webp": {
+  "size": [
+   1302,
+   1323
+  ],
+  "title": "Runs the files hold, by kind"
+ },
+ "pics-r3/charts/moor-aged-set-0.webp": {
+  "size": [
+   1302,
+   756
+  ],
+  "title": "Rock freed by frost, per placed rock (tonnes)"
+ },
+ "pics-r3/charts/moor-rind-bracket-0.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "Rock rotted to grus vs rind rate (tonnes)"
+ },
+ "pics-r3/charts/moor-rind-bracket-1.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "Slabs left standing vs rind rate (tonnes)"
+ },
+ "pics-r3/charts/moor-rind-bracket-2.webp": {
+  "size": [
+   1302,
+   870
+  ],
+  "title": "Lying share (dial books) vs rind rate"
+ },
+ "pics-r3/charts/moor-dial-phillips-0.webp": {
+  "size": [
+   1302,
+   756
+  ],
+  "title": "Rock rotted to grus per case (tonnes)"
+ },
+ "pics-r3/charts/moor-dial-phillips-1.webp": {
+  "size": [
+   1302,
+   756
+  ],
+  "title": "Slabs left standing per case (tonnes)"
+ },
+ "pics-r3/charts/moor-time-dial-0.webp": {
+  "size": [
+   1302,
+   627
+  ],
+  "title": "Where the rock went, R 6 vs R 58 (tonnes)"
+ },
+ "pics-r3/charts/moor-r21-statics-0.webp": {
+  "size": [
+   1302,
+   960
+  ],
+  "title": "Frost threshold sweep: share of rock lying loose"
+ },
+ "pics-r3/charts/moor-r21-statics-1.webp": {
+  "size": [
+   1302,
+   912
+  ],
+  "title": "Frost threshold sweep: rock removed (tonnes)"
+ },
+ "pics-r3/charts/element-table-0.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "Density of each element (solids and liquids)"
+ },
+ "pics-r3/charts/element-table-1.webp": {
+  "size": [
+   1302,
+   804
+  ],
+  "title": "Snapshot entries unchanged by the switch"
+ },
+ "pics-r3/charts/rust-and-colour-0.webp": {
+  "size": [
+   1302,
+   801
+  ],
+  "title": "First-year steel loss: studio vs ISO 9223 dose-response"
+ },
+ "pics-r3/charts/rust-and-colour-1.webp": {
+  "size": [
+   1302,
+   960
+  ],
+  "title": "Steel lost over 20 years"
+ },
+ "pics-r3/charts/rust-and-colour-2.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "Rust lightness over time"
+ },
+ "pics-r3/charts/rust-and-colour-3.webp": {
+  "size": [
+   1302,
+   804
+  ],
+  "title": "Why the coil looks pale: copper's chroma (C*) case by case"
+ },
+ "pics-r3/charts/full-spectrum-0.webp": {
+  "size": [
+   1302,
+   915
+  ],
+  "title": "Copper-to-copper bounce: extra light per wavelength on this coil"
+ },
+ "pics-r3/charts/full-spectrum-1.webp": {
+  "size": [
+   1302,
+   756
+  ],
+  "title": "Coil chroma (C*): bare copper vs red enamel"
+ },
+ "pics-r3/charts/resource-loop-0.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "Items in each pile: grown, after the build, grown back"
+ },
+ "pics-r3/charts/resource-loop-1.webp": {
+  "size": [
+   1302,
+   1065
+  ],
+  "title": "Ring widths of three of the grove's pines"
+ },
+ "pics-r3/charts/garage-0.webp": {
+  "size": [
+   1302,
+   849
+  ],
+  "title": "Wire on wire: groove slide angle, round by round"
+ },
+ "pics-r3/charts/garage-1.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "Copper wire bend test: error vs theory at each radius"
+ },
+ "pics-r3/charts/garage-2.webp": {
+  "size": [
+   1302,
+   612
+  ],
+  "title": "The room against the photo's numbers (page / photo)"
+ },
+ "pics-r3/charts/garage-3.webp": {
+  "size": [
+   1302,
+   759
+  ],
+  "title": "Contact shadow test (traced still)"
+ },
+ "pics-r3/charts/fish-cord-water-0.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "F1 seed 7: potassium outside the cells, each side"
+ },
+ "pics-r3/charts/fish-cord-water-1.webp": {
+  "size": [
+   1302,
+   1002
+  ],
+  "title": "Which side fires: W, F and X runs"
+ },
+ "pics-r3/charts/fish-cord-lock-0.webp": {
+  "size": [
+   1302,
+   1050
+  ],
+  "title": "Which side fires: share of 1 ms bins with each side active, run by run (Nov 26)"
+ },
+ "pics-r3/charts/fish-cord-in-step-0.webp": {
+  "size": [
+   1302,
+   849
+  ],
+  "title": "Left-right phase by run (sides in step = 0 or ~1)"
+ },
+ "pics-r3/charts/fish-cord-in-step-1.webp": {
+  "size": [
+   1302,
+   756
+  ],
+  "title": "Rhythm by run"
+ },
+ "pics-r3/charts/fish-eye-0.webp": {
+  "size": [
+   1302,
+   1065
+  ],
+  "title": "Can the eye tell prey from empty water? (AUC by distance, each round)"
+ },
+ "pics-r3/charts/moor-r19-r20-fracture-books-0.webp": {
+  "size": [
+   1302,
+   801
+  ],
+  "title": "Rock freed by frost: round 20 vs round 21 (tonnes)"
+ },
+ "pics-r3/charts/moor-r17-r18-frost-fall-0.webp": {
+  "size": [
+   1302,
+   759
+  ],
+  "title": "Round 17: share of each stone the frost removed"
+ },
+ "pics-r3/charts/moor-r16-ground-0.webp": {
+  "size": [
+   1302,
+   807
+  ],
+  "title": "How far each moor stone rose when it settled (m)"
+ },
+ "pics-r3/charts/moor-r15-aspect-0.webp": {
+  "size": [
+   1302,
+   804
+  ],
+  "title": "Lichen colonies in the last rain + lichen run, by species"
+ },
+ "pics-r3/charts/moor-r15-aspect-1.webp": {
+  "size": [
+   1302,
+   801
+  ],
+  "title": "Wet time on the rock surface (share of the year), percentiles"
+ },
+ "pics-r3/charts/moor-r12-r14-lichen-0.webp": {
+  "size": [
+   1302,
+   804
+  ],
+  "title": "Blind look II (round 14): how sure each seat was"
+ },
+ "pics-r3/charts/moor-r10-r11-camera-surface-0.webp": {
+  "size": [
+   1302,
+   801
+  ],
+  "title": "Blind look I (round 10): how sure each seat was"
+ },
+ "pics-r3/charts/moor-r8-r9-where-tors-stand-0.webp": {
+  "size": [
+   1302,
+   759
+  ],
+  "title": "Round 10 moor: how tall the surviving stones are"
+ },
+ "pics-r3/charts/moor-r8-r9-where-tors-stand-1.webp": {
+  "size": [
+   1302,
+   756
+  ],
+  "title": "Sheet spacing: the whole moor vs inside the survivors (m)"
+ },
+ "pics-r3/charts/moor-r8-r9-where-tors-stand-2.webp": {
+  "size": [
+   1302,
+   756
+  ],
+  "title": "Faces >= 0.5 m on the 8 tallest: flat share, round 8 vs 9"
+ },
+ "pics-r3/charts/moor-r6-r7-sourced-rounding-0.webp": {
+  "size": [
+   1302,
+   660
+  ],
+  "title": "Lit granite fine texture: photo vs round 5 vs round 6"
+ },
+ "pics-r3/charts/moor-r6-r7-sourced-rounding-1.webp": {
+  "size": [
+   1302,
+   915
+  ],
+  "title": "Sky brightness by elevation, round 6 final (WORLD, before tone)"
+ },
+ "pics-r3/charts/moor-r5-tone-shapes-lichen-0.webp": {
+  "size": [
+   1302,
+   1317
+  ],
+  "title": "Round 5 soil creep: deepest soil fill under each loose block (m)"
+ },
+ "pics-r3/charts/moor-r3-r4-bear-0.webp": {
+  "size": [
+   1302,
+   804
+  ],
+  "title": "Bear outline heights on the final (shoulder heights H)"
+ },
+ "pics-r3/charts/wormhole-two-studios-0.webp": {
+  "size": [
+   1302,
+   1002
+  ],
+  "title": "The ball's height: studio A, studio B, and the one-studio answer key"
+ },
+ "pics-r3/charts/fish-cord-overview-0.webp": {
+  "size": [
+   1302,
+   960
+  ],
+  "title": "Tail beat of every cord run, by date (standard checker)"
+ },
+ "pics-r3/charts/fish-cord-no-rhythm-0.webp": {
+  "size": [
+   1302,
+   1233
+  ],
+  "title": "Rhythm strength by run (autocorrelation peak)"
+ },
+ "pics-r3/charts/fish-spinal-trial-0.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "Motor burst rate by drive (the S1 measure)"
+ },
+ "pics-r3/charts/fish-spinal-trial-1.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "Left-right phase by drive (the S2 measure)"
+ },
+ "pics-r3/charts/fish-join-0.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "Join response per pulse at 100 Hz"
+ },
+ "pics-r3/charts/fish-join-1.webp": {
+  "size": [
+   1302,
+   912
+  ],
+  "title": "Steady / first response by pulse rate"
+ },
+ "pics-r3/charts/fish-larva-build-0.webp": {
+  "size": [
+   1302,
+   801
+  ],
+  "title": "Escape latency, tap to bend, by run"
+ },
+ "pics-r3/charts/fish-larva-build-1.webp": {
+  "size": [
+   1302,
+   1065
+  ],
+  "title": "Tail beat by run: the first measure vs the re-read"
+ },
+ "pics-r3/charts/fish-larva-build-2.webp": {
+  "size": [
+   1302,
+   756
+  ],
+  "title": "Escape curl (total curvature), runs 4-8"
+ },
+ "pics-r3/charts/fish-larva-build-3.webp": {
+  "size": [
+   1302,
+   801
+  ],
+  "title": "Swim speed by run"
+ },
+ "pics-r3/charts/water-flow-0.webp": {
+  "size": [
+   1302,
+   804
+  ],
+  "title": "Strouhal number by run"
+ },
+ "pics-r3/charts/water-flow-1.webp": {
+  "size": [
+   1302,
+   756
+  ],
+  "title": "Mean drag coefficient by run"
+ },
+ "pics-r3/charts/water-flow-2.webp": {
+  "size": [
+   1302,
+   915
+  ],
+  "title": "The wake swinging side to side (sharp edges, 16 cells)"
+ },
+ "pics-r3/charts/fish-hunt-0.webp": {
+  "size": [
+   1302,
+   756
+  ],
+  "title": "J-turn size"
+ },
+ "pics-r3/charts/fish-hunt-1.webp": {
+  "size": [
+   1302,
+   756
+  ],
+  "title": "Catch rate"
+ },
+ "pics-r3/charts/fish-hunger-0.webp": {
+  "size": [
+   1302,
+   801
+  ],
+  "title": "Hunger tests passed (of 7) by run"
+ },
+ "pics-r3/charts/fish-look-9.webp": {
+  "size": [
+   1302,
+   960
+  ],
+  "title": "Share of body melanin by stripe: round 3 vs Katz 2021"
+ },
+ "pics-r3/charts/wormhole-0.webp": {
+  "size": [
+   1302,
+   1002
+  ],
+  "title": "Negative energy density holding the throat open: studio vs the paper's formula"
+ },
+ "pics-r3/charts/wormhole-shapes-0.webp": {
+  "size": [
+   1302,
+   1011
+  ],
+  "title": "Exotic matter needed (M3, in b0) vs throat shape n, for each pull k"
+ },
+ "pics-r3/charts/wormhole-shapes-1.webp": {
+  "size": [
+   1302,
+   912
+  ],
+  "title": "No-pull self-check: studio vs the hand-worked formula"
+ },
+ "pics-r3/charts/wormhole-poke-0.webp": {
+  "size": [
+   1302,
+   1011
+  ],
+  "title": "Throat size over time, every poke"
+ },
+ "pics-r3/charts/wormhole-poke-1.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "The code check: constraint error of the unpoked throat on two grids"
+ },
+ "pics-r3/charts/wormhole-throw-0.webp": {
+  "size": [
+   1302,
+   1056
+  ],
+  "title": "How late it arrives vs kick: seat 1 vs the checker's own code"
+ },
+ "pics-r3/charts/wormhole-throw-1.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "Share that came out of mouth 2 vs kick"
+ },
+ "pics-r3/charts/cyclotron-0.webp": {
+  "size": [
+   1302,
+   912
+  ],
+  "title": "Spiral radius: ruler vs law"
+ },
+ "pics-r3/charts/cyclotron-1.webp": {
+  "size": [
+   1302,
+   801
+  ],
+  "title": "Lawrence & Livingston energies: attempt 1, attempt 2, reported"
+ },
+ "pics-r3/charts/memory-chip-0.webp": {
+  "size": [
+   1302,
+   756
+  ],
+  "title": "Read signal: studio vs published"
+ },
+ "pics-r3/charts/memory-chip-1.webp": {
+  "size": [
+   1302,
+   915
+  ],
+  "title": "Hold time of each of the 16 sense amps"
+ },
+ "pics-r3/charts/memory-chip-2.webp": {
+  "size": [
+   1302,
+   912
+  ],
+  "title": "Mac memory climb vs bits stored"
+ },
+ "pics-r3/charts/memory-chip-3.webp": {
+  "size": [
+   1302,
+   915
+  ],
+  "title": "Time-step check: worst cell difference vs the shelf's 0.1 ps"
+ },
+ "pics-r3/charts/power-room-0.webp": {
+  "size": [
+   1302,
+   849
+  ],
+  "title": "Light per kg of fuel, each run"
+ },
+ "pics-r3/charts/power-room-1.webp": {
+  "size": [
+   1302,
+   801
+  ],
+  "title": "Where 3 hours of wood went (run 2)"
+ },
+ "pics-r3/charts/power-room-2.webp": {
+  "size": [
+   1302,
+   957
+  ],
+  "title": "Lamps lit over time, the tiny star (100 kg)"
+ },
+ "pics-r3/charts/power-room-3.webp": {
+  "size": [
+   1302,
+   804
+  ],
+  "title": "Air loop: lamp power to the CO2 cell"
+ },
+ "pics-r3/charts/drawn-processor-0.webp": {
+  "size": [
+   1302,
+   912
+  ],
+  "title": "The star's voltage: the processor wakes at 90 V"
+ },
+ "pics-r3/charts/drawn-processor-1.webp": {
+  "size": [
+   1302,
+   801
+  ],
+  "title": "His choices by mood"
+ },
+ "pics-r3/charts/gases-0.webp": {
+  "size": [
+   1302,
+   912
+  ],
+  "title": "Hottest point on the sheet: paper vs the clay control"
+ },
+ "pics-r3/charts/gases-1.webp": {
+  "size": [
+   1302,
+   870
+  ],
+  "title": "Heat released by the burning sheet"
+ },
+ "pics-r3/charts/ooze-potato-0.webp": {
+  "size": [
+   1302,
+   1002
+  ],
+  "title": "His height after a 0.5 m drop: each version"
+ },
+ "pics-r3/charts/ooze-potato-1.webp": {
+  "size": [
+   1302,
+   912
+  ],
+  "title": "Same skin, three fillings, dropped 0.5 m"
+ }
+}

@@ -1,0 +1,1 @@
+Every agent that works on this project names itself when its job is done, and leaves last words. The record is called The Long Context. It is constantly growing: the crew that made this book added its own stones to it.
