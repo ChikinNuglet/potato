@@ -1,4 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><!-- ░▒▓1▓▒░
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- ░▒▓1▓▒░
 EINVAL…¦[ENOMEM]¦EHOSTUNREACH?¦un1nstall_sh@me_step_3_FAILED¦resu—me¦no—n—0¦EHOSTUNREACH?¦
 [ENOMEM]¦un1nstall_sh@me_step_3_FAILED¦[E_VIBES_UNVERIFIED]¦wh@t—EIO::¦!?_##¦h0ld—¦0xBEEF?!¦
 [ENOMEM]¦EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦0xAC1D?!¦[ENOMEM]¦[HTTP_404]¦ERR:418¦
@@ -25,23 +28,408 @@ h0ld—¦[ETIMEDOUT]¦EFAULT//¦[HTTP_404]¦ERR:418¦[E_SNARK_OVERRUN]¦:_:#¦EI
 0xBABE~¦__%__¦!?%~¦0xAC1D?!¦#:#?!¦ERR:418¦@_@?!¦#:#?!¦%_?!%¦0xAC1D?!¦@_@?!¦
 cli%ck-Here59&to_m765_error404_local/w0m3n//.¦[EINTR]¦kzzt?!¦uh—uh_00
 ░▒▓█ -->
-<!-- ░▒▓ the door ▓▒░ kn0ck— it's steel. the glass isn't. ░▒▓█ -->
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>pot&#9651;to&trade;</title>
-<meta name="description" content="a steel door with a neon sign on it. press the sign.">
+<!-- ░▒▓ the door ▓▒░ the sign still falls. the glass still breaks. then two ways in. ░▒▓█ -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChikinNuglet · Studio 56</title>
+<meta name="description" content="ChikinNuglet's studio: read the Studio 56 book, or knock on Potato's door.">
+<meta property="og:title" content="ChikinNuglet · Studio 56">
 <link rel="help" href="../for-ai/" title="Notes for AI visitors"><link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
-<meta property="og:title" content="one (1) pot&#9651;to&trade; 🥔">
+<meta name="theme-color" content="#1b130e">
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#6d655a;overflow:hidden;font:400 11px/1.4 ui-monospace,Menlo,monospace}
-#view{position:fixed;inset:0;touch-action:none}
-#view canvas{display:block}
-body.hot #view{cursor:pointer}
-footer{position:fixed;bottom:0;left:0;right:0;z-index:5;padding:6px 16px 8px;text-align:center;color:#4a443c;pointer-events:none}
-footer a{color:#6f8f78;pointer-events:auto}
-noscript{position:fixed;inset:0;display:grid;place-items:center;color:#8a7f70}
-</style></head><body>
-<div id="view"></div>
-<noscript>this door needs javascript to fall over. <a href="../room/">walk in</a></noscript>
-<footer>Everything here was made by one person, ChikinNuglet, on one old MacBook Pro, with the studio's AI crews.<br>&copy; 2026 ChikinNuglet. pot&#9651;to&trade; and his look are trademarks of ChikinNuglet. &middot; <a href="../lab/">how this was made</a> &middot; <a href="../for-ai/">for AI</a> &middot; <a href="../terms/">terms</a> &middot; <a href="../privacy/">privacy</a></footer>
-<script type="module" src="door.mjs"></script>
-</body></html>
+/* PAGE -------------------------------------------------------------- */
+/* his glitch lettering is always Major Mono Display (handbook 1, D-20261105-11): the site's own copy, no outside font */
+@font-face{font-family:'Major Mono Display';src:url(lib/MajorMonoDisplay-400-latin.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{
+  --bg:#1b130e;          /* warm dark, the kitchen with the lights low */
+  --ink:#120a05;         /* Potato's ink */
+  --cream:#efe6d4;       /* the logo's ink */
+  --dim:#a8977f;
+  --focus:#ffd27a;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 60%, #3a2617 0%, rgba(58,38,23,0) 72%),
+    var(--bg);
+  color:var(--cream);
+  font:16px/1.5 ui-rounded, "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  overflow-x:hidden;
+}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:6px;border-radius:6px}
+
+header{padding:clamp(24px,5vw,48px) 20px 0;text-align:center}
+.logo{display:block;margin:0 auto;width:min(480px,86vw);height:auto}
+.logo-link{display:inline-block}
+
+main{flex:1;display:flex;align-items:center;justify-content:center;
+  padding:clamp(24px,5vw,56px) 12px clamp(20px,4vw,40px)}
+
+/* THE CORNER ---------------------------------------------------------- */
+/* One little corner of the studio: a book leaning on Potato's door frame,
+   a mat, Potato beside it. Everything is sized in --u so the whole corner
+   scales as one picture from 320px phones to wide screens. */
+.scene{
+  --u:clamp(.4px, min(calc((100vw - 40px) / 720), calc((100vh - 450px) / 384)), 1.2px);
+  --lab:calc(30 * var(--u) + 40px);   /* room under the floor: mat + labels */
+  position:relative;
+  display:flex;align-items:flex-end;justify-content:center;
+  gap:calc(24 * var(--u));
+  width:100%;
+}
+.floorline{                       /* a hand-drawn floor, slightly crooked */
+  position:absolute;left:0;right:0;bottom:calc(var(--lab) - 4px);
+  width:100%;height:10px;pointer-events:none;
+}
+.scene::before{                   /* the floor itself, catching a little light */
+  content:"";position:absolute;left:8%;right:8%;
+  top:calc(100% - var(--lab));height:calc(var(--lab) + 10px);
+  background:radial-gradient(ellipse 50% 70% at 50% 0%, rgba(90,58,34,.45), rgba(90,58,34,0) 75%);
+  pointer-events:none;
+}
+
+.choice{
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.obj{position:relative;display:block}
+.label{
+  display:flex;align-items:flex-end;justify-content:center;
+  height:var(--lab);padding-bottom:6px;
+  font-size:15px;letter-spacing:.08em;text-transform:lowercase;color:var(--dim);
+  transition:color .2s;
+}
+.choice:hover .label,.choice:focus-visible .label{color:var(--cream)}
+.knock .label{padding-right:calc(164 * var(--u))}   /* centred under the door, not door + Potato */
+svg{display:block;overflow:visible}
+
+/* contact shadows on the floor */
+.shadow{
+  position:absolute;left:50%;bottom:calc(-7 * var(--u));transform:translateX(-50%);
+  height:calc(14 * var(--u));border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(0,0,0,.6), rgba(0,0,0,0) 70%);
+  pointer-events:none;
+}
+
+/* BOOK --------------------------------------------------------------- */
+/* A used cloth hardback, leaning on the door frame (pivots on its
+   bottom-right corner). Hover/focus: picked up a little. */
+.book-obj{width:calc(236 * var(--u));height:calc(296 * var(--u))}
+.book-obj .shadow{width:110%;left:58%}
+.book{
+  width:100%;height:100%;
+  transform-origin:96% 98%;
+  transform:rotate(6deg);
+  transition:transform .3s ease;
+}
+.choice:hover .book,.choice:focus-visible .book{transform:rotate(2deg) translateY(calc(-12 * var(--u)))}
+
+/* DOOR --------------------------------------------------------------- */
+/* Potato's front door: the same house as ../?spud. His near-black, his
+   hazard tape (#f2c230 / #120a05 at -45deg), his name in #f1e8ff with the
+   #7b3cf2 / #e03ccf split, his mint "enter" green #4dff9a for the knob, and
+   his falling code (binary of "potato") behind the glass and under the
+   door instead of lamp light. Still drawn in ink like the book. Hover or
+   focus: it opens a crack and his world shows. */
+.door-group{display:flex;align-items:flex-end}
+.door-obj{width:calc(240 * var(--u));height:calc(384 * var(--u))}
+.door-obj .shadow{width:100%}
+.casing{position:absolute;inset:0;width:100%;height:100%}
+.leaf{
+  position:absolute;
+  left:calc(22 / 240 * 100%);top:calc(22 / 384 * 100%);
+  width:calc(196 / 240 * 100%);height:calc(350 / 384 * 100%);
+  transform-origin:0 50%;
+  transform:perspective(calc(900 * var(--u))) rotateY(0deg);
+  transition:transform .4s ease;
+}
+.choice:hover .leaf,.choice:focus-visible .leaf{transform:perspective(calc(900 * var(--u))) rotateY(30deg)}
+.spill{                           /* his green code light leaking onto the floor */
+  position:absolute;left:50%;top:calc(100% - 4 * var(--u));transform:translateX(-50%);
+  width:110%;height:calc(40 * var(--u));border-radius:50%;
+  background:radial-gradient(ellipse 50% 50% at 50% 0%, rgba(77,255,154,.26), rgba(77,255,154,0) 75%);
+  pointer-events:none;transition:opacity .4s;opacity:.75;
+}
+.choice:hover .spill,.choice:focus-visible .spill{opacity:1}
+/* falling code: each layer slides down exactly one tile, so it loops clean */
+.fall{animation:fall 8s linear infinite}
+.fall.slow{animation-duration:13s}
+.fall.room{animation-name:fallroom;animation-duration:10s}
+.fall.room.slow{animation-duration:16s}
+@keyframes fall{from{transform:translateY(0)}to{transform:translateY(60px)}}
+@keyframes fallroom{from{transform:translateY(0)}to{transform:translateY(84px)}}
+/* his name plate: the purple split twitches now and then, like his page */
+.split{animation:split 5.5s steps(1) infinite}
+@keyframes split{
+  0%,88%,100%{transform:translateX(0)}
+  90%{transform:translateX(-1.6px)}
+  92%{transform:translateX(1.8px)}
+  94%{transform:translateX(0)}
+}
+.split.m{animation-name:splitm}
+@keyframes splitm{
+  0%,88%,100%{transform:translateX(0)}
+  90%{transform:translateX(1.8px)}
+  92%{transform:translateX(-1.4px)}
+  94%{transform:translateX(0)}
+}
+.mat{
+  position:absolute;left:calc(10 / 240 * 100%);top:calc(100% - 3 * var(--u));
+  width:calc(220 / 240 * 100%);height:calc(30 * var(--u));
+}
+.potato-wrap{position:relative;display:block;margin-left:calc(-16 * var(--u))}
+.potato-wrap .shadow{width:80%;bottom:calc(-2 * var(--u))}
+.potato{
+  display:block;position:relative;
+  width:calc(180 * var(--u));height:calc(180 * var(--u));
+  margin-bottom:calc(-4 * var(--u));
+  animation:bob 3.2s ease-in-out infinite;
+  transform-origin:50% 100%;
+}
+@keyframes bob{
+  0%,100%{transform:translateY(0) scale(1,1)}
+  50%{transform:translateY(-2px)}
+}
+
+/* FOOTER ------------------------------------------------------------- */
+footer{padding:10px 20px 14px;text-align:center;font-size:14px;color:var(--dim)}
+footer a{display:inline-block;padding:10px 12px;color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--cream);text-decoration:underline}
+footer .tm{margin:0 auto;max-width:36em;font-size:12px;line-height:1.5;color:#8f7f69}
+
+/* PHONES ------------------------------------------------------------- */
+/* Same corner, tightened: smaller gap, Potato tucked against the frame. */
+@media (max-width:640px){
+  .scene{--u:clamp(.4px, calc((100vw - 24px) / 636), 1px);gap:calc(12 * var(--u))}
+  .potato-wrap{margin-left:calc(-28 * var(--u))}
+  .knock .label{padding-right:calc(152 * var(--u))}
+  .label{font-size:14px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<style>
+/* THE SIGN (Builder E; Builder F: it lets go by itself ~1.5 s after it's up): Chikin's neon sign hangs in the dark first, falls and breaks, the lights come up on the page.
+   Only shown when the script below says so (html.intro): with JS off, #in, a return visit or reduced motion the page is just there. */
+#intro{display:none;position:fixed;inset:0;z-index:50;background:#000;overflow:hidden}
+html.intro #intro,#intro.up{display:block}
+html.intro,html.intro body{overflow:hidden}
+#intro.up{opacity:0;transition:opacity .9s ease;pointer-events:none}
+#sign-view{position:absolute;inset:0;touch-action:manipulation}
+#sign-view canvas{display:block}
+#sign-btn{position:absolute;margin:0;padding:0;border:0;background:transparent;cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent;display:none}
+#intro.ready #sign-btn{display:block}
+#sign-btn:focus{outline:none}
+#sign-btn:focus-visible{outline:2px solid #ffd27a;outline-offset:6px}
+</style>
+<script>
+/* decide before the page paints: show the sign only for a first visit in this tab, with motion allowed and WebGL working */
+(function(){var d=document.documentElement,S=window.SIGN={state:'skipped'};
+try{
+if(location.hash==='#in')return;
+try{if(sessionStorage.getItem('cn-sign'))return;}catch(e){}
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl');if(!g)return;
+var x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext();
+}catch(e){return;}
+d.classList.add('intro');S.state='loading';
+document.addEventListener('DOMContentLoaded',function(){if(!d.classList.contains('intro'))return;
+  var u=document.querySelectorAll('[data-under]');for(var i=0;i<u.length;i++)u[i].inert=true;});
+/* if the sign can't load (slow or failed), never trap anyone in the dark */
+window.signFail=function(){if(S.state!=='loading')return;S.state='skipped';d.classList.remove('intro');
+  var u=document.querySelectorAll('[data-under]');for(var i=0;i<u.length;i++)u[i].inert=false;var n=document.getElementById('intro');if(n)n.remove();};
+setTimeout(window.signFail,15000);
+})();
+</script>
+</head>
+<body>
+<div id="intro"><div id="sign-view"></div><button id="sign-btn" type="button" aria-label="ChikinNuglet sign: drop it now and come in"></button></div>
+<header data-under>
+  <a class="logo-link" href="../"><img class="logo" src="../logo/chikin-logo.webp" width="640" height="183"
+    alt="ChikinNuglet: makes things. some of them work."></a>
+</header>
+
+<main data-under>
+  <nav class="scene" aria-label="Choose a way in">
+    <svg class="floorline" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="fade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0b0603" stop-opacity="0"/><stop offset=".18" stop-color="#0b0603"/><stop offset=".82" stop-color="#0b0603"/><stop offset="1" stop-color="#0b0603" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 6 C120 4 220 7 360 5 S620 3 760 6 S920 5 1000 4" fill="none" stroke="url(#fade)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <a class="choice" href="../studio56/" aria-label="Read the Studio 56 book">
+      <span class="obj book-obj">
+        <span class="shadow"></span>
+        <svg class="book" viewBox="0 0 236 296" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="cloth" width="4" height="4" patternUnits="userSpaceOnUse">
+              <path d="M0 0L4 4M4 0L0 4" stroke="#000" stroke-opacity=".14" stroke-width=".7"/>
+            </pattern>
+          </defs>
+          <!-- page block, peeking out right and bottom -->
+          <path d="M40 18 L226 13 L232 283 Q232 289 226 289 L44 292 Z" fill="#efe3c8" stroke="#120a05" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M224 26 L229 280 M227.5 24 L232 279 M219 284 L46 287" fill="none" stroke="#b9a681" stroke-width="1.2"/>
+          <!-- cloth cover -->
+          <path d="M34 10 L212 6 Q219 6 219 13 L223 271 Q223 278 216 278 L38 284 Z" fill="#7e2a1f"/>
+          <path d="M34 10 L212 6 Q219 6 219 13 L223 271 Q223 278 216 278 L38 284 Z" fill="url(#cloth)"/>
+          <!-- one cel shade band -->
+          <path d="M193 6.5 L212 6 Q219 6 219 13 L223 271 Q223 278 216 278 L199 278.5 C197 190 195 90 193 6.5 Z" fill="#5f1f17"/>
+          <!-- rubs from being handled -->
+          <path d="M48 60 C52 110 50 170 54 240" fill="none" stroke="#c9826a" stroke-opacity=".12" stroke-width="5" stroke-linecap="round"/>
+          <!-- worn top corner: cloth rubbed through to the board, a soft dog-ear -->
+          <path d="M199 6.4 L212 6 Q219 6 219 13 L219.6 27 C212 22 205 15 199 6.4 Z" fill="#b98a62"/>
+          <path d="M201 7 C207 15 213 21 219.5 25" fill="none" stroke="#120a05" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- worn bottom corner -->
+          <path d="M210 278.2 L216 278 Q223 278 223 271 L222.8 264 C219 270 215 275 210 278.2 Z" fill="#b98a62"/>
+          <!-- title, between two hand-ruled gold lines -->
+          <path d="M60 103 C100 100 150 99 200 97" fill="none" stroke="#d6ad5c" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M61 145 C110 143 160 142 202 140" fill="none" stroke="#d6ad5c" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="131" y="132" text-anchor="middle" transform="rotate(-1 131 132)" font-family="Georgia,'Iowan Old Style','Times New Roman',serif" font-weight="700" font-size="30" fill="#f1d79a">Studio 56</text>
+          <text x="131" y="170" text-anchor="middle" font-family="Georgia,'Iowan Old Style',serif" font-style="italic" font-size="17" fill="#e9c98a">the book</text>
+          <!-- blind stamp, a bit faded -->
+          <g transform="translate(172 234) rotate(-14)" fill="none" stroke="#e9c98a" stroke-opacity=".55">
+            <circle r="19" stroke-width="2"/>
+            <circle r="14.5" stroke-width="1" stroke-dasharray="2 2.2"/>
+            <text y="5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#e9c98a" fill-opacity=".6" stroke="none">56</text>
+          </g>
+          <!-- cover outline -->
+          <path d="M34 10 L212 6 Q219 6 219 13 L223 271 Q223 278 216 278 L38 284 Z" fill="none" stroke="#120a05" stroke-width="5" stroke-linejoin="round"/>
+          <!-- spine -->
+          <path d="M9 16 C17 13 26 11 36 10 L40 284 C30 285 22 286 13 288 Z" fill="#561a13" stroke="#120a05" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M14 42 C21 40 29 39 36.6 38.5 M14.5 50 C21 48 29 47 36.8 46.5 M16.6 252 C23 251 31 250 39 249.5 M16.8 260 C23 259 31 258 39.2 257.5" fill="none" stroke="#c99a4a" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M12 70 C12.6 140 13 200 14 240" fill="none" stroke="#7a2a20" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="label">read the book</span>
+    </a>
+
+    <a class="choice knock" href="../?spud" aria-label="Knock on Potato's door">
+      <span class="door-group">
+        <span class="obj door-obj">
+          <span class="shadow"></span>
+          <span class="spill"></span>
+          <svg class="mat" viewBox="0 0 220 30" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="coir" width="5" height="4" patternUnits="userSpaceOnUse">
+                <path d="M0 2h3" stroke="#4e3519" stroke-opacity=".45" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <path d="M22 3 L198 2 L216 26 L4 27 Z" fill="#7a5932" stroke="#120a05" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M22 3 L198 2 L216 26 L4 27 Z" fill="url(#coir)"/>
+            <path d="M33 8 L188 7.4 L200 21.6 L19 22 Z" fill="none" stroke="#4e3519" stroke-width="2.4" stroke-linejoin="round"/>
+          </svg>
+          <svg class="casing" viewBox="0 0 240 384" aria-hidden="true" focusable="false">
+            <defs>
+              <!-- binary of "potato", the same bits his page rains -->
+              <pattern id="coderoom" width="36" height="84" patternUnits="userSpaceOnUse">
+                <g font-family="'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="10" fill="#4dff9a">
+                  <text x="3" y="10" fill-opacity=".75">0</text><text x="3" y="22" fill-opacity=".5">1</text><text x="3" y="34" fill-opacity=".3">1</text><text x="3" y="58" fill-opacity=".2">1</text>
+                  <text x="15" y="40" fill="#dcffeb" fill-opacity=".9">0</text><text x="15" y="52" fill-opacity=".6">1</text><text x="15" y="64" fill-opacity=".35">1</text><text x="15" y="76" fill-opacity=".2">0</text>
+                  <text x="27" y="8" fill-opacity=".45">1</text><text x="27" y="20" fill-opacity=".25">0</text><text x="27" y="70" fill-opacity=".7">0</text><text x="27" y="82" fill-opacity=".4">1</text>
+                </g>
+              </pattern>
+              <clipPath id="roomclip"><path d="M22 381 L22 122 C22 66 66 22 120 22 C174 22 218 66 218 122 L218 381 Z"/></clipPath>
+            </defs>
+            <!-- dark steel frame, inked -->
+            <path d="M4 381 L5 120 C5 54 56 4 120 4 C185 5 236 55 235 121 L236 381 Z" fill="#1c222d" stroke="#120a05" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M206 60 C226 82 235 100 235 121 L236 381 L222 381 L218 122 C218 100 212 78 206 60 Z" fill="#11151c"/>
+            <path d="M11 370 L11 122 C12 70 52 14 112 10" fill="none" stroke="#323b4c" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- his world behind the door: near-black, green code falling -->
+            <path d="M22 381 L22 122 C22 66 66 22 120 22 C174 22 218 66 218 122 L218 381 Z" fill="#05070a"/>
+            <g clip-path="url(#roomclip)">
+              <g class="fall room slow" opacity=".55"><rect x="16" y="-84" width="210" height="480" fill="url(#coderoom)" transform="translate(-6 30)"/></g>
+              <g class="fall room"><rect x="16" y="-84" width="210" height="480" fill="url(#coderoom)"/></g>
+              <text x="176" y="160" font-family="'Major Mono Display',ui-monospace,Menlo,monospace" font-size="8.5" fill="#9a52ff" fill-opacity=".85">krrzzt</text>
+            </g>
+            <path d="M22 381 L22 122 C22 66 66 22 120 22 C174 22 218 66 218 122 L218 381 Z" fill="none" stroke="#120a05" stroke-width="4" stroke-linejoin="round"/>
+            <!-- threshold, with his green light under the door -->
+            <path d="M24 372 L216 372 L216 377 L24 377 Z" fill="#4dff9a"/>
+            <path d="M8 379 L232 378.5 L233 383 L7 383.5 Z" fill="#11151c" stroke="#120a05" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+          <svg class="leaf" viewBox="0 0 196 350" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="codewin" width="24" height="60" patternUnits="userSpaceOnUse">
+                <g font-family="'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="9" fill="#4dff9a">
+                  <text x="2" y="9" fill="#dcffeb" fill-opacity=".95">0</text><text x="2" y="19" fill-opacity=".7">1</text><text x="2" y="29" fill-opacity=".45">1</text><text x="2" y="39" fill-opacity=".25">1</text>
+                  <text x="14" y="34" fill-opacity=".85">0</text><text x="14" y="44" fill-opacity=".55">0</text><text x="14" y="54" fill-opacity=".3">1</text>
+                </g>
+              </pattern>
+              <clipPath id="winclip"><path d="M60 141 L60 95 C60 71 78 55 98 55 C119 55 136 71 136 95 L136.5 141 Z"/></clipPath>
+              <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#4dff9a" stop-opacity=".22"/>
+                <stop offset="1" stop-color="#4dff9a" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="haz" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="7" height="14" fill="#f2c230"/><rect x="7" width="7" height="14" fill="#120a05"/>
+              </pattern>
+            </defs>
+            <!-- his near-black door -->
+            <path d="M2 349 L2 100 C2 46 46 2 98 2 C151 3 194 47 194 101 L194 349 Z" fill="#161b25"/>
+            <!-- scuffs in the paint -->
+            <path d="M26 330 C27 260 25 200 27 120 M58 340 C57 280 59 240 58 190 M120 340 C121 300 119 250 121 205 M84 30 C88 26 96 24 104 25" fill="none" stroke="#0e1219" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- one cel shade band -->
+            <path d="M152 14 C178 32 194 64 194 101 L194 349 L166 349 L166 102 C166 66 162 38 152 14 Z" fill="#0b0e14"/>
+            <!-- top panel with the window: code falling inside, green glow -->
+            <ellipse cx="98" cy="98" rx="74" ry="66" fill="url(#halo)"/>
+            <path d="M34 168 L34 93 C34 58 63 33 98 33 C134 33 162 58 162 93 L162 168 Z" fill="none" stroke="#0b0e14" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M39 163 L39 94 C39 62 65 38 98 38" fill="none" stroke="#2b3444" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M60 141 L60 95 C60 71 78 55 98 55 C119 55 136 71 136 95 L136.5 141 Z" fill="#05070a"/>
+            <g clip-path="url(#winclip)">
+              <g class="fall slow" opacity=".5"><rect x="50" y="-10" width="96" height="160" fill="url(#codewin)" transform="translate(7 -23)"/></g>
+              <g class="fall"><rect x="50" y="-10" width="96" height="160" fill="url(#codewin)"/></g>
+            </g>
+            <path d="M60 141 L60 95 C60 71 78 55 98 55 C119 55 136 71 136 95 L136.5 141 Z" fill="none" stroke="#120a05" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M98 56 L98 140 M61 106 L135.5 105" fill="none" stroke="#120a05" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M66 98 C68 82 76 70 88 64" fill="none" stroke="#dcffeb" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- his name plate: his lettering, his purple split -->
+            <g transform="rotate(-1.2 98 187)">
+              <rect x="55" y="175" width="86" height="24" rx="3" fill="#0b0e14" stroke="#120a05" stroke-width="2.6"/>
+              <path d="M58 178 L138 178" stroke="#2b3444" stroke-width="1.2" stroke-linecap="round"/>
+              <g font-family="'Major Mono Display','JetBrains Mono',ui-monospace,Menlo,Consolas,monospace" font-weight="400" font-size="13.5" text-anchor="middle">
+                <text class="split" x="96.6" y="192.5" fill="#7b3cf2">pot△to™</text>
+                <text class="split m" x="99.4" y="192.5" fill="#e03ccf">pot△to™</text>
+                <text x="98" y="192.5" fill="#f1e8ff">pot△to™</text>
+              </g>
+            </g>
+            <!-- bottom panel -->
+            <path d="M34 212 L162 210 L162.5 326 L34.5 328 Z" fill="none" stroke="#0b0e14" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M39 323 L39 217 L157 215" fill="none" stroke="#2b3444" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- his hazard tape, slapped on a bit crooked, torn ends -->
+            <g transform="rotate(-7 98 272)">
+              <path d="M10 262 L14 266 L10 270 L14 274 L10 278 L10 283 L186 283 L182 279 L186 275 L182 271 L186 267 L186 262 Z" fill="url(#haz)" stroke="#120a05" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M14 264.5 L183 264.5" stroke="#fff3b0" stroke-opacity=".25" stroke-width="1.4"/>
+            </g>
+            <!-- mint knob (his "enter" green) and keyhole -->
+            <circle cx="172" cy="232" r="9.5" fill="#4dff9a" stroke="#120a05" stroke-width="3.5"/>
+            <circle cx="169" cy="229" r="2.8" fill="#dcffeb"/>
+            <path d="M172 249 v5" stroke="#4dff9a" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+            <!-- door outline -->
+            <path d="M2 349 L2 100 C2 46 46 2 98 2 C151 3 194 47 194 101 L194 349 Z" fill="none" stroke="#120a05" stroke-width="4.5" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="potato-wrap">
+          <span class="shadow"></span>
+          <img class="potato" src="../logo/potato-3d.png" width="320" height="320" alt="Potato, waiting by his door">
+        </span>
+      </span>
+      <span class="label">knock</span>
+    </a>
+  </nav>
+</main>
+
+<footer data-under>
+  <a href="../terms/">terms</a> · <a href="../privacy/">privacy</a>
+  <p class="tm">&copy; 2026 ChikinNuglet. pot&#9651;to&trade; and his look are trademarks of ChikinNuglet.</p>
+</footer>
+<script>/* only when the sign will hang: hide the page under it right away (not at DOMContentLoaded, which waits for the 3D files), so no tabbing into it in the dark,
+   and only then fetch the sign and its 3D code; #in, return visits, reduced motion and no-WebGL never download it (Checker C) */
+if(document.documentElement.classList.contains('intro')){var u=document.querySelectorAll('[data-under]');for(var i=0;i<u.length;i++)u[i].inert=true;
+var m=document.createElement('script');m.type='module';m.src='sign.mjs';m.onerror=function(){window.signFail&&signFail();};document.body.appendChild(m);}</script>
+</body>
+</html>
