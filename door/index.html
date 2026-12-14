@@ -73,7 +73,7 @@ main{flex:1;display:flex;align-items:center;justify-content:center;
    a mat, Potato beside it. Everything is sized in --u so the whole corner
    scales as one picture from 320px phones to wide screens. */
 .scene{
-  --u:clamp(.4px, min(calc((100vw - 40px) / 720), calc((100vh - 450px) / 384)), 1.2px);
+  --u:clamp(.4px, min(calc((100vw - 40px) / 914), calc((100vh - 450px) / 384)), 1.2px);
   --lab:calc(30 * var(--u) + 40px);   /* room under the floor: mat + labels */
   position:relative;
   display:flex;align-items:flex-end;justify-content:center;
@@ -196,6 +196,22 @@ svg{display:block;overflow:visible}
   50%{transform:translateY(-2px)}
 }
 
+/* BOARD -------------------------------------------------------------- */
+/* The Studio 56 board: a cork board in a wood frame, leaning on the wall
+   past Potato (he side-eyes it). A few slips, one red tack (#8a2a1f on the
+   cloth slip #e6e2db, like the rule pinned on /studio56/talk/), no words.
+   Drawn in the book's hand: 5px ink outline, flat warm fills, one shade on
+   the right. Hover/focus: it straightens and lifts a little. */
+.board-obj{width:calc(170 * var(--u));height:calc(210 * var(--u))}
+.board-obj .shadow{width:104%}
+.board{
+  width:100%;height:100%;
+  transform-origin:50% 100%;
+  transform:rotate(-3deg);
+  transition:transform .3s ease;
+}
+.choice:hover .board,.choice:focus-visible .board{transform:rotate(-1deg) translateY(calc(-10 * var(--u)))}
+
 /* FOOTER ------------------------------------------------------------- */
 footer{padding:10px 20px 14px;text-align:center;font-size:14px;color:var(--dim)}
 footer a{display:inline-block;padding:10px 12px;color:var(--dim);text-decoration:none}
@@ -209,6 +225,15 @@ footer .tm{margin:0 auto;max-width:36em;font-size:12px;line-height:1.5;color:#8f
   .potato-wrap{margin-left:calc(-28 * var(--u))}
   .knock .label{padding-right:calc(152 * var(--u))}
   .label{font-size:14px}
+  /* No floor left on a phone: the board hangs on the empty wall over
+     Potato's head instead, so the book, door and Potato keep their size.
+     Its word sits right under it, like a note on the wall. */
+  .board-link{position:absolute;bottom:calc(var(--lab) + 206 * var(--u));left:calc(50% + 160 * var(--u))}
+  .board-obj{width:calc(140 * var(--u));height:calc(173 * var(--u))}
+  .board-obj .shadow{display:none}
+  .board{transform-origin:50% 8%;transform:rotate(-3deg);filter:drop-shadow(calc(3 * var(--u)) calc(6 * var(--u)) calc(5 * var(--u)) rgba(0,0,0,.5))}
+  .choice:hover .board,.choice:focus-visible .board{transform:rotate(-1deg) translateY(calc(-6 * var(--u)))}
+  .board-link .label{height:auto;padding:calc(6 * var(--u)) 0 0}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -419,6 +444,72 @@ setTimeout(window.signFail,15000);
         </span>
       </span>
       <span class="label">knock</span>
+    </a>
+
+    <a class="choice board-link" href="../studio56/talk/" aria-label="Talk on the Studio 56 board">
+      <span class="obj board-obj">
+        <span class="shadow"></span>
+        <svg class="board" viewBox="0 0 170 210" aria-hidden="true" focusable="false">
+          <defs>
+            <!-- cork grain: little dark crumbs, the same weight as the book's cloth weave -->
+            <pattern id="corkgrain" width="7" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="1.5" cy="1.4" r=".8" fill="#4e3017" fill-opacity=".32"/>
+              <circle cx="5.2" cy="3.9" r=".6" fill="#4e3017" fill-opacity=".26"/>
+              <circle cx="3" cy="5.2" r=".5" fill="#f0c890" fill-opacity=".18"/>
+            </pattern>
+          </defs>
+          <!-- cork -->
+          <path d="M18 19 L152 16 L154 191 L19 193 Z" fill="#c08a52"/>
+          <path d="M18 19 L152 16 L154 191 L19 193 Z" fill="url(#corkgrain)"/>
+          <!-- one cel shade band down the right, and the frame's own shadow under the top rail -->
+          <path d="M134 16.4 L152 16 L154 191 L138 191.3 C137 130 136 70 134 16.4 Z" fill="#9c6c3b"/>
+          <path d="M18 19 L152 16 L152.1 23 C110 25 60 26 18 27 Z" fill="#9c6c3b"/>
+          <!-- old tack holes: it's been used -->
+          <g fill="#3a2412">
+            <circle cx="30" cy="38" r="1"/><circle cx="121" cy="31" r="1"/><circle cx="127" cy="36" r=".9"/>
+            <circle cx="38" cy="174" r="1"/><circle cx="72" cy="182" r=".9"/><circle cx="142" cy="120" r="1"/>
+            <circle cx="27" cy="112" r=".9"/><circle cx="64" cy="31" r=".9"/>
+          </g>
+          <!-- a slip tucked into the bottom of the frame, no tack -->
+          <g transform="rotate(5 118 160)">
+            <path d="M98 132 L141 130 L143 200 L99 201 Z" fill="#000" fill-opacity=".2" transform="translate(2.5 2.5)"/>
+            <path d="M98 132 L141 130 L143 200 L99 201 Z" fill="#efe3c8" stroke="#120a05" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M104 142 C112 141 122 142 135 140 M104 150 C110 149 116 150 126 149 M104 158 C114 157 124 158 133 157" fill="none" stroke="#b9a681" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+          <!-- the back slip, under the tack's corner -->
+          <g transform="rotate(7 112 70)">
+            <path d="M84 40 L138 38 L140 104 L86 106 Z" fill="#000" fill-opacity=".2" transform="translate(2.5 2.5)"/>
+            <path d="M84 40 L138 38 L140 104 L86 106 Z" fill="#efe3c8" stroke="#120a05" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M93 56 C103 55 116 56 130 54 M93 64 C101 63 110 64 124 63 M93 72 C104 71 114 72 129 71 M93 80 C99 79 105 80 112 79" fill="none" stroke="#b9a681" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+          <!-- the front slip, cloth-coloured like the rule on the board page -->
+          <g transform="rotate(-4 66 90)">
+            <path d="M32 46 L99 44 L101 138 Q78 134 34 140 Z" fill="#000" fill-opacity=".22" transform="translate(3 3)"/>
+            <path d="M32 46 L99 44 L101 138 Q78 134 34 140 Z" fill="#e6e2db" stroke="#120a05" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M41 66 C55 65 72 66 90 64 M41 76 C52 75 66 76 86 75 M41 86 C56 85 70 86 91 84 M41 96 C50 95 60 96 72 95 M41 114 C49 113 56 114 63 113" fill="none" stroke="#9a917f" stroke-width="1.7" stroke-linecap="round"/>
+          </g>
+          <!-- one red tack, holding both top slips -->
+          <ellipse cx="96.5" cy="53" rx="6" ry="3.4" fill="#000" fill-opacity=".3"/>
+          <circle cx="93" cy="49" r="6" fill="#8a2a1f" stroke="#120a05" stroke-width="2.6"/>
+          <path d="M94.5 52.6 C97 51.8 98.4 50 98.6 47.6" fill="none" stroke="#5e1a12" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="91" cy="47" r="1.6" fill="#d98a72"/>
+          <!-- wooden frame (drawn over the cork so the low slip tucks under it) -->
+          <path fill-rule="evenodd" d="M5 8 L161 4 Q166 4 166 9 L168 199 Q168 204 163 204 L9 206 Q4 206 4 201 Z M18 19 L152 16 L154 191 L19 193 Z" fill="#8a5a32"/>
+          <!-- frame's one shade: the right stile and the underside of the bottom rail -->
+          <path d="M152 16 L165.6 6 Q166 6 166 9 L168 199 Q168 204 163 204 L154 191 Z" fill="#62401f"/>
+          <!-- light catching the top-left edge -->
+          <path d="M10 196 L9.6 14 C40 12 100 10 156 8.6" fill="none" stroke="#b68457" stroke-width="2" stroke-linecap="round"/>
+          <!-- a worn corner, rubbed pale like the book's -->
+          <path d="M5 8 L20 7.6 C14 10 9 14 4.4 20 Z" fill="#b98a62"/>
+          <!-- inner edge inked -->
+          <path d="M18 19 L152 16 L154 191 L19 193 Z" fill="none" stroke="#120a05" stroke-width="3" stroke-linejoin="round"/>
+          <!-- mitre joints at the corners -->
+          <path d="M6 9 L18 19 M164 6 L152 16 M166.5 202 L154 191 M5.5 204 L19 193" fill="none" stroke="#120a05" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- frame outline -->
+          <path d="M5 8 L161 4 Q166 4 166 9 L168 199 Q168 204 163 204 L9 206 Q4 206 4 201 Z" fill="none" stroke="#120a05" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="label">talk</span>
     </a>
   </nav>
 </main>
