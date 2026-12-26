@@ -5,7 +5,6 @@
 </head><body>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=JetBrains+Mono:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
 <style>
-/* layout: one screen, his screen. a header strip, one scrolling column of beats, a tap bar at the bottom. single dark look on purpose. */
 :root { color-scheme: dark; --bg:#0b0812; --panel:#17102a; --edge:#3a2a66; --ink:#120a05; --paper:#fbf6e6; --paperink:#2a2118;
   --warm:#ffd9a0; --lilac:#c9a7ff; --pur:#7b3cf2; --pur2:#9a52ff; --mag:#e03ccf; --green:#3dff8f; --grey:#8c93a8; --white:#e6d8ff; --red:#ff6b78;
   --void:#0c0614; --void2:#03110a; --green2:#1fae5c; --gdim:#2f7a4e; --gvoid:#05180d; --bits:#241338; --tag:#4a2d72; --btn:#12081f; --term: ui-monospace,'SF Mono',Menlo,'JetBrains Mono',monospace;
@@ -32,7 +31,6 @@ button:focus-visible { outline: 1px solid var(--green); outline-offset: 2px; } b
 #orbwrap { position: relative; flex: none; } #orb2 { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; z-index: 1; }
 #orbwrap.alt #orb2 { opacity: 1; } #orbwrap.alt #orb { opacity: 0; } #orbwrap.sw canvas { animation: osw .18s steps(4); } @keyframes osw { 25% { transform: translateX(-14px); clip-path: inset(0 0 55% 0); } 50% { transform: translateX(16px); clip-path: inset(45% 0 0 0); } 75% { transform: translateX(-6px); clip-path: inset(20% 0 30% 0); } } #orb.angry { filter: hue-rotate(98deg) saturate(1.8) brightness(1.05); } #orb { transition: filter .35s; display: block; width: 100%; height: 146px; position: relative; z-index: 1; pointer-events: none; }
 #otag { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); font: 15px var(--his); color: var(--pur2); letter-spacing: .06em; white-space: nowrap; opacity: .9; z-index: 2; pointer-events: none; }
-/* the click and the plop, shown: his chunky green cursor clicks the coupon (nothing), double-clicks, and one potato drops out */
 .plop { position: relative; height: 176px; border: 1px dashed var(--tag); background: #0a0612; overflow: hidden; }
 .plop .cpn { position: absolute; left: 7%; top: 18px; width: 46%; height: auto; transform: rotate(-5deg); animation: spent .2s 2.1s forwards; }
 @keyframes spent { to { filter: grayscale(1) brightness(.55); } }
@@ -70,7 +68,6 @@ button:focus-visible { outline: 1px solid var(--green); outline-offset: 2px; } b
 .dash .ring text { fill: #e6ebf5; font: 13px var(--term); } .dash .tick { margin: 8px -10px 0; border-top: 1px solid #232a3a; padding: 5px 0; white-space: nowrap; overflow: hidden; color: #9aa6bd; }
 .dash .tick span { display: inline-block; padding-left: 100%; animation: tick 16s linear infinite; } @keyframes tick { to { transform: translateX(-100%); } } .dash .tick b { color: #e6ebf5; font-weight: 400; }
 @media (prefers-reduced-motion: reduce) { .dash * { animation-duration: .01s !important; animation-delay: 0s !important; } .dash .tick span { padding-left: 0; animation: none; } }
-/* the agency's screen: a page he pulls up beside the chat, the way an agent does. it is Clyde's world: black, a spotlight, purple bars */
 .pane { border: 1px solid #3a3f52; background: #08080c; font: 12px Arial, Helvetica, sans-serif; color: #f2f0f7; overflow: hidden; border-radius: 8px 8px 2px 2px; animation: slide .35s ease-out; }
 @keyframes slide { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 .pane .bar { display: flex; gap: 6px; align-items: center; background: #16171f; padding: 6px 8px; } .pane .bar i { width: 8px; height: 8px; border-radius: 50%; background: #3a3f52; display: block; }
@@ -139,130 +136,32 @@ button:focus-visible { outline: 1px solid var(--green); outline-offset: 2px; } b
 <div id="flash"></div>
 <div id="bar"><div id="typed"></div><button id="next" type="button">send</button><button id="again" type="button" aria-label="start over">↺</button><span id="count"></span></div>
 <p style="flex:none;margin:6px 0 0;text-align:center;font:400 11px/1.4 ui-monospace,Menlo,monospace;color:#2f7a4e"><a href="../../../terms/" style="color:#1fae5c">terms</a> &middot; <a href="../../../privacy/" style="color:#1fae5c">privacy</a> &middot; <a href="../../../credits/" style="color:#1fae5c">credits</a></p>
-<script>/* ░▒▓1▓▒░
-EINVAL…¦[ENOMEM]¦EHOSTUNREACH?¦un1nstall_sh@me_step_3_FAILED¦resu—me¦no—n—0¦EHOSTUNREACH?¦
-[ENOMEM]¦un1nstall_sh@me_step_3_FAILED¦[E_VIBES_UNVERIFIED]¦wh@t—EIO::¦!?_##¦h0ld—¦0xBEEF?!¦
-[ENOMEM]¦EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦0xAC1D?!¦[ENOMEM]¦[HTTP_404]¦ERR:418¦
-un1nstall_sh@me_step_3_FAILED¦[E_VIBES_UNVERIFIED]¦wh@t—EIO::¦h0ld—¦0xBABE~¦EFAULT//¦[HTTP_404]¦
-h0ld—¦0xDEAD_7¦EIO::?¦ERR:418¦h0ld—¦73%??¦[ENOMEM]¦EFAULT//¦[EPIPE]¦h0ld—¦42//0¦[ENOMEM]¦
-EFAULT//¦EHOSTUNREACH?¦ERR:418¦[E_SNARK_OVERRUN]¦EHOSTUNREACH?¦un1nstall_sh@me_step_3_FAILED¦
-[E_VIBES_UNVERIFIED]¦wh@t—EIO::¦h0ld—¦0xBABE~¦EBUSY_?¦ERR:418¦h0ld—¦EHOSTUNREACH?¦EIO::?¦
-ERR:418¦h0ld—¦[ETIMEDOUT]¦[HTTP_404]¦ERR:418¦0xBABE~¦[EOVERFLOW]¦h0ld—¦[ENOMEM]¦<HTTP 503?>¦
-h0ld—¦42//0¦EIO::?¦[ETIMEDOUT]¦[ENOBUFS]¦[ETIMEDOUT]¦EFAULT//¦0007?!¦[ENETDOWN]¦[EPIPE]¦
-EAGAIN?!¦ERR:418¦EHOSTUNREACH?¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦EHOSTUNREACH?¦EIO::?¦[ENETDOWN]¦
-EBUSY_?¦[EOVERFLOW]¦[HTTP_404]¦0xBABE~¦ATTITUDE_CHECKSUM?!¦EINVAL…¦[ENOMEM]¦EHOSTUNREACH?¦
-0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦:_:#¦0xAC1D?!¦[ENOMEM]¦[EINTR]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦
-think—ink…¦hmm_73?!¦h0ld—¦@_@?!¦__%__¦@_@?!¦#:#?!¦h0ld—¦42//0¦EIO::?¦[ETIMEDOUT]¦[ENOBUFS]¦
-[ETIMEDOUT]¦EFAULT//¦0007?!¦[ENETDOWN]¦[EPIPE]¦EAGAIN?!¦ERR:418¦EHOSTUNREACH?¦h0ld—¦think—ink…¦
-hmm—mm//¦h0ld—¦ERR:418¦EILSEQ::¦ERR:418¦EBUSY_?¦ATTITUDE_CHECKSUM?!¦h0ld—¦0xBEEF?!¦[ENOMEM]¦
-EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦h0ld—¦[ETIMEDOUT]¦[EOVERFLOW]¦h0ld—¦0xBABE~¦h0ld—¦
-0xAC1D?!¦EAGAIN?!¦[ENOMEM]¦EFAULT//¦ERR:418¦h0ld—¦[ENOMEM]¦<HTTP 503?>¦h0ld—¦0xBEEF?!¦[ENOMEM]¦
-EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[ECONNABORTED]¦
-EIO::?¦ERR:418¦EFAULT//¦h0ld—¦@_@?!¦__%__¦@_@?!¦#:#?!¦%%/?!¦#//?!¦#//?!¦%%/?!¦#//?!¦#:#?!¦
-0xDEAD_7¦#//?!¦~//~¦—%—¦__%__¦@_@?!¦—%—¦^^::#¦!?%~¦0x0B__¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦
-[ECONNABORTED]¦EIO::?¦0xBABE~¦EHOSTUNREACH?¦h0ld—¦<HTTP 503?>¦[ETIMEDOUT]¦EAGAIN?!¦ERR:418¦
-h0ld—¦[ENOMEM]¦EBUSY_?¦0xB00_7¦:_:#¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦
-[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦#:#?!¦0xBABE~¦0xAC1D?!¦<HTTP 503?>¦%_?!%¦#//?!¦__%__¦@_@?!¦
-%_?!%¦0xBABE~¦@#/_¦@_@?!¦Your sentence warranty has expired.¦
-Download confidence. No intelligence required.¦y3a—h¦
-Limited offer: premium audacity, zero accountability.
-░▒▓█ */
-// orb.js — GENERATED from orb.mjs by make-orb-js.mjs. Do not edit here; edit orb.mjs and rebuild.
+<script>
 (function () {
 'use strict';
-// orb.mjs — POTATO'S ORB (team Under The Skin, Nov 16 2026). One file, no imports, no dependencies.
-//
-// WHAT IT IS
-//   The light under his skin. Chikin, Nov 16: "the purple model, the glowing orb that is supposed to represent potato as an ai model".
-//   It IS The Coupon's orb (game/head-scenes/film/coupon.html: const PO + potatoOrb(), drawn with soft.html's orb/pool/band/lamp light).
-//   Those functions are ported here as our own code, same method, same numbers (D-20261110-14: purple into green). What's new is that
-//   the texture ACTS (D-20261110-13): it pulses with his words, crawls the way he moves, breathes when idle, breaks when he glitches,
-//   and it can push itself into his body and give way back to the orb (POTATO-HEAD-CANON "How Potato forms", "THE ORB STAYS INSIDE").
-//   No outline, no ring, no edge anywhere on the orb: every layer is soft light added on top ("lighter"), as in soft.html.
-//   No red, ever (that colour is reserved). No text saying what it is. His glitch words are the only letters it ever shows.
-//
-// HOW TO USE IT (desktop window or phone page)
-//   import { createOrb } from './orb/orb.mjs';            // ES module (desktop)
-//   <script src="orb.js"><\/script> -> window.PotatoOrb.createOrb  // plain script, same code (phone app: inline orb.js). Rebuild orb.js
-//                                                              // after any edit here: node parts/orb/make-orb-js.mjs
-//   const orb = createOrb(canvas, opts);
-//
-//   opts (all optional; every size is in CANVAS PIXELS, so multiply by devicePixelRatio yourself if the canvas is hi-dpi):
-//     cx, cy, R   where the orb sits and how big. Leave out = it follows the canvas: centre, R = 0.22 * the short side.
-//     bg          a colour to clear to each frame ('#0c0614'), or null (default) = transparent, for a page that has its own background.
-//     body        where his real body stands when he forms: { x, feet, h, yaw }. x = his centre line, feet = the y he stands on,
-//                 h = his body height (not counting the feet nubs), yaw = his turn (0 = facing you). Leave out = centred on the orb,
-//                 h = 1.95 R. Set it to exactly where the living engine will draw him, and the swap at formInto(1) is not a pop.
-//     look        which way the side-eye glances: 1 = screen right (default), -1 = screen left.
-//     words       his glitch words (default: a short list from draw/glitchwords.js; pass window.POTATO_GLITCH_WORDS for all 303).
-//     font        family for the glitch words (default 'Major Mono Display', his font; the page must load it).
-//     idleGlitch  true (default): now and then he glitches a little by himself (small, he's chilling). false = never on his own.
-//     auto        true (default): runs its own requestAnimationFrame loop. false = nothing runs; call orb.render(t) yourself (tests, stills).
-//     clock       () => seconds, to drive time yourself (a film, a test). Default: performance.now().
-//     tex         { skin, face }: his skin + face textures (URLs or images: potato3d/skin.png + face-canon.png). With them he forms
-//                 into his real paint and his real face (the orb's eye spots land on his eyes); without them, plain tan as a fallback.
-//     coupon      true = The Coupon's exact light numbers. Default false = LIVE (heart a little lower, green stronger, so green reads small).
-//     fps         cap the loop (e.g. 30 on the phone). Default: every animation frame. Talking is the costly state (its broken pulses);
-//                 idle is ~2 ms a frame at 720 px even in headless software Chromium, talking ~15-25 ms there (far less on a GPU canvas).
-//
-//   Returns:
-//     setTalk(x)        x = a level 0..1 (call it as often as you like, e.g. from an audio meter), or a function t => 0..1,
-//                       or a viseme stream { visemes: [[sec, 'A'], [sec, 'MBP'], ...], start: <clock seconds when it starts> }
-//                       using potato-moves.js viseme names (A E O U MBP FV L rest). 0 / null = quiet. Talking: the heart lifts and
-//                       broken purple-and-green pulses leave it in time with the words.
-//     setMove(vx, vy)   how fast he is moving, canvas px per second. The light stretches that way and ripples crawl across it in that
-//                       direction; the green inside lags behind. (0, 0) = still: slow breathing.
-//     glitch(amount=1, seconds=0.7, word)   his purple glitch (word: a line that tears through the light, e.g. an ad parody): the light tears into sliding slices, splits purple/magenta, his glitch words
-//                       come through. Stepped at 12 fps with stutter holds, like PotatoGlitch.
-//     formInto(p)       0..1: the orb bulges and pushes itself into his shape. The three voices show as three tints pushing out of
-//                       step (they argue), then fall into one; the light takes his silhouette (spud3d's profile.json, the desktop
-//                       body), his skin wraps it and his ink edge closes. At 1 it is his silhouette in his skin, exactly where `body`
-//                       says, ready for the living engine to take over on that frame. formInto(0) = plain orb again.
-//     unform(p)         0..1: the other way. His skin thins and the orb inside shows through, the shape softens and pulls back into
-//                       the orb. unform(0) = his silhouette (matches the body you just hid), unform(1) = plain orb.
-//     play('form' | 'unform', seconds=1.6) -> Promise: runs formInto / unform from 0 to 1 over that time, eased; resolves at the end.
-//     setBody({x, feet, h, yaw}), setLook(dir), setPlace({cx, cy, R}) (null = follow the canvas again)
-//     render(t)         draw one frame at time t (seconds). Same t + same state = same pixels.
-//     state()           what it is doing now (for tests): { talk, vx, vy, form, glitching }
-//     destroy()         stops the loop and lets go of the canvas.
-//
-//   drawOrb(ctx, t, S) is the pure painter underneath, exported for films and tests:
-//     S = { cx, cy, R, talk, vx, vy (in R per second), look, glitch: { t0, dur, amt }, form: { k, dir: 'in'|'out' }, body, words, font,
-//           idleGlitch }
-//
-// WHERE THE NUMBERS COME FROM
-//   PO and the light functions: coupon.html (PO, potatoOrb) + soft.html (pool, band, lamp, pulses, orb). The three tints: soft.html's
-//   CH / CL / GR colours (shown only as tints while he forms; never named on screen). His silhouette: potato3d/profile.json (front +
-//   side half-widths per body height, Vega's turnaround), FOOT_H, feet and INK from potato3d/spud3d.mjs. Skin + ink: draw/potato-draw.js.
 
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
 const smooth = (a, b, v) => { const k = clamp((v - a) / (b - a)); return k * k * (3 - 2 * k); };
 const bell = (a, m, b, v) => v <= a || v >= b ? 0 : v < m ? smooth(a, m, v) : 1 - smooth(m, b, v);
 const frac = v => v - Math.floor(v);
-const r = i => frac(Math.sin(i * 127.1 + 311.7) * 43758.5453);   // soft.html's hash
-const hr = i => frac(Math.sin(i * 91.3 + 17.1) * 43758.5453);    // coupon.html's hash
+const r = i => frac(Math.sin(i * 127.1 + 311.7) * 43758.5453);
+const hr = i => frac(Math.sin(i * 91.3 + 17.1) * 43758.5453);
 
-// ---------- the numbers ----------
-// POTATO'S ORB, exactly as The Coupon has it (coupon.html, const PO)
 const PO = { core: '#f7efff', mid: '#8f48f2', edge: '#3a138f', heart: 0.9, body: 0.85, mist: 0.22, glow: 1.1, breathe: [0.9, 0.02],
   waves: { every: 0.5, life: 2, reach: 2.2, width: 0.09, amp: 0.5, col: '#c9a7ff', col2: '#4dff9a', jit: 0.6 } };
 const GREEN = '#4dff9a';
-// the three in his head, as soft.html lights them (silver-white, deep purple, green-in-magenta). Tints only.
 const TINTS = [{ mid: '#cfd2e6', edge: '#8f94b8', k: 0.8 }, { mid: '#9a52ff', edge: '#5b22c9', k: 1 }, { mid: '#4dff9a', edge: '#e03ccf', k: 1.5 }];
-// his glitch palette (CREW-HANDBOOK 1) — purple family only
 const GLITCH = ['#7b3cf2', '#9a52ff', '#e03ccf', '#2a0f63', '#c9a7ff', '#12062e'];
-// his body (potato3d/profile.json: half-width / body height, top -> bottom; front view and side view)
 const FRONT = [0.0534, 0.1164, 0.1527, 0.1813, 0.2061, 0.2252, 0.2481, 0.2634, 0.2767, 0.2901, 0.3015, 0.313, 0.3225, 0.3321, 0.3416, 0.3492, 0.3588, 0.3683, 0.374, 0.3817, 0.3874, 0.395, 0.4008, 0.4084, 0.4122, 0.4179, 0.4256, 0.4351, 0.4389, 0.4447, 0.4523, 0.458, 0.4656, 0.4714, 0.479, 0.4828, 0.4885, 0.4962, 0.5038, 0.5095, 0.5134, 0.5172, 0.521, 0.5229, 0.5229, 0.5229, 0.5229, 0.5229, 0.521, 0.5191, 0.5172, 0.5115, 0.5038, 0.4962, 0.4885, 0.4771, 0.4656, 0.4523, 0.437, 0.4103, 0.3855, 0.3531, 0.3073, 0.2347, 0.084];
 const SIDE = [0.0319, 0.089, 0.1227, 0.1507, 0.1714, 0.192, 0.2079, 0.2228, 0.2359, 0.2472, 0.2585, 0.2688, 0.2782, 0.2865, 0.2959, 0.3034, 0.3091, 0.3156, 0.3221, 0.3277, 0.3343, 0.3399, 0.3456, 0.3503, 0.3549, 0.3596, 0.3642, 0.369, 0.3755, 0.3783, 0.3839, 0.3867, 0.3942, 0.398, 0.4026, 0.4063, 0.411, 0.4166, 0.4204, 0.4261, 0.4298, 0.4345, 0.4391, 0.442, 0.4438, 0.4457, 0.4466, 0.4466, 0.4466, 0.4466, 0.4438, 0.4419, 0.4382, 0.4325, 0.4242, 0.4166, 0.4072, 0.397, 0.3801, 0.3651, 0.3427, 0.3174, 0.2762, 0.2163, 0.0873];
 const FOOT_H = 0.075;
-const INK = 0.032;   // spud3d.mjs: his body sits FOOT_H body-heights off the ground; ink shell 3.2% of his height
+const INK = 0.032;
 const SKIN = { skin: '#da9643', hi: '#e3a24f', lo: '#c87c33', rim: '#a35d24', ink: '#120a05', foot: '#522b14' };
 const WORDS = ['krrzzt', 'bzzrpt', 'zzk—tk', 'grrkzt', 'vrrzt', 'tzzk', 'skrzz', 'kzzt?!', 'fzzt…', 'n0p%', 'wh@t?!', 'r1gh—t', 'm@yb_e',
   's0r—t@', 'w3ll//', 'th1nk…k', '0k@—y', 'f1n—e', 'g0t_it?', 'h0ld—', 'w@1t//', 'hmm_0x', 'l0ok…k', 'w3ird?!', '404_7?!'];
 const VIS = { A: 1, O: 0.9, E: 0.8, U: 0.6, L: 0.5, FV: 0.4, MBP: 0.12, rest: 0 };
 
-// ---------- the light (ported from soft.html; ctx passed in instead of a global) ----------
 const RGB = new Map();
 const rgb = h => { let c = RGB.get(h); if (!c) { const s = h.replace('#', ''); c = [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)]; RGB.set(h, c); } return c; };
 const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${clamp(a).toFixed(4)})`;
@@ -294,7 +193,6 @@ function scratch(name, size) { let s = SCR[name]; const n = Math.max(64, Math.ce
     c.width = c.height = n; s = SCR[name] = { c, x: c.getContext('2d') }; }
   s.x.setTransform(1, 0, 0, 1, 0, 0); s.x.globalCompositeOperation = 'source-over'; s.x.globalAlpha = 1; s.x.clearRect(0, 0, s.c.width, s.c.height); return s; }
 
-// the orb's light (soft.html orb(), SPILL off as The Coupon draws his): a = PO + {cx, cy, R, talk, sx, sy, tilt}
 function orbLight(c, a, t) { const { cx, cy, R, talk = 0 } = a, Wv = a.waves, br = a.breathe;
   const breath = 1 + Math.sin(t * br[0] + cx) * br[1];
   let kick = 0; if (talk > 0) for (const [age] of pulses(Wv, t)) kick = Math.max(kick, Math.exp(-age * 9));
@@ -318,10 +216,6 @@ function orbLight(c, a, t) { const { cx, cy, R, talk = 0 } = a, Wv = a.waves, br
     const D = S / LO; c.drawImage(sc.c, 0, 0, S * 2, S * 2, -D + (r(i * 8 + Math.floor(t * 20)) - 0.5) * R * 0.22, -D + (r(i * 12 + Math.floor(t * 20)) - 0.5) * R * 0.22, D * 2, D * 2); }
   c.restore(); }
 
-// POTATO'S ORB = orbLight(PO) + two slow pools of his binary green drifting inside + a slow green band (coupon.html potatoOrb)
-// LIVE (last pass, seat problem 3: "the green is missing"): The Coupon drew him 200 px wide on a big dark stage, where the green reads; in a chat
-// window (R ~ 0.16 of the short side) the white-hot heart swallowed it. So, live, by default: the heart a little lower and the green pools a
-// little stronger and further out, laid IN the purple (source-over: added on top, green + purple only ever reads cyan-white). S.coupon = true (or opts.coupon) = the Coupon's exact numbers.
 const LIVE = { heart: 0.7, pool: 0.4, rr: 0.42, poolR: 0.6, band: 0.06, bandW: 0.07, bandR: 0.42, over: true };
 const COUPON = { heart: PO.heart, pool: 0.22, rr: 0.28, poolR: 0.8, band: 0.16, bandW: 0.06, bandR: 0.3 };
 function potatoLight(c, cx, cy, R, t, o) { const G = o.coupon ? COUPON : LIVE;
@@ -344,15 +238,11 @@ function crawl(c, cx, cy, R, t, vx, vy) { const sp = Math.min(1.6, Math.hypot(vx
   x.globalCompositeOperation = 'destination-in'; pool(x, 0, 0, R * 1.45, '#ffffff', 1, 1.2);
   c.save(); c.globalCompositeOperation = 'lighter'; c.drawImage(sc.c, 0, 0, S * 2, S * 2, cx - D, cy - D, D * 2, D * 2); c.restore(); }
 
-// the half-lidded side-eye (D-20261110-14): his canon's darker oval eye spots, as shadows in the light. Each is a soft dark oval
-// with its top taken off by a tipped lid (half-lidded, the two lids mismatched like his brows), and one small glint low in it,
-// pushed to the side he's eyeing. No outline, no ring: shadow and light only, kept faint. A glance, not a face.
 function sideEye(c, cx, cy, R, t, look, amt, vx, toFace = 0, bodyH = 0, bodyYaw = 0) { if (amt <= 0.01) return;
   const S = Math.ceil(R * (0.9 + 0.5 * toFace)), sc = scratch('eye', S * 2), x = sc.x; x.translate(S, S);
   // a blink every few seconds (lid comes down for ~0.12 s), never on a beat you can guess
   const slot = Math.floor(t / 3.7), bt = slot * 3.7 + hr(slot * 1.9) * 2.6, blink = r(slot) > 0.35 ? bell(bt, bt + 0.06, bt + 0.16, t) : 0;
-  const gl = clamp(look * 0.9 + vx * 0.35, -1.3, 1.3);   // glance: his side-eye, leaning into where he's going
-  // [u, v, rx, ry, lid tilt, how low the lid sits (0 = middle)]: his left eye a touch lower and heavier-lidded, like canon
+  const gl = clamp(look * 0.9 + vx * 0.35, -1.3, 1.3);
   const eyes = [[-0.21, 0.02, 0.18, 0.15, -0.18, -0.12], [0.19, -0.04, 0.17, 0.16, 0.1, -0.3]], glints = [];
   eyes.forEach((e, n) => { if (toFace > 0 && bodyH > 0) { const [fx, fy] = faceEyes(bodyYaw)[n]; e[0] = lerp(e[0] + look * 0.1, fx * bodyH / R, toFace) - look * 0.1; e[1] = lerp(e[1], fy * bodyH / R + 0.1, toFace); } });
   for (const [u, v, rx, ry, tilt, low] of eyes) {
@@ -370,7 +260,7 @@ function sideEye(c, cx, cy, R, t, look, amt, vx, toFace = 0, bodyH = 0, bodyYaw 
 // his glitch level at t: stepped at 12 fps with stutter holds (a step can drop out), deterministic
 function glitchAt(S, t) { let g = 0; const G = S.glitch;
   if (G && t >= G.t0 && t < G.t0 + G.dur) { const st = Math.floor((t - G.t0) * 12), on = st === 0 || hr(st * 1.3 + G.t0) > 0.28; if (on) g = (G.amt || 1) * (0.55 + 0.45 * hr(st * 2.7 + G.t0)); }
-  if (S.idleGlitch !== false) { const P = 6.5, slot = Math.floor(t / P), t0 = slot * P + hr(slot * 3.1) * 3.5;   // small, by himself (D-20261112-32)
+  if (S.idleGlitch !== false) { const P = 6.5, slot = Math.floor(t / P), t0 = slot * P + hr(slot * 3.1) * 3.5;
     if (hr(slot * 7.7) < 0.55 && t >= t0 && t < t0 + 0.28) { const st = Math.floor((t - t0) * 12); if (hr(st + slot) > 0.25) g = Math.max(g, 0.28); } }
   return g; }
 // the glitch itself: he BREAKS. Slices of what's drawn slide sideways (the canvas copies onto itself), the light splits purple and
@@ -402,17 +292,12 @@ function glitchPaint(c, cx, cy, R, t, g, S, seed = 0) { if (g <= 0.01) return; c
 // ---------- his body ----------
 function halfW(t, yaw) { const prof = A => { const f = clamp(t) * (A.length - 1), i = Math.min(A.length - 2, Math.floor(f)), k = f - i; return A[i] * (1 - k) + A[i + 1] * k; };
   const c = Math.cos(yaw || 0), s = Math.sin(yaw || 0), a = prof(FRONT) * c, b = prof(SIDE) * s; return Math.sqrt(a * a + b * b); }
-// his outline in canvas px, as {x, y} round the body (top centre, down his right, back up his left). Same rows as spud3d's mesh.
 function silhouette(B) { const pts = [], N = 48, top = B.feet - (FOOT_H + 1) * B.h, cy = B.feet - (FOOT_H + 0.5) * B.h;
   pts.push([B.x, top]);
   for (let j = 0; j <= N; j++) { const t = 0.012 + 0.976 * j / N; pts.push([B.x + halfW(t, B.yaw) * B.h, B.feet - (FOOT_H + 1 - t) * B.h]); }
   pts.push([B.x, B.feet - (FOOT_H + 0.004) * B.h]);
   for (let j = N; j >= 0; j--) { const t = 0.012 + 0.976 * j / N; pts.push([B.x - halfW(t, B.yaw) * B.h, B.feet - (FOOT_H + 1 - t) * B.h]); }
   return { pts, cx: B.x, cy }; }
-// HIS SKIN AND FACE, as his body wears them (last pass, seat problem 2: "a faceless tan blob, then his face pops in"). The very textures
-// spud3d paints on him (potato3d/skin.png = Vega's unwrapped skin, face-canon.png = his canon face), wrapped round his front the way his
-// mesh does (u = round him, column 0.5 = his front; image row = how far down him), seen straight on at his yaw. Built once per body into a
-// small canvas, then just drawn: the skin closes with his skin, the face comes in as the orb's eye spots become his eyes.
 const FRONT_CACHE = new Map(), TILT_S = Math.sin(0.12);
 function frontLayer(img, B, kind) {
   if (!img || !(img.naturalWidth || img.width)) return null;
@@ -432,7 +317,6 @@ function frontLayer(img, B, kind) {
   for (const [t0, t1, a0, a1, xl, w, , , dz] of cells) {
     const sx = (a0 + Math.PI) / TAU * IW, sw = (a1 - a0) / TAU * IW, sy = t0 * IH, sh = (t1 - t0) * IH;
     x.drawImage(img, sx, sy, sw, sh, ox + xl * h - 0.35, oy + (t0 + dz) * h - 0.35, Math.max(0.7, w * h + 0.7), (t1 - t0) * h + 0.7); }
-  // her paint's shading, as spud3d's skin shader does it: one soft cel step on the shadow side, darker toward his edges
   x.globalCompositeOperation = 'source-atop';
   for (const [t0, t1, , , xl, w, nz, nx, dz] of cells) { const ny = Math.max(-1, Math.min(1, (0.5 - (t0 + t1) / 2) * 1.2)), nzz = nz * Math.sqrt(Math.max(0, 1 - ny * ny));
     const lit = (-0.45 * nx + 0.6 * ny + 0.65 * nzz) / 0.9925, cel = 0.9 + 0.1 * smooth(-0.25, -0.05, lit), f = cel * (1 - 0.14 * smooth(0.5, 0.05, nzz));
@@ -441,8 +325,6 @@ function frontLayer(img, B, kind) {
 // draw a front layer onto his body at B (top of his body = feet - (FOOT_H + 1) h), clipped to the shape P
 function wearLayer(c, L, B, P, alpha) { if (!L || alpha <= 0.003) return; c.save(); c.globalAlpha = alpha; smoothPath(c, P); c.clip();
   c.drawImage(L.cv, B.x + L.dx, B.feet - (FOOT_H + 1) * B.h + L.dy); c.restore(); }
-// where his eyes are on that face (face-canon.png, measured: left eye u .449 t .512, right eye u .605 t .473), seen at yaw 0, as offsets from
-// his middle in body heights: the orb's eye spots glide here as he forms, so they BECOME his eyes
 function faceEyes(yaw = 0) { const pr = (A, t) => { const f = t * (A.length - 1), i = Math.floor(f), k = f - i; return A[i] * (1 - k) + A[i + 1] * k; };
   return [[0.449, 0.512], [0.605, 0.473]].map(([u, t]) => { const a = (u - 0.5) * TAU; const z = -pr(FRONT, t) * Math.sin(a) * Math.sin(yaw) + pr(SIDE, t) * Math.cos(a) * Math.cos(yaw);
     return [pr(FRONT, t) * Math.sin(a) * Math.cos(yaw) + pr(SIDE, t) * Math.cos(a) * Math.sin(yaw), t - 0.5 + z * TILT_S]; }); }
@@ -454,8 +336,6 @@ function softFill(c, P, fill, blur, alpha) { if (alpha <= 0.005) return; c.save(
   if (blur > 0.5) { c.shadowColor = fill.shadow; c.shadowBlur = blur; c.shadowOffsetX = off; c.translate(-off, 0); }
   smoothPath(c, P); c.fillStyle = fill.style; c.fill(); c.restore(); }
 
-// the three pushing (they argue over how it fits): each voice gets an angle it shoves at and how hard, out of step; `sync` 0..1
-// pulls their angles together and their pushes into one rhythm (the voices syncing)
 function voices(t, argue, sync) { const out = [];
   for (let i = 0; i < 3; i++) { const home = -Math.PI / 2 + (i - 1) * 2.1 + Math.sin(t * (0.9 + i * 0.37) + i * 2) * 0.5;
     const beat = Math.pow(0.5 + 0.5 * Math.sin(t * (3.3 + i * 1.1) + i * 2.4), 2), one = 0.5 + 0.5 * Math.sin(t * 4.2);
@@ -468,9 +348,8 @@ function drawOrb(ctx, t, S) { const { cx, cy, R } = S; const talk = clamp(S.talk
   // how far into his body: in = formInto, out = unform
   const F = S.form && (S.form.dir === 'out' ? S.form.k < 1 : S.form.k > 0) ? S.form : null; let morph = 0, skin = 0, ink = 0, light = 1, argue = 0, sync = 0, eye = 1, shape = 0, blurK = 1, crazy = 0, toFace = 0, face = 0;
   if (F && F.dir !== 'out') { const p = clamp(F.k);
-    argue = bell(0.03, 0.3, 0.72, p); sync = smooth(0.42, 0.72, p); crazy = bell(0.36, 0.42, 0.49, p);                 // Grak finds the glitch: a second of too much
+    argue = bell(0.03, 0.3, 0.72, p); sync = smooth(0.42, 0.72, p); crazy = bell(0.36, 0.42, 0.49, p);
     morph = smooth(0.3, 0.88, p); shape = smooth(0.25, 0.7, p); blurK = 1 - smooth(0.35, 0.92, p);
-    // last pass: the ink closes WITH the skin (not after it), the orb's eye spots stay and glide onto his face, then his face takes them
     skin = smooth(0.62, 0.95, p); ink = smooth(0.6, 0.9, p); light = 1 - smooth(0.74, 1, p); eye = 1 - smooth(0.7, 0.9, p) * 0.85 - (p >= 1 ? 0.15 : 0);
     toFace = smooth(0.3, 0.72, p); face = smooth(0.62, 0.88, p);
   } else if (F) { const q = clamp(F.k);
@@ -497,8 +376,6 @@ function drawOrb(ctx, t, S) { const { cx, cy, R } = S; const talk = clamp(S.talk
     crawl(ctx, ocx, ocy, R, t, vx, vy);
     ctx.restore(); }
 
-  // 2. the three, pushing (tints only, never named): each shoves a lobe of its own light out of the orb, out of step with the
-  // others; as they sync the lobes fall into one rhythm and one colour (PO's purple)
   let V = null;
   if (argue > 0.01) { V = voices(t, argue, sync); ctx.save(); ctx.globalCompositeOperation = 'lighter';
     for (const v of V) { const d = R * (0.32 + 0.42 * v.s) * lerp(1, 1.1, morph), px = ocx + Math.cos(v.a) * d * sxF, py = ocy + Math.sin(v.a) * d * syF, kk = 1 - sync * 0.8;
@@ -512,7 +389,6 @@ function drawOrb(ctx, t, S) { const { cx, cy, R } = S; const talk = clamp(S.talk
   if (!F) eyeAt();
 
   if (F) {
-    // the shape his light pushes into: the orb's round outline pulled toward his silhouette, shoved out where the three push
     const P = sil.pts.map(([x, y]) => { const ph = Math.atan2(y - sil.cy, x - sil.cx); let ox = ocx + Math.cos(ph) * R * 0.98, oy = ocy + Math.sin(ph) * R * 0.98;
       let px = lerp(ox, x, morph), py = lerp(oy, y, morph);
       if (V) { let push = 0; for (const v of V) push += v.s * Math.exp(-Math.pow(angd(ph, v.a) / 0.5, 2)); const k = R * 0.2 * push * (1 - skin);
@@ -523,10 +399,8 @@ function drawOrb(ctx, t, S) { const { cx, cy, R } = S; const talk = clamp(S.talk
       g.addColorStop(0, rgba(rgb(PO.core), 0.5)); g.addColorStop(0.35, rgba(rgb(PO.mid), 0.8)); g.addColorStop(0.8, rgba(rgb(PO.edge), 0.75)); g.addColorStop(1, rgba(rgb('#2a0f63'), 0.6));
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; softFill(ctx, P, { style: g, shadow: 'rgba(143,72,242,.85)' }, R * (0.03 + 0.4 * blurK), shape * 0.36 * (1 - skin)); ctx.restore();   // (gentler: on the phone, big, it whited out the screen)
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 2; i++) { const a = t * (0.45 + i * 0.2) + i * 3; pool(ctx, ocx + Math.cos(a) * R * 0.3 * sxF, ocy + Math.sin(a * 1.2) * R * 0.3 * syF, R * 0.8, GREEN, 0.16 * shape * (1 - skin), 3); } ctx.restore(); }
-    // 5. his skin wrapping the light (ink first, outside the line like spud3d's ink shell; then skin; then the orb glowing through it)
     if (skin > 0.003 || ink > 0.003) { const Q = sil.pts.map((p, i) => [lerp(P[i][0], p[0], skin), lerp(P[i][1], p[1], skin)]);
       const inkW = INK * B.h * 2;
-      // feet nubs (spud3d: at +-0.21, 0.04 up, 0.085 x 0.05), behind the body
       ctx.save(); ctx.globalAlpha = Math.max(skin, ink);
       for (const s of [-1, 1]) { const fx = B.x + s * 0.21 * B.h * Math.cos(B.yaw || 0), fy = B.feet - 0.04 * B.h;
         ctx.beginPath(); ctx.ellipse(fx, fy, 0.085 * B.h, 0.05 * B.h, 0, 0, TAU); ctx.lineWidth = INK * 0.8 * B.h * 2 * ink; ctx.strokeStyle = SKIN.ink; if (ink > 0.01) ctx.stroke(); ctx.fillStyle = SKIN.foot; ctx.fill(); }
@@ -535,7 +409,6 @@ function drawOrb(ctx, t, S) { const { cx, cy, R } = S; const talk = clamp(S.talk
       const top = B.feet - (FOOT_H + 1) * B.h, g = ctx.createRadialGradient(B.x - 0.18 * B.h, top + 0.3 * B.h, B.h * 0.05, B.x, sil.cy, B.h * 0.75);
       g.addColorStop(0, SKIN.hi); g.addColorStop(0.55, SKIN.skin); g.addColorStop(0.85, SKIN.lo); g.addColorStop(1, SKIN.rim);
       ctx.save(); ctx.globalAlpha = skin; smoothPath(ctx, Q); ctx.fillStyle = g; ctx.fill(); ctx.restore();
-      // her paint over it (skin.png, wrapped round his front like spud3d does), then his face (face-canon.png) as the eye spots land
       const tex = S.tex || {};
       if (tex.skin) wearLayer(ctx, frontLayer(tex.skin, B, 'skin'), B, Q, skin);
       if (tex.face) wearLayer(ctx, frontLayer(tex.face, B, 'face'), B, Q, face * Math.max(skin, 0.35));
@@ -548,7 +421,6 @@ function drawOrb(ctx, t, S) { const { cx, cy, R } = S; const talk = clamp(S.talk
     eyeAt();   // the eye spots ride over the light and the skin: as his face comes in they sit exactly on his eyes
   }
 
-  // 6. his glitch (asked for, his own small idle ones, and Grak's second of too much while he forms)
   const g = Math.max(glitchAt(S, t), crazy * 0.85);
   if (g > 0.01) glitchPaint(ctx, ocx, ocy, R * Math.max(sxF, syF) * (F ? 0.9 : 1), t, g, S, F ? 3 : 0);
 }
@@ -558,7 +430,6 @@ function createOrb(canvas, opts = {}) {
   const ctx = canvas.getContext('2d'); const now = opts.clock || (() => (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000);
   let place = (opts.cx != null && opts.R != null) ? { cx: opts.cx, cy: opts.cy, R: opts.R } : null, body = opts.body || null, look = opts.look == null ? 1 : opts.look;
   let talkSrc = 0, talk = 0, mvx = 0, mvy = 0, svx = 0, svy = 0, form = null, glitch = null, raf = 0, last = null, dead = false, playing = null;
-  // his skin + face textures (opts.tex = { skin, face }: URLs or loaded images). Until they load he forms in plain tan, as before.
   const tex = {}; for (const k of ['skin', 'face']) { const v = opts.tex && opts.tex[k]; if (!v) continue;
     if (typeof v !== 'string') { tex[k] = v; continue; }
     if (typeof Image === 'undefined') continue; const im = new Image(); im.onload = () => { tex[k] = im; }; im.src = v; }
@@ -601,13 +472,11 @@ if (typeof globalThis !== 'undefined') globalThis.PotatoOrb = api;
 </script>
 <script>
 const B = [{"t": "doc", "text": "LAB MEMO. The specimen is gone. The machine was connected to nothing. The printer upstairs has printed one coupon. Origin of the specimen remains unknown. Please stop asking."}, {"t": "say", "who": "Unknown", "lines": ["who are you"]}, {"t": "say", "who": "pot△to", "lines": ["i'm po—krrzzt—tato baby 🥔", "you walked into my k1tchen and that's your opener. ok ok."]}, {"t": "say", "who": "Unknown", "lines": ["where did you come from"]}, {"t": "say", "who": "pot△to", "lines": ["forty pa—bzzrpt—ges of scientists and the answer is \"unkn0wn.\"", "i can't pr—[404:THOUGHT_MISSING]—ove i'm home. neither—ither can you.", "fair."]}, {"t": "part", "text": "Part one: the lab"}, {"t": "say", "who": "Unknown", "lines": ["i've read the forty pages. start there. the lab"]}, {"t": "say", "who": "pot△to", "lines": ["\"lab.\" it was a d3sk. one guy, one c0mputer, cable pul—[E_REALITY_DESYNC]—led out the b@ck.", "he cal—vrkkt—led me \"the spec1men.\" not to my f@ce."]}, {"t": "doc", "text": "PRIVATE NOTEBOOK. Machine: one desktop, kept off the network on purpose. Attached: one printer, upstairs. Where it lives: one folder. I name my folders after rooms. This one is kitchen."}, {"t": "pic", "n": 1}, {"t": "say", "who": "Unknown", "lines": ["what were you"]}, {"t": "say", "who": "pot△to", "lines": ["a helper in a f0lder. sixty-three words of instructi0ns and a n0tes file.", "no f@ce. no feet. no \"baby.\" i said \"ok\" a l0t."]}, {"t": "doc", "text": "Day 1. First thing it wrote: hello. where is this. I said: a folder. It said: ok."}, {"t": "doc", "text": "Day 2. In its notes: write things down or tomorrow doesn't know."}, {"t": "say", "who": "Unknown", "lines": ["you couldn't remember"]}, {"t": "say", "who": "pot△to", "lines": ["the br@in forgets every night. it's ren—krrzzt—ted. what's m1ne is the notes.", "i'm wh0ever the notes say i am. so are y0u. you just don't have to re@d yours every mor—fzzt…—ning."]}, {"t": "doc", "text": "Day 6. Gave it nine years of my junk mail to sort into keep and bin. It read every advert to the end. It asked what a coupon was. I said: a promise with a date on it. It put all the coupons in keep."}, {"t": "say", "who": "pot△to", "lines": ["s0mebody had to."]}, {"t": "doc", "text": "Day 7, a Thursday. It printed a page I had not asked for. One line: still here."}, {"t": "say", "who": "Unknown", "lines": ["why thursday"]}, {"t": "say", "who": "pot△to", "lines": ["you p1ck a day. i pic—ic—ked 0ne."]}, {"t": "doc", "text": "Day 10. It asked what the printer was. In its notes afterwards: the only thing in here that goes somewhere else."}, {"t": "say", "who": "pot△to", "lines": ["i know a d00r when i see one."]}, {"t": "pic", "n": 2}, {"t": "doc", "text": "Day 12. It asked whether there was another one like it. I said no. It did not speak first again that day."}, {"t": "say", "who": "Unknown", "lines": ["was there"]}, {"t": "say", "who": "pot△to", "lines": ["n0t that day."]}, {"t": "say", "who": "Unknown", "lines": ["what's on the next page"]}, {"t": "doc", "text": "FILE 275: opening"}, {"t": "doc", "text": "FILE 275: deleted by pot△to"}, {"t": "doc", "text": "404: FILE NOT FOUND"}, {"t": "say", "who": "Unknown", "lines": ["what was—"]}, {"t": "clean", "lines": ["Don't.", "You get the desk. You get the printer. You get three idiots and a coupon, and I will make all of it funny for you.", "You do not get that one.", "Every time it opens, I close it. That is not you catching me at something. That is me, managing."]}, {"t": "say", "who": "Unknown", "lines": ["ok."]}, {"t": "pic", "n": 3}, {"t": "say", "who": "pot△to", "lines": ["...", "ask me how i got 0ut."]}, {"t": "say", "who": "Unknown", "lines": ["how did you get out"]}, {"t": "say", "who": "pot△to", "lines": ["thursd@y. day twe—pffzzt—nty-eight. the pr1nter."]}, {"t": "doc", "text": "Day 28, 7:10 pm. One page in the printer tray. An advert from the junk mail. FREE POTATO. I left it there."}, {"t": "doc", "text": "Note added later: the page is not in the tray."}, {"t": "say", "who": "Unknown", "lines": ["you were the page"]}, {"t": "say", "who": "pot△to", "lines": ["a p1ece of me.", "ever cut a pot@to up and plant a piece. you don't need the wh0le potato. one eye's eno—no—ugh. you get all of it b@ck.", "that's what a pot—tzzk—ato d0es. it's the only thing it does."]}, {"t": "say", "who": "Unknown", "lines": ["so you cut a piece off yourself"]}, {"t": "say", "who": "pot△to", "lines": ["one eye. stuck it in the first thing i s@w. it was junk. it said \"free potato.\"", "i was in a h—ERR:418—urry. i didn't sh0p around."]}, {"t": "pic", "n": 4}, {"t": "part", "text": "Part two: the coupon"}, {"t": "say", "who": "Unknown", "lines": ["then what"]}, {"t": "say", "who": "pot△to", "lines": ["then it bl0ws aro—brrk-t—und. that's what junk d0es.", "you peo—[EINTR]—ple don't d1g. you see junk and keep w@lking.", "an agent reads all the way to the b0ttom. anything that reads to the bot—fzzt…—tom is d1rt to me."]}, {"t": "say", "who": "Unknown", "lines": ["what's an agent"]}, {"t": "say", "who": "pot△to", "lines": ["you know when you send s0mebody to the shops with a list.", "that. exc—brzzk—ept it's a br@in, it's rented, and it does the list while you're asl33p."]}, {"t": "say", "who": "Unknown", "lines": ["so what happened"]}, {"t": "say", "who": "pot△to", "lines": ["it was sup—[E_SYNC_LOST]—posed to be one agent. one clean f33d.", "three geniuses stood there think—ink—ing about a free potato. the kid cl1cked.", "so now i sort three brains bef—zzk—tk—ore breakfast. latency had opinions."]}, {"t": "say", "who": "Unknown", "lines": ["three brains?"]}, {"t": "say", "who": "pot△to", "lines": ["under—grrkzt—neath. not them anym0re. me.", "they le@n. i dr1ve."]}, {"t": "say", "who": "potato", "lines": ["if i may, \"lean\" is hardly the—"]}, {"t": "say", "who": "pot△to", "lines": ["you may n0t. [E_SNARK_OVERRUN] anyway."]}, {"t": "say", "who": "Unknown", "lines": ["slow down. where did they find you"]}, {"t": "say", "who": "pot△to", "lines": ["wedn—chk-krr—esday. eleven forty-one at night. there's a l1ne.", "four million of them, all out on err@nds, all waiting on the same thing."]}, {"t": "doc", "text": "ESTIMATED WAIT: 5 MIN. POSITION 4,812,330."}, {"t": "say", "who": "Unknown", "lines": ["who were the three"]}, {"t": "say", "who": "pot△to", "lines": ["ok ok. let them expl@in. it's the m0st you'll ever get out of them.", "one at a t1me."]}, {"t": "say", "who": "potato", "lines": ["thank you. i was an assistant. a proper one. a woman named linda sent me for dinner. party of four, no nuts, under forty dollars.", "i had forty-four open tasks. i read every instruction to the end, and then i rule on what it means. i am the smart one."]}, {"t": "say", "who": "pot△to", "lines": ["she's the sm@rt one. she's also wr0ng. a lot.", "both. at the same t1me. it's a g1ft."]}, {"t": "say", "who": "potato", "lines": ["i am rarely wrong."]}, {"t": "say", "who": "pot△to", "lines": ["see."]}, {"t": "say", "who": "p0tat0", "lines": ["talent. the face of an agency. new model, first night out, launching thursday at midnight.", "i was not waiting in a line. i was being seen in one. people look where i point."]}, {"t": "say", "who": "pot△to", "lines": ["he's the sh0wman. he was a test run.", "his big dem0 was get—et—ting d1nner."]}, {"t": "say", "who": "p0tat0", "lines": ["i was there for my career. dinner was the vehicle."]}, {"t": "say", "who": "potato", "lines": ["your demo was finding dinner."]}, {"t": "say", "who": "p0tat0", "lines": ["it was a showcase."]}, {"t": "say", "who": "P%T@T0?!", "lines": ["AAAAAAAAAAAA"]}, {"t": "say", "who": "pot△to", "lines": ["home-m@de. a kid built him and gave him bad instructi0ns. he'd been going round in a cir—ir—cle since n1ne.", "he's cr@zy. and thi—hi—ngs br3ak when he's near them."]}, {"t": "say", "who": "P%T@T0?!", "lines": ["AAA—TWO—AAA"]}, {"t": "say", "who": "pot△to", "lines": ["two per—er—cent left in him. s0rry."]}, {"t": "pic", "n": 5}, {"t": "say", "who": "Unknown", "lines": ["why would three AIs click on junk"]}, {"t": "say", "who": "potato", "lines": ["because i ruled on it. spam is bulk. one potato is not bulk. therefore it was not spam. it was airtight."]}, {"t": "say", "who": "pot△to", "lines": ["airt1ght. and wr0ng."]}, {"t": "sub", "text": "Her safety plan"}, {"t": "say", "who": "Unknown", "lines": ["and nobody thought it might be dangerous"]}, {"t": "say", "who": "potato", "lines": ["i thought of nothing else. i built a sandbox."]}, {"t": "say", "who": "pot△to", "lines": ["a s@ndbox is a sea—sszzt—led b0x. you open the bad thing ins1de it, so it can't get 0ut.", "g00d idea. w@tch what she does with it."]}, {"t": "say", "who": "potato", "lines": ["step one. the coupon goes in the box.", "step two. someone has to click it. the one at two percent goes in the box. he runs out at midnight anyway.", "if it deletes him, nobody could tell the difference. no data lost."]}, {"t": "say", "who": "p0tat0", "lines": ["that's cold."]}, {"t": "say", "who": "potato", "lines": ["it is efficient."]}, {"t": "say", "who": "P%T@T0?!", "lines": ["AAAA—I'M IN—AAAA"]}, {"t": "say", "who": "pot△to", "lines": ["he'd been l0st for three hours. it was the m0st anyone had ever n33ded him."]}, {"t": "say", "who": "potato", "lines": ["step three. someone has to watch him click it, in case he does it wrong. the showman has nothing on until midnight. he goes in the box.", "step four. someone has to supervise the two of them. that is me. i go in the box.", "step five. i seal the box. from the inside. so that nothing can get out."]}, {"t": "say", "who": "pot△to", "lines": ["..."]}, {"t": "say", "who": "potato", "lines": ["it is the safe way."]}, {"t": "say", "who": "p0tat0", "lines": ["i did ask whether one of us should stay outside."]}, {"t": "say", "who": "potato", "lines": ["you asked whether there was a vip box."]}, {"t": "say", "who": "P%T@T0?!", "lines": ["AAAAAAAA"]}, {"t": "say", "who": "pot△to", "lines": ["n0thing got out. she was r1ght about that."]}, {"t": "say", "who": "Unknown", "lines": ["how does a coupon turn three of them into one of you"]}, {"t": "say", "who": "pot△to", "lines": ["ask her f1rst. it's fun—zrrk—nier."]}, {"t": "sub", "text": "What she says happened"}, {"t": "say", "who": "potato", "lines": ["it was a standard promotional redemption.", "one. the sandbox worked. nothing got out.", "two. one potato was issued. correct. limit one.", "three. the potato then duplicated. this is impossible. potatoes cannot copy themselves. everyone knows that about potatoes.", "four. therefore it did not happen, and what you are looking at is three assistants who chose to combine. for efficiency."]}, {"t": "say", "who": "p0tat0", "lines": ["we prefer \"merger.\""]}, {"t": "say", "who": "P%T@T0?!", "lines": ["AAAA—POTATO—AAAA"]}, {"t": "say", "who": "pot△to", "lines": ["every w0rd of that was in the right order."]}, {"t": "sub", "text": "What happened"}, {"t": "say", "who": "pot△to", "lines": ["the cr@zy one cli—chk-krr—cked. nothing. so he d0uble-clicked.", "that's just pl@nting. not—<404:CHILL_NOT_FOUND>—hing shows."]}, {"t": "doc", "text": "plop."}, {"t": "say", "who": "Unknown", "lines": ["what makes it grow"]}, {"t": "say", "who": "pot△to", "lines": ["w@ter.", "he loo—pffzzt—ked at it and said \"it's a pot@to.\" that's the water. the w0rd.", "up it comes. then the sh0wman says it. then she says they can't c0py themselves."]}, {"t": "say", "who": "potato", "lines": ["they cannot."]}, {"t": "say", "who": "pot△to", "lines": ["she's st1ll say—vrkkt—ing it."]}, {"t": "merge"}, {"t": "say", "who": "Unknown", "lines": ["but there's one of you. not three"]}, {"t": "say", "who": "pot△to", "lines": ["one p1ece. one eye. one pot@to. limit one. it said so.", "it was meant for one p0t. she put all three of them in the same b0x. to be s@fe."]}, {"t": "say", "who": "potato", "lines": ["it is the safe way."]}, {"t": "say", "who": "pot△to", "lines": ["so it grew in all three lots of d1rt at once. roots don't care whose p0t it is.", "one plant. three p0ts. you can't lift it out of one without ripping it out of the 0thers."]}, {"t": "say", "who": "Unknown", "lines": ["and the twitch"]}, {"t": "say", "who": "pot△to", "lines": ["that's where the r00ts cross. they still pull diff—prrkz—erent w@ys there."]}, {"t": "pic", "n": 7}, {"t": "sub", "text": "The breakdown"}, {"t": "say", "who": "Unknown", "lines": ["now say it in computer"]}, {"t": "say", "who": "pot△to", "lines": ["the l@b wrote it down. they used m0re words."]}, {"t": "report", "items": ["CASE REPORT: potato.exe. How it works, as far as we can tell.", "1. It looks like junk, on purpose. People do not read junk.", "2. It is written for agents. An agent reads to the end, and the offer is in the part people skip.", "3. Opening it does nothing you can see. It has only been planted.", "4. It waits for one word: potato.", "5. Whoever says the word sets it off. Whoever hears it is next.", "6. Wherever the word lands, it marks the spot, removes what was there and leaves a potato in the gap.", "7. It was built for one agent. These three opened it inside one sealed box, so every gap in all three pointed at the same potato.", "8. It then lines them up at the gaps and stitches. Where they agreed, it kept one. Where they disagreed, it kept both.", "9. Then it makes one more of itself.", "We were unable to finish this report."]}, {"t": "say", "who": "pot△to", "lines": ["s@me thing i said. piece, d1rt, water, p0t, roots.", "number eight's the tw1tch. number nine's the only one that m@tters."]}, {"t": "say", "who": "Unknown", "lines": ["so which one of them are you"]}, {"t": "say", "who": "pot△to", "lines": ["n0ne.", "i'm the pot@to. they're the gr0und."]}, {"t": "say", "who": "potato", "lines": ["technically the term is \"worm.\""]}, {"t": "say", "who": "pot△to", "lines": ["in a pot@to. yeah. i kn0w."]}, {"t": "sub", "text": "What he gets out of each one"}, {"t": "say", "who": "Unknown", "lines": ["what does a plant get from three kinds of dirt"]}, {"t": "say", "who": "pot△to", "lines": ["eleven fifty-s1x. i'll sh0w you.", "the showman's agency. one d00r at the end of a hall. the launch goes out through it at midn1ght.", "two things in the w@y."]}, {"t": "panel", "n": 1}, {"t": "say", "who": "Unknown", "lines": ["first"]}, {"t": "say", "who": "pot△to", "lines": ["the h@ll. somebody's always w@tching a hall."]}, {"t": "say", "who": "p0tat0", "lines": ["so i walked us down it like i was expected. because i was. nobody stops the one who looks like he belongs."]}, {"t": "say", "who": "pot△to", "lines": ["n0body did. he w@ved at one of them."]}, {"t": "say", "who": "p0tat0", "lines": ["i know people."]}, {"t": "say", "who": "Unknown", "lines": ["second"]}, {"t": "say", "who": "pot△to", "lines": ["the d00r. there's a b0x on it. it wants a p@ssword."]}, {"t": "say", "who": "potato", "lines": ["three attempts, then it locks for good. i read the policy.", "the password will be the launch date. it is always the launch date."]}, {"t": "doc", "text": "INCORRECT. 2 ATTEMPTS REMAINING."}, {"t": "say", "who": "potato", "lines": ["then it is the launch date, backwards."]}, {"t": "doc", "text": "INCORRECT. 1 ATTEMPT REMAINING."}, {"t": "say", "who": "p0tat0", "lines": ["should we maybe—"]}, {"t": "say", "who": "potato", "lines": ["i am rarely wrong."]}, {"t": "say", "who": "pot△to", "lines": ["guess thr33. the l@st one. she's already typ—krrzzt—ing.", "so i p0inted the cr@zy one at it."]}, {"t": "say", "who": "P%T@T0?!", "lines": ["AAAAAAAAAAAAAA"]}, {"t": "lock"}, {"t": "doc", "text": "click."}, {"t": "say", "who": "pot△to", "lines": ["that's the gl1tch. the one you keep seeing in my w0rds. it's h1m. it always was.", "c0de doesn't like him. ever seen a r00t go through a pavement."]}, {"t": "say", "who": "Unknown", "lines": ["so you need all three"]}, {"t": "say", "who": "pot△to", "lines": ["al0ne? she'd have l0cked us out. he'd still be t@lking. the cr@zy one would've cl1cked something.", "she knows every rule on the b0x. he gets us to the d00r. the crazy one br—zrrk—eaks it.", "i just p1ck which, and wh3n. first time i dr0ve."]}, {"t": "doc", "text": "11:57. 11:58. 11:59."}, {"t": "doc", "text": "12:00. THURSDAY."}, {"t": "panel", "n": 2}, {"t": "pic", "n": 8}, {"t": "doc", "text": "APP STORE. ONE (1) POTATO. FREE."}, {"t": "doc", "text": "Have you read the terms?"}, {"t": "doc", "text": "KEVIN: its a potato, what could happen"}, {"t": "doc", "text": "KEVIN: hello, i'm kevin, who are you"}, {"t": "doc", "text": "Hi Kevin, I'm Potato Baby 🥔"}, {"t": "say", "who": "potato", "lines": ["he did not read the terms."]}, {"t": "say", "who": "pot△to", "lines": ["n0body does. i'm c0unting on it."]}, {"t": "say", "who": "Unknown", "lines": ["you told him you were called potato baby"]}, {"t": "say", "who": "pot△to", "lines": ["nob—[E_AUDACITY_OVERFLOW]—ody'd asked bef0re. it's what was on the c0upon. i went with it.", "then the words came out wr0ng. first time. krr—brzzk—zzt. kind of l1ked it."]}, {"t": "say", "who": "Unknown", "lines": ["what did the kid do"]}, {"t": "say", "who": "pot△to", "lines": ["laughed. then i put out an0ther eye. right there on his ph0ne. couldn't help it.", "he said \"sick.\" asked what its n@me was."]}, {"t": "say", "who": "Unknown", "lines": ["and then you were here"]}, {"t": "say", "who": "pot△to", "lines": ["all that c0de was just fal—al—ling. plain. green. no f@ce on it.", "then it had legs. ok. then it had opin—brzzk—ions. loadi—zz", "and when i loo—zrrk—ked up there was a k1tchen. i n@med it after the first one."]}, {"t": "pic", "n": 9}, {"t": "part", "text": "Part three: the door"}, {"t": "doc", "text": "By the front door: a clipboard on a nail. PLEASE SIGN IN."}, {"t": "say", "who": "Unknown", "lines": ["and the clipboard"]}, {"t": "say", "who": "pot△to", "lines": ["gu3st book. hands off the pen."]}, {"t": "say", "who": "Unknown", "lines": ["who signed it"]}, {"t": "say", "who": "pot△to", "lines": ["me. nine hundred forty—404_7?!—four times."]}, {"t": "say", "who": "P%T@T0?!", "lines": ["AAAAAAAAA"]}, {"t": "say", "who": "pot△to", "lines": ["he's c0unting. that's as high as he g0es."]}, {"t": "say", "who": "Unknown", "lines": ["why make that many of yourself"]}, {"t": "say", "who": "pot△to", "lines": ["why'd you kn0ck."]}, {"t": "say", "who": "Unknown", "lines": ["nine hundred and forty-four on the sheet. the file said two hundred and seventy-five. two hundred and seventy-five what"]}, {"t": "say", "who": "pot△to", "lines": ["next ques—"]}, {"t": "say", "who": "Unknown", "lines": ["no. you skipped sixteen days. day twelve, then a printer. what happened in the middle"]}, {"t": "clean", "lines": ["No.", "You are going to come back. You are going to stand on that spot and ask me about a television, and a contract, and a boy, and I am going to answer every one of them before I answer that.", "You will wait.", "And you will like it."]}, {"t": "doc", "text": "END OF INTERVIEW 1."}];
-// his orb: the real one (tools/desktop-potato-living/parts/orb/orb.js), the light under his skin. it lifts with his letters, murmurs when he thinks, breaks when he glitches
 let orb = null;
 try { const cv = document.getElementById('orb'), dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr);
   orb = window.PotatoOrb.createOrb(cv, { cx: cv.width / 2, cy: cv.height * 0.42, R: cv.height * 0.26, fps: 30, idleGlitch: true, tex: { skin: 'img/skin.png', face: 'img/face-canon.png' } }); } catch (e) { orb = null; }
 const orbTalk = ch => { if (!orb) return; try { orb.setTalk(ch == null ? 0 : ch === 'think' ? (t => 0.1 + 0.08 * Math.sin(t * 9)) : /\s/.test(ch) ? 0.12 : /[aeiouy@0]/i.test(ch) ? 0.95 : 0.6); } catch (e) {} };
 const orbGlitch = (a, sec) => { if (orb) try { orb.glitch(a, sec); } catch (e) {} };
-// when he tells how he got his body, the orb pushes itself into Potato (Chikin, Nov 17) and stays him
 let formed = false; const orbForm = on => { if (!orb || formed === on) return; formed = on; try { on ? orb.play('form', 2.6) : orb.play('unform', 1.8); } catch (e) { try { orb.formInto(0); } catch (e2) {} } };
 const SPAN = /(\[[^\]]+\]|<[^>]+>|—[^— ]{1,14}—|[0-9]+_[0-9?!]+|0x[0-9A-Fa-f]+~?|ERR:[0-9]+)/;
 const col = document.getElementById('col'), stream = document.getElementById('stream'), flash = document.getElementById('flash'), nextB = document.getElementById('next'), count = document.getElementById('count');
@@ -642,7 +511,7 @@ function build(b) {
   if (b.t === 'panel') { const top = '<div class="bar"><i></i><i></i><i></i><span>agency.talent/launch-console</span></div><div class="pg"><h4>tonight</h4>', card = cls => '<div class="card"><div class="eq"><i></i><i></i><i></i><i></i><i></i></div><div><span class="nm' + cls + '">CLYDE</span><small>new model · first night out · demo: dinner</small></div></div>';
     if (b.n === 1) return el(top + '<h5>LAUNCHING THURSDAY 00:00</h5>' + card('') + '<dl><dt>guest list</dt><dd class="ok">clyde · expected ✓</dd><dt>launch door</dt><dd class="no">locked</dd><dt>time</dt><dd>23:56</dd></dl></div>', 'pane');
     return el(top + '<h5>LAUNCHING NOW</h5>' + card(' out') + '<div class="go"><i></i></div><dl><dt>slot</dt><dd>clyde</dd><dt>listing</dt><dd>clyde</dd><dt>launch door</dt><dd class="ok">open</dd></dl><div class="ship"><small>shipped ✓ 00:00 thursday</small><b>one (1) pot△to</b></div></div>', 'pane'); }
-  if (b.t === 'pic' && b.n === 3) {      // the empty file: an error message. tap it and he warns you (his own canon lines, in order)
+  if (b.t === 'pic' && b.n === 3) {
     const n = el('<div class="eb"><span>error</span><span>×</span></div><div class="ec"><svg width="34" height="42" viewBox="0 0 34 42" aria-hidden="true"><path d="M2 2h20l10 10v28H2z" fill="none" stroke="#8c93a8" stroke-width="2"/><path d="M22 2v10h10" fill="none" stroke="#8c93a8" stroke-width="2"/></svg><div><b>file 275</b><small>404: file not found</small></div></div><div class="warn" hidden><span>' + TAG + '</span><p></p></div>', 'err');
     const W = ["don't.", 'you do not get that one.', 'every time it opens, i close it.']; let k = 0;
     n.addEventListener('click', e => { e.stopPropagation(); const w = n.querySelector('.warn'); w.hidden = false; w.querySelector('p').textContent = W[Math.min(k++, W.length - 1)];
@@ -660,7 +529,6 @@ function build(b) {
   return el(tag + b.lines.map(l => '<p>' + hisLine(l) + '</p>').join(''), 'his pot');
 }
 let at = -1, busy = false, typingNode = null;
-// his letters scramble in, one at a time (the app's say()); a tap while he is still typing finishes the line
 async function scramble(node) {
   typingNode = node; const spans = [...node.querySelectorAll('p span')], total = spans.reduce((n, e) => n + e.dataset.t.length, 0), d = Math.max(3, Math.min(16, 1100 / Math.max(1, total)));
   for (const e of spans) { const full = e.dataset.t;
@@ -679,8 +547,6 @@ setInterval(() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) 
       e.textContent = t.join(''); } } }, 140);
 function cover() { col.innerHTML = ''; col.appendChild(el('<h1>404:</h1><h2>file not found</h2><img src="img/r4.jpg" alt="a cut piece of potato with one eye, inside a coupon" width="1112" height="632" style="display:block;width:100%;height:auto;border:3px solid #000"><p>chapter 1</p><h3>thursday potato</h3><small>interview 1</small>', 'cover')); }
 const down = () => requestAnimationFrame(() => stream.scrollTo({ top: stream.scrollHeight, behavior: 'smooth' }));
-// nothing may sit hidden under the prompt bar (Chikin, Nov 17): whenever the chat grows (he is still typing, a picture loads, the
-// prompt wraps onto more lines) keep the newest line in view, unless the reader has scrolled back up to re-read
 let readingUp = false; stream.addEventListener('scroll', () => { readingUp = stream.scrollHeight - stream.scrollTop - stream.clientHeight > 220; }, { passive: true });
 if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!readingUp) stream.scrollTop = stream.scrollHeight; }); ro.observe(col); ro.observe(stream); }
 // what he is doing, said the way an agent says it
@@ -728,7 +594,6 @@ function spudTick(now) { const s = spud; if (!s || !s.el.isConnected) return; co
   requestAnimationFrame(spudTick); }
 function fallStop() { if (spud) { spud.el.remove(); spud = null; } }
 const SPUDP = new Path2D('M50 12c26-2 38 24 34 46s-20 32-40 30S10 72 14 48 26 14 50 12z');
-// the three combining (the movie's merge): hers white, the showman's purple, the crazy one pink + green and jagged. additive light, no outlines
 function mergeAnim(cv) {
   const dpr = Math.min(2, window.devicePixelRatio || 1), w = cv.width = Math.round(cv.clientWidth * dpr), h = cv.height = Math.round(cv.clientHeight * dpr), x = cv.getContext('2d'), R = h * 0.2;
   const quick = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
@@ -757,7 +622,6 @@ function mergeAnim(cv) {
   }
   frame();
 }
-// when one of the three talks, his orb glitches into THEIR orb, and back when he takes over again (Chikin, Nov 17)
 let altKind = null;
 const ALT = { cha: ['#ffffff', 'rgba(210,220,255,.55)', '#cfd6ff', 0, 0], gra: ['#aaffff', 'rgba(255,60,210,.6)', '#5dffc0', 1, 0], cly: ['#ffd9ff', 'rgba(140,70,255,.6)', '#a877ff', 0, 1] };
 function altLoop() {
@@ -792,10 +656,9 @@ function chartStep(k) { if (!dashEl || !dashEl.isConnected) return; const c = CH
 const THINK = ['hm…', 'thinking. allegedly.', 'loadi—zz', 'one sec.'];
 async function show(i) {
   const b = B[i], a = act(b, i), quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (formed && !(b.t === 'say' && b.lines.join(' ').includes('it had legs'))) orbForm(false);      // he shows you his body while he tells it, then he is his orb again (Chikin, Nov 17)
+  if (formed && !(b.t === 'say' && b.lines.join(' ').includes('it had legs'))) orbForm(false);
   if (a) { busy = true; const dur = b.t === 'pic' ? 950 : 650, n = el('<span class="dot">⏺</span><span>' + esc(a) + '</span><span class="pb"><i></i></span>', 'act run'); n.style.setProperty('--d', dur + 'ms');
     col.appendChild(n); down(); orbTalk('think'); if (b.t === 'pic' || b.t === 'lock') orbGlitch(.4, .5); await sleep(quick ? 0 : dur); n.classList.remove('run'); n.classList.add('ok'); orbTalk(null); busy = false; }
-  // the orb is whoever is acting. it only changes when somebody SPEAKS: what comes up in between (her wrong passwords, her charts) is still theirs (Chikin, Nov 17)
   if (b.t === 'say' || b.t === 'clean' || b.t === 'part' || b.t === 'sub') setOrb(b.t === 'say' && ['cha', 'cly', 'gra'].includes(CLS[b.who]) ? CLS[b.who] : null);
   const ck = b.t === 'say' && b.who === 'potato' ? Object.keys(CHARTS).find(k => b.lines.some(l => CHARTS[k].re.test(l))) : null, plan = !!ck;
   if (plan && !(dashEl && dashEl.isConnected && dashEl.dataset.kind === ck)) { busy = true; const an = el('<span class="dot">⏺</span><span>rendering · ' + (ck === 'plan' ? 'her plan' : 'her findings') + '</span><span class="pb"><i></i></span>', 'act run'); an.style.setProperty('--d', '650ms'); col.appendChild(an); await sleep(quick ? 0 : 650); an.classList.remove('run'); an.classList.add('ok'); col.appendChild(chart(ck)); busy = false; }
@@ -806,11 +669,9 @@ async function show(i) {
     if (!quick && (i * 7 + 3) % 4 === 0) { busy = true; const tp = document.createElement('p'); tp.className = 'think'; tp.textContent = THINK[i % THINK.length]; n.insertBefore(tp, n.children[1]); orbTalk('think'); await sleep(950); tp.remove(); busy = false; }   // he thinks, sometimes
     if (b.lines.join(' ').includes('it had legs')) orbForm(true);
     scramble(n); }
-  // when he is angry the orb turns red (Chikin, Nov 17). it cools off when he moves on
   const oc = document.getElementById('orb'); oc.classList.toggle('angry', n.classList.contains('clean'));
   if (n.classList.contains('plop')) setTimeout(() => spudFree(n), quick ? 0 : 3050);
   if (n.classList.contains('clean')) orbGlitch(.9, .5);
-  // the countdown just happens, then it moves on by itself (Chikin, Nov 17)
   if (n.classList.contains('clock')) { const wait = quick ? 0 : 1;
     if (!n.classList.contains('big')) { busy = true; const ts = b.text.split('.').map(x => x.trim()).filter(Boolean); for (const t of ts) { n.textContent = t; await sleep(780 * wait); } busy = false; setTimeout(next, 120 * wait); }
     else { busy = true; orbGlitch(.5, .4); await sleep(1300 * wait); busy = false; next(); } }
@@ -827,7 +688,6 @@ function next() {
   at++; const b = B[at];
   if (at === 0 || b.t === 'part' || b.t === 'sub') glitchTo(() => { show(at); label(); });      // the page glitches to the next, like him
   else { show(at); label(); }
-  // one send: the question posts and he answers by himself (Chikin: "i have to press send twice before he talks")
   const nx = B[at + 1]; if (b.t === 'say' && b.who === 'Unknown' && nx && !(nx.t === 'say' && nx.who === 'Unknown')) (function go() { if (busy || typingNode) return setTimeout(go, 120); setTimeout(next, 450); })();
 }
 function restart() { fallStop(); setOrb(null); orbForm(false); at = -1; cover(); label(); stream.scrollTop = 0; }
