@@ -57,7 +57,7 @@ input[type=search]::placeholder{color:var(--muted)}
 .result{font:400 .78rem var(--his);color:var(--muted);margin:0}
 .walk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:14px}
 .tile{all:unset;box-sizing:border-box;display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:start;background:var(--plate);border:3px solid var(--ink);padding:9px 11px;cursor:pointer;min-width:0;
- height:116px;overflow:hidden;box-shadow:var(--ring),4px 5px 0 2px var(--ink);transition:transform 80ms steps(2),box-shadow 80ms steps(2)}   /* all one size (Chikin: "all their bubbles need to be the same size") */
+ height:116px;overflow:hidden;box-shadow:var(--ring),4px 5px 0 2px var(--ink);transition:transform 80ms steps(2),box-shadow 80ms steps(2)}
 .tile:nth-child(4n+1){border-radius:9px 13px 8px 12px;transform:rotate(-.7deg)}.tile:nth-child(4n+2){border-radius:12px 8px 13px 9px;transform:rotate(.5deg)}
 .tile:nth-child(4n+3){border-radius:8px 12px 10px 13px;transform:rotate(-.3deg)}.tile:nth-child(4n){border-radius:13px 9px 12px 8px;transform:rotate(.8deg)}
 .tile:hover{transform:none;box-shadow:var(--ring),-4px 0 0 2px var(--deep),4px 0 0 2px var(--magenta)}
@@ -190,6 +190,5 @@ if(!calm&&GW.length){const said=document.getElementById('said'),h1=document.getE
   setTimeout(word,2600+Math.random()*5200)};setTimeout(word,4000);
  const tear=()=>{document.body.classList.add('tear');setTimeout(()=>document.body.classList.remove('tear'),300);setTimeout(tear,38000+Math.random()*40000)};setTimeout(tear,20000)}
 go(location.hash.slice(1));
-// ?who=<their picture's name>: open that agent's stone straight away (the coupon card links here: Chikin, Nov 15, the personalities are attached to the Long Context)
 {const w=new URLSearchParams(location.search).get('who');if(w){const i=DATA.agents.findIndex(a=>a.img===w+'.webp');if(i>=0)openA(i)}}
 </script>
