@@ -25,11 +25,7 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦<HTT
 ^^::#¦[HTTP_404]¦@#/_¦@_@?!¦0xAC1D?!¦[HTTP_404]¦#:#?!¦%_?!%¦0ne_weird_TR1CK//d0uble_RAM?!¦
 PREM1UM_P0TAT0_upgrade_0xBAD¦[ECONNABORTED]¦grrkzt
 ░▒▓█ */
-// spudphys — adapter (5): spring-bone chains for rig.mjs (antennae, ears, hat tips, the witch hat's point, tails).
 // Copyright (c) 2026 ChikinNuglet. MIT licence, see LICENSE.
-// Plain data in, quaternions out, so rig.mjs stays independent. Each joint is a particle: distance links between
-// neighbours (bones never stretch) and an XPBD attachment to its animated goal (where it would be if the chain were
-// rigid under the root's pose), with compliance from `stiffness`. Like VRM spring bones, but step-size independent.
 
 import { DistanceGroup, restLengths } from '../constraints/distance.mjs';
 import { AttachGroup } from '../constraints/attach.mjs';
@@ -64,8 +60,6 @@ export function chain(world, o) {
   const Q = new Float64Array(4), T = new Float64Array(4), D = new Float64Array(3);
   return {
     body, kind: 'chain', n, links,
-    /** Per bone (n-1), the local rotation [x,y,z,w] in its parent's frame that turns the rest direction into the
-     *  simulated one; parent of bone 0 is the root driver. rig.mjs applies these on top of its own pose. */
     rotations(out = new Float64Array(4 * (n - 1))) {
       world.poseDrivers(0);
       const x = world.x, r = o.root;
@@ -99,14 +93,6 @@ export function chain(world, o) {
   };
 }
 
-/**
- * Builds a physics chain from a rig.mjs spec chain (plain data, rig.mjs is not imported):
- *   rigChain = { name, anchor, names: [bone names], path: [[x,y,z] world rest joints, figure coords] }
- *   bones    = rig spec bones list ({ name, local }) to find the anchor's rest position (rest rotations are identity)
- * The driver must carry the anchor bone's world pose. Returns the chain plus `names`, so the game can do
- *   rots = ch.rotations(); names.forEach((n, i) => rig.bones[n].quaternion.fromArray(rots, 4 * i))
- * (rig.mjs chain bones have identity rest rotations, so the local rotation is the bone's quaternion).
- */
 export function chainFromRig(world, rigChain, bones, driver, o = {}) {
   const first = bones.find(b => b.name === rigChain.names[0]);
   if (!first) throw new Error('spudphys: chain bone ' + rigChain.names[0] + ' not in the bones list');

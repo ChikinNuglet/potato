@@ -25,12 +25,6 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 0xBABE~¦#//?!¦^^::#¦!?%~¦0xAC1D?!¦!?%~¦@#/_¦#//?!¦0xBABE~¦@_@?!¦[HTTP_404]¦!?%~¦
 E_CONFIDENCE_LEAK¦BR@1N_CELL//fr33_sh1pping_503¦0xCAFE?!¦[E_VIBES_UNVERIFIED]
 ░▒▓█ */
-// elements.mjs: THE ELEMENT TABLE, ONE SHELF FOR ALL 118 (team The One Shelf, Nov 27 2026; GENERIC, reuse anywhere).
-// Chikin, Nov 27: "Go on the periodic table... light reads metal numbers from it." / "Make one element table piece in game/assets3d/stock/
-// that every other piece reads from: each element's number, symbol, mass, density and whatever the studio already uses, each value with its source."
-// Before this, element numbers were typed by hand inside single pieces (rust, fire, gaslight, optics, spectral, materials). They live HERE now;
-// those pieces read from it (game/experiments/element-table/DONE.md has the before/after same-results table).
-//
 //   import { ELEMENTS, element, molarMass, molarVolume, densityKgM3, isLocked } from './elements.mjs';
 //   element('Fe') / element(26) / element('iron')  -> { Z, symbol, name, weight, density, optical?, lines? }
 //     .weight  = { std: '55.845(2)' as printed, value, uncertainty, interval: [lo, hi] | null, abridged, abridgedUncertainty, use, notes, source }
@@ -49,16 +43,6 @@ E_CONFIDENCE_LEAK¦BR@1N_CELL//fr33_sh1pping_503¦0xCAFE?!¦[E_VIBES_UNVERIFIED]
 //              already cited its table.
 //   RECALLED = from memory of a standard table, NOT re-read.     GUESS = a pick.     null = unknown or not applicable, with the reason.
 //
-// ANSWER KEYS READ (web pages, Nov 27 2026; no file downloaded):
-//   W1 CIAAW "Standard Atomic Weights 2024" (ciaaw.org/atomic-weights.htm; based on IUPAC Atomic Weights 2021, Gd / Lu / Zr revised 2024).
-//   W2 CIAAW "Abridged Standard Atomic Weights 2024" (ciaaw.org/abridged-atomic-weights.htm).
-//   D1 Wikipedia "List of chemical elements", density column (its footnote: "Values in ( ) brackets are predictions"; it cites the
-//      "Densities of the elements" data page). D2 that data page: solids near room temperature, liquids as stated, gases at 0 C, 101.325 kPa;
-//      it compiles WebElements, CRC Handbook 84th ed. (2003) and Lange's 15th ed. (1999). Allotrope / state notes below are from D2.
-//   N1 NIST "Handbook of Basic Atomic Spectroscopic Data", Strong Lines of Neon / Helium / Argon / Mercury (air wavelengths): every tube line
-//      wavelength in gaslight.mjs was checked there to 0.1 nm (all agree; Hg 491.6 nm is not in N1's strong-lines list: RECALLED).
-//   O3 / O4 Johnson & Christy 1974 (iron) / 1972 (copper) n + ik, as already on the shelf (optics.mjs O3 / O4; SPECS-optics.md). Re-checking
-//      them needs a download (refractiveindex.info serves the rows only as CSV / TXT files): GAP, needs download OK.
 export { LOCKED, isLocked } from './locks.mjs';
 
 // Z, symbol, name, standard atomic weight (W1, as printed, spaces removed), W1 notes, abridged (W2), density g/cm3 (D1, as printed)

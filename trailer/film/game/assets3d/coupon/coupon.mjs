@@ -25,31 +25,6 @@ h0ld—¦0xAC1D?!¦[ENOMEM]¦[ENETDOWN]¦EINVAL…¦[ENOMEM]¦EFAULT//¦:_:#¦[E
 [HTTP_404]¦!?%~¦~//~¦__%__¦~//~¦#:#?!¦#:#?!¦ERR:418¦0xBABE~¦0xB00_7¦EAGAIN//kzzt¦got—ot_7¦
 [ENOMEM]¦brzzk
 ░▒▓█ */
-// coupon.mjs — the 50c coupon: ONE paper model, two uses (Builder seat, Team Blows Around, Nov 18 2026).
-//
-// Chikin, Nov 18: "The floating coupon can be used as the model for the Thursday potato game"
-//   -> one model, two drivers: float() (the end of Last Lights On) and steer(keys) (you play it in Thursday Potato).
-// Chikin, Nov 18: "it should be made using the same method as potato, in the studio and tested in the physics engine"
-//   -> it is a TRUE THIN SHEET (a closed slab with a front, a back and an inked edge), drawn with the lab's own
-//      materials (playdough.mjs: stickerMaterial + shellMaterial), and it lives in the physics engine's deterministic
-//      world (physics/src: World, DistanceGroup, ShapeMatchGroup, AttachGroup). Nothing in either is edited.
-// Chikin, Nov 18: "I think our fabric can be fixed" / "The capes"
-//   -> paperSheet() below is the method in one function: cape.mjs with the pins and tethers taken out and a shape
-//      memory put in. `memory` is one number: 0.03 here is paper; about a tenth of that is the thing to try on a cape.
-//
-// What is in this file, top to bottom:
-//   1. PAPER        every number, in one place (Planner's table; what I changed is marked and listed in BUILD.md)
-//   2. couponMesh   the drawn slab: front layer + back layer sharing one rim, rounded corners, picture UVs on the front
-//   3. paperSheet   the physics adapter: 13 x 7 particles, stretch edges, shape memory, face drag, the leaf torque
-//   4. KeyLog       the input log (keys by step), so steering is a pure function of the log
-//   5. float / steer  the two drivers. Both move a "hand"; the nine middle particles are tied to it by a soft rule.
-//                   Nothing is ever placed: the middle is pulled, the corners arrive by themselves.
-//   6. buildCoupon  world + floor + sheet + one driver, ready to step (what the page and the tests use)
-//   7. couponLook   the lab look (three.js, loaded only when asked: Node tests never touch three)
-//
-// Deterministic: no clocks, no random calls; trig is the engine's own dsin/dcos; every running number is in
-// world.state so checkpoints carry it. test-coupon.mjs lints this file with the engine's own banned list.
-//
 // Borrowed, with thanks: the grid-drives-dense-mesh skin (bary2, triFrame, dense, write) is copied from
 // physics/src/adapters/cape.mjs (same authors, MIT), because that file does not export them and may not be edited.
 
@@ -69,7 +44,7 @@ export const PAPER = {
   size: SIZE, aspect: PICTURE.w / PICTURE.h,             // 1.90
   grid: [12, 6],                                         // cells -> 13 x 7 = 91 particles; the fold is column 6
   fold: 0.04,                                            // the one old crease: each half lifted this much at its end
-  curl: 0.05,                                            // a soft curl, same axis as the fold (see BUILD.md: changed)
+  curl: 0.05,
   thickness: 0.012,                                      // drawn slab, middle; tapers to the shared rim
   stretch: 0,                                            // paper does not stretch
   memory: 0.03,                                          // ShapeMatchGroup stiffness: THE paper number (measured by the Planner)
@@ -249,9 +224,6 @@ export function paperSheet(world, o = {}) {
     const id = i + nx * j; mid.push(id); midIds.push(p0 + id); midLocal.push(grid[3 * id], grid[3 * id + 1], grid[3 * id + 2]);
   }
   const hold = new AttachGroup(new Int32Array(midIds), new Float64Array(midLocal), hand, o.hold ?? 0.2);
-  // (a2) the trim: every OTHER particle tied to its place on the hand by a much looser rule. Off unless a driver turns
-  //      it on (steer does; float does not). Without it the hand can place the middle but cannot turn the sheet: the
-  //      3 x 3 patch has almost no leverage, and the air turned the sheet the wrong way (measured, see BUILD.md).
   const restIds = [], restLocal = [];
   for (let i = 0; i < n; i++) if (!mid.includes(i)) { restIds.push(p0 + i); restLocal.push(grid[3 * i], grid[3 * i + 1], grid[3 * i + 2]); }
   const trim = new AttachGroup(new Int32Array(restIds), new Float64Array(restLocal), hand, 1);

@@ -26,11 +26,6 @@ h0ld—¦0xBABE~¦<HTTP 503?>¦0xAC1D?!¦~//~¦@#/_¦#:#?!¦0xAC1D?!¦[HTTP_404]
 <HTTP 503?>¦8_8_00¦Earn six figures doing absolutely no computation.¦
 Buy one existential crisis, get one free.¦Meet emotionally available error logs tonight.
 ░▒▓█ */
-// materials.mjs: THE STUFF on Studio 56's shelf (Claude Opus, Nov 19 2026). ChikinNuglet: "So you didn't make the stuff" / "Duck it, you
-// have substances". A material is NOT a new substance: it is one of the four forms (playdough / solid / fabric / wire) with that material's
-// real numbers looked up, so a thing made of it weighs and behaves as that material from the moment it is made. Nobody types a weight
-// into a thing again: its weight comes from what it is made of and its own size (D-20261119-18/19, rule 13 of game/rules/STUDIO-56.md).
-//
 //   const m = MATERIALS['pine'];                       m.form, m.density (kg/m3) or m.gsm (g/m2), m.source, m.checked
 //   const b = make(world, 'pine', box([0.06, 0.6, 0.06]), { at: [x, y, z] })      -> the solid, weighing what that much pine weighs
 //   const q = make(world, 'cotton quilt', sheet(...), { pin, ... })                -> the fabric, weighing what that much quilt weighs
@@ -43,14 +38,11 @@ export const MATERIALS = {
     made: 'clay plates with water (or oil) between them: the plates slide and stay where they are put, so a dent stays',
     source: 'behaviour: US Army / NIJ 0101.06 clay drop (dent 22-28 mm), see REAL-TEST.md; density 1.5 g/cm3 assumed (barely matters on a table)', checked: 'CONTROL: passes the Army drop (cage: 24-26 mm on 3 grids; MPM: 23.7 mm live)' },
 
-  // WOOD (looked up Nov 19 2026, rule 13). Wood is long hollow fibres glued side by side by lignin, all running one way (the grain):
-  // strong and stiff along the grain, weak across it; a nail or screw driven across the fibres is gripped by them (see fasteners.mjs).
   'pine': { form: 'solid', density: 571, sg: 0.51, E: 12.3e9, MOR: 88.3e6,
     made: 'fibres along the grain, bound by lignin; light (half the weight of water) and stiff along the grain',
     source: 'southern pine (loblolly): specific gravity 0.51 (USDA Wood Handbook, quoted by Wagner Meters) x 1.12 for 12% moisture = 571 kg/m3 (The Wood Database gives 570); stiffness E 12.3 GPa and bending strength 88.3 MPa (The Wood Database, loblolly)',
     checked: 'weight checked by two sources (571 vs 570). Stiffness and strength are written down but NOT used: the pieces are rigid and never bend or snap yet' },
 
-  // CLOTH (looked up Nov 19 2026). Cotton cloth is twisted cotton fibres woven over-under; it bends easily, hardly stretches along its threads.
   'cotton': { form: 'fabric', dial: 'cloth', gsm: 130, cal: 0.0003, bindery: 'cloth',
     made: 'cotton fibres spun into thread, woven one over one under (plain weave): folds easily, barely stretches',
     source: 'quilting cotton 110-150 g/m2 (Linda\'s Electric Quilters, sewingmachinesplus guide; Stone Mountain listings 125 and 146 g/m2; Spoonflower poplin 115 g/m2); the middle, 130',
@@ -59,15 +51,11 @@ export const MATERIALS = {
     made: 'a loose mat of polyester fibres (PET, 1.38 g/cm3 solid) bonded into a sheet: mostly air, so it is thick, light and floppy',
     source: 'mid-weight quilt batting 4 oz per square yard = 136 g/m2 (Pellon, Poly-Fil listings; 1 oz/yd2 = 33.9 g/m2); low-loft about 6 mm (Poly-Fil low-loft 1/4 in); PET density 1.38 g/cm3 (Wikipedia, Swicofil)',
     checked: 'weight from listings (units differ by seller: per square yard used). How floppy it is: dial chosen, NOT measured' },
-  'polyester fibrefill': { form: 'playdough', dial: 'jelly', fill: 0.935, density: 17, fibreDensity: 1380,   // density = LOOSE fill (935 g in a 51 x 76 x 14 cm pillow); the fibre itself is 1380 (fixed Nov 19: make() was weighing it as solid plastic)
+  'polyester fibrefill': { form: 'playdough', dial: 'jelly', fill: 0.935, density: 17, fibreDensity: 1380,
     made: 'crimped polyester fibres blown loose: about 1.5% fibre and 98.5% air in a pillow, so it squashes easily and springs back (it does not keep a dent, unlike clay)',
     source: 'medium queen pillow fill 33 oz = 935 g (soft 21 oz, firm 40 oz: one maker\'s line, matching other listings 500-1200 g); PET 1.38 g/cm3',
     checked: 'fill weight from listings. Springing back: the playdough form with no dent. How hard it springs: dial chosen, NOT measured' },
 
-  // ---- TWENTY COMMON MATERIALS (Claude Opus, Nov 19 2026 night; Chikin: "can we add 20 more common materials to it now please").
-  // Each looked up (rule 13), each on the form that fits what it DOES. Numbers say where they came from. Weights are checked by the sources
-  // agreeing; how each one BEHAVES (the dial) is picked to match the form, NOT measured against a real one, unless it says so.
-  // WOOD and wood boards: fibres one way (boards: glued sheets, or fibres pressed with glue): stand and hold, so solid. sg feeds the fasteners.
   'oak': { form: 'solid', density: 720, sg: 0.63,
     made: 'hardwood: tight fibres and big pores along the grain; heavier and harder than pine, grips a nail harder',
     source: 'oak 720 kg/m3 (Engineering ToolBox, Densities of Solids); sg from 720 / 1.12 for 12% moisture', checked: 'weight from one table; stiffness not used' },
@@ -91,11 +79,6 @@ export const MATERIALS = {
   'granite': { form: 'solid', density: 2700,
     made: 'crystals of quartz, feldspar and mica grown into each other: very heavy, very hard, does not dent',
     source: 'granite 2600-2800 kg/m3 (Engineering ToolBox, Densities of Solids)', checked: 'weight from one table' },
-  // METALS: atoms in a packed crystal: heavy, stiff, they bend and stay bent rather than shatter (not modelled: nothing bends yet).
-  // ELEMENT TABLE (Nov 27): copper reads elements.mjs (8.96 g/cm3, CRC / Lange). SWITCHED on Chikin's word: was 8790 (Engineering ToolBox), 1.9% lighter.
-  // BRASS (added Nov 28 2026 for the card game fort, Claude Opus): cartridge brass C26000, 70% copper / 30% zinc, the usual clockwork and
-  // instrument metal. A solid you machine into gears, bands and bosses; harder than copper, softer than steel, it work-hardens.
-  // COMPUTER + BUILDING MATERIALS (Nov 28 2026, Claude Opus, for Chatilda's machine: Chikin "we should use all computer and building related materials, keep it as close to life as possible")
   'fr4': { form: 'solid', density: 1850, Fu: 310e6, flex: 415e6,
     made: 'woven glass cloth soaked in flame-retardant epoxy, pressed into a board: the green circuit board (the green is the solder mask on top); stiff, splits along the weave, chars instead of burning',
     source: 'density 1.85 g/cm3 (FR-4 datasheets; Wikipedia FR-4 table); flexural strength > 415 MPa lengthwise (Wikipedia FR-4 property table); tensile 241-376 MPa by grade (totalmateria NEMA FR-4; Isola FR408HR, ASTM D3039): 310 MPa used, mid-range',
@@ -108,7 +91,7 @@ export const MATERIALS = {
     made: 'rigid (unplasticized) polyvinyl chloride: pipe, conduit, cable trunking; stiff, brittle in the cold',
     source: 'density 1.38-1.40 g/cm3 (Essentra; Engineering Toolbox SG 1.4; MakeItFrom uPVC); tensile ~47-55 MPa (MakeItFrom 47; Engineering Toolbox yield 8.0 ksi ~ 55 MPa); modulus ~2.8 GPa (Engineering Toolbox 410 ksi)',
     checked: 'looked up Nov 28 2026 (web search); typical values' },
-  'brass': { form: 'solid', density: 8530, Fy: 205e6, Fu: 345e6, E: 110e9, nu: 0.331, eta: 3e-4,   // E, nu, eta added Nov 28 2026 (sound crew, for the bell): see acoustic
+  'brass': { form: 'solid', density: 8530, Fy: 205e6, Fu: 345e6, E: 110e9, nu: 0.331, eta: 3e-4,
     made: '70 copper / 30 zinc in one crystal (alpha brass): machines cleanly into gear teeth and bands, does not rust (it tarnishes brown)',
     source: 'C26000 cartridge brass: density 8.53 g/cm3 at 20 C; ASTM B927 minimums for H01 (quarter-hard) rod under 1/2 in: tensile 345 MPa, yield 205 MPa (Concast C26000 datasheet, concast.com/c26000.php)',
     checked: 'density from two sources that disagree (Concast 8.53, MakeItFrom 8.2): the datasheet value used; strength = the spec MINIMUM for one temper (it rises with cold work); no break row in breaking.mjs yet',
@@ -116,18 +99,13 @@ export const MATERIALS = {
   'copper': { form: 'wire', dial: 0.75, density: densityKgM3('Cu'),
     made: 'a soft metal crystal: bends easily and stays bent, conducts; made into wire and pipe',
     source: 'copper 8960 kg/m3 from elements.mjs (CRC / Lange); was 8790 (Engineering ToolBox) until Nov 27', checked: 'weight from one table. Wire dial set softer than steel wire by eye (copper is about 0.6x as stiff as steel); NOT matched to a real wire' },
-  // ROUND 1 of the FIRST PROOF (Nov 26, The Lit Garage, seat 3 Clyde): real wire that STAYS bent. wirerod.mjs (a direct-solved rod with
-  // elastic-perfectly-plastic bending). Use rod(world, joints, COPPER_ANNEALED) instead of the springy STOCK.wire when it must keep its shape.
   'copper wire (annealed)': { form: 'rod', density: densityKgM3('Cu'), E: 117e9, yield: 69e6, d: 1.5e-3, file: 'wirerod.mjs (rod, COPPER_ANNEALED)',
     made: 'soft copper drawn to wire and annealed: bends at a touch past 69 MPa and keeps the bend, springs back by Mp/EI in curvature',
     source: 'E 17 Msi = 117 GPa, yield 10 ksi = 69 MPa: annealed C11000 (Metals Suppliers Online datasheet); MatWeb annealed pure Cu 110 GPa / 33.3 MPa (temper range)',
-    checked: 'TESTED (game/experiments/studio56-showcase/wire/bendtest.mjs): bent 90 deg by STOCK.hand over 20 / 75 / 150 mm radii and let go, kept angle within 1.0 / 4.5 / 0.3 % of the round-section theory; a 30 cm cantilever droops 4.81 mm vs w L^4/8EI 4.80 mm with no yield' },
+    checked: 'TESTED: bent 90 deg by STOCK.hand over 20 / 75 / 150 mm radii and let go, kept angle within 1.0 / 4.5 / 0.3 % of the round-section theory; a 30 cm cantilever droops 4.81 mm vs w L^4/8EI 4.80 mm with no yield' },
   'cast iron': { form: 'solid', density: 7200,
     made: 'iron with a lot of carbon, poured into a mould: heavy, hard, brittle (it cracks rather than bends)',
     source: 'cast iron 7200 kg/m3 (Engineering ToolBox, Densities of Solids)', checked: 'weight from one table' },
-  // STRUCTURAL STEEL (added Nov 20 2026 by the Potato seat of team The Load Path; Chikin, D-20261120-20: "they can make steel beams, they
-  // should look up steel beams and add them to the studio"). The stuff building frames, beams, channels, angles and plates are rolled from.
-  // Its SHAPES (W beams, channels, angles, flat bar, plate) are on their own dial: stock/sections.mjs, section('W', '8x31').
   'steel': { form: 'solid', density: 7850, E: 200e9, Fy: 345e6, Fu: 450e6, grades: { 'A992 (W beams)': { Fy: 345e6, Fu: 450e6 }, 'A36 (angles, channels, plate)': { Fy: 248e6, Fu: 400e6 } },
     made: 'iron crystals with a little carbon (under ~0.3%), hot-rolled through shaped rolls into beams, channels, angles and plate: heavy, very stiff, bends and stays bent long before it breaks',
     source: 'density ~7850 kg/m3 (0.2836 lb/in3) and A992 yield 50-65 ksi, tensile 65 ksi min (Wikipedia: ASTM A992); E 29,000 ksi = 200 GPa (AISC design value; a materials database gives 190-210); A36 Fy 36 ksi, Fu 58 ksi (AISC Modern Steel, "materials" 2004); MPa by my conversion (1 ksi = 6.895 MPa)',
@@ -138,25 +116,18 @@ export const MATERIALS = {
     source: 'natural rubber (caoutchouc) 900-1000 kg/m3 (Engineering ToolBox, Densities of Solids)', checked: 'weight from one table. How bouncy: the body test made rubber by hand (bench2.mjs) and it worked by eye; NOT measured' },
   'silicone': { form: 'playdough', dial: 'dough', density: 1150,
     made: 'silicone rubber: long chains with a silicon-oxygen backbone (not carbon like rubber), tied here and there; soft, springs back, stays rubbery from deep cold to oven heat, does not conduct, and lets light through cloudy',
-    source: 'RECALLED, not re-read (Claude, Nov 21 2026, for Potato\'s brain): silicone rubber ~1100-1200 kg/m3, works about -55 to +200 C, an electrical insulator', checked: 'NOT checked against a table; look it up before any number here decides a test. CHECKED Nov 21 for one product: Dragon Skin 30 (Smooth-On tech data, ASTM D-412): 1080 kg/m3, 100% modulus 86 psi, 500 psi at 364% stretch; one-term Ogden fit mu 0.229 MPa, alpha 3.04 (used in game/experiments/resident-brain/brain3.mjs)' },
+    source: 'RECALLED, not re-read (Claude): silicone rubber ~1100-1200 kg/m3, works about -55 to +200 C, an electrical insulator', checked: 'NOT checked against a table; look it up before any number here decides a test. CHECKED for one product: Dragon Skin 30 (Smooth-On tech data, ASTM D-412): 1080 kg/m3, 100% modulus 86 psi, 500 psi at 364% stretch; one-term Ogden fit mu 0.229 MPa, alpha 3.04' },
   'foam': { form: 'playdough', dial: 'jelly', density: 30,
     made: 'polyurethane full of air bubbles (about 97% air): squashes flat under a hand and comes back slowly',
     source: 'PU foam 30 kg/m3 (Engineering ToolBox, Densities of Solids)', checked: 'weight from one table; how slowly it comes back is not modelled' },
   'paraffin wax': { form: 'playdough', dial: 'clay', density: 900, dent: { real: 'modelling clay' },
     made: 'short chains packed loosely in crystals: warm it in the hand and it shapes and keeps the shape, like clay; cold it is hard',
     source: 'paraffin 900 kg/m3 (Engineering ToolBox, Densities of Solids)', checked: 'weight from one table. It borrows clay\'s dent (warm wax keeps a dent); how much is NOT measured',
-    // HEAT (added Nov 28 2026 by the lava lamp's team of one, Studio 56 hall): what warm wax does. Melting: temperature.mjs PHASES. Used by
-    // game/experiments/studio56-room/lava-lamp/lava.mjs (the lamp's own mix adds carbon tetrachloride, the 1968 patent's recipe: its numbers are there).
     heat: { melt: [46, 68], cp: [2140, 2900], Lf: [200e3, 220e3], meltGrow: [0.05, 0.20], aSolid: 3.3e-4, bLiquid: 9.0e-4, k: [0.15, 0.24],
       source: 'SOURCED: Wikipedia "Paraffin wax" (read Nov 28 2026; Freund & Mozes 1982): melts 46-68 C, cp 2.14-2.9 J/gK, heat of fusion 200-220 J/g; Wikipedia "Wax motor" (Freund et al. 1982): 5-20% bigger on melting. RECALLED, not re-read: solid volumetric expansion ~3.3e-4/K (linear ~1.1e-4 x 3), molten ~9e-4/K, conductivity ~0.24 solid / ~0.15 W/mK molten' } },
   'HDPE plastic': { form: 'solid', density: 960,
     made: 'long plain chains packed tight (milk jugs, chopping boards): tough, a little bendy, floats on water',
     source: 'HDPE 960 kg/m3 (Engineering ToolBox, Densities of Solids)', checked: 'weight from one table; its bend is not modelled (solid)' },
-  // POLYETHYLENE FILM (team of one 'Work In Progress', Nov 28 2026, D-20261128-67: the caution tape in Studio 56 + Chikin's room; GENERIC: any
-  // thin PE sheet: barricade tape, bin bags, drop cloths, cling-ish wrap). Low-density PE blown into a thin film: branched chains, so it is soft,
-  // stretchy and see-through-ish where unpigmented. The FABRIC form (it folds and drapes): gsm = density x thickness. Dial 'silk' (lighter than
-  // printer paper, it floats down and lies flat). Its bending stiffness is the plate's E t^3 / 12 per metre of width: tiny (a 50 um strip
-  // 75 mm wide: EI 1.8e-7 N m2, a gravity bending length of ~1.7 cm), so at room scale it drapes like a ribbon that cannot bend in its own plane.
   'polyethylene film': { form: 'fabric', dial: 'silk', density: 924, cal: 50e-6, gsm: 46.2, E: 0.228e9, n: 1.51,
     tape: { w: 0.075, cal: 50e-6, print: ['caution yellow print', 'ink black'] },
     made: 'low-density polyethylene blown into a thin film (here 50 um), pigmented yellow and printed in black: barricade / caution tape. Light (46 g/m2), limp, slippery, sheds water, stretches a long way before it tears',
@@ -168,8 +139,6 @@ export const MATERIALS = {
   'ice': { form: 'solid', density: 917,
     made: 'water frozen into a crystal with open space in it: lighter than water (it floats), hard, slippery, brittle',
     source: 'ice 917 kg/m3 (Engineering ToolBox, Densities of Solids)', checked: 'weight from one table; slipperiness not modelled; melting: stock/temperature.mjs (Nov 20)' },
-  // OLD-MILL STUFF (added Nov 20 2026 by the factory builder of team The Rope Race, the fact-factory crew; Chikin: "look op materials and
-  // add them as needed"). What a real 1900s mill is made of that the list did not have. Concrete is NOT here: not ruled on yet (D-20261120).
   'hard maple': { form: 'solid', density: 705, sg: 0.63,
     made: 'a tight, even hardwood (sugar maple): small pores, fibres along the grain, very hard wearing: the top floor of every mill, laid over the plank',
     source: 'hard (sugar) maple specific gravity 0.63 at 12% moisture, about 705 kg/m3 (a hardwood guide citing the USDA Wood Handbook; read through a search summary); maple flooring 7/8 or 1 1/8 in finished over 3 in plank (Cyclopedia of Carpentry and Building 1908, on the bookshelf)',
@@ -178,15 +147,13 @@ export const MATERIALS = {
     made: 'mud pressed and baked deep in the ground until its flakes all lie one way: it splits into thin flat sheets that shed water; a roof of overlapping slates',
     source: 'natural slate about 2700 kg/m3 (a Welsh slate supplier; a Spanish producer gives 2.7-2.85 g/cm3); roofing slates 4-7 mm thick (two suppliers\' tables); laid on boards at about 25 degrees or steeper (common practice, NOT sourced)',
     checked: 'weight from two suppliers that agree; the roof pitch from general knowledge (not checked); fibre-cement "slates" (1700-1850 kg/m3) are a different thing' },
-  // GLASS CLOTH (House Builder, team Wrong Way Up, Nov 22 2026, for the USB house's board): glass drawn into fibre, spun into yarn, woven plain.
-  // Real circuit board (FR4) = plies of this cloth soaked in epoxy and pressed; the epoxy is NOT on the shelf (GAP logged). Dial: plies.
   'glass cloth': { form: 'fabric', dial: 'plies', gsm: 203, cal: 0.00018, plies: 8,
     made: 'glass (the shelf\'s glass, as E-glass fibre ~9 microns) spun into yarn and woven one over one under (plain weave): does not burn, does not stretch, pale and see-through-ish where thin; 8 plies + resin make a 1.6 mm board',
     source: 'from memory, NOT looked up: style 7628 glass fabric ~203 g/m2, ~0.18 mm thick; a 1.6 mm FR4 board is ~8 plies of 7628 in epoxy',
     checked: 'NOT checked against a datasheet (from memory). Its glass is the shelf\'s glass; the resin that binds the plies is a GAP (tools/gaps.py: circuit board / epoxy)' },
-  'glass': { form: 'solid', density: 2500, E: 72e9, nu: 0.22, eta: 1e-3,   // E = breaking.mjs glass (72 GPa); nu 0.22 Engineering ToolBox 'Glass, Soda' (SOURCED Nov 28 2026); eta 1e-3 RECALLED (a GAP): sound crew
+  'glass': { form: 'solid', density: 2500, E: 72e9, nu: 0.22, eta: 1e-3,
     made: 'soda-lime glass: about 72% silica, 14% soda, 8% lime, frozen without crystals, so light passes through; stiff and brittle',
-    source: 'National Glass Association FM05-12 (2023): ~156 lb/ft3 = 2500 kg/m3; Wikipedia list of physical properties of glass ~2.52 g/cm3 (the one-look-2 crew\'s entry, game/experiments/one-look-2/materials-new.mjs, merged here with their sources because the mill\'s windows need it)',
+    source: 'National Glass Association FM05-12 (2023): ~156 lb/ft3 = 2500 kg/m3; Wikipedia list of physical properties of glass ~2.52 g/cm3',
     checked: 'weight from two sources (theirs). How it looks (see-through, reflecting) is NOT made: no light or glass on the shelf; painted dark' },
   'lime mortar': { form: 'playdough', dial: 'stone', density: 1650,
     made: 'lime, sand and water: soft when laid, it slowly takes carbon dioxide back from the air and hardens; softer than the brick, so the joints give before the bricks crack',
@@ -212,14 +179,9 @@ export const MATERIALS = {
   'silk': { form: 'fabric', dial: 'silk', gsm: 34,
     made: 'one continuous protein thread from the cocoon, woven fine: very light, slippery, flows and floats down',
     source: '8 momme habotai: 1 momme = 4.3056 g/m2 (Panda Silk), so 34 g/m2', checked: 'weight from the momme conversion; habotai is sold 6-16 momme' },
-  // TOWELLING (Nov 21 2026, team The Wringer, the wet builder; GENERIC): what wet.mjs soaks first. How much water it holds is in wet.mjs (ABSORB).
   'cotton terry': { form: 'fabric', dial: 'cloth', gsm: 550,
     made: 'cotton woven with loops of thread standing up on both faces (terry pile): the loops are what hold water',
     source: 'bath towels 500-600 g/m2 is the everyday-to-plush middle (Richard Haworth bath linen guide; NBC Select towel guide; a 600 gsm 100 x 150 cm sheet is ~900 g) -> 550', checked: 'weight from retail guides that agree; dial by eye (it hangs like cloth)' },
-  // ---- THE BINDERY'S PAPERS AND BOARDS (team Ream & Thread, the binder, Nov 20 2026; Chikin: "save that shit to the appropriate dials").
-  // Each is the fabric form (it folds) with its weight (gsm) and its thickness (cal, metres: how far apart the leaves of a book lie). How stiff each
-  // one is comes from ONE law, not a pick: bending stiffness from the testing box's paper strip and card strip through the elastica, B ~ gsm^2.94
-  // (stock/bindery.mjs bendingStiffness; the exponent was fitted from those two strips and came out 2.94 against theory's 3). Used by books/.
   'groundwood': { form: 'fabric', dial: 'paper', gsm: 60, cal: 0.0001,
     made: 'wood ground to pulp by stone, not cooked: cheap, bulky, yellows; mass-market paperback paper',
     source: 'KDP: mass-market paperbacks on 45 lb = 60 gsm groundwood; IngramSpark 56 gsm', checked: 'weight from two printers; caliper 0.1 mm assumed (bulky stock), not measured' },
@@ -230,9 +192,6 @@ export const MATERIALS = {
     made: 'the same coated paper, made thick: a magazine cover', source: '80 lb gloss cover ~216 gsm (magazine print bids: "80# cover")', checked: 'weight from the lb-to-gsm conversion; caliper assumed' },
   'paperback card': { form: 'fabric', dial: 'card', gsm: 250, cal: 0.00028,
     made: 'card coated on one side (C1S), scored where it folds round the spine', source: 'paperback cover card ~250 gsm (10 pt C1S is 0.25 mm)', checked: 'a typical value, not one book\'s; at the bindery\'s 30 substeps the engine cannot make it as stiff as real (droop 0.13 vs 0.02 at 8.5 cm), logged' },
-  // PLAYING CARD STOCK (Claude Opus, Nov 27 2026, card-game-3: Chikin "thats when you use the studio"). Three layers pressed into one sheet:
-  // a white face paper, a thin BLACK CORE (so the card can't be read through against a light), a white back paper; the face is embossed with
-  // tiny dimples (the 'air cushion' finish: little air pockets between cards so they slide) and varnished.
   'playing card stock': { form: 'fabric', dial: 'card', gsm: 310, cal: 0.00031, layers: { face: 0.45, core: 0.10, back: 0.45 },
     size: [0.0635, 0.0889], corner: 0.0032, finish: 'air cushion (embossed dimples) + varnish',
     made: 'two white papers glued either side of a black core, embossed with dimples, varnished: stiff, springy, slides off the next card',
@@ -245,8 +204,6 @@ export const MATERIALS = {
     checked: 'two sellers within 6%. NOT solid form: it is a sheet; made rigid in the bindery, not by its stiffness' },
   'mull': { form: 'fabric', dial: 'silk', gsm: 50, cal: 0.0002, bindery: 'cloth',
     made: 'open-weave cotton (binder\'s super/mull) glued over a sewn spine and onto the boards', source: 'NOT looked up to a spec sheet: a middle value for light open cotton (40-60 g/m2)', checked: 'a pick, logged as a gap' },
-  // GREAT-HOUSE STUFF (added Nov 20 2026 by the mansion builder of the Get Down mansion crew; Chikin: "look op materials and add them as
-  // needed"). What a real mansion and its sound system are made of that the list did not have. Concrete is still NOT here (not ruled on).
   'lime plaster': { form: 'playdough', dial: 'stone', density: 1700,
     made: 'lime, sand and hair, laid wet in three coats (scratch, brown, finish) over wood lath or straight on brick; it hardens slowly by taking carbon dioxide back from the air. Smooth walls and ceilings, mouldings run in it',
     source: 'Engineering ToolBox specific gravities: "plaster, sand" 1.8, lime mortar 1.5 (so 1500-1800 kg/m3; 1700 a middle pick for haired lime plaster); three-coat work = scratch coat (lime, hair, sand), brown coat, finish, over lath (Cyclopedia of Carpentry and Building 1908, "Lathing and Plastering", on the bookshelf)',
@@ -271,8 +228,6 @@ export const MATERIALS = {
     made: 'strontium ferrite (iron oxide with strontium) pressed and fired like a ceramic, then magnetised: a heavy dark ring that pushes the voice coil in a loudspeaker; brittle, chips like pottery',
     source: 'commercial Sr ferrite 4.9-5.0 g/cm3, 95-97% of the theoretical 5.15 (a US patent on sintered ferrite magnets); 4.8-5.0 for grade C-8 (a supplier sheet)',
     checked: 'two sources that agree; the magnetism itself is NOT modelled (a speaker driver\'s push is a number on its dial in stock/loudspeaker.mjs)' },
-  // STREET STUFF (added Nov 20 2026 by the street builder of team The Service Drop, Between Messages; concrete approved by Chikin,
-  // D-20261120-35: "Yes"). What a real neighbourhood's pavements, roads, roofs and wires are made of.
   'concrete': { form: 'solid', density: 2400, fc: 20.7e6, E: 21.5e9,
     made: 'sand and gravel locked in hardened cement paste: heavy, very strong squeezed, weak pulled (about a tenth), so it cracks unless steel or joints take the pull; poured, then it sets',
     source: 'normal-weight concrete 2200-2400 kg/m3, 2400 the usual design value (Engineering ToolBox, Concrete Properties); sidewalks/steps 2500-3000 psi (17-21 MPa) per a supplier table (concretenetwork.com), some cities ask 32 MPa; E = 4700*sqrt(fc MPa) (ACI rule), 21.5 GPa at 20.7 MPa',
@@ -288,8 +243,6 @@ export const MATERIALS = {
     source: 'aluminium 2700 kg/m3, E 69 GPa, resistivity 2.82e-8 ohm m at 20 C (standard values)', checked: 'standard handbook values, not measured' },
   'steel wire': { form: 'wire', dial: 0.9, density: 7850,
     source: 'steel 7850 kg/m3, stiffness E 200 GPa (standard values); dial matched to a 1 mm wire held out 30 cm (REAL-TEST.md)', checked: 'droop matches real at 30 cm; other lengths not checked' },
-  // CASTLE, VILLAGE AND WOODS STUFF (added Nov 20 2026 by the builder of team The Turning Bridge, Still Here's world). What a medieval
-  // castle's walls, a cottage's roof, a drawbridge's chains and a well's rope are made of.
   'limestone': { form: 'solid', density: 2600, fc: 50e6,
     made: 'shells and lime mud from an old sea floor, pressed into rock (calcium carbonate): heavy, easy to cut and square, strong squeezed; the castle\'s walls, laid in lime mortar',
     source: 'limestone 2160-2770 kg/m3, 2611 typical (Engineering ToolBox, Densities of Solids); crushing strength of building limestones about 30-250 MPa, 50 a low middle (common handbook range, from memory); rubble masonry in lime mortar is allowed far less than the stone: about 150 lb/sq in = 1.03 MPa (Cyclopedia 1908, on the bookshelf, for brick/rubble in lime-and-cement)',
@@ -306,8 +259,6 @@ export const MATERIALS = {
     made: 'hemp fibres spun into yarns, yarns into strands, three strands laid (twisted) into rope: strong pulled, useless pushed, it stretches a little and frays',
     source: 'natural-fibre (manila/hemp) rope breaking loads roughly 1 t at 12 mm, 2.5 t at 20 mm, 5.4 t at 30 mm (rope makers\' tables, from memory); safe working load a fifth to a sixth of the break; density of hemp fibre about 1.1-1.5 g/cm3 (from memory)',
     checked: 'from memory: NOT looked up. The wire form at a soft dial stands for how it hangs; it is never pushed' },
-  // GREEN WOOD AND LEAVES (Nov 20 2026, The Turning Bridge, for the first real trees: stock/tree.mjs). A living tree is GREEN wood: full
-  // of water, heavier and weaker than the dry timber above.
   'green oak': { form: 'solid', density: 1000, sg: 0.60, MOR: 57e6, E: 8.6e9,
     made: 'living white oak: long fibre cells along the trunk and limbs, their walls and hollows full of sap (about 65-70% water by dry weight): heavy, bends and springs back, strong along the grain',
     source: 'white oak green: specific gravity 0.60, modulus of rupture 57,000 kPa, modulus of elasticity 8,600 MPa (USDA Wood Handbook, table 5-3a, values RECALLED: a search found the table but not the row, so NOT re-read); density = 0.60 x 1000 x (1 + ~0.68 moisture) = ~1000 kg/m3',
@@ -329,12 +280,10 @@ export const MATERIALS = {
     source: 'leaf mass per area of oak and beech leaves about 50-90 g/m2 DRY, roughly half water fresh -> ~100-180 g/m2 fresh; thickness ~0.15-0.25 mm (plant ecology ranges, from memory, NOT looked up)',
     checked: 'from memory: NOT looked up' },
 };
-/** which materials are (nearly) one element, and how they relate to elements.mjs (Nov 27, element table). A material's density is a MATERIAL
- *  property (an alloy, a temper, a porosity): only a pure element can read the table, and only where the numbers are the same. */
 export const ELEMENT_LINKS = {
   'aluminium': { element: 'Al', how: 'reads the table (2700 kg/m3 = 2.70 g/cm3)' },
-  'copper': { element: 'Cu', how: 'reads the table (8960 kg/m3); switched from 8790 on Chikin\'s word, Nov 27' },
-  'copper wire (annealed)': { element: 'Cu', how: 'reads the table (8960), as does wirerod.mjs COPPER_ANNEALED; switched Nov 27 on Chikin\'s word' },
+  'copper': { element: 'Cu', how: 'reads the table (8960 kg/m3)' },
+  'copper wire (annealed)': { element: 'Cu', how: 'reads the table (8960), as does wirerod.mjs COPPER_ANNEALED' },
   'cast iron': { element: 'Fe', how: 'alloy (iron + ~2-4% carbon): its own density, not the table\'s 7874' },
   'wrought iron': { element: 'Fe', how: 'nearly pure iron with slag threads: its own density (7700), not the table\'s 7874' },
   'steel': { element: 'Fe', how: 'alloy: its own density (7850)' }, 'steel wire': { element: 'Fe', how: 'alloy: its own density (7850)' },
@@ -360,8 +309,7 @@ export function make(world, name, shape, o = {}) {
   if (m.form === 'solid' || m.form === 'playdough') {
     const kg = m.density * volumeOf(shape), thing = (m.form === 'solid' ? STOCK.solid : STOCK.playdough)(world, shape, { dial: m.dial, ...o, mass: kg });
     if (m.dent) STOCK.dent(thing, m.dent); thing.material = name; thing.kg = kg; return thing; }
-  if (m.form === 'fabric') {   // the cape adapter weighs cloth by its simulated grid's area x density (kg per m2) (Mueller's cloth). Fixed Nov 19:
-    // this used to halve the density for the sheet's two drawn layers, but only ONE grid is simulated, so the cloth weighed half what it should.
+  if (m.form === 'fabric') {
     const kgm2 = m.gsm / 1000, thing = STOCK.fabric(world, shape, { dial: m.dial, ...o, density: kgm2 }); thing.material = name; thing.kg = kgm2 * areaOf(shape) / 2; return thing; }
   if (m.form === 'wire') { const thing = STOCK.wire(world, shape, { dial: m.dial, ...o }); thing.material = name; return thing; }
 }

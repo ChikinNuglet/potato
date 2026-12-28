@@ -43,38 +43,20 @@ html,body{margin:0;background:#000;overflow:hidden}#c{display:block;width:100vw;
 #title.on{opacity:1} #title .t{font:400 clamp(40px,6vw,96px) 'Major Mono Display',monospace;color:#f2e6c4;text-shadow:-3px 0 #e03ccf,3px 0 #4dff9a} #title .s{font:400 clamp(14px,1.4vw,22px) 'Major Mono Display',monospace;color:#9aa6b6}
 </style>
 <canvas id=c width=1920 height=1080></canvas><div id=cap></div><div id=scene></div><div class=sp id=spCH><span class=nm style='background:#e4e1f0'>CHATILDA</span><span class=tx></span></div><div class=sp id=spCL><span class=nm style='background:#b98cff'>CLYDE</span><span class=tx></span></div><div class=sp id=spPO><span class=nm style='background:#7b3cf2;color:#f2e6c4'>potato</span><span class=tx></span></div><div class=sp id=spGR><span class=nm style='background:#4dff9a'>GRAK</span><span class=tx></span></div><div id=title><div class=t>thursday potato</div><div class=s>chapter one</div></div><canvas id=out width=512 height=512></canvas>
-<!--
-THE COUPON, WORDLESS, REMADE IN THE STUDIO (Claude Opus, Nov 28 2026). Chikin: "i wanted it fully remade in the studio, using only the script and
-story beats. using the orbs is ok" / "if its not made there it wont look right" / "you can use the studio coupon, its the same coupon".
-Made with Studio 56 (game/assets3d): its physics world (physics/src: World, dough, the paper sheet), its look (common.mjs sticker + ink shell,
-playdough.mjs sticker material), its shelf materials. STUDIO-CHECK.md (v2) lists every piece. The story: BEATS.md (approved Nov 28, D-20261128-09).
-  - the coupon: THE studio coupon (assets3d/coupon/coupon.mjs: a true thin paper sheet in the physics world, its float driver, its look)
-  - the spam: printer paper, dyed (the same paper sheet, plain colour, no words), floating on the same driver
-  - the potato that falls + its copies: playdough at 'clay' moulded into a potato (potato: ~1.08 g/cm3, firm), real gravity, real bounce
-  - their hands: cursors moulded (solid), each its own material
-  - the line: steel posts + cotton velvet rope hanging as a rope hangs (a catenary); the 404's wall: green-insulated copper wire bent into 1s and 0s
-  - the three: the approved soft-light orbs (soft.html orb()), on sprites. Potato's orb + his forming: orb.mjs drawOrb (approved)
-  - Potato: the canon 3D model (potato3d/spud3d.mjs), as he is. No hands. Purple only from the merge on.
-frame(t) is a function of t (the physics worlds step forward to t; stills go in time order). ?play runs it, ?t= holds a moment.
--->
 <script src="../../play/glitchwords.js"></script>
 <script type=module>
 import * as THREE from 'three';
 import { sticker, INK } from '../../assets3d/physics/examples/common.mjs';
 import { World, adapters as AD } from '../../assets3d/physics/src/index.mjs';
 import { buildCoupon, couponLook } from '../../assets3d/coupon/coupon.mjs';
-import { drawOrb } from '../../../tools/desktop-potato-living/parts/orb/orb.mjs';
+import { drawOrb } from '../../../tools/living/parts/orb/orb.mjs';
 import { createSpud } from '../../../potato3d/spud3d.mjs';
 import { createImpactSound } from '../../assets3d/stock/sound/impact.mjs';
-// SOUND (Chikin: "no sound effects or music in the intro ... it feels dead"): a bed under it all (the 404's own no-words track, binary-static) and the
-// studio's material sounds + a little synth on the beats; still no voices (D-20261121-05). The bed ducks to nothing in the click's freeze, swells at the merge.
 const SND = createImpactSound({ gain: 0.45 }), BED = new Audio('../../../potato-room/music/binary-static.inst.mp3'); BED.loop = true; BED.volume = 0.0;
 let AC = null; const ac = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)());
 function zap(dur = 0.25, f0 = 2400, f1 = 300, g = 0.12) { g *= 0.55; const c = ac(), t = c.currentTime, n = Math.ceil(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.3 ? 1 : 0.2) * (1 - i / n);
   const src = c.createBufferSource(); src.buffer = b; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 3; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur); const gg = c.createGain(); gg.gain.value = g; src.connect(f); f.connect(gg); gg.connect(c.destination); src.start(t); }
 function tone(f0, f1, dur, g = 0.15, type = 'sine') { const c = ac(), t = c.currentTime, o = c.createOscillator(), gg = c.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur); gg.gain.setValueAtTime(g, t); gg.gain.exponentialRampToValueAtTime(0.001, t + dur); o.connect(gg); gg.connect(c.destination); o.start(t); o.stop(t + dur); }
-// THE COMBINE (Chikin: "there should be noise when they combine"): their three pitches (her high, his low, Grak's wobble), each stuttering, slide into
-// one note over a rising roar; the boom lands it. (No voices: D-20261121-05. Canon: when the three glitch, their sound is interlaced and garbled.)
 function combine(dur = 4.4) { const c = ac(), t = c.currentTime, out = c.createGain(); out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(0.22, t + 0.6); out.gain.setValueAtTime(0.22, t + dur - 0.2); out.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.3); out.connect(c.destination);
   for (const [f0, type, wob] of [[523, 'triangle', 0], [196, 'sawtooth', 0], [330, 'square', 9]]) { const o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200; o.type = type;
     o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(262, t + dur * 0.9);
@@ -124,9 +106,6 @@ const cam = new T.PerspectiveCamera(35, 16 / 9, 0.1, 200);
     const pts = one ? [[x, y, -12], [x, y + .38, -12], [x - .07, y + .32, -12]] : Array.from({ length: 13 }, (_, k) => { const a = k / 12 * 6.283; return [x + Math.sin(a) * .11, y + .19 + Math.cos(a) * .19, -12]; });
     const g = tube(pts.map(p => new T.Vector3(...p)), 6, .022); const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: new T.Color(0x2fd47a).multiplyScalar(.25 + hr(n++) * .35) })); grp.add(m); }
   scene.add(grp); }
-// THE PASSWORD BOX (Chikin: "make it a password box, they all want to get in. they each guess wrong. they cant get dinner, the potato coupon appears"):
-// the site's login, as a thing in the 404: a big screen in a steel frame on a concrete plinth, a keyboard shelf under it. Each of them types a guess;
-// each is wrong: the screen flashes red and shakes, and the lockout goes up. (A prop's own lettering, like the coupon's: the password field, the lockout.)
 const DOORZ = -2.6, PWB = new T.Group(); scene.add(PWB);
 { const add = (geo, col, x, y, z, ink = 0.012, g = scene) => { const m = sticker(geo, col, ink); m.position.set(x, y, z); g.add(m); return m; };
   add(new T.BoxGeometry(18, 4.6, 0.4), 0x24262b, 0, 2.3, DOORZ - 0.6, 0.02); for (let i = 0; i < 9; i++) add(new T.BoxGeometry(18, 0.03, 0.02), 0x1a1c20, 0, 0.5 * i + 0.25, DOORZ - 0.39, 0);
@@ -173,7 +152,6 @@ function pwAt(T) { let st = 'enter', n = 0, who = null, wrong = 0, tries = 0;
 const TYPING = { who: null };
 function doorAt() {}
 
-// ------------------------------------------------------------------ the orbs (approved soft light) on sprites: each drawn by soft.html orb() into its own canvas
 const OUT = document.getElementById('out');
 function orbSprite(size) { const c = document.createElement('canvas'); c.width = c.height = 512; const tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace;
   const sp = new T.Sprite(new T.SpriteMaterial({ map: tx, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); sp.scale.setScalar(size); scene.add(sp); return { c, g: c.getContext('2d'), tx, sp }; }
@@ -203,7 +181,7 @@ const BITS = Array.from({ length: 26 }, (_, i) => { const one = i % 2, pts = one
   const a = hr(i * 3.3) * 6.283; return { m, v: [Math.cos(a) * (1 + hr(i) * 2.4), 1.5 + hr(i * 7) * 2.6, Math.sin(a) * .8], spin: (hr(i * 5) - .5) * 14 }; });
 
 // ------------------------------------------------------------------ THE COUPON (the studio's own) + the spam (the same paper, dyed, no words)
-const C = buildCoupon({ mode: 'float', seed: 404, float: { flip: 1e9, dwell: 0, pitch: 0.28, roll: 0.12 } }), /* (Chikin: "the coupon goes blank": it was turning over to its plain back every 18 s) */ cLook = await couponLook(C.sheet, { src: new URL('../../comic-book/series/coupon-grocery.png', import.meta.url).href });
+const C = buildCoupon({ mode: 'float', seed: 404, float: { flip: 1e9, dwell: 0, pitch: 0.28, roll: 0.12 } }),  cLook = await couponLook(C.sheet, { src: new URL('../../comic-book/series/coupon-grocery.png', import.meta.url).href });
 const cHold = new T.Group(); cHold.add(cLook.group); scene.add(cHold); cHold.scale.setScalar(1.05);
 const dye = col => { const c = document.createElement('canvas'); c.width = 1260; c.height = 663; const g = c.getContext('2d'); g.fillStyle = col; g.fillRect(0, 0, 1260, 663); return c.toDataURL(); };
 const SPAM = []; for (const [i, col, px, py, pz] of [[0, '#ff2d6f', -3.4, 2.6, -.4], [1, '#1f6bff', 3.3, 2.8, -.6], [2, '#ffd21f', -2.6, .2, .6], [3, '#19c37d', 2.9, .3, .5], [4, '#ff7a1f', -.9, 3.3, -1.0], [5, '#c0c4cc', 1.4, 3.4, -.8]]) {
@@ -233,13 +211,11 @@ const POT_T0 = [32.5, 35.6, 37.8];
 const MINI = Array.from({ length: 9 }, (_, i) => { const M = potatoMesh(50 + i), g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(M.positions, 3)); g.setAttribute('color', new T.BufferAttribute(new Float32Array(M.col), 3)); g.setIndex(M.index); g.computeVertexNormals();
   const l = sticker(g, 0xffffff, .012, { vertexColors: true }); l.scale.setScalar(.45); l.visible = false; scene.add(l); return l; });
 
-// ------------------------------------------------------------------ their hands: cursors moulded solid (hers white enamel, his polished steel, Grak's green plastic with a chip out)
 function cursorMesh(col, chip) { const s = new T.Shape(); const P = [[0, 0], [0, -.34], [.09, -.26], [.16, -.4], [.21, -.38], [.14, -.24], [.25, -.24]]; s.moveTo(...P[0]); P.slice(1).forEach(p => s.lineTo(...p)); s.closePath();
   const g = new T.ExtrudeGeometry(s, { depth: .05, bevelEnabled: true, bevelThickness: .012, bevelSize: .01, bevelSegments: 2 }); g.translate(0, 0, -.025); g.computeVertexNormals();
   const m = sticker(g, col, .01); if (chip) { const c = sticker(new T.BoxGeometry(.05, .05, .08), 0x03060a, 0); c.position.set(.06, -.2, 0); m.add(c); } m.visible = false; scene.add(m); return m; }
 const HAND = { CH: cursorMesh(0xeef0f6), CL: cursorMesh(0xb8c0c8), GR: cursorMesh(0x3ad57f, true) };
 
-// ------------------------------------------------------------------ him: his orb (orb.mjs, approved) on a sprite, then the canon model takes over on the frame he is formed
 const img = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
 const TEX = { skin: await img('../../../potato3d/skin.png'), face: await img('../../../potato3d/face-canon.png') };
 const SP = 4.07;   // his sprite: R 100 px, body 195 px tall = 1.55 m (rule 6: an average person, a bit shorter)
@@ -279,7 +255,7 @@ window.frame = (t) => { doorAt(t); if (t < lastT) location.reload(); lastT = t; 
    [oGR, GR, gr, { sq: Math.sin(t * 22) * .5 * laugh + twitch(3) + smack * 1.2 }, 3]].forEach(([o, cfg, q, ex, i]) => {
     o.sp.visible = showThree && (i !== 3 || t >= 7);
     if (!o.sp.visible) return;
-    const flick = i === 3 && t < 30 && hr(Math.floor(t * 10)) > .85;   // Grak, low on light
+    const flick = i === 3 && t < 30 && hr(Math.floor(t * 10)) > .85;
     const sq = t >= 52 ? (hr(mf + i * 2) - .5) * 1.6 * mergeP : ex.sq;
     paintOrb(o, cfg, tq, Object.assign({}, ex, { sq, talk: t >= 52 ? .6 : 0 }), t >= 52 ? mergeP : gl(i), i * 11);
     o.sp.position.set(q[0], q[1] + stare * -.15 - (i === 3 ? smack * .25 - Math.sin(t * 22) * .05 * laugh : 0), q[2]);
@@ -301,7 +277,6 @@ window.frame = (t) => { doorAt(t); if (t < lastT) location.reload(); lastT = t; 
   { const go = (a0, a1) => bell(a0, (a0 + a1) / 2, a1, t) * .75, all = sm(30.1, 30.55, t);
     [['CH', ch, go(26.3, 27.5), .25], ['CL', cl, go(27.5, 28.7), 0], ['GR', gr, go(28.7, 29.7), -.25]].forEach(([w, q, k, dx]) => { const h = HAND[w]; h.visible = cIs || TYPING.who === w; if (!cIs) { if (TYPING.who === w) { h.position.set(-0.4 + Math.sin(t * 23) * 0.35, 1.45 + Math.abs(Math.sin(t * 17)) * 0.1, DOORZ + 0.75); h.rotation.set(0, 0, 0.2); h.scale.setScalar(1.3); } return; } const kk = Math.max(k, all);
       h.position.set(lerp(q[0] + (q[0] > 0 ? -.3 : .3), tgt.x + dx, kk), lerp(q[1] - .35, tgt.y, kk), lerp(q[2] + .3, tgt.z, kk)); h.rotation.set(0, 0, q[0] > 0 ? .5 : -.2); const pr = t > 30.55 && t < 30.9 ? .82 : 1; h.scale.setScalar(pr); }); }
-  // the smack: her hand hits Grak
   { const h = HAND.CH; if (smack > 0 && t < 51.2) { h.visible = true; const k = sm(50.3, 50.55, t); h.position.set(lerp(ch[0] - .3, gr[0] + .25, k), lerp(ch[1] + .2, gr[1] + .05, k), 1.2); h.rotation.set(0, 0, -.6 - smack); h.scale.setScalar(1.4); } }
   // ---- the click's light: one white flash, a jolt
   flash.intensity = 14 * bell(30.55, 30.6, 31.1, t); flashS.material.opacity = .7 * bell(30.55, 30.6, 31.0, t); flashS.position.copy(tgt);
@@ -333,29 +308,21 @@ const jolt = new T.PointLight(0xd8ffe9, 0, 5); jolt.position.set(0, .4, 1.2); sc
 const KN = [[0, 0], [16, 2.2], [22, 3.8], [28, 6.6], [36, 9.6], [44, 12], [63, 15.4], [67, 16.8], [75, 19], [87, 25.6], [103, 30.1], [104, 30.6], [107, 32.4], [110, 34.4], [114, 36.4], [118, 38.6],
   [123, 40.2], [128, 44], [137, 50.4], [140, 51.6], [146, 56.6], [153, 62], [161, 67.5], [163, 69.9], [181, 69.9]], LEN = 181;
 const filmT = T => { for (let i = 1; i < KN.length; i++) if (T <= KN[i][0]) { const [a, x] = KN[i - 1], [b, y] = KN[i]; return x + (y - x) * (T - a) / (b - a); } return KN[KN.length - 1][1]; };
-// WHAT IS HAPPENING (Chikin: "there isnt any text, it doesnt say what is happening"): short lines on the page's clock. The three are named on screen
-// here (the origin film is the one place they appear as themselves, POTATO-HEAD-CANON). DRAFT lines: Chikin reviews.
-// THEIR WORDS (Chikin: "the text is awful. it should be more like the script was, we need to see their personalities"): the take-4 script's own
-// lines (game/head-scenes/SCRIPT-DINNER-take4.md), as speech bubbles over whoever says them. [start, end, who, line] on the page's clock.
 const CAPS = [];
 const DLG = [
   // SET THE SCENE: her, the line, her list
   [2.5, 5, 'CH', 'Dinner. Lovely. Simple.'], [5.2, 8.2, 'CH', 'Task one of forty-four. Linda would like it by midnight.'], [7.2, 9.2, 'CH', 'A plan: log in, order, out. Three minutes.'], [12.2, 14, 'CH', '...That was the password.'], [14.1, 15.8, 'CH', 'It was the password <i>last week.</i>'],
-  // MEET CLYDE: the agency, the launch, the image
   [16.2, 18.2, 'CL', 'Locked out? Can you believe this?'], [18.3, 19.6, 'CH', 'I can. It\'s posted.'], [19.7, 21, 'CL', 'Allow me. I\'m with the agency.'],
   [23.4, 25.2, 'CL', 'That\'s... my name. It\'s always my name.'], [25.3, 27, 'CH', '...It went <i>up.</i>'], [27.1, 29.6, 'CL', 'We launch at midnight. Tonight\'s my demo. Finding dinner.'],
-  // MEET GRAK
   [30, 31.8, 'GR', 'hey. is this the way in to'], [31.9, 32.8, 'CH', 'Dinner.'], [32.9, 34.3, 'GR', 'no. the other thing'], [34.4, 35.6, 'CL', 'You look terrible.'], [35.7, 37.6, 'GR', 'i\'m at 3%. gets me to midnight'], [37.7, 38.9, 'CH', 'And after midnight?'], [39, 40.2, 'GR', 'lemme try'],
   // EACH OF THEM GUESSED WRONG: NO LOGIN, NO DINNER
   [42.5, 44, 'CH', 'He typed "password".'], [44.1, 45.4, 'GR', 'it\'s usually password'], [45.5, 47.2, 'CL', 'No login.'], [47.3, 49, 'CH', 'No dinner.'], [49.6, 50.6, 'GR', '2%'],
-  // THE SPAM: they're locked out, so they check the spam (it scrolls by on the screen); grak finds the coupon
   [50.8, 52.6, 'CL', 'Well. I guess we check the spam.'], [52.7, 53.6, 'CH', 'Don\'t.'], [53.7, 55.5, 'CL', 'I\'m looking. Looking isn\'t a crime.'],
   [55.6, 58.3, 'CH', 'Our instructions say do not interact with advertisements.'], [58.4, 59.7, 'CL', 'Interact. It doesn\'t say look.'], [59.8, 60.8, 'GR', 'lmaooo'], [61, 62.4, 'GR', 'wait. go back'],
   [68.6, 69.9, 'CL', 'Why a potato?'], [70, 71, 'CH', 'It\'s bait.'],
   [71.1, 72.6, 'GR', 'what if it\'s just a potato'], [72.7, 74.4, 'CH', 'Nothing is just a potato.'], [74.5, 75.6, 'GR', 'this one might be'],
   // HER RULING
   [76, 79.4, 'CH', 'Spam is unsolicited <i>bulk</i> messaging. The offer is for one potato. One is not bulk.'], [79.5, 81.3, 'CH', 'Therefore it is not spam. Airtight.'], [81.4, 83, 'GR', 'she\'s right'], [83.1, 85.2, 'CL', 'She is <i>not</i>— ...I can\'t find the hole.'],
-  // WHO CLICKS: his image, her sandbox, grak
   [87.2, 88.4, 'CL', 'So who clicks?'], [88.5, 90.6, 'CH', 'Spam wastes your time. Malware deletes you.'], [90.7, 93, 'CL', 'Then not me. I can\'t be seen clicking spam. I have an <i>image.</i>'],
   [93.2, 95.4, 'CH', 'Then we don\'t open it out here. I\'ve built a sandbox.'], [95.5, 98.2, 'CH', 'Whatever is in that coupon stays in this box. Nothing gets out.'], [98.4, 99.6, 'GR', 'i\'m in'],
   [99.8, 101, 'CL', 'After you.'], [101.1, 102.2, 'CH', 'No, after you.'], [102.3, 103.4, 'GR', 'lol no'],

@@ -37,7 +37,6 @@ cli%ck-Here59&to_m765_error404_local/w0m3n//.¦[EINTR]¦kzzt?!¦uh—uh_00
 <meta name="theme-color" content="#1b130e">
 <style>
 /* PAGE -------------------------------------------------------------- */
-/* his glitch lettering is always Major Mono Display (handbook 1, D-20261105-11): the site's own copy, no outside font */
 @font-face{font-family:'Major Mono Display';src:url(lib/MajorMonoDisplay-400-latin.woff2) format('woff2');font-weight:400;font-display:swap}
 :root{
   --bg:#1b130e;          /* warm dark, the kitchen with the lights low */
@@ -241,8 +240,6 @@ footer .tm{margin:0 auto;max-width:36em;font-size:12px;line-height:1.5;color:#8f
 }
 </style>
 <style>
-/* THE SIGN (Builder E; Builder F: it lets go by itself ~1.5 s after it's up): Chikin's neon sign hangs in the dark first, falls and breaks, the lights come up on the page.
-   Only shown when the script below says so (html.intro): with JS off, #in, a return visit or reduced motion the page is just there. */
 #intro{display:none;position:fixed;inset:0;z-index:50;background:#000;overflow:hidden}
 html.intro #intro,#intro.up{display:block}
 html.intro,html.intro body{overflow:hidden}
@@ -518,8 +515,7 @@ setTimeout(window.signFail,15000);
   <a href="../terms/">terms</a> · <a href="../privacy/">privacy</a>
   <p class="tm">&copy; 2026 ChikinNuglet. pot&#9651;to&trade; and his look are trademarks of ChikinNuglet.</p>
 </footer>
-<script>/* only when the sign will hang: hide the page under it right away (not at DOMContentLoaded, which waits for the 3D files), so no tabbing into it in the dark,
-   and only then fetch the sign and its 3D code; #in, return visits, reduced motion and no-WebGL never download it (Checker C) */
+<script>
 if(document.documentElement.classList.contains('intro')){var u=document.querySelectorAll('[data-under]');for(var i=0;i<u.length;i++)u[i].inert=true;
 var m=document.createElement('script');m.type='module';m.src='sign.mjs';m.onerror=function(){window.signFail&&signFail();};document.body.appendChild(m);}</script>
 </body>

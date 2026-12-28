@@ -25,11 +25,6 @@ h0ld—¦[ETIMEDOUT]¦[EINTR]¦EINVAL…¦0xBABE~¦0xAC1D?!¦EHOSTUNREACH?¦:_:#
 ^^::#¦%_?!%¦!?%~¦ERR:418¦ERR:418¦!?%~¦ERR:418¦^^::#¦%_?!%¦upd@te_REQUIR3D//delete_updates?¦
 tk—zz—tk¦EAGAIN?!¦0xBEEF?!
 ░▒▓█ */
-// impact.mjs: THE MATERIALS' OWN SOUNDS (Studio 56; Claude Opus, Nov 27 2026, for the card game). GENERIC. Starts Chikin's queued Nov 20
-// note (sound/NOTES.md 1: "a sound system for the materials to make sound as they would in real life"): a thing made of a shelf material,
-// when it is HIT, DROPPED or BREAKS, rings at the frequencies its own stiffness, density and size give it, and dies away as fast as that
-// material loses energy. Nothing recorded, nothing downloaded: every sound is computed in the browser (Web Audio) from the numbers.
-//
 //   const snd = createImpactSound();                 // one per page; it waits for the first click/key (browsers require it)
 //   snd.hit('pine', { size: 0.4, energy: 0.8 })      // a knock on a 0.4 m pine piece
 //   snd.crack('limestone', { size: 0.3 })            // it breaks: a sharp burst + the fragments' own short rings
@@ -65,8 +60,6 @@ export function createImpactSound({ cartoon = 2.2, gain = 0.35 } = {}) {
       noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } catch (e) { ctx = null; } };
   addEventListener('pointerdown', wake, { once: false }); addEventListener('keydown', wake, { once: false });
   const ok = () => ctx && !muted && ctx.state === 'running';
-  // WHERE a sound is (Nov 28, after Embark's Arc Raiders soundscapes: they record every blast near, middle and far): at = { pan -1..1, dist m }.
-  // Far sounds lose their highs to the air (a low-pass falling with distance), come in a little later (sound at 343 m/s) and quieter (spreading).
   let dst = null; const place = at => { if (!at || !ctx) return null; const d = Math.max(0, at.dist || 0), lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.max(700, 16000 * Math.exp(-d / 9));
     const g = ctx.createGain(); g.gain.value = 1 / (1 + d / 4); const dl = ctx.createDelay(1); dl.delayTime.value = Math.min(0.9, d / 343); let last = g;
     if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, at.pan || 0)); g.connect(p); last = p; } lp.connect(dl); dl.connect(g); last.connect(out); return lp; };
@@ -90,7 +83,7 @@ export function createImpactSound({ cartoon = 2.2, gain = 0.35 } = {}) {
       g.gain.setValueAtTime(0.35, t); g.gain.exponentialRampToValueAtTime(1e-4, t + 0.12); o.connect(g); g.connect(dst || out); o.start(t); o.stop(t + 0.15); noise(t, 0.1, 1500, 1, 0.2); },
     step({ at, level = 0.12 } = {}) { if (!ok()) return; dst = place(at); const t = ctx.currentTime; noise(t, 0.05, 300, 1.2, level, 200); },
     mute(m) { muted = m; if (out) out.gain.value = m ? 0 : gain; }, get ready() { return ok(); },
-    get ctx() { return ok() ? ctx : null; }, get out() { return out; }, get noise() { return noiseBuf; },   /* (babble.mjs speaks through the same output) */
+    get ctx() { return ok() ? ctx : null; }, get out() { return out; }, get noise() { return noiseBuf; },
     chime(size = 0.04, energy = 0.6) { if (!ok()) return; ring(ctx.currentTime, 'steel', size, energy, 1.2); },
     sparkle() { if (!ok()) return; const t = ctx.currentTime; for (let i = 0; i < 6; i++) noise(t + i * 0.035, 0.05, 6000 + Math.random() * 3000, 8, 0.12); },
   };

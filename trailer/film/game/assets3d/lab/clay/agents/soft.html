@@ -26,28 +26,6 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 !?_##
 ░▒▓█ -->
 <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=JetBrains+Mono:wght@500;700&display=block"><style>html,body{margin:0;background:#000}</style><canvas id=out width=1920 height=1080></canvas>
-<!--
-THE LIGHT (lighting pass, Nov 7). Each agent is light and nothing else: no path, no ring, no outline is ever drawn.
-Every layer is a radial falloff added ('lighter') onto the wall, and every falloff reaches zero with a flat slope, so
-there is no edge anywhere. Shape (tall / round / squat / tipped) comes only from stretching the light (sx, sy, tilt, sq).
-
-Per agent (CH / CL / GR below):
-  R        how big the light is. The heart is ~0.5 R, the body ~1.4 R, the mist reaches ~2.8 R. There is no hard edge at R.
-  core     colour of the white-hot heart.          heart  = how bright the heart is (0..1).
-  mid      colour of the body of light.            body   = how bright the body is.
-  edge     colour of the mist it falls off into.   mist   = how bright the far mist is (keeps it readable on the code wall).
-  fall     how fast the body fades (bigger = tighter light, smaller = hazier).
-  breathe  quiet breathing: [speed, depth]. Quiet = only this, no waves at all.
-  sx sy tilt sq lean   stretch / tip / squash (squash and stretch like Potato; sq>0 squashes, sq<0 stretches).
-  waves    what comes out ONLY when talk > 0: pulses of its own light travelling out and fading.
-    every   seconds between pulses           life   seconds a pulse lasts
-    reach   how far it travels (x R)         width  how thick the pulse is (x R, a soft gaussian band, never a line)
-    amp     how bright a pulse is            col    pulse colour (col2 = second colour, Grak flickers between them)
-    jit     0 = perfectly even (Chatilda). >0 = pulses come at uneven times, break into pieces and flicker (Grak).
-  talk     0..1 per frame (o.ch / o.cl / o.gr). 0 = silent. Talking also lifts the heart a little with each pulse.
-SPILL (bold choice): when a voice speaks, its pulses light up the code on the wall they pass over, in its own colour.
-  Turn off: set SPILL=false below (or pass {spill:false} to frame). Nothing else depends on it.
--->
 <script>
 const O=document.getElementById('out'),x=O.getContext('2d');function r(i){const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)}
 const SPILL=true;
@@ -88,7 +66,6 @@ function orb(a,t,o){const {cx,cy,R,talk=0,sq=0,lean=0}=a;const Wv=a.waves,br=a.b
  lamp(x,a,R,lift,breath);
  // drifting inner light (it's alive in there)
  for(let i=0;i<4;i++){const ang=t*(.3+i*.17)+i*1.7,rr=R*(.18+.12*Math.sin(t*.7+i));pool(x,Math.cos(ang)*rr,Math.sin(ang*1.3)*rr*.8,R*.75,a.mid,a.body*.12,3)}
- // Grak's one soft spike: a flick of light, like a flame licking out, never a point with an edge
  if(a.spike){x.save();x.rotate(-.8);x.translate(R*.9,0);x.scale(1.45,.8);pool(x,0,0,R*.38,a.edge,.6,2.2);pool(x,-R*.08,0,R*.22,a.mid,.35,2.6);x.restore()}
  // waves of light: only when it speaks
  if(talk>0){for(const [age,i] of pulses(Wv,t)){const rad=R*(.55+age*Wv.reach),w=R*Wv.width*(1+age*.8),fade=Math.pow(1-age,1.6)*Math.min(1,age*8);
@@ -115,17 +92,13 @@ const bar=(px,py,col,txt,name,t,prog=1)=>{x.save();x.font='600 27px "JetBrains M
  x.font='700 14px "JetBrains Mono"';const nw=x.measureText(name).width+22;x.fillStyle=col;x.beginPath();x.roundRect(X+14,py-15,nw,26,7);x.fill();x.fillStyle='#05060a';x.fillText(name,X+25,py+3);
  x.font='600 27px "JetBrains Mono"';x.fillStyle='#f4f5fa';x.fillText(shown,X+26,py+40);
  if(prog>=1&&Math.floor(t*2.5)%2===0){x.fillStyle=col;x.beginPath();x.moveTo(X+bw-30,py+bh-20);x.lineTo(X+bw-18,py+bh-20);x.lineTo(X+bw-24,py+bh-12);x.closePath();x.fill()}x.restore()};
-// CHATILDA: silver-white, tall upright oval; fine even pulses, like a tuning fork
 const CH={cx:520,cy:520,R:190,sx:.86,sy:1.12,core:'#ffffff',mid:'#cfd2e6',edge:'#8f94b8',heart:.85,body:.8,mist:.16,glow:1.25,breathe:[1.1,.018],
   waves:{every:.42,life:2.1,reach:1.9,width:.06,amp:.55,col:'#eef0ff',col2:'#ffc9e4',jit:0,style:'grace',spill:.5}},
-// CLYDE: deep purple, round and big; slow, big swells, like a bass note
  CL={cx:1420,cy:530,R:205,core:'#efe2ff',mid:'#9a52ff',edge:'#5b22c9',heart:.85,body:.85,mist:.2,glow:1.1,breathe:[.7,.025],
   waves:{every:.9,life:3,reach:2.9,width:.12,amp:.75,col:'#c9a7ff',jit:0,style:'wobble',spill:.7}},
-// GRAK: green heart in magenta mist, wider and squat, tipped, one soft spike; jittery electric pulses
  GR={cx:965,cy:390,R:150,sx:1.12,sy:.88,tilt:-.18,core:'#eafff2',mid:'#4dff9a',edge:'#e03ccf',heart:.95,body:.95,mist:.3,glow:1.15,breathe:[1.9,.03],spike:1,
   waves:{every:.13,life:.95,reach:2.5,width:.07,amp:.85,col:'#4dff9a',col2:'#e03ccf',jit:1.6,spill:.6}};
 window.frame=(t,o={})=>{wall();const only=o.only;
- // the queue of far-off lights behind Clyde: same light, smaller and dimmer, never talking
  if(o.line!==false&&only==null){for(let k=40;k>=1;k--){const f=1/(1+k*.35);const px=1420+k*9-k*k*.15,py=520-k*7,R=205*f;orb({cx:px,cy:py,R,core:'#ffffff',mid:['#7fb8ff','#ffb36b','#9fe8d8','#ff8ac8','#c9a7ff'][k%5],edge:'#2a2a44',heart:.22*f+.02,body:.16*f+.03,mist:.025,glow:.6,breathe:[1,.02],waves:{every:1,life:1,reach:1,width:.1,amp:0,col:'#ffffff'}},t+k,o)}}
  const set=[[CH,'#e4e1f0','CHATILDA',o.ch],[CL,'#b98cff','CLYDE',o.cl],[GR,'#4dff9a','GRAK',o.gr]];
  set.forEach(([a,c,n,s],i)=>{if(only!=null&&only!==i)return;const A=Object.assign({},a,s||{});if(only!=null){A.cx=960;A.cy=480}orb(A,t,o)});

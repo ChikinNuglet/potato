@@ -25,11 +25,6 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 !?%~¦ERR:418¦^^::#¦@_@?!¦@_@?!¦#:#?!¦::?!::¦0xBABE~¦::?!::¦Uninstall shame in three easy steps.¦
 30_B0NUS_L1VES//damage_N0T_included¦Limited-time offer: a brain cell with free shipping.
 ░▒▓█ */
-// door/sound.mjs: THE DOOR'S SOUND, made by the studio's physics (sound crew for ChikinNuglet, Nov 28 2026; D-20261128-60;
-// game/experiments/studio56-room/sound/STUDIO-CHECK.md + DONE.md). Chikin: "It crackles, falls and breaks ... The crackle comes out of the
-// studio, from real electrical sparking in the neon gas, not a recording." Nothing here is recorded or a preset: every sample is pressure (Pa)
-// at the visitor's ears, computed by lib/sound.mjs (the shelf's sound.mjs, copied unchanged) from the circuit and the glass.
-//
 // THE PIECES
 //  1. THE TRANSFORMER (an old iron-core neon transformer behind the panel, asphalt-potted: SOURCED that old NSTs are iron-core, current-
 //     limited by a shunt/leakage, 2-15 kV, 18-30 mA (Wikipedia, Neon-sign transformer)). OURS: a 6 kV / 20 mA unit (inside that range,
@@ -130,7 +125,7 @@ export function addHeat(buf, heat, { t0 = 0, r, air = S.AIR, fGas = NEON.fGas, b
 const kernels = new Map();
 function sparkKernel(E, r, air, n = NEON) { const key = Math.round(Math.log2(E) * 4) + ':' + r.toFixed(2); let k = kernels.get(key);
   if (!k) { const Eb = Math.pow(2, Math.round(Math.log2(E) * 4) / 4), b = S.buffer(0.012), t = 0.004;
-    S.addMonopole(b, { t, r, air, src: S.volumeStep(S.heatToVolume(n.fGas * Eb, air), S.blastLength(Eb, air) / air.c), baffle: n.baffle ?? 2 });   // a hard wall right behind doubles it (x2); in the void (Nov 28) there is none: n.baffle = 1
+    S.addMonopole(b, { t, r, air, src: S.volumeStep(S.heatToVolume(n.fGas * Eb, air), S.blastLength(Eb, air) / air.c), baffle: n.baffle ?? 2 });
     const i0 = Math.floor((t + r / air.c) * S.SR) - 24; k = { E: Eb, data: b.slice(i0, i0 + 160) }; kernels.set(key, k); }
   return k; }
 
@@ -138,7 +133,7 @@ function sparkKernel(E, r, air, n = NEON) { const key = Math.round(Math.log2(E) 
 export function pieces(runs) { const out = []; for (const run of runs) for (let i = 0; i < run.length - 1; i += 2) { const a = run[i], b = run[i + 1], L = Math.hypot(a[0] - b[0], a[1] - b[1]);
   if (L >= 0.004) out.push({ L: L * 0.9, x: (a[0] + b[0]) / 2 }); } return out; }
 export function renderBreak(buf, { t = 0, impactJ = 9.81, kg = 0.783, tube_m = 5.594, runs, r = 2.2, air = S.AIR, tilt = 0.3, seed = 5, n = NEON } = {}) {
-  const P = pieces(runs), rnd = S.rng(seed), G = { E: 72e9, nu: 0.22, rho: 2500, eta: 1e-3 };   // glass: E (breaking.mjs), nu 0.22 (Engineering ToolBox soda glass, SOURCED), 2500 (materials.mjs), eta RECALLED
+  const P = pieces(runs), rnd = S.rng(seed), G = { E: 72e9, nu: 0.22, rho: 2500, eta: 1e-3 };
   const sec = S.tubeSection(n.tubeR, n.tubeRin), totalL = P.reduce((s, p) => s + p.L, 0), share = tube_m / totalL;   // every piece stands for its share of the whole tube
   const vImp = Math.sqrt(2 * impactJ / kg), sweep = Math.max(1e-3, Math.sin(Math.abs(tilt)) * 1.0 / vImp), vSep = Math.sqrt(2 * 0.1 * impactJ / (kg - 0.3));   // 10 % of the impact into the pieces flying apart: GUESS
   const I = sec.I, Espan = (4 * 45e6 * I / n.tubeR / 0.1) ** 2 / (2 * 48 * G.E * I / 0.1 ** 3);   // the door's E_BREAK (same rule)

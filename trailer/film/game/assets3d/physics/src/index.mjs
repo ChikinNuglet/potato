@@ -39,7 +39,7 @@ export { ShapeMatchGroup, PressureGroup } from './constraints/shapematch.mjs';
 export { AttachGroup, TetherGroup } from './constraints/attach.mjs';
 export { squash } from './squash.mjs';
 export { computeNormals } from './adapters/meshout.mjs';
-export { Rigid } from './rigid.mjs';   // rigid bodies that touch (face contact, stacks, gears, cables): team Face to Face, Nov 21
+export { Rigid } from './rigid.mjs';
 
 import { cape } from './adapters/cape.mjs';
 import { rope } from './adapters/rope.mjs';

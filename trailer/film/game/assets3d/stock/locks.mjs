@@ -25,10 +25,6 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 ERR:418¦@_@?!¦0xAC1D?!¦@#/_¦0xBABE~¦0xBABE~¦0xBABE~¦cl0ud_st0rage_m1sses_y0u_503¦hold—old//¦
 CL0SE_popup//0PEN_popup_418¦ECONNRESET…
 ░▒▓█ */
-// locks.mjs: THE PLAYER LOCK LIST (team The One Shelf, Nov 27 2026; GENERIC; re-exported by elements.mjs).
-// Chikin, Nov 27: "Keep a player lock list on it: the world can still make anything, but steps for dangerous things (like a nuke) are never
-// shown to players."
-//
 // WHAT IT IS: hazard CATEGORIES only. No procedure, quantity, route, ingredient, isotope, ratio or recipe is written here, and none ever should be
 // (anyone extending it: add a category or a plain category word, never a how and never a specific agent).
 // WHAT IT DOES: the world's physics still does anything (a locked thing can HAPPEN on screen: a blast, a cloud). What the player never sees is

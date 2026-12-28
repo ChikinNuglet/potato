@@ -25,19 +25,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦__%_
 @#/_¦~//~¦0xBABE~¦<HTTP 503?>¦0xAC1D?!¦0xAC1D?!¦::?!::¦4_04_4¦s_u_r%¦
 This ad blocker needs an ad blocker.
 ░▒▓█ */
-// door/sign.mjs: CHIKIN'S NEON SIGN, the intro to the new front page (Builder E of the crew "Two Ways In", Dec 11 2026).
-// Chikin: "id still like my sign to fall and break". This is door/door.mjs's sign, copied, with the wormhole, the far side and the ray table
-// cut out (no room any more): same void, same 1.0 m neon of his logo on two steel wires, same tag plate, same fall by gravity, same glass rule
-// (breaking.mjs), same sound (./sound.mjs, the door's own sound, unchanged). Every number below is door.mjs's own; nothing new was tuned.
-// When the glass is down the lights come up: the dark layer fades and the page underneath (logo, book, door, Potato) is there.
-// door/ is untouched and stays live as it is.
-//
-// window.SIGN.state: 'loading' -> 'hanging' -> 'falling' -> 'broken' -> 'done'  (or 'skipped' if the intro never ran / could not run)
-// Builder F (Dec 11, Chikin: "change the neon sign so it falls on its own after a second or two (no tap needed)"): once the sign's first
-// frame is on screen it hangs AUTO_S, then knocks itself. A tap / Enter before that still knocks at once (one knock only). Without a gesture
-// the fall runs silent: no AudioContext is made (browsers refuse one without a gesture), so nothing errors and nothing waits on audio;
-// a tap or key during the fall starts the sound then (the speaker's own pointerdown/keydown unlock). For the checker:
-// SIGN.shownAt (first hanging frame drawn, performance.now ms), SIGN.knockAt, SIGN.autoAt (only if it fell on its own), SIGN.by = 'auto'|'tap'|'key'.
 import * as T from '../potato3d/vendor/three.module.js';
 import { BREAK } from '../chikinnuglet/lib/engine/stock/breaking.mjs';
 import { optics } from '../chikinnuglet/lib/optics.mjs';
@@ -45,7 +32,7 @@ import { createDoorSound, NEON } from './sound.mjs';
 
 const S = window.SIGN = window.SIGN || { state: 'loading' };
 const intro = document.getElementById('intro'), view = document.getElementById('sign-view'), btn = document.getElementById('sign-btn');
-const AUTO_S = 1.5;                           // OURS (Builder F): how long it hangs on screen before it lets go by itself
+const AUTO_S = 1.5;
 const LIE_S = 0.45, LAMP_S = 0.5, HOLD_S = 0.25, FADE_S = 0.9;   // OURS: dark a moment, the house lights come up on the glass, then the page (CSS fade, same number)
 const ACTIVE = !!(intro && view && btn && document.documentElement.classList.contains('intro'));   // the head script decided: #in, been here, reduced motion, no WebGL
 if (!ACTIVE) S.state = 'skipped';
@@ -71,12 +58,11 @@ renderer.toneMapping = T.NoToneMapping;   // the last pass does the camera's cur
 view.appendChild(renderer.domElement);
 const scene = new T.Scene(); scene.background = new T.Color(0, 0, 0);
 const camera = new T.PerspectiveCamera(50, 1, 0.03, 40);
-const EYE = 1.55, BACK = 2.2;                                     // Potato's eye height (D-20261120-36), 2.2 m back
+const EYE = 1.55, BACK = 2.2;
 
 // ---------------- matter ----------------
 const steel = optics('steel');
 const steelM = new T.MeshStandardMaterial({ color: new T.Color(...steel.F0), metalness: 1, roughness: steel.roughness });
-// THE VOID (D-20261128-60): nothing round the sign but a dark floor far below it to land on (powder-coat black, albedo 0.021).
 const floorM = new T.MeshStandardMaterial({ color: new T.Color(...optics('ink black').albedo), metalness: 0, roughness: 0.9 });
 const floor = new T.Mesh(new T.PlaneGeometry(12, 12), floorM); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 0); scene.add(floor);
 
@@ -84,13 +70,12 @@ const floor = new T.Mesh(new T.PlaneGeometry(12, 12), floorM); floor.rotation.x 
 const N = await fetch('lib/neon.json').then(r => { if (!r.ok) throw new Error('neon.json ' + r.status); return r.json(); });
 const stillOn = () => { if (!document.documentElement.classList.contains('intro')) throw new Error('page already shown (slow load)'); };
 stillOn();
-const SIGN_Y = 1.42, R = 0.006, rIn = 0.005, RHO_GLASS = 2500;                   // 12 mm tube, 1 mm wall, soda-lime 2500 kg/m3 (neon.mjs)
-const KG = Math.PI * (R * R - rIn * rIn) * N.tube_m * RHO_GLASS + 0.3;            // + electrodes and wiring 0.3 kg (neon.mjs, OUR estimate)
+const SIGN_Y = 1.42, R = 0.006, rIn = 0.005, RHO_GLASS = 2500;
+const KG = Math.PI * (R * R - rIn * rIn) * N.tube_m * RHO_GLASS + 0.3;
 const G = BREAK.glass, I = Math.PI * ((2 * R) ** 4 - (2 * rIn) ** 4) / 64, Z = I / R, SPAN = 0.1;
 const SND = createDoorSound({ tube_m: N.tube_m, runs: N.runs, listener: 2.2, n: { ...NEON, panelGap: SIGN_Y - R, baffle: 1 } });
 let stopCrackle = null;
 const P = 4 * G.ft * Z / SPAN, K = 48 * G.E * I / SPAN ** 3, E_BREAK = P * P / (2 * K);
-// colour: neon.mjs's sum (NIST neon I lines, rough weights, CIE 1931 fit of Wyman, Sloan & Shirley 2013) -> linear sRGB, brightest = 1
 const lobe = (l, m, a, b) => Math.exp(-0.5 * ((l - m) / (l < m ? a : b)) ** 2), cmf = l => [1.056 * lobe(l, 599.8, 37.9, 31.0) + 0.362 * lobe(l, 442.0, 16.0, 26.7) - 0.065 * lobe(l, 501.1, 20.4, 26.2), 0.821 * lobe(l, 568.8, 46.9, 40.5) + 0.286 * lobe(l, 530.9, 16.3, 31.1), 1.217 * lobe(l, 437.0, 11.8, 36.0) + 0.681 * lobe(l, 459.0, 26.0, 13.8)];
 const LINES = [[585.2, 1.0], [588.2, 0.5], [594.5, 0.5], [597.6, 0.3], [603.0, 0.3], [607.4, 0.4], [609.6, 0.5], [614.3, 0.6], [616.4, 0.3], [621.7, 0.3], [626.6, 0.5], [633.4, 0.6], [638.3, 0.6], [640.2, 1.0], [650.7, 0.5], [659.9, 0.3], [692.9, 0.4], [703.2, 0.6]];
 let cX = 0, cY = 0, cZ = 0; for (const [l, w] of LINES) { const c = cmf(l); cX += w * c[0]; cY += w * c[1]; cZ += w * c[2]; }
@@ -112,7 +97,6 @@ const lamps = []; { const pts = []; for (const run of N.runs) for (let i = 0; i 
 // what it hangs from: two 2 mm steel wires up into the dark
 const hang = new T.Group(); scene.add(hang);
 for (const dx of [-0.35, 0.35]) { const top = SIGN_Y + N.height_m / 2, w = new T.Mesh(new T.CylinderGeometry(0.001, 0.001, 5, 5), steelM); w.position.set(dx, top + 2.5, 0); hang.add(w); }
-// HIS TAGLINE (D-20261126-01): the printed steel plate with rivets, hanging under the sign by two wire loops (door.mjs, unchanged)
 const TAG = 'MAKES THINGS. SOME OF THEM WORK.', TW = 0.8, TH = 0.083, TAG_Y = SIGN_Y - N.height_m / 2 - 0.09;
 const tag = new T.Group(); tag.position.set(0, TAG_Y, 0); scene.add(tag);
 { const ink = optics('ink black').albedo, cv = document.createElement('canvas'), PPM = 2400; cv.width = Math.round(TW * PPM); cv.height = Math.round(TH * PPM);
@@ -171,7 +155,7 @@ function land() { if (stopCrackle) { stopCrackle(); stopCrackle = null; } const 
   S.last = { kg: +KG.toFixed(2), dropM: +h.toFixed(2), impactJ: +Ein.toFixed(2), breakJ: +E_BREAK.toFixed(4), breaks }; fall = null;
   brokeT = 0; if (!breaks) { S.state = 'down'; return; }
   if (SND.speaker.ctx) SND.breakGlass(Ein, { kg: KG, tilt: sign.rotation.x }); SND.stopHum();   // silent fall (no gesture yet): don't queue the crash for their first click on the page
-  sign.updateMatrixWorld(true); for (const m of tubes) { const run = m.userData.run; for (let i = 0; i < run.length - 1; i += 2) {   // short pieces where it lay (neon.mjs)
+  sign.updateMatrixWorld(true); for (const m of tubes) { const run = m.userData.run; for (let i = 0; i < run.length - 1; i += 2) {
       const a = new T.Vector3(run[i][0], run[i][1], 0).applyMatrix4(sign.matrixWorld), b = new T.Vector3(run[i + 1][0], run[i + 1][1], 0).applyMatrix4(sign.matrixWorld), L = a.distanceTo(b); if (L < 0.004) continue;
       const bit = new T.Mesh(new T.CylinderGeometry(R, R, L * 0.9, 6), deadM); bit.position.copy(a).add(b).multiplyScalar(0.5); bit.position.y = R;
       bit.lookAt(b.x, R, b.z); bit.rotateX(Math.PI / 2); bit.rotation.y += (Math.random() - 0.5) * 0.6; scene.add(bit); } }
@@ -185,7 +169,7 @@ function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now;
   glowM.color.setRGB(...NEON_RGB.map(v => v * 1.2 * 0.6 / expo * SND.lit)); haloM.color.setRGB(...NEON_RGB.map(v => v * 0.35 * 1.2 * 0.6 / expo * SND.lit));   // the glow flickers with the circuit that sparks
   if (tagFall) { tagFall.v.y -= 9.81 * dt; tag.position.addScaledVector(tagFall.v, dt); tag.rotation.x += tagFall.w * dt;
     if (tag.position.y - TH / 2 <= 0) { tag.position.y = 0.0008; tag.rotation.set(-Math.PI / 2, 0, (Math.random() - 0.5) * 0.3); tagFall = null; S.tagDown = true; } }
-  if (fall && S.state !== 'falling') fall = null;   // skipped mid-fall (Escape): it never lands, so no glass sound after the visitor left (Checker C)
+  if (fall && S.state !== 'falling') fall = null;
   if (fall) { fall.v.y -= 9.81 * dt; sign.position.addScaledVector(fall.v, dt); sign.rotation.x += fall.w * dt; if (sign.position.y - N.height_m / 2 <= 0) { sign.position.y = N.height_m / 2; land(); } }
   // the hand-off: the house lights come up in the void (a warm room light, OURS, not part of the sign) so the glass is seen lying there,
   // then the dark layer lifts onto the page. Scaled by the held exposure so it reads the same on any screen.

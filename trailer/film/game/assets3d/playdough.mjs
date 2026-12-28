@@ -25,8 +25,6 @@ EIO::?¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm�
 0xBABE~¦h0ld—¦__%__¦0xB00_7¦^^::#¦__%__¦0xAC1D?!¦!?%~¦::?!::¦~//~¦~//~¦0xBABE~¦::?!::¦!?%~¦
 vrkkt_[CACHE_MISS]¦0—1—0—?¦Free trial: unlimited bad decisions.¦cycl_e//
 ░▒▓█ */
-// playdough.mjs — make chunky 3D props for the Potato games "like playdough", drawn in Vega's sticker look.
-//
 // The idea in one breath: every asset is a RECIPE (plain JSON). A recipe is a list of steps run in order on a lump of
 // "dough". Blobs (sphere / box / cylinder / cone / limb / torus) get WELDED on (smooth join) or CARVED out; the studio
 // figure (base/studio-figure.glb, CC0) can be dropped in, posed and stretched bone by bone; then the whole lump is
@@ -35,17 +33,11 @@ vrkkt_[CACHE_MISS]¦0—1—0—?¦Free trial: unlimited bad decisions.¦cycl_e/
 // turned into a mesh with surface nets at the end. Steps act on what you have SO FAR (like real dough): a twist
 // twists everything above it in the list, a blob added after the twist stays straight.
 //
-// Look (Vega's stickers): flat colour + ONE darker cel band (hard edge), thick near-black ink outline (inverted hull),
-// NO white sticker border (Nov 5, D-20261105-09: no white lines on any asset; the ink stays). The old white hull (a bigger
-// hull pushed back in depth so it only showed outside the silhouette, 3.0% of the asset's size) comes back only with
-// ?border=0.03 on the page, to compare (like potato3d/spud3d.mjs's ?border=0.02). Ink 3.2% as the 3D Potato.
-//
 //   import * as PD from '../assets3d/playdough.mjs';
 //   const asset = await PD.build(recipe);          // { group, pieces, box, size, recipe }
 //   scene.add(asset.group);
 //   const glb = await PD.exportGLB(asset);         // ArrayBuffer (colours + baked ink shell; reload with PD.loadGLB)
 //
-// Recipe format, ops and examples: README.md next to this file. Test recipes: recipes/*.json. Lab: lab.html.
 import * as T from '../play/vendor/three.module.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { GLTFExporter } from '../play/vendor/GLTFExporter.js';
@@ -53,8 +45,6 @@ import { GLTFExporter } from '../play/vendor/GLTFExporter.js';
 export const THREE = T;
 export const FIGURE_URL = new URL('./base/studio-figure.glb', import.meta.url).href;
 
-// ---------------------------------------------------------------------------------------------------------------------
-// colours. Steps may name these instead of writing hex. Vega's potato numbers come from draw/potato-draw.js.
 export const PALETTE = {
   ink: '#120a05', border: '#ffffff',
   skin: '#da9643', spot: '#a66024', foot: '#5e361d',                    // Potato
@@ -64,7 +54,6 @@ export const PALETTE = {
   night: '#2a2440', witch: '#5a2d91', blood: '#c4162a',
   glitch: '#7b3cf2', glitchHi: '#9a52ff', magenta: '#e03ccf', deep: '#2a0f63', lilac: '#c9a7ff',   // Potato's purple: his only
 };
-// the old white line, as a share of the asset's size: 0 (none) unless the page asks for it with ?border=0.03 (D-20261105-09)
 export const OLD_BORDER = (() => { try { const b = +new URLSearchParams(location.search).get('border'); return b > 0 && b < 0.1 ? b : 0; } catch (e) { return 0; } })();
 export const LOOK = { ink: 0.032, border: OLD_BORDER, band: 0.12, light: [-0.55, 0.62, 0.56], inkColor: '#120a05' };
 
@@ -220,11 +209,6 @@ function carve(a, b, k = 0.02, color) {
   return { f, box: a.box };
 }
 
-// ---------------------------------------------------------------------------------------------------------------------
-// the studio figure (base/studio-figure.glb): load once, turn every part into dough. Each GLB part is a ball or a rod
-// bound to one bone; balls become ellipsoids, rods become limbs (round cones), posed by the bones. scaleBone scales a
-// bone AND everything hanging off it (big head, long arms, fat legs). hands:false (default) drops the hand balls and
-// tapers the forearms to a rounded point (Chikin: no hands, ever, on anything of Potato's).
 export const BONES = ['root', 'spine', 'head', 'upperArmL', 'forearmL', 'handL', 'upperArmR', 'forearmR', 'handR', 'thighL', 'shinL', 'footL', 'thighR', 'shinR', 'footR'];
 export const POSES = {   // degrees [x,y,z] per bone (the studio's own poses + a few runner ones). +z faces the camera.
   stand: { upperArmL: [0, 0, 70], upperArmR: [0, 0, -70], forearmL: [0, 0, 12], forearmR: [0, 0, -12] },
@@ -487,8 +471,6 @@ function surfaceNets(f, box, res) {
   return { positions: new Float32Array(V), normals: N, mats: M, index: F, h, touches };
 }
 
-// seams: where two colours meet on one lump, Vega draws a line. Mark the vertices of triangles whose corners belong to
-// different colours, soften that over the mesh a couple of times, and the shader inks wherever it's above a threshold.
 function seams(index, mats, smooth = 2, isQuiet = () => false) {
   const n = mats.length; let E = new Float32Array(n);
   for (let i = 0; i < index.length; i += 3) {
@@ -503,9 +485,6 @@ function seams(index, mats, smooth = 2, isQuiet = () => false) {
   return E;
 }
 
-// shading normals: Vega's cel band is ONE clean shape per form, not a speckle that follows every lump. The lit/shadow
-// split reads a copy of the normals averaged over the mesh a few times (look.shadeSmooth, default 6) so small bumps keep
-// their silhouette + ink but the band edge runs smooth. The real normals still drive the ink shells.
 export function smoothNormals(geometry, iters = 6) {
   const nor = geometry.attributes.normal.array, n = nor.length / 3, ix = geometry.index ? geometry.index.array : null;
   let A = new Float32Array(nor);
@@ -636,10 +615,6 @@ export function compile(steps, colors) {
       if (st.carve) { if (!cur) throw Error('playdough: nothing to carve yet'); cur = carve(cur, s, st.weld ?? 0.02, st.inside != null ? colors.id(st.inside) : null); }
       else cur = cur ? weld(cur, s, st.weld ?? 0.05) : s;
     } else if (op === 'morph') {
-      // (cast lab) blend the dough so far INTO another step list: t 0 = what you have, 1 = the target. One character
-      // turning into another (Kevin -> bat, villager -> zombie). Colour: score a = (1-t)*(bias-da), b = t*(bias-db), the
-      // higher wins (t 0 = all a's colours, t 1 = all b's; between, the deeper shape wins). Fixed Nov 2: the old rule let
-      // the target's colours leak in at t 0. Only the target's main lump is used (its own:true sheets are dropped). Bake each t; it is not live.
       if (!cur) throw Error('playdough: morph needs some dough first');
       const tg = compile(st.into || [], colors)[0], a = cur, t = clamp(st.t ?? 0.5, 0, 1), bias = st.bias ?? 0.04;
       if (!tg) throw Error('playdough: morph target made nothing');
@@ -709,7 +684,7 @@ export async function build(recipe, opts = {}) {
   }
   const group = new T.Group(); group.name = recipe.name || 'playdough';
   const mat = stickerMaterial({ ...look, map: tex });
-  const inkW = look.ink * size, borderW = !look.border ? 0 : (look.ink + look.border) * size;   // (no white shell unless asked: D-20261105-09)
+  const inkW = look.ink * size, borderW = !look.border ? 0 : (look.ink + look.border) * size;
   const inkMat = shellMaterial(inkW, look.inkColor), borderMat = borderW ? shellMaterial(borderW, '#ffffff', 0.12) : null;
   for (const p of pieces) {
     const body = new T.Mesh(p.geometry, mat); body.name = p.name;
@@ -759,7 +734,7 @@ export function stickerize(root, opts = {}) {
   root.updateMatrixWorld(true);
   const bb = new T.Box3().setFromObject(root), ext = bb.getSize(new T.Vector3());
   const size = opts.size ?? info.size ?? Math.max(ext.y, Math.max(ext.x, ext.z) * 0.8);
-  const ink = opts.ink ?? info.ink ?? LOOK.ink * size, border = opts.border ?? (LOOK.border ? (info.border ?? (LOOK.ink + LOOK.border) * size) : 0);   // (a GLB's own white shell only with ?border=: D-20261105-09)
+  const ink = opts.ink ?? info.ink ?? LOOK.ink * size, border = opts.border ?? (LOOK.border ? (info.border ?? (LOOK.ink + LOOK.border) * size) : 0);
   const meshes = []; root.traverse(o => { if (o.isMesh) meshes.push(o); });
   for (const o of meshes) {
     if (o.userData.shell === 'ink' || /_ink$/.test(o.name)) { o.visible = false; continue; }        // live shells replace the baked one
@@ -819,7 +794,7 @@ export function renderViews(renderer, asset, opts = {}) {
     cam.lookAt(cx, cy, cz); cam.near = dist - half * 4; cam.far = dist + half * 4; cam.updateProjectionMatrix();
     renderer.render(scene, cam);
     cx2.clearRect(0, 0, size, size); cx2.imageSmoothingQuality = 'high';
-    if (edge2d) {   // Vega's white sticker border, cut round the whole silhouette (exact, no shell artefacts)
+    if (edge2d) {
       const ppu = size / (2 * half), r = info.border ? (info.border - info.ink) * ppu : 0, ri = info.ink * (1 - inner) * ppu;
       mask.width = mask.height = size; const mx = mask.getContext('2d');
       mx.clearRect(0, 0, size, size); mx.drawImage(renderer.domElement, 0, 0, size, size);
@@ -827,7 +802,7 @@ export function renderViews(renderer, asset, opts = {}) {
       const ring = (rad) => { for (const k of [1, 0.66, 0.33]) for (let i = 0; i < 48; i++) { const t = i / 48 * Math.PI * 2; cx2.drawImage(mask, Math.cos(t) * rad * k, Math.sin(t) * rad * k); } };
       if (r > 0) ring(ri + r);                          // the old white sticker border (only when the asset has one: ?border=)
       mx.globalCompositeOperation = 'source-in'; mx.fillStyle = info.inkColor || '#120a05'; mx.fillRect(0, 0, size, size); mx.globalCompositeOperation = 'source-over';
-      ring(ri);                                         // outer ink a bit heavier than the inside lines (Vega's way)
+      ring(ri);
     }
     cx2.drawImage(renderer.domElement, 0, 0, size, size);
     out.push({ angle: a, png: cv.toDataURL('image/png') });

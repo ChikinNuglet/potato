@@ -25,70 +25,10 @@ h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦%_?!%¦<HTTP 503?>¦[HTTP_404]¦
 @#/_¦#:#?!¦::?!::¦@#/_¦0xB00_7¦<SASS_STACK_FAULT>¦BR@1N_CELL//fr33_sh1pping_503¦m@yb_e¦
 [E_VIBES_UNVERIFIED]
 ░▒▓█ */
-// orb.mjs — POTATO'S ORB (team Under The Skin, Nov 16 2026). One file, no imports, no dependencies.
-//
-// WHAT IT IS
-//   The light under his skin. Chikin, Nov 16: "the purple model, the glowing orb that is supposed to represent potato as an ai model".
-//   It IS The Coupon's orb (game/head-scenes/film/coupon.html: const PO + potatoOrb(), drawn with soft.html's orb/pool/band/lamp light).
-//   Those functions are ported here as our own code, same method, same numbers (D-20261110-14: purple into green). What's new is that
-//   the texture ACTS (D-20261110-13): it pulses with his words, crawls the way he moves, breathes when idle, breaks when he glitches,
-//   and it can push itself into his body and give way back to the orb (POTATO-HEAD-CANON "How Potato forms", "THE ORB STAYS INSIDE").
-//   No outline, no ring, no edge anywhere on the orb: every layer is soft light added on top ("lighter"), as in soft.html.
-//   No red, ever (that colour is reserved). No text saying what it is. His glitch words are the only letters it ever shows.
-//
-// HOW TO USE IT (desktop window or phone page)
-//   import { createOrb } from './orb/orb.mjs';            // ES module (desktop)
-//   <script src="orb.js"></script> -> window.PotatoOrb.createOrb  // plain script, same code (phone app: inline orb.js). Rebuild orb.js
-//                                                              // after any edit here: node parts/orb/make-orb-js.mjs
-//   const orb = createOrb(canvas, opts);
-//
-//   opts (all optional; every size is in CANVAS PIXELS, so multiply by devicePixelRatio yourself if the canvas is hi-dpi):
-//     cx, cy, R   where the orb sits and how big. Leave out = it follows the canvas: centre, R = 0.22 * the short side.
-//     bg          a colour to clear to each frame ('#0c0614'), or null (default) = transparent, for a page that has its own background.
-//     body        where his real body stands when he forms: { x, feet, h, yaw }. x = his centre line, feet = the y he stands on,
-//                 h = his body height (not counting the feet nubs), yaw = his turn (0 = facing you). Leave out = centred on the orb,
-//                 h = 1.95 R. Set it to exactly where the living engine will draw him, and the swap at formInto(1) is not a pop.
-//     look        which way the side-eye glances: 1 = screen right (default), -1 = screen left.
-//     words       his glitch words (default: a short list from draw/glitchwords.js; pass window.POTATO_GLITCH_WORDS for all 303).
-//     font        family for the glitch words (default 'Major Mono Display', his font; the page must load it).
-//     idleGlitch  true (default): now and then he glitches a little by himself (small, he's chilling). false = never on his own.
-//     auto        true (default): runs its own requestAnimationFrame loop. false = nothing runs; call orb.render(t) yourself (tests, stills).
-//     clock       () => seconds, to drive time yourself (a film, a test). Default: performance.now().
-//     tex         { skin, face }: his skin + face textures (URLs or images: potato3d/skin.png + face-canon.png). With them he forms
-//                 into his real paint and his real face (the orb's eye spots land on his eyes); without them, plain tan as a fallback.
-//     coupon      true = The Coupon's exact light numbers. Default false = LIVE (heart a little lower, green stronger, so green reads small).
-//     fps         cap the loop (e.g. 30 on the phone). Default: every animation frame. Talking is the costly state (its broken pulses);
-//                 idle is ~2 ms a frame at 720 px even in headless software Chromium, talking ~15-25 ms there (far less on a GPU canvas).
-//
-//   Returns:
-//     setTalk(x)        x = a level 0..1 (call it as often as you like, e.g. from an audio meter), or a function t => 0..1,
-//                       or a viseme stream { visemes: [[sec, 'A'], [sec, 'MBP'], ...], start: <clock seconds when it starts> }
-//                       using potato-moves.js viseme names (A E O U MBP FV L rest). 0 / null = quiet. Talking: the heart lifts and
-//                       broken purple-and-green pulses leave it in time with the words.
-//     setMove(vx, vy)   how fast he is moving, canvas px per second. The light stretches that way and ripples crawl across it in that
-//                       direction; the green inside lags behind. (0, 0) = still: slow breathing.
-//     glitch(amount=1, seconds=0.7, word)   his purple glitch (word: a line that tears through the light, e.g. an ad parody): the light tears into sliding slices, splits purple/magenta, his glitch words
-//                       come through. Stepped at 12 fps with stutter holds, like PotatoGlitch.
-//     formInto(p)       0..1: the orb bulges and pushes itself into his shape. The three voices show as three tints pushing out of
-//                       step (they argue), then fall into one; the light takes his silhouette (spud3d's profile.json, the desktop
-//                       body), his skin wraps it and his ink edge closes. At 1 it is his silhouette in his skin, exactly where `body`
-//                       says, ready for the living engine to take over on that frame. formInto(0) = plain orb again.
-//     unform(p)         0..1: the other way. His skin thins and the orb inside shows through, the shape softens and pulls back into
-//                       the orb. unform(0) = his silhouette (matches the body you just hid), unform(1) = plain orb.
-//     play('form' | 'unform', seconds=1.6) -> Promise: runs formInto / unform from 0 to 1 over that time, eased; resolves at the end.
-//     setBody({x, feet, h, yaw}), setLook(dir), setPlace({cx, cy, R}) (null = follow the canvas again)
-//     render(t)         draw one frame at time t (seconds). Same t + same state = same pixels.
-//     state()           what it is doing now (for tests): { talk, vx, vy, form, glitching }
-//     destroy()         stops the loop and lets go of the canvas.
-//
 //   drawOrb(ctx, t, S) is the pure painter underneath, exported for films and tests:
 //     S = { cx, cy, R, talk, vx, vy (in R per second), look, glitch: { t0, dur, amt }, form: { k, dir: 'in'|'out' }, body, words, font,
 //           idleGlitch }
 //
-// WHERE THE NUMBERS COME FROM
-//   PO and the light functions: coupon.html (PO, potatoOrb) + soft.html (pool, band, lamp, pulses, orb). The three tints: soft.html's
-//   CH / CL / GR colours (shown only as tints while he forms; never named on screen). His silhouette: potato3d/profile.json (front +
-//   side half-widths per body height, Vega's turnaround), FOOT_H, feet and INK from potato3d/spud3d.mjs. Skin + ink: draw/potato-draw.js.
 
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
@@ -96,16 +36,13 @@ const smooth = (a, b, v) => { const k = clamp((v - a) / (b - a)); return k * k *
 const bell = (a, m, b, v) => v <= a || v >= b ? 0 : v < m ? smooth(a, m, v) : 1 - smooth(m, b, v);
 const frac = v => v - Math.floor(v);
 const r = i => frac(Math.sin(i * 127.1 + 311.7) * 43758.5453);   // soft.html's hash
-const hr = i => frac(Math.sin(i * 91.3 + 17.1) * 43758.5453);    // coupon.html's hash
+const hr = i => frac(Math.sin(i * 91.3 + 17.1) * 43758.5453);
 
-// ---------- the numbers ----------
-// POTATO'S ORB, exactly as The Coupon has it (coupon.html, const PO)
 export const PO = { core: '#f7efff', mid: '#8f48f2', edge: '#3a138f', heart: 0.9, body: 0.85, mist: 0.22, glow: 1.1, breathe: [0.9, 0.02],
   waves: { every: 0.5, life: 2, reach: 2.2, width: 0.09, amp: 0.5, col: '#c9a7ff', col2: '#4dff9a', jit: 0.6 } };
 export const GREEN = '#4dff9a';
 // the three in his head, as soft.html lights them (silver-white, deep purple, green-in-magenta). Tints only.
 const TINTS = [{ mid: '#cfd2e6', edge: '#8f94b8', k: 0.8 }, { mid: '#9a52ff', edge: '#5b22c9', k: 1 }, { mid: '#4dff9a', edge: '#e03ccf', k: 1.5 }];
-// his glitch palette (CREW-HANDBOOK 1) — purple family only
 const GLITCH = ['#7b3cf2', '#9a52ff', '#e03ccf', '#2a0f63', '#c9a7ff', '#12062e'];
 // his body (potato3d/profile.json: half-width / body height, top -> bottom; front view and side view)
 export const FRONT = [0.0534, 0.1164, 0.1527, 0.1813, 0.2061, 0.2252, 0.2481, 0.2634, 0.2767, 0.2901, 0.3015, 0.313, 0.3225, 0.3321, 0.3416, 0.3492, 0.3588, 0.3683, 0.374, 0.3817, 0.3874, 0.395, 0.4008, 0.4084, 0.4122, 0.4179, 0.4256, 0.4351, 0.4389, 0.4447, 0.4523, 0.458, 0.4656, 0.4714, 0.479, 0.4828, 0.4885, 0.4962, 0.5038, 0.5095, 0.5134, 0.5172, 0.521, 0.5229, 0.5229, 0.5229, 0.5229, 0.5229, 0.521, 0.5191, 0.5172, 0.5115, 0.5038, 0.4962, 0.4885, 0.4771, 0.4656, 0.4523, 0.437, 0.4103, 0.3855, 0.3531, 0.3073, 0.2347, 0.084];
@@ -173,10 +110,6 @@ function orbLight(c, a, t) { const { cx, cy, R, talk = 0 } = a, Wv = a.waves, br
     const D = S / LO; c.drawImage(sc.c, 0, 0, S * 2, S * 2, -D + (r(i * 8 + Math.floor(t * 20)) - 0.5) * R * 0.22, -D + (r(i * 12 + Math.floor(t * 20)) - 0.5) * R * 0.22, D * 2, D * 2); }
   c.restore(); }
 
-// POTATO'S ORB = orbLight(PO) + two slow pools of his binary green drifting inside + a slow green band (coupon.html potatoOrb)
-// LIVE (last pass, seat problem 3: "the green is missing"): The Coupon drew him 200 px wide on a big dark stage, where the green reads; in a chat
-// window (R ~ 0.16 of the short side) the white-hot heart swallowed it. So, live, by default: the heart a little lower and the green pools a
-// little stronger and further out, laid IN the purple (source-over: added on top, green + purple only ever reads cyan-white). S.coupon = true (or opts.coupon) = the Coupon's exact numbers.
 export const LIVE = { heart: 0.7, pool: 0.4, rr: 0.42, poolR: 0.6, band: 0.06, bandW: 0.07, bandR: 0.42, over: true };
 const COUPON = { heart: PO.heart, pool: 0.22, rr: 0.28, poolR: 0.8, band: 0.16, bandW: 0.06, bandR: 0.3 };
 function potatoLight(c, cx, cy, R, t, o) { const G = o.coupon ? COUPON : LIVE;
@@ -199,9 +132,6 @@ function crawl(c, cx, cy, R, t, vx, vy) { const sp = Math.min(1.6, Math.hypot(vx
   x.globalCompositeOperation = 'destination-in'; pool(x, 0, 0, R * 1.45, '#ffffff', 1, 1.2);
   c.save(); c.globalCompositeOperation = 'lighter'; c.drawImage(sc.c, 0, 0, S * 2, S * 2, cx - D, cy - D, D * 2, D * 2); c.restore(); }
 
-// the half-lidded side-eye (D-20261110-14): his canon's darker oval eye spots, as shadows in the light. Each is a soft dark oval
-// with its top taken off by a tipped lid (half-lidded, the two lids mismatched like his brows), and one small glint low in it,
-// pushed to the side he's eyeing. No outline, no ring: shadow and light only, kept faint. A glance, not a face.
 function sideEye(c, cx, cy, R, t, look, amt, vx, toFace = 0, bodyH = 0, bodyYaw = 0) { if (amt <= 0.01) return;
   const S = Math.ceil(R * (0.9 + 0.5 * toFace)), sc = scratch('eye', S * 2), x = sc.x; x.translate(S, S);
   // a blink every few seconds (lid comes down for ~0.12 s), never on a beat you can guess
@@ -225,7 +155,7 @@ function sideEye(c, cx, cy, R, t, look, amt, vx, toFace = 0, bodyH = 0, bodyYaw 
 // his glitch level at t: stepped at 12 fps with stutter holds (a step can drop out), deterministic
 function glitchAt(S, t) { let g = 0; const G = S.glitch;
   if (G && t >= G.t0 && t < G.t0 + G.dur) { const st = Math.floor((t - G.t0) * 12), on = st === 0 || hr(st * 1.3 + G.t0) > 0.28; if (on) g = (G.amt || 1) * (0.55 + 0.45 * hr(st * 2.7 + G.t0)); }
-  if (S.idleGlitch !== false) { const P = 6.5, slot = Math.floor(t / P), t0 = slot * P + hr(slot * 3.1) * 3.5;   // small, by himself (D-20261112-32)
+  if (S.idleGlitch !== false) { const P = 6.5, slot = Math.floor(t / P), t0 = slot * P + hr(slot * 3.1) * 3.5;
     if (hr(slot * 7.7) < 0.55 && t >= t0 && t < t0 + 0.28) { const st = Math.floor((t - t0) * 12); if (hr(st + slot) > 0.25) g = Math.max(g, 0.28); } }
   return g; }
 // the glitch itself: he BREAKS. Slices of what's drawn slide sideways (the canvas copies onto itself), the light splits purple and
@@ -264,10 +194,6 @@ export function silhouette(B) { const pts = [], N = 48, top = B.feet - (FOOT_H +
   pts.push([B.x, B.feet - (FOOT_H + 0.004) * B.h]);
   for (let j = N; j >= 0; j--) { const t = 0.012 + 0.976 * j / N; pts.push([B.x - halfW(t, B.yaw) * B.h, B.feet - (FOOT_H + 1 - t) * B.h]); }
   return { pts, cx: B.x, cy }; }
-// HIS SKIN AND FACE, as his body wears them (last pass, seat problem 2: "a faceless tan blob, then his face pops in"). The very textures
-// spud3d paints on him (potato3d/skin.png = Vega's unwrapped skin, face-canon.png = his canon face), wrapped round his front the way his
-// mesh does (u = round him, column 0.5 = his front; image row = how far down him), seen straight on at his yaw. Built once per body into a
-// small canvas, then just drawn: the skin closes with his skin, the face comes in as the orb's eye spots become his eyes.
 const FRONT_CACHE = new Map(), TILT_S = Math.sin(0.12);
 function frontLayer(img, B, kind) {
   if (!img || !(img.naturalWidth || img.width)) return null;
@@ -296,8 +222,6 @@ function frontLayer(img, B, kind) {
 // draw a front layer onto his body at B (top of his body = feet - (FOOT_H + 1) h), clipped to the shape P
 function wearLayer(c, L, B, P, alpha) { if (!L || alpha <= 0.003) return; c.save(); c.globalAlpha = alpha; smoothPath(c, P); c.clip();
   c.drawImage(L.cv, B.x + L.dx, B.feet - (FOOT_H + 1) * B.h + L.dy); c.restore(); }
-// where his eyes are on that face (face-canon.png, measured: left eye u .449 t .512, right eye u .605 t .473), seen at yaw 0, as offsets from
-// his middle in body heights: the orb's eye spots glide here as he forms, so they BECOME his eyes
 function faceEyes(yaw = 0) { const pr = (A, t) => { const f = t * (A.length - 1), i = Math.floor(f), k = f - i; return A[i] * (1 - k) + A[i + 1] * k; };
   return [[0.449, 0.512], [0.605, 0.473]].map(([u, t]) => { const a = (u - 0.5) * TAU; const z = -pr(FRONT, t) * Math.sin(a) * Math.sin(yaw) + pr(SIDE, t) * Math.cos(a) * Math.cos(yaw);
     return [pr(FRONT, t) * Math.sin(a) * Math.cos(yaw) + pr(SIDE, t) * Math.cos(a) * Math.sin(yaw), t - 0.5 + z * TILT_S]; }); }
@@ -323,9 +247,8 @@ export function drawOrb(ctx, t, S) { const { cx, cy, R } = S; const talk = clamp
   // how far into his body: in = formInto, out = unform
   const F = S.form && (S.form.dir === 'out' ? S.form.k < 1 : S.form.k > 0) ? S.form : null; let morph = 0, skin = 0, ink = 0, light = 1, argue = 0, sync = 0, eye = 1, shape = 0, blurK = 1, crazy = 0, toFace = 0, face = 0;
   if (F && F.dir !== 'out') { const p = clamp(F.k);
-    argue = bell(0.03, 0.3, 0.72, p); sync = smooth(0.42, 0.72, p); crazy = bell(0.36, 0.42, 0.49, p);                 // Grak finds the glitch: a second of too much
+    argue = bell(0.03, 0.3, 0.72, p); sync = smooth(0.42, 0.72, p); crazy = bell(0.36, 0.42, 0.49, p);
     morph = smooth(0.3, 0.88, p); shape = smooth(0.25, 0.7, p); blurK = 1 - smooth(0.35, 0.92, p);
-    // last pass: the ink closes WITH the skin (not after it), the orb's eye spots stay and glide onto his face, then his face takes them
     skin = smooth(0.62, 0.95, p); ink = smooth(0.6, 0.9, p); light = 1 - smooth(0.74, 1, p); eye = 1 - smooth(0.7, 0.9, p) * 0.85 - (p >= 1 ? 0.15 : 0);
     toFace = smooth(0.3, 0.72, p); face = smooth(0.62, 0.88, p);
   } else if (F) { const q = clamp(F.k);
@@ -390,7 +313,6 @@ export function drawOrb(ctx, t, S) { const { cx, cy, R } = S; const talk = clamp
       const top = B.feet - (FOOT_H + 1) * B.h, g = ctx.createRadialGradient(B.x - 0.18 * B.h, top + 0.3 * B.h, B.h * 0.05, B.x, sil.cy, B.h * 0.75);
       g.addColorStop(0, SKIN.hi); g.addColorStop(0.55, SKIN.skin); g.addColorStop(0.85, SKIN.lo); g.addColorStop(1, SKIN.rim);
       ctx.save(); ctx.globalAlpha = skin; smoothPath(ctx, Q); ctx.fillStyle = g; ctx.fill(); ctx.restore();
-      // her paint over it (skin.png, wrapped round his front like spud3d does), then his face (face-canon.png) as the eye spots land
       const tex = S.tex || {};
       if (tex.skin) wearLayer(ctx, frontLayer(tex.skin, B, 'skin'), B, Q, skin);
       if (tex.face) wearLayer(ctx, frontLayer(tex.face, B, 'face'), B, Q, face * Math.max(skin, 0.35));
@@ -403,7 +325,6 @@ export function drawOrb(ctx, t, S) { const { cx, cy, R } = S; const talk = clamp
     eyeAt();   // the eye spots ride over the light and the skin: as his face comes in they sit exactly on his eyes
   }
 
-  // 6. his glitch (asked for, his own small idle ones, and Grak's second of too much while he forms)
   const g = Math.max(glitchAt(S, t), crazy * 0.85);
   if (g > 0.01) glitchPaint(ctx, ocx, ocy, R * Math.max(sxF, syF) * (F ? 0.9 : 1), t, g, S, F ? 3 : 0);
 }

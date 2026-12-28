@@ -33,7 +33,6 @@ import * as THREE from 'three';
 export { THREE };
 export const INK = 0x120a05, PAPER = 0xf3ead8, DOUGH = 0xe9dcc0;
 
-/** Ink shell: the same geometry drawn back-faces-only, pushed out along its normals (Vega's thick outline). */
 export function inkShell(geometry, width = 0.025, color = INK) {
   const mat = new THREE.ShaderMaterial({
     uniforms: { w: { value: width }, c: { value: new THREE.Color(color) } },

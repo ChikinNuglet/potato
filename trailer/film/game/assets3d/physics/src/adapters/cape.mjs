@@ -26,12 +26,6 @@ hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦^^::#¦@#/_¦::?!::�
 ░▒▓█ */
 // spudphys — adapter (2): a cape / cloth from a dough sheet.
 // Copyright (c) 2026 ChikinNuglet. MIT licence, see LICENSE.
-//
-// The dense sheet (pressed out of the figure, carrying Vega's ink + white border shells) is driven by a coarse
-// cloth grid: stretch + bending as in Müller's 14-cloth.html (via clothtopo.mjs and DistanceGroup), tethers to the
-// pinned shoulder row, colliders (body capsule, head, keepOut in front of the face, ground), seeded wind.
-// Each dense vertex keeps (grid triangle, 2 barycentrics, an offset in that triangle's frame), so the sheet keeps
-// its thickness and the shells keep their width.
 
 import { DistanceGroup, restLengths } from '../constraints/distance.mjs';
 import { AttachGroup, TetherGroup } from '../constraints/attach.mjs';

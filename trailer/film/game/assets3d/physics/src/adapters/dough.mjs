@@ -27,16 +27,6 @@ Claim thirty bonus lives. Emotional damage not included.
 ░▒▓█ */
 // spudphys — adapter (1): a playdough / clay mesh as a soft body.
 // Copyright (c) 2026 ChikinNuglet. MIT licence, see LICENSE.
-//
-// Modes:
-//   cage    (default) coarse tet cage from a voxel grid (tetgrid.mjs) with edge + tet-volume constraints (Müller's
-//           10-softBodies.html) and one whole-body shape match; render vertices follow by barycentrics as in his
-//           12-softBodySkinning.html (skin.mjs).
-//   surface welded mesh vertices are the particles: edges + whole-surface pressure (water balloon). Small meshes.
-//   cluster cage nodes held only by overlapping shape-match clusters (2x2x2 cells): cheapest wobble.
-// Face lock (canon): vertices with lock > 0 follow the body's shape-match frame rigidly (blended by lock), so his
-// face never warps; squish happens below and around it. Ink + white border shells are the same geometry, so they
-// follow (D-45). write() calls opts.shade(geometry) so the game can refresh playdough's shadeN.
 
 import { DistanceGroup, restLengths } from '../constraints/distance.mjs';
 import { TetVolumeGroup, tetVolume, tetInvMasses } from '../constraints/tetvolume.mjs';
@@ -97,10 +87,6 @@ export function dough(world, o) {
   const masses = new Float64Array(n); for (let i = 0; i < n; i++) masses[i] = 1 / invMass[i];
   const qOff = world.allocState([0, 0, 0, 1]);
   const allIds = new Int32Array(n); for (let i = 0; i < n; i++) allIds[i] = p0 + i;
-  // Defaults (Nov 2 look strips): a FREE dough blob is cartoon jelly: soft cage edges + a weak shape match, so a landing
-  // squashes it to ~0.75 h/w, it rebounds to ~1.14 and wobbles back round (rests ~2% low). The old stiff defaults
-  // (edges 1e-4, match 0.25) squashed 4% for one frame: invisible at game size. A PINNED blob (riding a figure) keeps
-  // the stiff defaults: a jiggle, never a change of shape (canon).
   const soft = !pinned;
   const whole = new ShapeMatchGroup(allIds, rest, masses, qOff, { stiffness: o.stiffness ?? (soft ? 0.02 : 0.25), beta: o.squish ?? 0 });
   const groups = { whole };

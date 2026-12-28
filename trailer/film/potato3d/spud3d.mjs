@@ -25,19 +25,12 @@ h0ld—¦[EOVERFLOW]¦EINVAL…¦[ENETDOWN]¦[HTTP_404]¦^^::#¦[HTTP_404]¦:_:#
 #//?!¦^^::#¦0xAC1D?!¦!?%~¦@_@?!¦0xBABE~¦[HTTP_404]¦0xB00_7¦0xBABE~¦!?%~¦0xAC1D?!¦007—x¦0007?!¦
 vrrzt
 ░▒▓█ */
-// spud3d.mjs — Potato as a real 3D model, squishy, wearing Vega's own painted skin.
-// Built from Chat's Character Studio (three.js r180, CC0 figure) taken apart: the stick figure is gone, the body is
-// one soft potato shaped to Vega's turnaround (profile.json: half-width per height from her front view, half-depth
-// from her side views), wrapped with skin.png (her 8 views unwrapped into one 360° map, see draw/skinwrap.py).
-// Look: flat sticker camera (orthographic), cel-ish shading baked in her paint, a black ink shell and a white sticker
-// shell behind him. Squish: everything is springs — squash on landing, top lags when he turns or waddles, pokes dent
-// in and wobble back. No hands, ever. Arms only when he needs them (Nov 1): spud.arms(pose) / spud.dance(move, beat), off by default.
 import * as T from './vendor/three.module.js';
 
 const ROWS = 72, COLS = 128;
-const INK = 0.032, BORDER = (() => { try { const b = +new URLSearchParams(location.search).get('border'); return b > 0 && b < 0.1 ? b : 0; } catch (e) { return 0; } })();   // NO WHITE BORDER (Chikin, Nov 5, D-20261105-09: "the white lines need to go away on every potato"); ?border=0.02 shows the old line for comparison
-const NOWHITE = BORDER <= 0, hideWhite = (m, color) => { if (NOWHITE && String(color).toLowerCase() === '#ffffff') m.visible = false; return m; };   // (?border=0.02: a test switch for the white-line side-by-side, Nov 5; no flag = 0.03 as before)           // as a share of body height (Vega: ink 2.6%, white border 2.6%)
-const FOOT_H = 0.075;                       // his feet lift the body this much off the ground (nubs show under him, like Vega's)
+const INK = 0.032, BORDER = (() => { try { const b = +new URLSearchParams(location.search).get('border'); return b > 0 && b < 0.1 ? b : 0; } catch (e) { return 0; } })();
+const NOWHITE = BORDER <= 0, hideWhite = (m, color) => { if (NOWHITE && String(color).toLowerCase() === '#ffffff') m.visible = false; return m; };
+const FOOT_H = 0.075;
 const NO_OPT = Object.freeze({});
 export const ARM_POSES = ['none', 'folded', 'wave', 'point', 'shrug', 'up'], DANCE_MOVES = ['groove', 'disco', 'raise-the-roof', 'pump', 'wiggle'];   // (spud.arms / spud.dance)
 
@@ -54,7 +47,7 @@ export async function createSpud(container, opts = {}) {
   if (!game) {
     renderer = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(W(), H());
-    renderer.outputColorSpace = T.LinearSRGBColorSpace;      // pass Vega's colours straight through, unchanged
+    renderer.outputColorSpace = T.LinearSRGBColorSpace;
     container.appendChild(renderer.domElement);
     cam = new T.OrthographicCamera(-1, 1, 1, -1, -10, 10);
     const fit = () => { const a = W() / H(), s = 0.82; cam.left = -s * a; cam.right = s * a; cam.top = s + 0.05; cam.bottom = -s;
@@ -116,9 +109,6 @@ export async function createSpud(container, opts = {}) {
         c *= 1.0 - 0.14 * smoothstep(0.5, 0.05, n.z);                  // darker toward his edges, like Vega's paint
         c = mix(c, vec3(0.6, 0.32, 1.0) * (0.55 + 0.45 * c.r), tint * 0.75);   // glitch purple
         gl_FragColor = vec4(c, 1.0); }` });
-  // the shells: same mesh pushed out along its normals, back faces only -> ink line, then the white sticker border
-  // bias pushes a layer back in depth: white sticker borders sit behind EVERYTHING (they only show outside his whole
-  // silhouette), feet sit behind his body's ink line (Chikin: the feet's outlines showed through when he turned)
   const shell = (w, color, ...r) => hideWhite(shell0(w, color, ...r), color);   // (every white sticker-border shell, his and his outfits', is hidden when there's no border)
   const shell0 = (w, color, usePuff = false, bias = String(color).toLowerCase() === '#ffffff' ? 0.12 : 0) => new T.ShaderMaterial({ side: T.BackSide,
     uniforms: { w: { value: w }, color: { value: new T.Color(color) }, bias: { value: bias }, ...GL },
@@ -181,27 +171,8 @@ export async function createSpud(container, opts = {}) {
       for (let c = 0; c < 3; c++) { const m = (N[a + c] + N[b + c]) / 2; N[a + c] = N[b + c] = m; } }
   }
 
-  // ---------- arms (Chikin, Nov 1: "potato needs the arms, at least sometimes. It would help make him look like hes dancing") ----------
-  // OFF until a caller asks (api.arms / api.dance): nothing is built and nothing runs per frame before that.
-  // FREE ARMS (wave, point, dance...) are tapered tubes with a rounded tip: NO HANDS, ever. Like the drawn model's arms
-  // (draw/potato-draw.js armsDraw) they always grow out of his outline on screen: each frame the shoulder slides round him to
-  // stay on his silhouette whichever way he's turned, and the arm is posed in the picture plane (s / e swing it, f / ef tip it
-  // toward us). The root is sunk inside him and the arm's ink is drawn BEHIND his body (2D: arm ink before the body), so it only
-  // shows outside his silhouette, where it joins his own outline: no line across the joint. Where an arm swings clear in front
-  // of his belly it gets a second ink line of its own, which grows in from nothing (no stubs). White sticker border behind
-  // everything, like his. Skin = his paint's colour, one cel step, darker at the root (his edge tone). Every point rides his
-  // deformed surface (squash, lean, glitch tear) and is pushed back out of him if it would sink in. In an outfit the root sits
-  // under the cloth, so the arm comes out of it like a sleeve.
-  // FOLDED ARMS are Vega's canon crossed arms, drawn the way the canon (and the drawn model) draws them: ink line art on his
-  // belly — the lobe, the top arc, the long S, the lower curve — painted onto his own skin like his face, so at the canon angle
-  // they are exactly the drawn model's lines. They cover his mouth (canon), turn with him and sink away past ~50° of turn
-  // (the drawn model's ARM_HIDE: side-on they'd read as a snout).
-  // Free arms: s = shoulder swing from hanging (0 down, π/2 out, π up; < 0 swings in across his front), e = elbow bend
-  // (continues the same way), f / ef = upper arm / forearm tipped toward us, len (1 normal, 0 = inside him), v / th = where the
-  // shoulder is (height from his top, angle in from his outline: A_TH = 0.15 rad in front of it), thick, or
-  // target: [x, y, z] (body units from the shoulder, picture plane: the tip reaches for it, elbow bends down).
   const A_NS = 26, A_CAP = 4, A_RS = 12, A_NR = A_NS + 2 * A_CAP, A_NV = A_NR * A_RS + 2, A_K0 = 4;   // (rings: start cap, arm, tip cap; + the two pole points)
-  const A_R0 = 0.062, A_L1 = 0.135, A_L2 = 0.1, A_V = 0.7, A_TH = 1.42, A_INK = INK * 0.75;   // (2D: arm width 8.5% of his height, upper arm 0.16; Chikin Nov 1: "should be shorter", "stubbier" -> short stubby nubs)
+  const A_R0 = 0.062, A_L1 = 0.135, A_L2 = 0.1, A_V = 0.7, A_TH = 1.42, A_INK = INK * 0.75;
   const A_SKIN = new T.Vector3(223 / 255, 155 / 255, 70 / 255);   // his paint's own colour (skin.png's median), straight through like the paint
   const A_COS = new Float32Array(A_RS), A_SIN = new Float32Array(A_RS);
   for (let a = 0; a < A_RS; a++) { A_COS[a] = Math.cos(a / A_RS * Math.PI * 2); A_SIN[a] = Math.sin(a / A_RS * Math.PI * 2); }
@@ -238,14 +209,6 @@ export async function createSpud(container, opts = {}) {
   const A_DEF = { s: 0, f: 0, e: 0, ef: 0, len: 1, v: A_V, th: A_TH, thick: 1, target: null };
   const aset = (o, s, f, e, ef = 0, len = 1) => { Object.assign(o, A_DEF); o.s = s; o.f = f; o.e = e; o.ef = ef; o.len = len; return 'free'; };
   const A_KEYS = ['s', 'f', 'e', 'ef', 'len', 'v', 'th', 'thick'], alerp = (o, a, b, k) => { for (let j = 0; j < A_KEYS.length; j++) { const key = A_KEYS[j]; o[key] = a[key] + (b[key] - a[key]) * k; } o.target = null; };
-  // ARM MOTION (Nov 1, Chikin: "refine the arms", "make them look like natural movement in games"). Poses and dances only say
-  // where the arms WANT to be; every number of a free arm (A_KEYS + out = how far grown out of him) is a damped spring chasing
-  // that, so nothing ever arrives in one frame: the upper arm leads, the forearm (e, ef) follows a touch later and overshoots a
-  // touch more (successive breaking), both settle with a little bounce. On top, his body drives them (secondary motion): yaw speed
-  // flings them out and the tips trail the turn, falling lifts them (air drag), rising drags them, squash presses them down,
-  // his lean sways them, a take-off / landing kicks them (spud.jumped / spud.land). Pop out = out springs past 1 a little; tuck
-  // in = critically damped (no bounce, no pop). Dances: the springs are fed the move a spring-lag ahead (beats per second x
-  // 2ζ/ω), so every hit still lands ON the beat, then follows through. Left arm a touch slower than the right: never mirror-perfect.
   const A_NP = 9, A_OUT = 8;
   const A_W = new Float32Array([24, 22, 17, 16, 26, 20, 20, 22, 20]);           // stiffness, rad/s: s f e ef len v th thick out
   const A_Z = new Float32Array([0.62, 0.6, 0.42, 0.45, 0.7, 1, 1, 0.8, 0.65]);  // damping ratio (< 1: overshoots a little, then settles;
@@ -289,10 +252,6 @@ export async function createSpud(container, opts = {}) {
     disco: b => { const bb = b + 0.2, i = Math.floor(bb), k = ez3((bb - i) / 0.25); return (i % 2 === 0 ? k : 1 - k) * 1.4 - 0.7; },
     'raise-the-roof': () => 0, pump: b => (Math.round(b) & 1 ? -0.6 : 0.6) * onBeat(b), wiggle: b => Math.sin(Math.PI * b) };
 
-  // Vega's folded arms, as the drawn model has them (draw/potato-draw.js ARM_LOBE / ARM_TOP / ARM_S / ARM_LOW, in canon-hd pixels,
-  // and its body outline R / L), painted once into a decal his skin shader reads: top half = the art, bottom half = where his face
-  // is hidden (the arms cover his mouth, like canon). Decal space = his front view: x = sin(angle round him), y = height t 0.5..1,
-  // so at the canon angle it's an exact front projection of the drawn lines. Canon -> 3D: fitted on the eyes (face-canon.png).
   function foldDecal() {
     const R2 = [[0.203, 0.03], [0.267, 0.082], [0.31, 0.134], [0.34, 0.186], [0.365, 0.238], [0.383, 0.29], [0.4, 0.341], [0.415, 0.393], [0.429, 0.445], [0.445, 0.497], [0.464, 0.549], [0.48, 0.601], [0.495, 0.653], [0.5, 0.704], [0.496, 0.756], [0.482, 0.808], [0.454, 0.86], [0.409, 0.912], [0.336, 0.957]];
     const L2 = [[-0.135, 0.03], [-0.222, 0.082], [-0.279, 0.134], [-0.324, 0.186], [-0.359, 0.238], [-0.388, 0.29], [-0.413, 0.341], [-0.434, 0.393], [-0.45, 0.445], [-0.466, 0.497], [-0.479, 0.549], [-0.489, 0.601], [-0.498, 0.653], [-0.502, 0.704], [-0.498, 0.756], [-0.486, 0.808], [-0.463, 0.86], [-0.418, 0.912], [-0.354, 0.957]];
@@ -411,7 +370,6 @@ export async function createSpud(container, opts = {}) {
     const kk = A.prev ? (b - A.swB) / 0.75 : 1;   // a new move eases in over 3/4 of a beat
     if (A.prev && kk < 1) { (DANCES[A.prev] || DANCES.groove)(sg, b, a.q); alerp(o, a.q, o, sstep(0, 1, kk)); }   // (o === b: each field reads its own new value first)
     if (A.amt < 1) { aset(a.q, 0.35, 0.2, 0.2, 0, 0); alerp(o, a.q, o, A.amt); }
-    // dancing: fuller so the moves read at game size (stubby, not long: Chikin); in an outfit a touch longer, the root inside the shirt (a sleeve)
     if (outfit) { o.len *= 1.12; o.thick *= 1.2; o.v = 0.71; } else { o.thick *= 1.12; }
     return kind; }
   function armsTick(time, dt, still) {
@@ -427,7 +385,7 @@ export async function createSpud(container, opts = {}) {
     skinMat.uniforms.foldOn.value = fw * (1 - (w0 > 0 ? sstep(FOLD_HIDE[0], FOLD_HIDE[1], w0) : sstep(FOLD_HIDE[2], FOLD_HIDE[3], -w0)));   // the folded arms: painted on him
     let quiet = !A.dance && A.k >= 1;   // nothing free, nothing still tucking in, nothing blending: no tubes
     for (let j = 0; j < 2; j++) { const a = arms[j]; if (a.kind === 'free' || a.X[A_OUT] > 0.003 || Math.abs(a.V[A_OUT]) > 0.05) quiet = false; }
-    A.group.visible = !quiet && !(A.dance && A.noArms);   // (o.noArms: he dances + spins with his body only — Chikin, Nov 8: "no arms")
+    A.group.visible = !quiet && !(A.dance && A.noArms);
     if (quiet) { for (let j = 0; j < 2; j++) armHang(arms[j]); A.snap = false; return; }   // (put away hanging: the next pop starts from his sides)
     if (SLV.for !== outfit || (SLV.n < 4 && time - SLV.at > 1.5)) sleeveSample(time);   // (the sleeve colour: once per outfit, re-read a few times while its art loads)
     // his body, felt by the arms: yaw speed (centrifugal fling + trailing tips), lean speed (sway), squash (pressed / stretched)
@@ -538,9 +496,6 @@ export async function createSpud(container, opts = {}) {
     turnTo(rad) { S.yaw.to = rad; },
     turnBy(rad) { S.yaw.to += rad; },
     face(on) { skinMat.uniforms.faceOn.value = on ? 1 : 0; },
-    // A PICKED POTATO'S OWN COLOUR (Chikin, Nov 15: "the pick a potatos are supposed to look like their long context counterparts, coloring and everything").
-    // The same recolour as his agent's picture in The Long Context (game/science/long-context-experiment/costume_thumbs.py): only the tan changes,
-    // shaded by how light the paint was; very dark colours lifted a little so his face still reads. null = his own tan. Never used on Potato himself.
     recolour(hex) { const u = skinMat.uniforms; if (!hex) { u.recolOn.value = 0; if (ARM) ARM.skin.uniforms.skin.value.copy(A_SKIN); return; }
       const c = new T.Color().setStyle(hex, T.LinearSRGBColorSpace), l = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b; u.recol.value.set(c.r, c.g, c.b); u.recolLift.value = Math.min(1.3, Math.max(1, 0.36 / Math.max(l, 0.05))); u.recolOn.value = 1;
       if (ARM) ARM.skin.uniforms.skin.value.set(c.r, c.g, c.b); },
@@ -556,9 +511,7 @@ export async function createSpud(container, opts = {}) {
       // while they go back in. Not the level's beat bounce on a gesture / arms already tucking (a pose by name or 'none').
       if (ARM && (ARM.dance || (ARM.pose && typeof ARM.pose === 'object'))) { const k = Math.min(7, speed) * (ARM.dance ? 0.15 : 1);
         for (const a of ARM.arms) { a.V[0] -= 0.45 * k * Math.max(0.4, Math.sin(a.X[0])); a.V[2] += 0.35 * k; } } },
-    jumped() { S.squash.kick(4.5); if (ARM) for (const a of ARM.arms) { a.V[0] -= 2; a.V[2] += 1.5; } },   // (take-off: they're left behind for a moment)
-    // the arms feel his vertical speed: vn = vy / take-off speed (1 leaving the ground, 0 at the top, -1 coming down); call per frame
-    // while it matters (armsfx.mjs does). Without it they use his own hop.
+    jumped() { S.squash.kick(4.5); if (ARM) for (const a of ARM.arms) { a.V[0] -= 2; a.V[2] += 1.5; } },
     armsMotion(vn) { if (ARM) { ARM.vn = vn > 1.5 ? 1.5 : vn < -1.5 ? -1.5 : vn || 0; ARM.vnAt = ARM.tNow; } return api; },
     glitch(k) { GL.tint.value = k; },
     // ---- arms (off until asked; see the arms block above) ----
@@ -582,14 +535,13 @@ export async function createSpud(container, opts = {}) {
     armsState: () => ARM ? { pose: ARM.pose, dance: ARM.dance, k: ARM.k, shown: ARM.group.visible,   // (+ the sprung shoulder / elbow / out, [L, R]: for tests)
       s: [ARM.arms[0].X[0], ARM.arms[1].X[0]], e: [ARM.arms[0].X[2], ARM.arms[1].X[2]], out: [ARM.arms[0].X[A_OUT], ARM.arms[1].X[A_OUT]] } : null,
     state: S, scene, camera: cam, renderer, body, spud,
-    // put an outfit on (a builder from outfits3d.mjs), or null for just potato
     wear(build) {
       if (outfit) { outfit.parts.forEach(o => o.parent && o.parent.remove(o)); outfit = null; }
       const P = puffAttr.array; P.fill(0); cloth.visible = false;
       if (build) {
         outfit = build(KIT);
         for (let k = 0; k < q; k++) P[k] = outfit.puff ? outfit.puff(meta[k * 2], meta[k * 2 + 1]) : 0;
-        const old = clothTex.image; if (old && (old.width !== outfit.canvas.width || old.height !== outfit.canvas.height)) clothTex.dispose();   // (a new size can't reuse the GPU texture: the simulation skin's 2x2 blank left every outfit after it bare, Nov 5)
+        const old = clothTex.image; if (old && (old.width !== outfit.canvas.width || old.height !== outfit.canvas.height)) clothTex.dispose();
         clothTex.image = outfit.canvas; clothTex.needsUpdate = true; cloth.visible = true;
         outfit.parts.forEach(o => { spud.add(o); o.traverse(c => { c.frustumCulled = false; }); });
       }
@@ -615,8 +567,6 @@ export async function createSpud(container, opts = {}) {
         gl_FragColor = vec4(c,1.0); }` }); }
   };
 
-  // like the 2D model's faceYaw: past 3/4 his face turns slower than his body, so side-on he keeps a sliver of eye
-  // (Vega's turnaround), then lets go round the back
   function faceYaw(y) {
     const w = Math.atan2(Math.sin(y), Math.cos(y)), a = Math.abs(w), sg = Math.sign(w) || 1;
     let f = a < 0.8 ? a : 0.8 + 0.52 * (1 - Math.exp(-(a - 0.8) / 0.35));

@@ -25,22 +25,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦__%_
 @#/_¦~//~¦0xBABE~¦<HTTP 503?>¦0xAC1D?!¦0xAC1D?!¦::?!::¦4_04_4¦s_u_r%¦
 This ad blocker needs an ad blocker.
 ░▒▓█ */
-// door.mjs: THE DOOR (thursdaypotato.com's front). Claude Opus for ChikinNuglet, Nov 28 2026 (D-20261128-53; game/experiments/site-door/
-// STUDIO-CHECK.md). Everything here is the studio's: nothing painted, nothing generated.
-//  - THE VOID (D-20261128-60: "just a neon sign in a void. No door, no steel panel."): the sign hangs on two steel wires in the dark, a black
-//    floor far below to land on. (The first version, Nov 28 morning, stood it on a riveted steel panel: dropped.)
-//  - THE NEON: Chikin's logo, its OUTLINE bent as 12 mm glass tube (neon.py, shape only, his tagline left off: too small to bend), 1.0 m wide,
-//    hung on two 2 mm steel wires. Its colour = neon's spectral lines through the CIE matching functions (neon.mjs's own sum).
-//    Its light: the garage tube's 200 lm per 3.38 m, so 59 lm a metre (OURS, scaled from the garage bake), shared out over 24 points on the tube.
-//  - THE FALL: press it and it comes off the standoffs and falls by gravity to the floor. It breaks if the fall brings more energy than a 10 cm
-//    span of the tube can take (breaking.mjs's glass: ft 45 MPa, E 72 GPa, P = 4 ft Z / L, E = P^2 / 2k), the rule neon.mjs uses. The gas
-//    gets out and its light leaves the hall.
-//  - THE WORMHOLE: opens where the sign hung. Its size over time is the RECORDED throat of the studio's 'more ghost 1%' run (Einstein's
-//    equations evolved, game/experiments/wormhole-poke, the published Shinkai & Hayward 2002 behaviour: a throat given a little more exotic
-//    field blows open, 1 -> 5 times its size by t = 11). OURS: it starts 0.22 m across the throat, one run time unit = 0.3 s.
-//    What you see through it is traced, not drawn: every ray was followed through the Ellis / Morris-Thorne throat by the shelf's
-//    spacetime.mjs (lib/raytable.json). Rays that come back see this hall, bent; rays that go through land in CHIKIN'S ROOM, as its own page
-//    renders it from where the wormhole puts you (lib/far-*.webp, farside.py; D-20261128-55). Press the open wormhole to walk through.
 import * as T from '../potato3d/vendor/three.module.js';
 import { BREAK } from '../chikinnuglet/lib/engine/stock/breaking.mjs';
 import { optics } from '../chikinnuglet/lib/optics.mjs';
@@ -54,30 +38,24 @@ renderer.toneMapping = T.NoToneMapping;   // the last pass does the camera's cur
 view.appendChild(renderer.domElement);
 const scene = new T.Scene(); scene.background = new T.Color(0, 0, 0);
 const camera = new T.PerspectiveCamera(50, 1, 0.03, 40);
-const EYE = 1.55, BACK = 2.2;                                     // Potato's eye height (D-20261120-36), 2.2 m back from the plate
+const EYE = 1.55, BACK = 2.2;
 const DOOR = { w: 1.5, h: 2.2, t: 0.0015 };
 
 // ---------------- matter ----------------
 const steel = optics('steel'), concrete = optics('concrete');
 const steelM = new T.MeshStandardMaterial({ color: new T.Color(...steel.F0), metalness: 1, roughness: steel.roughness });
 const concreteM = new T.MeshStandardMaterial({ color: new T.Color(...concrete.albedo), metalness: 0, roughness: concrete.roughness });
-// THE VOID (D-20261128-60: "just a neon sign in a void. No door, no steel panel."): nothing round the sign but a dark floor far below it to land
-// on (powder-coat black, albedo 0.021: what's lit only by the sign itself). The sign hangs from two thin steel wires that go up into the dark.
 const floorM = new T.MeshStandardMaterial({ color: new T.Color(...optics('ink black').albedo), metalness: 0, roughness: 0.9 });
 const floor = new T.Mesh(new T.PlaneGeometry(12, 12), floorM); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 0); scene.add(floor);
 
 // ---------------- the neon ----------------
 const N = await fetch('lib/neon.json').then(r => r.json());
-const SIGN_Y = 1.42, OFF = 0.03, R = 0.006, rIn = 0.005, RHO_GLASS = 2500;       // 12 mm tube, 1 mm wall, soda-lime 2500 kg/m3 (neon.mjs)
-const KG = Math.PI * (R * R - rIn * rIn) * N.tube_m * RHO_GLASS + 0.3;            // + electrodes and wiring 0.3 kg (neon.mjs, OUR estimate)
+const SIGN_Y = 1.42, OFF = 0.03, R = 0.006, rIn = 0.005, RHO_GLASS = 2500;
+const KG = Math.PI * (R * R - rIn * rIn) * N.tube_m * RHO_GLASS + 0.3;
 const G = BREAK.glass, I = Math.PI * ((2 * R) ** 4 - (2 * rIn) ** 4) / 64, Z = I / R, SPAN = 0.1;
-// THE SOUND (the sound crew's door/sound.mjs: sparks from the neon circuit crossing Paschen's line, the transformer's hum, the glass's implosion).
-// In the void the tube's nearest conductor is the floor SIGN_Y below, not a steel panel 3 cm behind: C = 2 pi e0 L / acosh(h / a) gives ~50 pF
-// instead of 125 pF, and there's no hard wall behind to double the pops (baffle 1).
 const SND = createDoorSound({ tube_m: N.tube_m, runs: N.runs, listener: 2.2, n: { ...NEON, panelGap: SIGN_Y - R, baffle: 1 } });
 let stopCrackle = null;
 const P = 4 * G.ft * Z / SPAN, K = 48 * G.E * I / SPAN ** 3, E_BREAK = P * P / (2 * K);
-// colour: neon.mjs's sum (NIST neon I lines, rough weights, CIE 1931 fit of Wyman, Sloan & Shirley 2013) -> linear sRGB, brightest = 1
 const lobe = (l, m, a, b) => Math.exp(-0.5 * ((l - m) / (l < m ? a : b)) ** 2), cmf = l => [1.056 * lobe(l, 599.8, 37.9, 31.0) + 0.362 * lobe(l, 442.0, 16.0, 26.7) - 0.065 * lobe(l, 501.1, 20.4, 26.2), 0.821 * lobe(l, 568.8, 46.9, 40.5) + 0.286 * lobe(l, 530.9, 16.3, 31.1), 1.217 * lobe(l, 437.0, 11.8, 36.0) + 0.681 * lobe(l, 459.0, 26.0, 13.8)];
 const LINES = [[585.2, 1.0], [588.2, 0.5], [594.5, 0.5], [597.6, 0.3], [603.0, 0.3], [607.4, 0.4], [609.6, 0.5], [614.3, 0.6], [616.4, 0.3], [621.7, 0.3], [626.6, 0.5], [633.4, 0.6], [638.3, 0.6], [640.2, 1.0], [650.7, 0.5], [659.9, 0.3], [692.9, 0.4], [703.2, 0.6]];
 let cX = 0, cY = 0, cZ = 0; for (const [l, w] of LINES) { const c = cmf(l); cX += w * c[0]; cY += w * c[1]; cZ += w * c[2]; }
@@ -85,7 +63,7 @@ const rgb = [3.2406 * cX - 1.5372 * cY - 0.4986 * cZ, -0.9689 * cX + 1.8758 * cY
 const NEON_RGB = rgb.map(v => v / mxc), LM = 59 * N.tube_m;
 const glowM = new T.MeshBasicMaterial({ color: new T.Color(...NEON_RGB.map(v => v * 0.95)) });
 const haloM = new T.MeshBasicMaterial({ color: new T.Color(...NEON_RGB.map(v => v * 0.35)), transparent: true, opacity: 0.6, blending: T.AdditiveBlending, depthWrite: false });
-const deadM = new T.MeshStandardMaterial({ color: new T.Color(0.55, 0.55, 0.55), roughness: 0.1, metalness: 0 });   // broken glass, no gas: clear-ish grey (a stand-in look, as neon.mjs says)
+const deadM = new T.MeshStandardMaterial({ color: new T.Color(0.55, 0.55, 0.55), roughness: 0.1, metalness: 0 });
 const sign = new T.Group(); sign.position.set(0, SIGN_Y, 0); scene.add(sign);
 const tubes = [];
 for (const run of N.runs) { const path = new T.CurvePath(); for (let i = 0; i < run.length - 1; i++) path.add(new T.LineCurve3(new T.Vector3(run[i][0], run[i][1], 0), new T.Vector3(run[i + 1][0], run[i + 1][1], 0)));
@@ -99,9 +77,6 @@ const lamps = []; { const pts = []; for (const run of N.runs) for (let i = 0; i 
 // what it hangs from: two 2 mm steel wires from hooks in the sign's top tube up into the dark (5 m: OURS, out of frame)
 const hang = new T.Group(); scene.add(hang);
 for (const dx of [-0.35, 0.35]) { const top = SIGN_Y + N.height_m / 2, w = new T.Mesh(new T.CylinderGeometry(0.001, 0.001, 5, 5), steelM); w.position.set(dx, top + 2.5, 0); hang.add(w); }
-// HIS TAGLINE (D-20261126-01: "put it on a small printed steel plate with rivets, hanging under the neon sign by loops"): tagplate.mjs's plate
-// scaled with the sign (0.6 -> 1.0 m): mild steel 1.5 mm, 0.8 x 0.083 m, black ink print, four domed rivets, two 2 mm steel wire loops from
-// the sign's lower standoffs. The words are the ones read off his logo file (tagplate.mjs). It hangs from the sign, so it comes down too.
 const TAG = 'MAKES THINGS. SOME OF THEM WORK.', TW = 0.8, TH = 0.083, TAG_Y = SIGN_Y - N.height_m / 2 - 0.09;
 const tag = new T.Group(); tag.position.set(0, TAG_Y, 0); scene.add(tag);
 { const ink = optics('ink black').albedo, cv = document.createElement('canvas'), PPM = 2400; cv.width = Math.round(TW * PPM); cv.height = Math.round(TH * PPM);
@@ -119,9 +94,9 @@ for (const sx of [-1, 1]) { const top = new T.Vector3(sx * 0.35, SIGN_Y - 0.12, 
 let tagFall = null;
 
 // ---------------- the wormhole's record and its traced rays ----------------
-const RUN = await fetch('lib/throat.json').then(r => r.json());        // [[t, throat_R], ...] from wormhole-poke/record.json, unchanged
+const RUN = await fetch('lib/throat.json').then(r => r.json());
 const RT = await fetch('lib/raytable.json').then(r => r.json());
-const B0 = 0.22, T_UNIT = 0.3;                                           // OURS (said in STUDIO-CHECK): start size, run time -> seconds
+const B0 = 0.22, T_UNIT = 0.3;
 const throatAt = s => { const t = s / T_UNIT, L = RUN.log; if (t <= L[0][0]) return L[0][1]; for (let i = 1; i < L.length; i++) if (t <= L[i][0]) { const k = (t - L[i - 1][0]) / (L[i][0] - L[i - 1][0]); return L[i - 1][1] + (L[i][1] - L[i - 1][1]) * k; } return L[L.length - 1][1]; };
 const OPEN_S = RUN.log[RUN.log.length - 1][0] * T_UNIT;
 const ND = RT.d.length, NA = RT.nAlpha, tab = new Float32Array(ND * NA * 4);
@@ -200,7 +175,7 @@ function land() { if (stopCrackle) { stopCrackle(); stopCrackle = null; } const 
   W.last = { kg: +KG.toFixed(2), dropM: +h.toFixed(2), impactJ: +Ein.toFixed(2), breakJ: +E_BREAK.toFixed(4), breaks }; fall = null;
   if (!breaks) { W.state = 'down'; return; }
   SND.breakGlass(Ein, { kg: KG, tilt: sign.rotation.x }); SND.stopHum();   // the gas is out: no load (the transformer would still hum on open circuit; we stop it with the light: OURS)
-  sign.updateMatrixWorld(true); for (const m of tubes) { const run = m.userData.run; for (let i = 0; i < run.length - 1; i += 2) {   // short pieces where it lay (neon.mjs)
+  sign.updateMatrixWorld(true); for (const m of tubes) { const run = m.userData.run; for (let i = 0; i < run.length - 1; i += 2) {
       const a = new T.Vector3(run[i][0], run[i][1], 0).applyMatrix4(sign.matrixWorld), b = new T.Vector3(run[i + 1][0], run[i + 1][1], 0).applyMatrix4(sign.matrixWorld), L = a.distanceTo(b); if (L < 0.004) continue;
       const bit = new T.Mesh(new T.CylinderGeometry(R, R, L * 0.9, 6), deadM); bit.position.copy(a).add(b).multiplyScalar(0.5); bit.position.y = R;
       bit.lookAt(b.x, R, b.z); bit.rotateX(Math.PI / 2); bit.rotation.y += (Math.random() - 0.5) * 0.6; scene.add(bit); bits.push(bit); } }
@@ -218,7 +193,6 @@ W.knock = knock; W.sound = SND;
 let last = performance.now();
 function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (!held) { meterT -= dt; if (meterT <= 0) { meterT = 0.5; meter(); } expo += (wantExp - expo) * Math.min(1, dt); }
-  // the tube's own glow, drawn hue-kept at what the camera can show (neon.mjs's shoulder, said): its input to the curve stays ~1.2 x its colour
   glowM.color.setRGB(...NEON_RGB.map(v => v * 1.2 * 0.6 / expo * SND.lit)); haloM.color.setRGB(...NEON_RGB.map(v => v * 0.35 * 1.2 * 0.6 / expo * SND.lit));   // the glow flickers with the same circuit that sparks
   if (tagFall) { tagFall.v.y -= 9.81 * dt; tag.position.addScaledVector(tagFall.v, dt); tag.rotation.x += tagFall.w * dt;
     if (tag.position.y - TH / 2 <= 0) { tag.position.y = 0.0008; tag.rotation.set(-Math.PI / 2, 0, (Math.random() - 0.5) * 0.3); tagFall = null; W.tagDown = true; } }
