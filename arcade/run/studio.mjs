@@ -25,17 +25,6 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 0xBABE~¦<HTTP 503?>¦^^::#¦!?%~¦!?%~¦%_?!%¦0xB00_7¦__%__¦^^::#¦::?!::¦@_@?!¦0xAC1D?!¦
 Y0U_W0N_MORE_ACC0UNTS_404¦weird—eird?!¦[ENOBUFS]¦[404:THOUGHT_MISSING]
 ░▒▓█ */
-// studio.mjs — THE LEVEL STUDIO (Nov 7, crew Ground Truth). Open the game with ?studio (run/index.html?studio).
-// Chikin: "i want to make myself a level designer too … somethign where i can easily make stairs and ramps and add and take away
-// assets" / "and drops" / "using the aesthetics we already have" / "so i can edit the levels that we have" / "so that way i can
-// continue working while you sleep".
-// Potato: "give him the hammer … nothing he does can break the real thing."
-//
-// HOW IT WORKS: the real game draws the level, held still at one moment of the song (main.mjs: RUN.studio). This file only adds the
-// panel under the stage and a see-through layer over it for pointing. His changes are a small list (studio-edits.mjs) that the level
-// is rebuilt with; the level's own .mjs file is never written. SAVE sends the list to tools/serve.py (run/levels/edits/<level>.json).
-//   pick a level · scrub the song (the bar, the wheel, [ ]) · pick a piece, click where it goes · drag it · drag its right edge to make it
-//   longer · click one of the level's own things to switch it off (H) · ⌘Z / ⇧⌘Z · space = play from here (esc = stop) · ⌘S = save
 import * as T from '../play/vendor/three.module.js';
 import { PAINT, DEFAULT_OBJECTS, IG_OBJECTS } from './obstacles.mjs';
 import { THINGS, itemObjs, sigs, floorAt, EDITS_V } from './studio-edits.mjs';
@@ -53,12 +42,8 @@ const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(LS + '.' 
 window.STUDIO_LIVE = window.STUDIO_LIVE || {};
 let lvl = (lsGet('last') && lsGet('last').id) || 'thursday-potato', T0 = (lsGet('last') && lsGet('last').t) || 12;
 let draft = null, sel = null, tool = null, hist = [], fut = [], dirty = false, state = 'busy', drag = null, hover = null, mouse = null, playFrom = 0;
-// FOOTPRINTS (the crew's bold choice — cut it by setting this to false): after "play from here", the last three tries stay drawn over the
-// level as dotted purple footprints, with a burst where he fell, and a mark on the song bar. Potato: "the only provable thing is the footprint."
 const FOOTPRINTS = true;
 const trails = {};   // where he actually went on the last tries, per level
-// POTATO SIGNS IT (pass-2 engineer's bold choice — cut it by setting this to false): every save, Potato answers in one faint line of his
-// own lettering over the stage. Lines are DRAFTS for Chikin to keep / cut / rewrite (POTATO-VOICE.md §14); they're only ever seen here.
 const SIGNS = true;
 const SIGN_LINES = ['fair. that\'s yours now.', 'clean, on purpose.', 'i\'ll run it. no promises.', 'the level as built is still there. breathe.',
   'ok ok. that\'s the move.', 'you built a room. i\'ll find the door.', 'saved. unlike some thursdays.', 'a stair is a jump with a plan.'];
@@ -544,7 +529,6 @@ addEventListener('keydown', async e => {
 }, true);
 addEventListener('keyup', e => { if (state !== 'play' && !(e.target && e.target.tagName === 'INPUT')) e.stopImmediatePropagation(); }, true);
 
-// ---------------- saving (tools/serve.py's save door), the backup, reset ----------------
 async function save() {
   await idle(); const body = JSON.stringify({ ...draft, live: undefined, level: lvl, v: EDITS_V });
   try { const r = await fetch(`/studio/save/${lvl}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }); const j = await r.json().catch(() => ({}));

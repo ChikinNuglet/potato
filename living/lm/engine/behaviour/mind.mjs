@@ -25,14 +25,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦!?%~
 <HTTP 503?>¦0xAC1D?!¦%_?!%¦::?!::¦[HTTP_404]¦~//~¦@#/_¦ANT1V1RUS_bec@me_V1RUS_0xFF¦
 [E_COMEBACK_DROPPED]¦Uninstall shame in three easy steps.¦que—ue_7
 ░▒▓█ */
-// mind.mjs — ONE Potato's head: moods that drift, two slow drives, the picker (what he does next and never the same way
-// twice), and which answer he gives to a thing done to him. No rig, no physics, no clock of its own: time comes in as seconds.
-// Everything here is read from data/behaviour.json. Ported from Last Five's reference picker (tools/behaviour_check.py simulate)
-// and then extended with what the board asked for: two clocks (eyes / body), smug needs a cause, no two travels in a minute,
-// the first minute, personalities and their wont, ladders / variants / rings, THE NO.
-// Behaviour Designer (seat 4), Build round, team Not A Screensaver.
-// Round 3 (the director's notes): pick() takes { tag, must } so the brain can ask for a place, his own glitch, or SOMETHING when the
-// body gap is at its cap. The no-repeat rules (last five, pairs, triples) are never relaxed; only quota, share cap, travel gap, cooldown.
 
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 

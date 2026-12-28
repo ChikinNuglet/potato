@@ -1,5 +1,4 @@
 {
- "made": "game/experiments/studio56-room/cyclotron/make.mjs",
  "geom": {
   "chamber": {
    "rOut": 0.05715,
@@ -160,14 +159,12 @@
    "turns": 6.50950000000094
   },
   "showTurnSeconds": 0.5,
-  "slowdown": 4953337,
-  "src": "game/experiments/cyclotron/run-3b.mjs (attempt 2, PASS), re-run live with charges.mjs unchanged"
+  "slowdown": 4953337
  },
  "reported": {
   "big_keV": 80,
   "small_keV": 13,
-  "wavelength_small_m": 76,
-  "src": "Lawrence & Livingston 1931 (AIP \"The First Cyclotron\"; National Academies memoir of Livingston), as read by game/experiments/cyclotron/DONE.md"
+  "wavelength_small_m": 76
  },
  "look": {
   "brass": [

@@ -25,7 +25,6 @@ h0ld—¦[ETIMEDOUT]¦EFAULT//¦[HTTP_404]¦ERR:418¦[E_SNARK_OVERRUN]¦:_:#¦[E
 #//?!¦@_@?!¦__%__¦~//~¦0xAC1D?!¦ERR:418¦0xB00_7¦<HTTP 503?>¦[HTTP_404]¦s0__FF?!¦
 ADBL0CKER_requires_ADBL0CKER//¦^^::#¦PREM1UM_P0TAT0_upgrade_0xBAD
 ░▒▓█ */
-// the ten levels, in album order (Chikin: Thursday Potato first, Last Lights On last). `ready` = built and solved.
 export const LEVELS = [
   { id: 'thursday-potato', n: 1, title: 'Thursday Potato', place: 'the 404', power: null },
   { id: 'get-down', n: 2, title: 'Get Down', place: 'the party server', power: 'disco' },

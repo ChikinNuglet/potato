@@ -27,68 +27,11 @@ ATTITUDE_CHECKSUM?!¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think�
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xBABE~¦<HTTP 503?>¦#:#?!¦0xAC1D?!¦<HTTP 503?>¦!?%~¦%_?!%¦!?%~¦
 @_@?!¦::?!::¦__%__¦@_@?!¦fr33_p3rsonality_UPGR@DE_0x00¦no—n—0¦4_04_4¦resu—me
 ░▒▓█ */
-// levels/confidently-incorrect-story.mjs — CONFIDENTLY INCORRECT, REDONE FROM ITS CHAPTER (team Both Rooms, the Builder, Nov 18 2026).
-// Played at ?play=confidently-incorrect-story. Chikin, Nov 18: "do the interviews first, then build the levels" / "redo all of them
-// right, not just the new ones". Built from game/proposals/2026-11-18-levels-b/confidently-incorrect-story/LEVEL-PLAN.md (the Designer)
-// and game/proposals/2026-11-18-levels-b/POTATO-SEAT.md (the six pictures). The chapter is draft 3, not canon until Chikin says so.
-//
-// THE FORM: A MOVING PLATFORMER in the Fact Factory (his ruling, D-20261118-69). Why: a level whose move is falling and climbing back
-// needs height on screen and a bottom to land on; in a runner a fall is the end. Side-on the whole way, one fixed camera
-// (Chikin: "keep it side" / "no switcing perspectives to 3d" / "dont get crazy like that"): theme.viewH 9.6, camFix 4.0, nothing else.
-//
-// HOW IT IS PLAYED (the rules are in modes/confidently-incorrect-story.mjs)
-//   → / ←      walk ahead / back along the line, inside his window        ↑  hop, ↑ again in the air: one more        ↓  duck
-//   Space      his tear: a jam gate passes through him; at 96.09 it makes the invented source solid under him
-//   Space + ←  THE LADDER GLITCH, after he is knocked off (Chikin: "glitch plus back seems to work"): hat, box, ladder, box, ladder, back up
-//   A miss costs time off the line and nothing else. No points, lives, streaks, receipts or restarts
-//   (Chikin: "strictly level design and game mechanics" / "dont worry about scoring yet").
-//
-// THE SCREEN IS LAID OUT ROUND WHERE HE STANDS (the plan's strip map; the painter's canvas is 960 x 540):
-//   he keeps to canvas x 95 to 365 · his way back up (boxes, ladders) x 75 to 405 · the lyric owns the top, above y 100
-//   A  the sticker wall, one at a time on its word: centre x 595, y 104 down to the line          (D-20261112-56)
-//   B  the chapter's pictures, under the line: x 420 to 800, from the line's underside to the bottom belt
-//   C  tall things on the right: x 806 to 952 (the hopper, the booth lamp, the box with a ribbon, the furnace doors, the corner)
-//
-// WHAT HAPPENS BEHIND HIM (Chikin: "TELL THE STORY IN THE BACKGROUND"), each on its sung line or his tap:
-//   -14     the laptop screen: the question typed live, stumbling and backing up; the boot lines fail from his tap 5.63
-//   10.79   the screen tears green; 13.4 the taskbar (the line) ends under him: FALL 1, the lesson
-//   13.2    C: the hopper swallows the questions as sheets of paper, one a beat. 18.64 B: crates come out stamped, no two marks alike
-//   39.58   B: one crate with a lettuce leaf out from under its lid, stamped on "Bezos" 40.36. A: the portrait sticker, plain, faded, no plate
-//   62.65   B: three presses that never agree, one a syllable on PO-TA-TO, then one a beat: one crate, a different dent from each
-//   72.19   C: a lamp comes on in a booth (the heckler is never a person)
-//   85.07   the line snaps on "FLIES": FALL 2. The presses stop mid-air on "CLIFF" and slide off
-//   95.68   B: a catwalk of doors; one opens on each sung line and a small potato in a hard hat comes out carrying a crate, no two alike
-//   121.90  one crate is painted over white and stamped again
-//   129.31  the hard hats go door to door; on "seven" 142.54 they all stop for a beat
-//   144.97  C: a box the factory did not make, with a ribbon round it, rides in and stops on his tap. 145.52 every machine stops.
-//           146.41 one door shuts. Nothing else lands until 150.23.
-//   158.50  C: the furnace doors crack on "FIRE" and blow open at 159.53: everything lit hard from that one side. Every door is shut.
-//   175.09  FALL 3, in the dark: the ladder's yellow rungs are the brightest thing on screen
-//   192.98  B: bread, lettuce, a mountain, a toothpick
-//   206.23  eight lamps lit, every door open, every hard hat out and turned the same way. From 213.89 a lamp goes off on each sung
-//           line and a door shuts on every second one. By 230.49: dark, no one.
-//   232.69  B: one plain white crate, the only lit thing. The stamp comes down three times and leaves no mark. 236.46 a corner of the wall lets go: cardboard.
-//   241.3   the factory folds flat (slammed on 242.47): THE LAST FALL. A ladder, leaning on nothing. He climbs it and stops.
-//
-// DUCKED (imported, never edited): ci-factory.mjs (COURSE on his sung words, LEDGES, SECTIONS, BOOSTS, ZONES, P, END, PREROLL),
-// confidently-incorrect.mjs (parseWords, AIRLESS), ci-video-stickers.mjs (the wall), modes/last-lights-on.mjs (drawSpud: the real
-// model, small). COPIED from story-confidently-incorrect.mjs, which exports only its two painters: the kit (box, poly, circ, stripes),
-// the palettes (PAL), the sticker wall with its stamps and plates, the hard hat prop, the look of crates, press heads and gates.
-// COPIED from modes/get-down-story.mjs: bakeFriends (the small potatoes are the real model, never an oval).
-// CARRIED OVER from the front door page (pushwork/potato-site/index.html): the ladder (#ladder: rails #d9932e, rungs #f2b84b, ink
-// #120a05) and the whole of stuck(): two jumps that do not make it, the shake, the zap into the hard hat, the climb.
-//
 // OUT, as old story or against today's rules (do not put these back): Kevin on screen in any form (the kid, his crate, his sticker,
 // the tether, the shred, the scared face); the monitor and every message after the opener (all of "Mom"); the four flinches at 171,
 // 176.3, 203.7, 227.6; the slip; the desk at dawn and the newspaper; LIES SHIPPED, its counter and the secret board (scoring); the
 // crown; the thought bubble; the population counter; the face in the QC booth; words typed onto crates by code (SALAD: it is a
 // lettuce leaf now); the MIT arch and the ANSWER sign (words on things); launches, pads, tubes, the floors' heights, zoomAt; retry
-// points, deaths, vat liquid (a gap is open air); the plate under the portrait. Not built yet: see BUILD.md.
-//
-// THE FIXER'S PASS (Nov 18, after the Tester's stills; game/proposals/2026-11-18-levels-b/confidently-incorrect-story/DONE.md): his way back
-// up is drawn behind the line (lineOver) · the ladder is wider than he is and glows in the dark · the three presses stand in frames the
-// whole of B tall · nothing on the line is drawn during the stall until 149.4 · a sticker stays up to 9 s and sits above any step that
-// passes under it · the white flash at 13.18 is over before the first fall · the hard hats are all out by 206.5 and none leaves the catwalk.
 import { W, H, clamp, ease, rnd, glow } from '../story.mjs';
 import { parseWords, AIRLESS } from './confidently-incorrect.mjs';
 import * as D from './ci-factory.mjs';
@@ -154,7 +97,6 @@ const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif', MONO = '"Major Mo
 const lerp = (a, b, k) => a + (b - a) * k;
 const hx = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
 const mix = (a, b, k) => { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], clamp(k))).toString(16).padStart(2, '0')).join(''); };
-// ---- the kit (copied from story-confidently-incorrect.mjs; no white sticker edge: D-20261105-09) ----
 function box(ctx, x, y, w, h, fill, o = {}) { ctx.save(); ctx.lineJoin = 'round'; ctx.fillStyle = fill; ctx.fillRect(x, y, w, h);
   if (o.band) { ctx.fillStyle = o.band; ctx.fillRect(x + w * 0.72, y, w * 0.28, h); } ctx.lineWidth = o.ink ?? 3; ctx.strokeStyle = INK; ctx.strokeRect(x, y, w, h); ctx.restore(); }
 function poly(ctx, pts, fill, ink = 3) { ctx.save(); ctx.lineJoin = 'round'; ctx.beginPath(); pts.forEach(([a, b], i) => i ? ctx.lineTo(a, b) : ctx.moveTo(a, b)); ctx.closePath();
@@ -166,7 +108,6 @@ function txt(ctx, s, x, y, size, col, o = {}) { ctx.save(); ctx.font = `${o.w ||
 // Chat's art (run/assets/ci): only the hard hat prop is used here. Optional: null until loaded, and in node.
 const ART_BASE = new URL('../assets/ci/', import.meta.url).href, ART = {};
 function art(n) { if (typeof Image === 'undefined') return null; let im = ART[n]; if (!im) { im = ART[n] = new Image(); im.decoding = 'async'; im.src = ART_BASE + n + '.webp'; } return im.complete && im.naturalWidth > 0 ? im : null; }
-// the construction-crew's hard hat (the built level's hardHat(): Chat's prop, or the drawn one until it has loaded)
 function hardHat(ctx, x, y, s, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const im = art('prop_hardhat_small');
   if (im) { const k = Math.min(s * 1.3 / im.naturalWidth, s / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k; ctx.drawImage(im, -w / 2, s * 0.12 - h, w, h); ctx.restore(); return; }
   ctx.beginPath(); ctx.arc(0, 0, s * 0.42, Math.PI, 0); ctx.closePath(); ctx.fillStyle = HAZ; ctx.fill(); ctx.lineWidth = Math.max(1.5, s * 0.07); ctx.strokeStyle = INK; ctx.stroke();
@@ -195,8 +136,6 @@ const wx = x => AX + (x - A0) * U, ox2 = ox => AX + ox * U, wy = y => YB - y * U
 const RB = { x0: 420, x1: 800, cx: 610 }, RC = { x0: 806, x1: 952, cx: 879 }, RA = { cx: 595, top: 104 };   // the strip map's B, C and A
 const bTop = () => YL + 0.75 * U, bFloor = () => YB - 6;             // B runs from under the line to the bottom belt
 
-// ---------- THE SCREEN (-14 -> 13.18): picture 1. The question typed live, stumbling and backing up (D-20261118-68; the typing is
-// the plan's CALL (a): "Nipp", back to "Ni", then "epal", then the sign-off. Undo: import KEYS1 from ci-factory.mjs). ----------
 const PRE = 'Dear Potato, what is the capital of ', Q1 = PRE + 'Niepal?', SIGN = 'thanks, Kevin';
 const KEYS = [[-13.0, ''], [-8.6, PRE], [-8.0, PRE], [-7.3, PRE + 'Nipp'], [-6.7, PRE + 'Nipp'], [-6.25, PRE + 'Ni'], [-5.9, PRE + 'Ni'], [-5.0, Q1], [-4.2, Q1], [-2.6, Q1 + ' ' + SIGN], [99, Q1 + ' ' + SIGN]];
 function typed(t) { for (let i = 0; i + 1 < KEYS.length; i++) { const [ka, sa] = KEYS[i], [kb, sb] = KEYS[i + 1]; if (t >= kb) continue; if (t < ka) return '';
@@ -227,7 +166,6 @@ function screen(ctx, t) {
 // ---------- the wall, the bottom belt ----------
 function wall(ctx, t, pal) {
   ctx.fillStyle = pal.wall; ctx.fillRect(0, 0, W, H);
-  // wall panels going by, slower than the line (they only move: the story is in the pictures, D-20261112-56)
   const sp = 150, off = ((A0 * U * 0.35) % sp + sp) % sp; ctx.fillStyle = pal.wall2;
   for (let x = -off; x < W; x += sp) { ctx.fillRect(x, 0, 5, YB); ctx.fillRect(x + 12, 110, sp - 26, 3); }
   ctx.fillRect(0, 96, W, 6);
@@ -263,10 +201,8 @@ function stickers(ctx, t, dark) {
     const u = t - o.t, inK = clamp(u / 0.16), sc0 = inK < 0.6 ? lerp(0.6, 1.06, inK / 0.6) : lerp(1.06, 1.0, (inK - 0.6) / 0.4), out = clamp((t - (o.end - 0.2)) / 0.2), sc = sc0 * (1 - 0.08 * out);
     let h = H0 * sc, w = h * im.width / im.height; if (w > W * 0.42 * sc) { w = W * 0.42 * sc; h = w * im.height / im.width; }
     const cx = RA.cx - out * 40, top = RA.top + (H0 - h) * 0.5, rot = (lerp(-6, -2, inK) + 8 * out + (o.key.length % 3 - 1) * 1.5) * Math.PI / 180;
-    // the portrait at "Jeff Bezos" stays as approved: plain, faded in the back, no name on it (D-20261103-57, D-20261112-28)
     const a = (o.key === 'bezos' ? 0.45 : 0.97) * (1 - 0.35 * dark) * (1 - out);
     ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, top + h / 2); ctx.rotate(rot); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
-    // the video's own stamps and plates on the stickers stay as approved Nov 12 (they are words on things: the plan's CALL (d), one for Chikin)
     for (const m of o.marks) { if (t < m.t) continue; const k = clamp((t - m.t) / 0.12); ctx.save(); ctx.globalAlpha = (1 - out) * (1 - 0.35 * dark); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       if (m.kind === 'stamp') { const sz = lerp(2.1, 1, k * k), fs = Math.max(13, Math.min(26, (w * 0.95) / Math.max(8, m.text.length) * 1.5));
         ctx.translate(cx + w * 0.10, top + h * 0.62); ctx.rotate(-0.21 + (m.text.length % 3 - 1) * 0.04); ctx.scale(sz, sz); ctx.font = `700 ${fs}px ${MONO}`;
@@ -479,7 +415,6 @@ function ladder(ctx, x, yBot, yTop, a) { if (a <= 0.01) return; const w = G.LAD_
 function buildBox(ctx, t, x0, w, h, at, seed) { if (at == null || t < at) return; const k = clamp((t - at) / G.BOX_FALL), q = clamp((t - at - G.BOX_FALL) / G.SQUASH), drop = (1 - k * k) * G.BOX_DROP * U;
   const sq = k >= 1 ? 1 - 0.14 * Math.sin(Math.PI * q) * (1 - q) : 1, hh = h * U * sq, ww = w * U * (2 - sq), x = ox2(x0) - (ww - w * U) / 2, y = YB - hh - drop;
   box(ctx, x, y, ww, hh, CARD, { ink: 4, band: CARD2 }); ctx.fillStyle = '#d8c08a'; ctx.fillRect(x + ww * 0.42, y + 2, ww * 0.12, hh - 4); stripes(ctx, x + 2, y + hh - 10, ww - 4, 8, HAZ, INK, 7);
-  // it lands: specks in its own cardboard colour with an ink edge (the Ghost crew's landSpecks)
   if (k >= 1 && q < 1) for (let i = 0; i < 16; i++) { const d = i % 2 ? 1 : -1, sx = (d > 0 ? x + ww : x) + d * q * (16 + 46 * rnd(seed * 31 + i, 1)), sy = YB - Math.sin(Math.PI * q) * (10 + 30 * rnd(seed * 31 + i, 2)), r = 2.5 + 2.5 * rnd(seed * 31 + i, 3);
       ctx.save(); ctx.globalAlpha = 1 - q; circ(ctx, sx, sy, r, CARD, 1.5); ctx.restore(); } }
 // the screen x his boxes and ladders take up right now (null: none)
@@ -552,9 +487,6 @@ async function bakeFriends(base) {
   } catch (e) { /* no small potatoes is better than faceless ones */ }
   try { api.renderer.dispose(); api.renderer.forceContextLoss(); } catch (e) {} bx.remove();
 }
-// the level's own view: it hands the course to the painter, bakes the small potatoes, and paints the one thing that goes IN FRONT of
-// him: the hard hat, on only from the hat glitch to the step back onto the line (the plan's CALL: costume null, he runs the line bare.
-// Undo: costume: 'construction-crew', costumeAt: 10.17 in build() below, and take over() out).
 const HAT_DX = 0.04, HAT_DY = 1.2;                                // (where the top of his head is: the built level's CROWN_DX; the height is the plan's estimate, for the Tester to measure)
 export function facView({ C, base }) {
   useCourse(C); bakeFriends(base || '../play/'); art('prop_hardhat_small');

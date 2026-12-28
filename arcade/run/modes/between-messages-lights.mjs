@@ -27,31 +27,12 @@ hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦@#/_¦ERR:418¦@_@?!
 [HTTP_404]¦0xBABE~¦ERR:418¦__%__¦0xB00_7¦~//~¦dec0d—¦
 Meet a chatbot who remembers your birthday. Trial expires tomorrow.¦loadi—404?¦s0r—t@
 ░▒▓█ */
-// modes/between-messages-lights.mjs — Between Messages: THE BURGLAR AND THE LIGHTS (Claude, Nov 17 2026; first playable, on his "Yes, build it").
-// Chikin, in order, after playing the sky version: "with this, the way it moves, and he stops and spins, it would be cool if it was stuff
-// randomly falling he had to avoid" / "between messages, thats when hes gathering data right?" / "but like that doesnt fit a superhero" /
-// "the burgler" / "its lights" / "oh, when he stops and spins, thats when hes downloading their data" / "so its both, you miss lights, and
-// you download data" (D-20261117-71).
-// The movement is the first pass's (modes/between-messages-heist.mjs) with his canon keys. What is new:
-//   · THE STREET IS WHOLE. No trenches, no messages to ride: nothing here is about jumping. Porches and roofs are still there to stand on.
-//   · LIGHTS come on along the street, each one on one of HIS OWN taps for this song. A window warms (it flickers), then it is on and throws
-//     a pool of light on the pavement, then it goes dark again. STANDING in a lit pool he is seen.
-//   · DOWNLOADING: holding ← he stops (the song goes on without him, so he is standing still on the street while the screen leaves him).
-//     Stopped by a house, in the dark, on the ground: he spins and its data comes down to him. Let go, or a light finds him, and it stops.
-//     So the loop is: run ahead, stop by a house and spin, get out before the light or before the screen leaves him behind.
-//   · SEEN (first guess, Chikin has not ruled on what being caught costs): the download he was on is lost and his streak breaks. Never the
-//     run, never a house he already has.
-//   · SPACE is his glitch, canon: for a moment he passes through, so a light that catches him mid-glitch does not see him.
-//   · Only being left behind by the song sends him back (to the last house).
 import { makeScore } from '../score.mjs';
 const DT = 1 / 120, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const G = { RUN: 4.4, OXMIN: -5.0, OXMAX: 5.4, FOOT: 0.28, COYOTE: 0.08, JBUF: 0.1, HOP_H: 1.35, FLIP: 0.72, PHASE: 0.4, GCOOL: 0.56,
   DL_R: 3.0, DL_TIME: 0.6, BLINK: 1.9, CALM: 6, SEEN_COOL: 1.3, LOW: 1.3,
-  // (team pass, Nov 17, the Builder of Couple More Seconds) Chikin: "i want him to have stuff fallin on him when hes standing still, so you have to glitch"
   STILL_FREE: 0.9, DROP_TELL: 0.56, DROP_FALL: 0.28, DROP_HW: 0.55, LATE_LAND: 0.45, LATE_FALL: 0.2,
-  // Chikin: "you should have to spin while you move sometimes"
   DTAP: 0.28, SPIN_RUN: 1.2, WIRE_R: 1.2, WIRE_LIFE: 4, WIRE_IN: 3, FLIP_SPIN: 0.5 };
-// (Nov 17, first hand test: stopped at mid-screen the song leaves him in 0.71 s, so a download has to fit inside that: 0.6 s, and a wider reach.)
 export const RUN = { bank: {} };
 const PREPS = new WeakMap();
 export function prep(C) {
@@ -81,10 +62,6 @@ export const litAt = (Pp, x, y, t, s) => y < G.LOW && Pp.lights.some(l => t >= l
 // ---- where a message on the wire is right now. It overtakes him from behind at the song's speed plus a little (exactly the speed he spins along at),
 // for WIRE_LIFE seconds, then it speeds up and is gone off the front. lag = how far the street had been held when it appeared (like a light). ----
 export const wireX = (x0, t0, t, V, lag) => x0 - (lag || 0) + (V + G.SPIN_RUN) * (t - t0) + (t > t0 + G.WIRE_LIFE ? 9 * (t - t0 - G.WIRE_LIFE) ** 2 : 0);
-// ---- caught: ONE rule for a light and for a typing bubble (the Feel seat). What he was taking is lost and his streak breaks; never the run.
-// (What being caught costs is still Chikin's call: this is the first guess that was already here, only shared.) ----
-// THREE STRIKES (Chikin's pick, Nov 17, D-20261117-82, after "you cant die at all"): each time he is caught the street wakes up a bit more
-// (s.heat; the painter makes the night lighter). The third time he is caught for real and goes back to the last house. Taking a house calms it.
 function caught(s, t, by) {
   s.seenUntil = t + G.SEEN_COOL; s.heat = (s.heat || 0) + 1; s.heatAt = t; if (s.heat >= 3) s.busted = true;
   if (by === 'light') { s.seenAt = t; s.seen++; } else { s.bubAt = t; s.bubbled++; }
@@ -107,8 +84,6 @@ export const mode = {
   },
   step(s, inp, t, api) {
     const C = api.C, Pp = prep(C), K = Pp.K, V = Pp.V;
-    // Chikin, Nov 17: "it should move, and when you spin, it holds the level still". Holding back, the street waits for him: s.lag is how far
-    // it has been held. The song never waits, so lights still come on on his taps, around wherever he is standing.
     const hold = !!inp.Lh && !inp.Rh; if (hold) s.lag += V * DT;
     const A = Pp.X(t) - s.lag;
     for (const l of Pp.lights) { if (l.warm > t) break; if (s.llag[l.i] == null) s.llag[l.i] = s.lag; }
@@ -117,19 +92,14 @@ export const mode = {
     const L = !!inp.Lh, R = !!inp.Rh;
     if (s.blink > 0) s.blink = Math.max(0, s.blink - DT);                // SPACE: his glitch, canon
     if (inp.G && (s.glitchAt == null || t - s.glitchAt >= G.GCOOL)) { s.blinkFrom = { x: s.x, y: s.y }; s.blink = 0.22; s.glitchAt = t; s.glitchKind = 'blink'; s.glitches = (s.glitches || 0) + 1;
-      // Chikin, Nov 17: "his glitch should also be his boost in whatever direction" / "like a little teleport": he is gone here and there on one step.
-      const bx = inp.Lh ? 0 : inp.Rh ? 1 : 0;   /* (Chikin, same night: "or left is hold still, so its hold still while glitching": left always means stay, so a glitch with left held never moves him; the hop is forward or up) */ void s.downloading;   /* (Chikin, Nov 17: "his glitch has to stay put when downloading": mid-take he phases where he stands) */ if (bx) s.x += bx * G.BLINK; if (inp.Uh && !bx && !inp.Lh) { s.y += G.BLINK * 0.6; s.ground = false; s.sup = null; s.vy = Math.max(s.vy, 0); s.lastGround = -9; } s.blinkDir = bx; }
+      const bx = inp.Lh ? 0 : inp.Rh ? 1 : 0;    void s.downloading;    if (bx) s.x += bx * G.BLINK; if (inp.Uh && !bx && !inp.Lh) { s.y += G.BLINK * 0.6; s.ground = false; s.sup = null; s.vy = Math.max(s.vy, 0); s.lastGround = -9; } s.blinkDir = bx; }
     s.phase = s.glitchAt != null && t - s.glitchAt < G.PHASE ? 1 - (t - s.glitchAt) / G.PHASE : 0;
     s.sdir = L && !R ? -1 : 1;
-    // Chikin, Nov 17: "you should have to spin while you move sometimes". The Feel seat's key: tap → twice and HOLD the second one = he spins as he runs
-    // (no key gets a new job: every press of → already spins him once). Spinning costs him speed. The Level seat's reading also counts: his flip
-    // (↑, then ↑ again in the air) is a spin on the move too.
     { const rEdge = R && !s.rWas; s.rWas = R; if (rEdge) { if (t - s.rTapAt <= G.DTAP) s.spinRun = true; else s.rTapAt = t; } if (!R || L) s.spinRun = false; }
     // ---- along the street: with the song, ahead of it, or stopped while it goes on ----
     const ox = s.x - A, want = R && !L ? V + (s.spinRun ? G.SPIN_RUN : G.RUN) : L && !R ? 0 : V + clamp(-ox * 0.9, -0.7, 0.7);
     s.vx += (want - s.vx) * Math.min(1, DT * (hold ? 40 : 14)); s.x += s.vx * DT;
     if (s.x - A > G.OXMAX) { s.x = A + G.OXMAX; s.vx = Math.min(s.vx, V); }
-    // Chikin, Nov 17: "he dies if you stop too long". He no longer does: the edge of the screen carries him along (and being carried is not stopped, so no download there).
     s.pushed = false; if (s.x - A < G.OXMIN + 0.5) { s.x = A + G.OXMIN + 0.5; s.vx = Math.max(s.vx, V); s.pushed = true; }
     s.walking = s.ground; s.ox = s.x - A; s.ducking = !!inp.Dh && s.ground;
     // ---- up and down (canon: up hops, up again in the air flips, down ducks) ----
@@ -144,14 +114,6 @@ export const mode = {
     // ---- the lights: STANDING in a lit pool (on the ground, low, not mid-glitch) and he is seen ----
     const lit = s.ground && !(s.phase > 0) && litAt(Pp, s.x, s.y, t, s); s.lit = lit;
     if (lit && t >= s.seenUntil) caught(s, t, 'light');
-    // ---- THE TYPING BUBBLES. Chikin, Nov 17: "i want him to have stuff fallin on him when hes standing still, so you have to glitch".
-    // What falls (the Potato seat): somebody upstairs starting to type: a bubble with three dots, never a thing thrown at him.
-    // The rule (the Feel seat): s.still counts up while he is stopped (holding ←) and runs down twice as fast when he is not. A short stop is free
-    // (STILL_FREE: a clean 0.6 s take never draws one). Then the dots count one, two, three over one beat (DROP_TELL), the bubble falls for half a
-    // beat (DROP_FALL) and lands on the song's half-beat, aimed at where he stood when the dots began. Stay, and the next comes two beats later,
-    // three times, then every beat and a half. From the fifth house on (the Level seat) the first one lands INSIDE the take (LATE_LAND after he
-    // stops), so every take then needs one glitch. Nothing falls in the song's quiet places (K.quiet).
-    // SPACE as it lands (s.phase > 0): it goes through him, the take keeps filling. A step away also works, but he let go of ←. A hit never kills.
     s.still = hold ? s.still + DT : Math.max(0, s.still - 2 * DT);
     { const late = t >= Pp.lateFrom, hb = Pp.P / 2;
       if (s.drop && t >= s.drop.landAt) { const d = s.drop, near = Math.abs(s.x - d.x) <= G.DROP_HW + 0.4;

@@ -26,11 +26,6 @@ EIO::?¦0xBABE~¦h0ld—¦0xB00_7¦#:#?!¦@#/_¦@_@?!¦<HTTP 503?>¦<HTTP 503?>�
 <HTTP 503?>¦^^::#¦^^::#¦[HTTP_404]¦0xFADE_?¦Your aura has a driver conflict. Upgrade now.¦
 EARN_6_FIGUR3S__compute_NOT_F0UND¦101_?!
 ░▒▓█ */
-// scrollroll.mjs: A ROLL-OUT SCROLL (paper wound on a wooden rod) on Studio 56's shelf (seat 1, the builder, team The Wrong Way Down,
-// Nov 20 2026, for the Read the Terms book; Chikin: "the scroll should be something you can roll out"). GENERIC (a stock piece: a roll of paper
-// on a dowel; reuse anywhere). The older scroll on the shelf (read-the-terms-56/bindery/scroll.mjs) is UNIQUE to RTT56 and is a strip laid over
-// steps; this one is the whole roll, and it really unrolls when it is pushed.
-//
 // How it works (rolling, no slip, the outer end stuck to the floor where it was laid):
 //   radius     R(Lr) = sqrt(r0^2 + t Lr / pi)       (paper of caliper t wound on a rod of radius r0; Lr = paper still on the roll)
 //   mass       m = rod + gsm/1000 * w * Lr          (the roll gets lighter as it lays paper down)
@@ -48,9 +43,6 @@ export const SCROLL_MARKS = {
 };
 const PINE = 510;   // kg/m3: materials.mjs 'pine' (Engineering ToolBox), the rod
 export function scrollRoll({ len = 30, w = 0.9, dial = 'printer paper', r0 = 0.04, overhang = 0.08, Crr = 0.01, g = 9.81, lead = 0.045, para = 9, core = null } = {}) {
-  // core (added by team House Rules' Potato seat, Nov 21 2026): wind the paper on a HOLLOW tube instead of a solid pine rod, the way big rolls
-  // (paper, carpet) are wound: core = { gsm, layers } of board (greyboard: 1538 g/m2, materials.mjs). Then the roll can be fat and still light
-  // enough to push: a solid 0.38 m pine rod would weigh ~480 kg, a two-layer greyboard tube ~15 kg. null = the old solid rod (unchanged).
   const M = typeof dial === 'string' ? SCROLL_MARKS[dial] : lerpMark(dial), t = M.cal, rodL = w + 2 * overhang,
     mRod = core ? core.gsm / 1000 * (core.layers || 1) * 2 * Math.PI * r0 * rodL : PINE * Math.PI * r0 * r0 * rodL, kRod = core ? 1 : 0.5;   // a thin tube: I = m r^2; a solid rod: 1/2 m r^2
   const S = { len, w, r0, t, gsm: M.gsm, mark: M, x: 0, v: 0, angle: 0, done: false, mRod, core,

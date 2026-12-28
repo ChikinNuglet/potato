@@ -25,17 +25,6 @@ h0ld—¦EINVAL…¦[ENOMEM]¦EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦%
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xBABE~¦@#/_¦@_@?!¦0xB00_7¦ERR:418¦!?%~¦!?%~¦^^::#¦0xBABE~¦
 %_?!%¦ERR:418¦0xAC1D?!¦merg_e#¦<SASS_STACK_FAULT>¦flus—h//¦zzrrp
 ░▒▓█ */
-// The UI crew's wait piece (Standing Room, the crew's own notes section L), unchanged but for the last line of open(). Used by main.mjs on ?play links.
-/* POTATO WAIT (Standing Room, Nov 2026). One piece: its HTML, CSS and script are all in here, and it downloads nothing.
-   A place in his world for a wait: the 404 with a floor, and a door.
-     kind 'game'  : he stands at a dark door, the game's name over it. Light on = the game ANSWERED. Door open = it LANDED.
-     kind 'app'   : the door is lit and he is what arrives through it.
-     kind 'house' : as 'game', with no clock of its own.
-   PotatoWait.open(opts) -> { answered(), ready(), fail(), close() }     PotatoWait.start(opts) / .done() / .fail(): the same, for the app.
-   opts: into (element to fill; none = whole screen), name, still (address of the approved bare still the page ALREADY has),
-         prop (our own inline svg for the floor at his feet), note (the tape sentence), top (px kept clear for the house tape),
-         retry (fn: shows the again key), onFail (fn), backKey (the host's back key, to nudge), onBack (fn: draws its own back key), say (words).
-   Nothing here counts, fills or spins. The words are stand-ins until Chikin says yes. */
 (function () {
   if (window.PotatoWait) return;
   var HIS = '"Major Mono Display",ui-monospace,Menlo,monospace';
@@ -98,16 +87,6 @@ h0ld—¦EINVAL…¦[ENOMEM]¦EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦%
     '@media(prefers-reduced-motion:reduce){.pw-nudge{animation:none}}'
   ].join('');
 
-  // THE STAGE CURTAIN (Chikin, Nov 13 2026, about the door-and-knock screen: "i do not like this at all" / "can it be a curtain of 404 that pulls back?" /
-  // "the whole screen, like hes on stage" / "and he walks through the curtains, like they dont open, he walks through like hes going on stage").
-  // The whole screen is a curtain made of 404. It does not open. When the level is ready the footlights come up; on the tap or the key he walks to the
-  // seam and goes THROUGH it, the cloth closes behind him, and we are on stage (the level). Same calls as the door: answered(), ready(), line(), close().
-  // PER-LEVEL CURTAINS (the curtain crew, Nov 15 2026; Chikin: "for the levels, on the loading screen that is the curtain, we need to have directions for the
-  // controls, so people know what to push before they go into a game" / "each loading screen should be specific to the level ... lean more into potato").
-  // A level dresses this curtain from its own small file, arcade/run/curtains/<level-id>.js, which sets window.PotatoCurtains['<level-id>'] = { ... }
-  // (what each key does: game/crews/curtain-call/BOARD.md). Its controls come from curtains/controls.js: window.PotatoCurtainControls['<id>'] = { keys, phone },
-  // chalked on the stage floor. No design = today's 404 curtain. A design that throws = today's 404 curtain. The walk-through and the tap stay exactly as they were.
-  // The look is CSS variables on .pws (a design sets `vars`), so every default below is today's curtain.
   var SCSS = [
     '.pws{position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:var(--back,#07020f);-webkit-user-select:none;user-select:none;--fl:15%;transition:opacity .28s linear}',
     '.pws-ctlon{--fl:24%}',
@@ -151,9 +130,6 @@ h0ld—¦EINVAL…¦[ENOMEM]¦EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦%
   var KEYCAP = '<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3 4.5Q3 2 5.5 2h15Q23 2 23 4.5v11q0 2.5-2.5 2.5h-15Q3 18 3 15.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 7h2M12 7h2M17 7h2M7 11h2M17 11h2M9.5 14.5h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   var PHONE = '<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M8.5 1.5h9q2 0 2 2v15q0 2-2 2h-9q-2 0-2-2v-15q0-2 2-2z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11 17.5h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   function hesc(t) { return String(t == null ? '' : t).replace(/ · /g, '\u00a0· ').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  // one piece per move (closing foreman, Nov 15): a phone wraps BETWEEN moves, and the dot that would start a new line is clipped off, so no
-  // line ends or starts on a dangling '·'. Applied after the design's dress(), only to a controls line the design left as plain text
-  // (eight designs split the line their own way: theirs wins).
   function pieces(t) { return '<b class="pws-cx"><b class="pws-row">' + String(t == null ? '' : t).split(/\s·\s/).map(function (p, i) {
     return '<b class="pws-pc">' + (i ? '<i class="pws-dot">·</i>' : '') + hesc(p) + '</b>'; }).join(' ') + '</b></b>'; }
   function weaveRows(w) {   // what the cloth is made of: a word (repeated, every other row shifted half a step) or a function(row) -> row text
@@ -305,7 +281,7 @@ h0ld—¦EINVAL…¦[ENOMEM]¦EHOSTUNREACH?¦0xBABE~¦EHOSTUNREACH?¦[ENOMEM]¦%
     (o.into || document.body).appendChild(r);
     size(); addEventListener('resize', size); if (o.onBack) { addEventListener('keydown', esc); back.focus(); }
     timer = setInterval(tick, 83);
-    return { answered: answered, ready: ready, landed: ready, fail: fail, close: close, line: function (t) { line.textContent = t || ''; }, door: dw };   // (line + door: added for the game page, Nov 12)
+    return { answered: answered, ready: ready, landed: ready, fail: fail, close: close, line: function (t) { line.textContent = t || ''; }, door: dw };
   }
   var cur = null;
   window.PotatoWait = { open: open,

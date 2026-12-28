@@ -28,21 +28,6 @@ h0t_GPUs//n3ar_y0u?!¦right—ight?
 // fx.mjs — the things round him that are not him: the crack in your glass, the hole in the wallpaper, the spark, the puff,
 // the carton, the fry. Ink and purple only. No white, no shine, no words, nothing drawn ON him.
 //
-// The build plan gave this file to the comedian; nobody built it, so the engineer (assembly round) wrote the smallest one
-// that makes the gags readable. THE TIMING OF THE JOKES IS NOT MINE: every hold below is a number from design/gags.json or a
-// director's ruling, named where it is used. Comedian / refine team: change the numbers, keep the contract.
-//
-//   createFx(ctx) -> { step(k), event(name, e), spawn(kind, o), where(kind), hit(x, y), click(x, y), draw(g, layer, view), things, dirty }
-//   kinds: crack | hole | spark | smoke | carton | fry | burst | scuff (final round, bold choice)            layers: 'back' (behind him) | 'front' (over him)
-//   draw(g, layer, view): g = a 2D canvas context the HOST owns, view = { px (pixels per body height), toPx(x, y) -> [px, py] }.
-//     The engine never touches the DOM; a host with no 2D layer (the game, later) simply never calls draw.
-//   Everything is stepped at 12 fps (5 frames a step) like his glitch. Positions in body heights, y up.
-// Listens: cracked, went_through, mode (back from the 404), zapped, prop, cue (fx.smoke, fx.burst), hole_shut.
-// Emits:   cue { name: 'fx.crack' | 'fx.crack.clear' | 'fx.hole' | 'fx.hole.pause' | 'fx.spark' | 'fx.fry' },
-//          crack_shown / crack_gone { x, y },  hole_open / hole_shut { slot, x, y }
-// Flags (data/physics.json "fx", all optional): crack: false | hole: false switch a gag's picture off; crack_gone_after_s (6);
-//   crack_cooldown_s (0 tonight so Chikin can crack it every throw; the comedian asked for 600).
-// Game-feel and physics engineer (seat 3), assembly round, team Not A Screensaver.
 const INK = '#120a05', P1 = '#7b3cf2', P2 = '#9a52ff', MAG = '#e03ccf', LILAC = '#c9a7ff', VOID = '#12062e', DEEP = '#2a0f63';
 const STEP = 5;
 // his outline as a path, centre at 0,0, in body heights (measured off the bench stills: 1.04 wide, 1.075 tall, wider at the bottom)
@@ -137,7 +122,6 @@ export function createFx(ctx) {
   fx.step = function (k) {
     for (let i = pending.length - 1; i >= 0; i--) { const p = pending[i], m = body.mode[p.slot];   // the crack comes LATE: 30 f after he has settled (director's ruling; comedian's rule 1)
       p.calm = m === MODE.ground ? p.calm + 1 : 0;
-      // (Chikin, Nov 13: "the glass is also cracking a bit late, it just looks like he gets big": the crack now lands WITH the hit, 2 frames after his face meets the glass. physics.json fx.crack_late: true puts the round-3 timing back, 30 f after he has settled.)
       if ((F.crack_late ? p.calm >= 30 : k - p.k >= (F.crack_delay_f == null ? 2 : F.crack_delay_f)) || k - p.k > 420 || !ctx.bySlot[p.slot]) { pending.splice(i, 1); fx.spawn('crack', p); } }
     for (let i = things.length - 1; i >= 0; i--) { const t = things[i], age = k - t.born;
       if (t.kind === 'crack') { const sh = t.dying ? 3 - Math.floor((k - t.dyK) / STEP) : Math.min(3, 1 + Math.floor(age / STEP));

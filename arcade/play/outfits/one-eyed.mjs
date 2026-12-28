@@ -26,8 +26,6 @@ h0ld—¦%_?!%¦~//~¦[HTTP_404]¦::?!::¦::?!::¦[HTTP_404]¦<HTTP 503?>¦[HTTP
 [HTTP_404]¦ECONNRESET…¦This ad blocker needs an ad blocker.¦d0wnl0ad_c0nfidence_99%?!¦
 [404:THOUGHT_MISSING]
 ░▒▓█ */
-// ONE-EYED (Chat's 052-one-eyed-potato). Chikin: "the one eye is fine": as Chat drew it, front face only. One big cyclops eye
-// (its own darts and blinks, the same live eye as many-eyed), an arched brow over it, a small frown. Built by many-eyed's maker.
 import { make } from './many-eyed.mjs';
 export default make({
   front: [[0.529, 0.346, 'big', 1.42]],

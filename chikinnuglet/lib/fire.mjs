@@ -25,22 +25,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦@#/_
 @_@?!¦@_@?!¦0xAC1D?!¦0xB00_7¦!?%~¦[HTTP_404]¦ECONNRESET…¦CONGR@TS_1000000th_hallu%cinati0n¦
 Free trial: unlimited bad decisions.¦0x0B__
 ░▒▓█ */
-// fire.mjs: FIRE on the Studio 56 shelf (team The Updraft, the builder, Nov 20 2026 night; GENERIC, reuse anywhere).
-// ChikinNuglet, Nov 20: "did we get fire with the heat?" / "we should try fire" / "so they have to read on fire right?" (yes).
-//
-// WHAT IT DOES (rule 13: how fire really works, sources in game/experiments/gases/RESEARCH.md)
-//   A solid never burns itself. Heat it and it BREAKS DOWN into gas (pyrolysis); the GAS burns, in the air, a little off the surface:
-//   that is why a flame floats above the paper. Fire needs fuel (that gas), air (oxygen) and heat; take one away and it goes out.
-//   sheet(room, { material, box }) : a flat thing (a sheet of paper, or the clay control) standing face-on to the camera inside an air2d room.
-//     Each cell of it has a temperature, its unburnt mass, char, ash, and a scorch mark. Heat comes from the air touching both faces
-//     (convection + the flame's radiation); it goes back into the air. Turn its heat up (.heatEdge(T C) holds its bottom edge on a hot
-//     strip, the temperature dial) and watch: it warms, browns, gives off gas, and at its IGNITION point (paper 233 C) it CATCHES.
-//     Burning, it holds near its pyrolysis temperature while the flame's heat turns it to gas; the gas burns in the air cells (fuel + oxygen
-//     -> heat 15.9 MJ per kg of gas, soot, a flame you see by its own temperature: glow.mjs). It leaves char, the char glows and burns
-//     away, and a grey ash ghost of the sheet is left (copy paper is ~12% chalk/clay filler).
-//   burnAir(room, dt) : the gas burning in the air: wherever fuel gas and oxygen meet in a lit cell.
-//   candle({ gramsPerHour }) : a steady small flame (Q from burnt wax x 43 kJ/g), its shape and the temperature of its glowing soot.
-//   FUELS : the numbers per material. The clay control is in it: it softens, it never catches.
 import { glow, glowOver } from './glow.mjs';
 import { airDensity, AIR } from './gas.mjs';
 const C2K = 273.15, SIGMA = 5.670e-8, RU = 8.314;
@@ -57,7 +41,7 @@ export const FUELS = {
     scorch: { A: 2.9e11, E: 120e3 },         // browning before it burns: rate A exp(-E/RT), set so it browns in ~10 s at 230 C, ~4 min at 180 C (a duck: logged)
     pyro: { A: 2.8e19, E: 242.4e3 },         // cellulose breaking down (Bradbury-Shafizadeh "active cellulose", from memory): slow below 300 C
     colour: { fresh: '#ece3cc', brown: '#b98a52', dark: '#5f3b22', char: '#1d1713', ash: '#8f8b84' },
-    source: 'game/experiments/gases/RESEARCH.md',
+    source: 'the studio gas notes',
   },
   'modelling clay': {                        // THE CONTROL (rule 14): the same sheet, the same dial, one change: it has no fuel in it
     gsm: 80, cp: 900, ignite: null, softens: [30, 50], volatile: 0, char: 0, ash: 0, colour: { fresh: '#b9a27a' }, source: 'temperature.mjs PHASES (softens 30-50 C)',
@@ -183,15 +167,8 @@ export function candle(o = {}) {
     colourAt(z) { const T = sootT(z); return T > 0 ? glow(T, { emissivity: 'soot' }).hex : null; } };
 }
 
-// ======================= MOTION (team The Updraft, seat 2 the Potato seat, Nov 21 2026): flicker, curl, flakes =======================
-// The grid holds a burning cell at McCaffrey's mean, so the sim's flame is steady. Real flames PUFF: a ring vortex forms at the base,
-// rolls up, necks the flame and sheds its top as a blob, over and over, at a rate set by the size of the fire (sources:
-// Trefethen & Panton 1990 and Cetegen & Ahmed 1993, f = ~1.5 D^-1/2 Hz, D in m: via arXiv 1803.10400 "Flickering of buoyant diffusion
-// flames: a vortex dynamics revisit"; another paper lists the constant as 1.5 (Malalasekera), 1.6 (Cetegen-Ahmed), 1.68 (McCaffrey)).
-// A sheet 0.21 m wide puffs at ~3.3 Hz. Candles: ONE candle in still air burns steady; three or more bundled oscillate at ~10 Hz
-// (Kitahata et al. 2009, via secondary citations), 10-12 Hz (Chen et al.), frequency ~ d^-1/2 (Araya, Ito, Kitahata).
 export const FLICKER = { k: 1.5, kRange: [1.5, 1.68], candleBundleHz: 10, contFrac: 0.4, tipC: 780, swing: 0.3, puffC: 900, puffK: 0.25,   // tipC/puffC: the builder's soot tip 900 C (FLAME.sootTipC) is where a puff breaks off; the very tip just under 800 (dull red)
-  source: 'game/experiments/gases/RESEARCH-potato.md' };
+  source: 'the studio gas notes' };
 /** puffing frequency (Hz) of a buoyant flame whose base is D m across */
 export function puffHz(D) { return FLICKER.k / Math.sqrt(Math.max(0.005, D)); }
 /** one flame tongue at time t: L = the sim's mean flame height (m), D = its base width (m), U = the plume speed there (m/s).

@@ -25,17 +25,6 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 @_@?!¦0xBABE~¦::?!::¦::?!::¦@#/_¦%_?!%¦__%__¦[HTTP_404]¦^^::#¦%_?!%¦__%__¦
 0NE_TR1CK_l0se_ALL_TABS?!¦EIO::?¦look—ook…¦!?_##
 ░▒▓█ */
-// bindery.mjs: THE BINDERY on Studio 56's shelf (team Ream & Thread, seat 1, the binder, Nov 20 2026). Chikin: "save that shit to the
-// appropriate dials, anything new should always get saved for easy access". Every new tool the three books needed lives here, each with ONE dial:
-//   Bench            many sheets of paper/card/board/cloth in ONE engine body, so they can lie on each other, be glued, sewn and stapled.
-//   leaf bending     paper bends by a law from two real strips (the testing box), not by a pick: bendingStiffness(gsm); calibrated per grid.
-//   crease(dial)     the BONE FOLDER: a fold that stays. dial: 'soft fold' .. 'creased' .. 'scored' (how sharp).        CREASE_MARKS
-//   PageContact      PAPER ON PAPER: pages of one book lie on each other in order, with friction and air on their open faces.
-//   glueBlock(dial)  SETTING GLUE: glue that sets into one piece. dial: 'paste' .. 'PVA' .. 'hot melt' (how hard it sets). GLUE_MARKS
-//   staple(dial)     a STAPLE through every fold, clinched. dial: size ('mini' .. 'saddle' .. 'office' .. 'heavy').   STAPLE_MARKS
-//   grab()           take hold with a shelf hand without it sweeping in from the origin (a trap in STOCK.hand, fixed at the call).
-// Which books use them: game/assets3d/stock/books/ (books.mjs: the magazine, the paperback, the hardback). The papers are on materials.mjs.
-// Browser-safe (no files read here): the grid calibration is handed in with setBendCalibration() (books/bench.mjs loads books/cal.json).
 import { DistanceGroup } from '../physics/src/constraints/distance.mjs';
 import { ShapeMatchGroup } from '../physics/src/constraints/shapematch.mjs';
 import { collideParticle } from '../physics/src/colliders.mjs';
@@ -78,11 +67,7 @@ export function bendingStiffness(gsm) { if (!_B) { const b80 = stiffnessFor(STRI
   return _B.b80 * Math.pow(gsm / 80, _B.k); }
 export const stiffnessLaw = () => (bendingStiffness(80), { ..._B });
 
-// ---------------------------------------------------------------------------------------------------------------------------------
-// THE LEAF and the SIM's bending number. The leaf's bending links are XPBD distance links (Mueller's cloth bending, the cape's way). Their
-// compliance is found by holding a strip OF THE BOOK'S OWN GRID out level in the engine and matching the elastica's droop for that paper
-// (calibrate.mjs writes CAL below). The engine's stiffness depends on the cell size and substeps (as the clay's did), so CAL is per grid.
-export const CAL = {};   // `${gsm}|${cell mm}|${substeps}` -> the engine's bending compliance on that grid (books/calibrate.mjs makes it)
+export const CAL = {};
 export function setBendCalibration(c) { Object.assign(CAL, c); }
 export function bendCompliance(gsm, cell, substeps) {
   const key = `${gsm}|${(cell * 1000).toFixed(1)}|${substeps}`; if (key in CAL) return CAL[key];
@@ -114,8 +99,6 @@ export class Bench {
         rest[3 * i] = q[0]; rest[3 * i + 1] = q[1]; rest[3 * i + 2] = q[2];
         const wc = Math.max(0.5 * ((seg[c - 1] || 0) + (seg[c] || 0)), lump), hr = 0.5 * ((rseg[r - 1] || 0) + (rseg[r] || 0));
         mass[i] = sh.P.gsm / 1000 * wc * hr; }
-      // LUMPED MASS (Nov 20): a fold or spine point stands for under a millimetre of paper and weighed 1/20 of its neighbours; such light points
-      // between rigid links jitter in the solver. Every point carries at least a quarter cell; the sheet is then weighed back to its true weight.
       let raw = 0; for (let c = 0; c < C; c++) for (let r = 0; r < R; r++) raw += mass[sh.off + c * R + r];
       const kgTrue = sh.P.gsm / 1000 * sh.width * sh.height, f = kgTrue / raw;
       for (let c = 0; c < C; c++) for (let r = 0; r < R; r++) { const i = sh.off + c * R + r, hr = 0.5 * ((rseg[r - 1] || 0) + (rseg[r] || 0)), wc = 0.5 * ((seg[c - 1] || 0) + (seg[c] || 0));
@@ -140,10 +123,6 @@ export class Bench {
         if (c > 0 && c < C - 1) { const k = (sh.creases || []).includes(c) ? (sh.creaseComp ?? CREASE) : (sh.hinges && c in sh.hinges ? sh.hinges[c] : flat); bend(k, id(sh, c - 1, r), id(sh, c + 1, r)); }
         if (r > 0 && r < R - 1) { const k = sh.hinges && c in sh.hinges ? sh.hinges[c] : flat; bend(k, id(sh, c, r - 1), id(sh, c, r + 1)); }   // along a fold's own line paper stays as stiff as it was
         if (rigid && !(sh.hinges && c in sh.hinges) && c > 0 && c < C - 1 && r > 0 && r < R - 1) {   /* seat 2: a hinge in a rigid sheet (a case's joint) is not locked by the board's diagonals */ bend(0, id(sh, c - 1, r - 1), id(sh, c + 1, r + 1)); bend(0, id(sh, c - 1, r + 1), id(sh, c + 1, r - 1)); } }
-      // LONG LINKS (the binder's fix for a slow solver, Nov 20): Mueller's bending links only reach two cells, so a stiff sheet is as stiff as
-      // the solver has time to make it (Dog-Eared: stiffness came from substeps, not the dial). Links from every point to every point further
-      // along the same row or column of the same flat panel (never across a fold or a hinge) carry the bending through in one pass;
-      // their one compliance is what calibrate.mjs sets against the real strip.
       if (!sh.P.cloth && sh.long !== false) { const cuts = new Set([...(sh.creases || []), ...Object.keys(sh.hinges || {}).map(Number)]);
         for (let r = 0; r < R; r++) for (let a = 0; a < C; a++) for (let b = a + 3; b < C; b++) { let cut = false; for (let q = a + 1; q < b; q++) if (cuts.has(q)) cut = true; if (cut) break; bend(flat, id(sh, a, r), id(sh, b, r)); }
         for (let c = 0; c < C; c++) { if (cuts.has(c)) continue; for (let a = 0; a < R; a++) for (let b = a + 3; b < R; b++) bend(flat, id(sh, c, a), id(sh, c, b)); } } }
@@ -156,18 +135,13 @@ export class Bench {
       book.leaves = leaves; book.contact = new PageContact(book, leaves, o); }
     /** Put paper-on-paper last in the solve, after every glue, seam and staple added since (else glue pulls a page back through its neighbour). */
     book.contactLast = () => { const g = body.groups, i = g.indexOf(book.contact); if (i >= 0) { g.splice(i, 1); g.push(book.contact); }
-      // two points a set glue block holds together are not ALSO pushed apart by the contact (the two fought and blew the spine apart, Nov 20)
       const glued = new Set(); for (const q of g) { if (q.glueBlock && q.enabled) for (const a of q.ids) glued.add(a); } /* pair glue keeps contact: one glued pair can swing through its neighbour */ if (book.contact) book.contact.glued = glued; };
     return book;
   }
 }
-export const CREASE = 3e-3;      // a creased fold is soft (the fibres are broken along it): the bone-folder mark, set by the fold test (books/tests.mjs fold)
+export const CREASE = 3e-3;
 /** THE CREASE DIAL: how sharp the fold is made. A sharper crease is weaker across the fold and remembers its shape harder.
  *  'creased' is TESTED (a sheet folded by hand and creased stays 16 degrees open; not creased it springs back flat). The others are picks either side. */
-// Seat 2 (Nov 20) re-set the marks: the binder's 'creased' test (16 deg) was made while the flat hand was being yanked to the origin (see grab()).
-// With the hand fixed and the sheet's two halves touching (leaves + order), a crease() stiffer than ~1e-2 on a free sheet is not stable at 30
-// substeps (the sheet thrashed and walked off); 3e-2 and softer all lie folded at 3-6 deg under their own weight. So: 'creased' 3e-2 TESTED
-// (6 deg), the others picks. Sheets built already folded (bench.sheet creases, the books) use CREASE below and are not affected.
 export const CREASE_MARKS = { 'soft fold': { at: 0, comp: 1, note: 'folded by hand, not pressed: a pick (lies at 3 deg in the fold test; gravity does most of it)' }, 'creased': { at: 0.5, comp: 3e-2, tested: true, note: 'bone folder: stays folded, 6 deg open (books/tests.json fold)' },
   'scored': { at: 1, comp: 1.5e-2, note: 'card scored before folding: a pick; 1e-2 and stiffer is unstable on a free sheet at 30 substeps' } };
 export const creaseDial = d => { if (typeof d === 'string') return CREASE_MARKS[d].comp; const k = Math.max(0, Math.min(1, d)); return Math.exp(Math.log(1) + (Math.log(1.5e-2) - Math.log(1)) * k); };
@@ -183,9 +157,6 @@ export function crease(world, book, sh, c, dial = 'creased') { const comp = crea
   const ids = Array.from(book._creaseGroup.ids), len = Array.from(book._creaseGroup.rest);
   for (const g of book.bendGroups) { const keepI = [], keepL = [];
     for (let i = 0; i < g.rest.length; i++) { const a = g.ids[2 * i], b = g.ids[2 * i + 1];
-      // seat 2 (Nov 20): a LONG link across the fold (the binder's panel links, three cells and more) is not kept at all: once creased the
-      // sheet is two panels, and a folded-flat sheet left those links a millimetre long, end over end; they flipped and the sheet was flung
-      // 1.5 m the moment the flat hand let go. Only the short links at the fold become the crease.
       if (crosses(a, b)) { const A = colOf(a), B = colOf(b); if (Math.abs(A[0] - B[0]) > 2) { k++; continue; } ids.push(a, b); len.push(Math.hypot(x[3 * a] - x[3 * b], x[3 * a + 1] - x[3 * b + 1], x[3 * a + 2] - x[3 * b + 2])); k++; } else { keepI.push(a, b); keepL.push(g.rest[i]); } }
     g.ids = new Int32Array(keepI); g.rest = new Float64Array(keepL); }
   book._creaseGroup.ids = new Int32Array(ids); book._creaseGroup.rest = new Float64Array(len); return k; }
@@ -198,7 +169,7 @@ export function crease(world, book, sh, c, dial = 'creased') { const comp = crea
 // (a flat plate face-on, standard tables). A closed book's inside leaves feel no air, so a book falls like a book and a page floats like a page.
 export class PageContact {
   constructor(book, leaves, o = {}) { this.type = 'pagecontact'; this.name = 'paper on paper'; this.enabled = 1; this.book = book; this.leaves = leaves;
-    this.mu = o.mu ?? 0.4; this.parallel = o.parallel ?? 0; this.shockFrom = o.shockFrom ?? 1;   /* shockFrom: the shock pass starts this many columns out from the spine. At the spine column a cover being opened turns about the very points the pass shoved by the full overlap every pass: the magazine snapped to 30 m/s (Nov 20, library builder). Lifting only pages lying parallel there did NOT fix it (tried). Cost, measured: magazine rest creep 0.03 -> 0.16 mm/s, hardback 0.26 -> 0.73 mm/s, magazine drop min leaf gap +0.09 -> -0.32 mm */   /* parallel: cos of the angle under which a page counts as resting for the shock pass (0 = off, the old way) */ this.air = o.air ?? (0.5 * 1.2 * 1.17); this.open = o.open ?? 0.004;
+    this.mu = o.mu ?? 0.4; this.parallel = o.parallel ?? 0; this.shockFrom = o.shockFrom ?? 1;      /* parallel: cos of the angle under which a page counts as resting for the shock pass (0 = off, the old way) */ this.air = o.air ?? (0.5 * 1.2 * 1.17); this.open = o.open ?? 0.004;
     const p0 = book.body.p0; this.L = leaves.map(lf => ({ ids: lf.cols.map(c => Array.from({ length: lf.sh.R }, (_, r) => p0 + lf.sh.off + c * lf.sh.R + r)), cal: lf.sh.P.cal, sign: 1, gsm: lf.sh.P.gsm + (lf.extraGsm || 0), noAir: lf.sh.P.rigid || lf.sh.P.cloth }));
     this.R = leaves[0].sh.R; this.K = Math.min(...leaves.map(l => l.cols.length));
     this.N = this.L.map(l => new Float64Array(3 * l.ids.length * this.R)); this.gapLo = this.L.map(l => new Float64Array(l.ids.length * this.R).fill(1)); this.gapHi = this.L.map(l => new Float64Array(l.ids.length * this.R).fill(1));
@@ -216,18 +187,13 @@ export class PageContact {
   solve(W) { if (!this.enabled) return; const x = W.x, p = W.p, w = W.w, R = this.R, mu = this.mu;
     const get = i => [x[3 * i], x[3 * i + 1], x[3 * i + 2]]; this._normals(get);
     for (const g of this.gapLo) g.fill(1); for (const g of this.gapHi) g.fill(1);
-    // A STACK NEEDS MORE THAN ONE PASS (found Nov 20: 96 leaves in one pass a substep sank a 10 mm paperback to 4 mm). Three passes: up the
-    // stack and down it, shared by weight (friction on the first), then once up the stack moving only the upper leaf (shock propagation,
-    // the usual trick for resting stacks), so what lies on the table is never pushed into what is under it.
     const G = this.glued, C0 = this.from ?? 0, reach2 = (0.6 * (this.book.bench.cell || 0.02)) ** 2;
     const pair = (k, mode) => { if (this.skip && this.skip.has(k)) return; const A = this.L[k], B = this.L[k + 1], N = this.N[k], gap = 0.5 * (A.cal + B.cal), K = Math.min(A.ids.length, B.ids.length);
-      for (let c = C0; c < K; c++) for (let r = 0; r < R; r++) { const a = A.ids[c][r], b = B.ids[c][r]; if (G && G.has(a) && G.has(b)) { if (mode === 2 && this.chain && this.sup[c * R + r]) this.sup2[c * R + r] = 1; if (mode === 0) { this.gapHi[k][c * R + r] = 0; this.gapLo[k + 1][c * R + r] = 0; } continue; } let wa = w[a], wb = w[b]; const q = 3 * (c * R + r), nx = N[q], ny = N[q + 1], nz = N[q + 2]; if (mode === 2) { if (!wb || ny < 0.7 || c < this.shockFrom) continue; if (this.parallel) { const NB = this.N[k + 1]; if (nx * NB[q] + ny * NB[q + 1] + nz * NB[q + 2] < this.parallel) continue; } wa = 0; }   /* RESTING ONLY (library builder, Nov 20): the shock pass lifts an upper page only where it lies PARALLEL to the one under it (resting on it). A page being lifted, turned or swung over (a cover opened past ~60 deg) was shoved by the full overlap every pass while the hand pulled it back: the magazine's opening snapped to 30 m/s. See game/experiments/read-the-terms-library/flutter/. */ const ws = wa + wb;   /* the shock pass only where the upper page really lies ON the lower one (face up): it is for resting stacks, and anywhere else it kicked held pages (Nov 20) */
+      for (let c = C0; c < K; c++) for (let r = 0; r < R; r++) { const a = A.ids[c][r], b = B.ids[c][r]; if (G && G.has(a) && G.has(b)) { if (mode === 2 && this.chain && this.sup[c * R + r]) this.sup2[c * R + r] = 1; if (mode === 0) { this.gapHi[k][c * R + r] = 0; this.gapLo[k + 1][c * R + r] = 0; } continue; } let wa = w[a], wb = w[b]; const q = 3 * (c * R + r), nx = N[q], ny = N[q + 1], nz = N[q + 2]; if (mode === 2) { if (!wb || ny < 0.7 || c < this.shockFrom) continue; if (this.parallel) { const NB = this.N[k + 1]; if (nx * NB[q] + ny * NB[q + 1] + nz * NB[q + 2] < this.parallel) continue; } wa = 0; }    const ws = wa + wb;
         const oa = 3 * a, ob = 3 * b, d = (x[ob] - x[oa]) * nx + (x[ob + 1] - x[oa + 1]) * ny + (x[ob + 2] - x[oa + 2]) * nz;
         if (mode === 2 && this.chain) { const j = c * R + r; if (!this.sup[j]) continue; if (d < gap * 1.5) this.sup2[j] = 1; }   /* seat 2: SUPPORT CHAIN, see solve() */
         if (mode === 0) { this.gapHi[k][c * R + r] = d; this.gapLo[k + 1][c * R + r] = d; }
         if (d >= gap || ws === 0) continue;
-        // only where the two pages actually lie over each other: a page turned over the spine lies on the OTHER side, its point far along from
-        // this one, and must not be pushed back through (Nov 20: the first open blew up here)
         { const ex = x[ob] - x[oa] - d * nx, ey = x[ob + 1] - x[oa + 1] - d * ny, ez = x[ob + 2] - x[oa + 2] - d * nz; if (ex * ex + ey * ey + ez * ez > reach2) continue; }
         // shockMax (optional, m per pass): a cap on how far the shock pass may lift a page (seat 2 tried 0.02 mm: the hardback then sank to 9 mm; off by default)
         const pen = mode === 2 && this.shockMax ? Math.min(gap - d, this.shockMax) : gap - d, sa = pen * wa / ws, sb = pen * wb / ws;
@@ -239,23 +205,16 @@ export class PageContact {
         const f = Math.min(1, mu * pen / tl), fa = f * wa / ws, fb = f * wb / ws;
         x[oa] += tx * fa; x[oa + 1] += ty * fa; x[oa + 2] += tz * fa; x[ob] -= tx * fb; x[ob + 1] -= ty * fb; x[ob + 2] -= tz * fb; } };
     const nL = this.L.length - 1;
-    // the table first: the engine collides AFTER the groups, so a falling book's bottom page was put back on the table only after the pages
-    // above had been fitted to where it had sunk to, and they were then shoved up at the speed it landed (a bounce out of nothing, Nov 20)
     const cols = this.book.body.colliders, b0 = this.book.body.p0, b1 = b0 + this.book.body.n, r = W.r; if (!this.touch || this.touch.length !== b1 - b0) this.touch = new Uint8Array(b1 - b0); for (let i = 0; i < this.touch.length; i++) if (this.touch[i]) this.touch[i]--;
     if (cols.length) for (let i = b0; i < b1; i++) { if (w[i] === 0) continue; for (const cc of cols) if (collideParticle(x, p, i, r[i], cc)) this.touch[i - b0] = 60; }   /* touch: this point lay on the table within the last 60 substeps (the support chain's footing) */
-    for (let k = 0; k < nL; k++) pair(k, 0); for (let k = nL - 1; k >= 0; k--) pair(k, 1); // SUPPORT CHAIN (seat 2, Nov 20): the shock pass is for a stack RESTING on something. It now climbs from the bottom leaf, and only where the
-    // leaf below is itself resting (the bottom leaf: touching the table in the last 60 substeps, or, with no table, under 5 cm/s; any other: it was reached by the chain and lies within 1.5 page
-    // thicknesses of its own lower neighbour). A half being lifted, turned or swung over is off the chain, so it is never shoved: before this, the
-    // shove ran up the lifted half of the hardback and blew it apart when it was opened. A landing book joins the chain the moment it touches (waiting until it was still let the stack squash and then kicked it over: the paperback landed upside down).
-    // OFF unless book.contact.chain = true (the hardback's spec turns it on). On the magazine and paperback it made drops land badly (a landing
-    // stack opens gaps wider than 1.5 pages for a moment, the chain broke there, the shove went lopsided and the paperback tumbled over).
+    for (let k = 0; k < nL; k++) pair(k, 0); for (let k = nL - 1; k >= 0; k--) pair(k, 1);
     if (!this.noShock && !this.chain) for (let k = 0; k < nL; k++) pair(k, 2);
     else if (!this.noShock) { const L0 = this.L[0], V = W.v, n0 = L0.ids.length * R; if (!this.sup || this.sup.length < n0) { this.sup = new Uint8Array(4096); this.sup2 = new Uint8Array(4096); }
       this.sup.fill(0); for (let c = 0; c < L0.ids.length; c++) for (let r = 0; r < R; r++) { const id = L0.ids[c][r], o = 3 * id; if (this.touch[id - b0] || (!cols.length && V[o] * V[o] + V[o + 1] * V[o + 1] + V[o + 2] * V[o + 2] < 0.0025)) this.sup[c * R + r] = 1; }
       for (let k = 0; k < nL; k++) { this.sup2.fill(0); pair(k, 2); const t = this.sup; this.sup = this.sup2; this.sup2 = t; } }
     // AIR on the open sides of each leaf
     const sdt = W.sdt, air = this.air, open = this.open;
-    for (let k = 0; k < this.L.length; k++) { const l = this.L[k], N = this.N[k], C = l.ids.length, lo = this.gapLo[k], hi = this.gapHi[k], areaKg = 1 / (l.gsm / 1000); if (l.noAir) continue;   // boards and their cloth: no air (a cased book's sides; air on the thin cloth alone tipped a falling hardback, Nov 20)
+    for (let k = 0; k < this.L.length; k++) { const l = this.L[k], N = this.N[k], C = l.ids.length, lo = this.gapLo[k], hi = this.gapHi[k], areaKg = 1 / (l.gsm / 1000); if (l.noAir) continue;
       for (let c = 0; c < C; c++) for (let r = 0; r < R; r++) { const j = c * R + r, i = l.ids[c][r], o3 = 3 * i, q = 3 * j, nx = N[q], ny = N[q + 1], nz = N[q + 2], wi = w[i]; if (!wi) continue;
         const vn = ((x[o3] - p[o3]) * nx + (x[o3 + 1] - p[o3 + 1]) * ny + (x[o3 + 2] - p[o3 + 2]) * nz) / sdt;
         // the air pushes on the face that LEADS (moving toward its upper side: the upper face), and only if that side is open to the air
@@ -267,14 +226,6 @@ export class PageContact {
   report(world) { this.solveCheck = true; let min = Infinity; for (let k = 0; k < this.L.length - 1; k++) for (const d of this.gapHi[k]) if (d < min) min = d; return { minGapMm: +(min * 1000).toFixed(3) }; }
 }
 
-// ---------------------------------------------------------------------------------------------------------------------------------
-// A STAPLE (saddle stitch): steel wire pushed through every sheet's fold at one place and clinched inside. Each sheet hangs on the staple's
-// crown by the strip of paper between its two legs; that strip breaks if pulled harder than the paper's tensile strength across it:
-//   strength = tensile index x gsm x crown width. Tensile index 25 N m/g across the grain (an 80 gsm copy paper listing, GeM: MD 40, CD 25;
-//   tender minimums 4.4-4.5 kN/m MD); crown 12.7 mm (a 1/2 in saddle-stitch crown). So 33 N for a 105 gsm sheet. (Nov 20: first written
-//   with the Elmendorf TEAR index, 4.5 mN m2/g = 0.95 N: that is the force to keep a started tear running, not to pull a strip apart, and it
-//   let one shake rip every sheet out. Fixed to the strip's tensile strength; the tear index is kept below for a page torn from its edge.)
-// The wire does not break first. Weight: 25-gauge saddle wire, 0.455 mm, ~25 mm of it (crown and two legs): 32 mg, steel 7850 kg/m3.
 export const TENSILE_INDEX_CD = 25, CROWN = 0.0127;
 /** THE STAPLE DIAL: size. crown = width across the top (m), wire = diameter (m), legs = leg length (m). Strength = the strip of paper between the
  *  legs (tensile index x gsm x crown). Weight = steel 7850 kg/m3 x wire x (crown + 2 legs). Sizes: the common ones sold (crown/leg in inches). */
@@ -283,8 +234,6 @@ export const STAPLE_MARKS = { 'mini': { at: 0, crown: 0.0064, wire: 0.0004, legs
   'office': { at: 0.7, crown: 0.0127, wire: 0.0006, legs: 0.0064, note: '26/6 office staple, 1/2 in crown, 1/4 in legs' },
   'heavy': { at: 1, crown: 0.0127, wire: 0.0009, legs: 0.013, note: '23/13 heavy duty: 1/2 in legs, for thick stacks' } };
 export const stapleKg = m => 7850 * Math.PI * (m.wire / 2) ** 2 * (m.crown + 2 * m.legs);
-// how much a staple gives under load: the paper round the legs crushes and the wire bends, ~0.1 mm a newton (an ESTIMATE, not measured;
-// a rigid staple fought the pages' contact at the fold and blew the magazine apart the first time it was opened, Nov 20)
 export const STAPLE_GIVE = 1e-4;
 export const TEAR_INDEX = 0.0045;   // N per (g/m2): Elmendorf tear (an 80 gsm A4 copy paper's spec sheet, ISO 1974); not used by the staple
 export const STAPLE_KG = 7850 * Math.PI * (0.000455 / 2) ** 2 * 0.025;
@@ -300,12 +249,6 @@ export function staple(world, book, sheets, foldCol, r, size = 'saddle') { const
     g.legs.push({ a, b, L: Math.hypot(x[3 * a] - x[3 * b], x[3 * a + 1] - x[3 * b + 1], x[3 * a + 2] - x[3 * b + 2]) + 0.0002, strength: TENSILE_INDEX_CD * Math.min(sheets[s].P.gsm, sheets[s + 1].P.gsm) * S.crown, most: 0, torn: 0 }); }
   book.body.groups.push(g); return { group: g, report: () => ({ legs: g.legs.length, torn: g.legs.filter(l => l.torn).length, mostN: +Math.max(0, ...g.legs.map(l => l.most)).toFixed(3), tearN: +g.legs[0].strength.toFixed(3) }) }; }
 
-// ---------------------------------------------------------------------------------------------------------------------------------
-// A GLUE BLOCK (Nov 20): glue that SETS into one hard piece. STOCK.glue holds pairs of points at their distance; a perfect-bound spine
-// is 96 leaf edges side by side in a 0.5 mm film of hot glue, and as pairs it is a deck of cards that racks (tried: it sank 9 mm and then
-// blew apart). Set glue is one solid strip: here the engine's own shape matching (Mueller 2005) over every glued point in one row of the
-// spine, so each slice of the block keeps its shape and only bends between rows (a real glued spine flexes along its length a little).
-// Made before world.finalize() (it needs saved state), set at the bench from drive(): g.set().  stiffness 1 = hard set.
 /** THE SETTING GLUE DIAL: how hard it sets. Ranked from bookbinding practice (hot-melt EVA sets hard in seconds: perfect binding; PVA dries
  *  flexible: case binding spines; wheat-starch paste stays the most flexible and can be undone). The numbers are the shape-matching stiffness per
  *  solve: 'hot melt' (1) is TESTED (the paperback springs half shut on it, books/tests.json); the others are picks in that order, NOT measured moduli. */
@@ -317,12 +260,6 @@ export function glueBlock(world, book, rowsOfIds, o = {}) { if (o.dial != null) 
     const solve = g.solve.bind(g); g.solve = (W, j) => { if (g.enabled) solve(W, j); }; book.body.groups.push(g); return g; });
   return { groups, count: groups.reduce((a, g) => a + g.ids.length, 0), set() { for (const g of groups) g.enabled = 1; return this.count; } }; }
 
-/** Take hold with a shelf hand, NOW, without the hand first sweeping in from where its driver last was. TRAP (Nov 20): STOCK.hand's grip()
- *  sets where the hand IS this step, but the engine slides a driver from its previous pose over the step, and a new hand's previous pose is
- *  the origin: the held points were dragged in from (0,0,0) and the book blew apart. This puts the previous pose where the hand takes hold. */
-// SECOND TRAP (seat 2, Nov 20): hand.stay() re-sends the driver's INTERPOLATED pose (driver.pos), which a new hand has never had: it is (0,0,0)
-// until the hand's first step is solved. grip-then-stay in the same step sent every held point to the origin (the hardback held by its spine
-// was yanked 0.4 m: "blows apart"; the lower hand in the open test dragged the book round). grab() now also puts the pose itself where the hand takes hold.
 export function grab(h, W, pick) { const n = h.grip(W, pick); const d = h.driver; d.prev[0] = h.centre[0]; d.prev[1] = h.centre[1]; d.prev[2] = h.centre[2]; d.prev[3] = 0; d.prev[4] = 0; d.prev[5] = 0; d.prev[6] = 1; d.prev[7] = 1;
   d.pos[0] = h.centre[0]; d.pos[1] = h.centre[1]; d.pos[2] = h.centre[2]; d.q[0] = 0; d.q[1] = 0; d.q[2] = 0; d.q[3] = 1; d.m.fill(0); d.m[0] = d.m[4] = d.m[8] = 1; return n; }
 

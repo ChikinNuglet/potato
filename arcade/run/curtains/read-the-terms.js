@@ -25,20 +25,6 @@ ERR:418¦EBUSY_?¦[EINTR]¦[EOVERFLOW]¦:_:#¦ECONNRESET…¦[EOVERFLOW]¦h0ld�
 h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦::?!::¦%_?!%¦^^::#¦0xAC1D?!¦::?!::¦<HTTP 503?>¦^^::#¦
 ^^::#¦ERR:418¦~//~¦~//~¦__%__¦0xC0FFEE~¦[E_COMEBACK_DROPPED]¦0x00__?¦[ETIMEDOUT]
 ░▒▓█ */
-// READ THE TERMS's curtain. ARTIST-A, the curtain crew (The Seam Crew), Nov 15 2026. Revised by REVISER-A the same day (Potato seat +
-// comedian: two clauses cut, two of the seat's in, the stamps land when it's ready, he signs with his feet, the box that stays empty).
-// The world: inside the terms and conditions (levels/read-the-terms.mjs: "this is a DOCUMENT you climb"). So:
-//  · the cloth is the contract itself, hung as a curtain: two cream pages of fine print, an open spread, and the seam he walks
-//    through is the gutter between the pages. The fine print is his: lowercase, in his voice, and it's all true if you read it
-//    (nobody does; he did). Page nine's red stamps, redaction bars, a dog-eared corner, a signature line nobody signed;
-//  · on the stage floor: the accept box. Empty. He never clicks it (the level's first jump);
-//  · the stage edge is a row of book spines (the books he climbs), standing on the desk the page lies on;
-//  · the one clause a stranger's eye lands on first, under the heading, underlined in red: "you did not read this. he did.";
-//  · page nine's two red stamps land when the level has loaded (the contract is ready: so is the catch);
-//  · the signature line is signed with two little ink footprints (no hands: he signs with his feet);
-//  · on the tap a tick starts to appear in the accept box, and a redaction bar slides over it. The box stays empty;
-//  · the controls are the clauses you should actually read: each move typed on its own slip of the same paper, taped to the desk.
-// His line (the comedian's): "by walking on, you agree."   Nothing downloaded: inline SVG + CSS. Nothing loops; reduced motion: no thunk, no slide.
 (function () {
   var C = window.PotatoCurtains = window.PotatoCurtains || {};
   var FINE = ['by scrolling past this line you agree to everything below it, above it, and on the back.',
@@ -73,7 +59,7 @@ h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦::?!::¦%_?!%¦^^::#¦0xAC1D?!¦
       '<svg class="rt-box" viewBox="0 0 80 80"><rect x="6" y="6" width="68" height="68" rx="4" fill="#efe8d6" stroke="#120a05" stroke-width="6"/><path d="M10 58 H70 V70 H10 Z" fill="#d9cfb6"/>' +
         '<path class="rt-tick" d="M20 42 L34 56 L62 22" fill="none" stroke="#120a05" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect class="rt-bar" x="2" y="30" width="76" height="20" fill="#120a05"/>' +
         '<rect x="6" y="6" width="68" height="68" rx="4" fill="none" stroke="#120a05" stroke-width="6"/></svg>',
-    say: 'by walking on, you agree.',   // the comedian's line (Nov 15)
+    say: 'by walking on, you agree.',
     dress: function (root) {   // each move typed on its own slip (a phone wraps between slips, never mid-move)
       [].forEach.call(root.querySelectorAll('.pws-ctl span'), function (s) { var p = s.textContent.split(/\u00a0·\s/); s.textContent = '';
         p.forEach(function (x, i) { if (i) s.insertAdjacentHTML('beforeend', '<i class="pws-sr"> · </i>'); var b = document.createElement('b'); b.className = 'rt-slip'; b.textContent = x; s.appendChild(b); }); });

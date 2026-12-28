@@ -27,15 +27,6 @@ EBUSY_?¦ERR:418¦0xAC1D?!¦EHOSTUNREACH?¦:_:#¦EBUSY_?¦[ENOMEM]¦[ENETDOWN]¦
 0xBABE~¦h0ld—¦#//?!¦0xBABE~¦@#/_¦0xAC1D?!¦!?%~¦[HTTP_404]¦@#/_¦^^::#¦ERR:418¦::?!::¦#//?!¦
 <HTTP 503?>¦p@cket_0xBAD?!¦wh@t—EIO::¦13?37!¦l0cal_g0blins_request_L0CATI0N?!
 ░▒▓█ */
-// Level 3 — Confidently Incorrect: the shaft of wrong. 248 s, 101.3 bpm (a beat = 0.59 s). Chikin: "a level where he has
-// to jump from one side to the other, like falling down walls", and "he can start that level getting a powerup that makes
-// him stick to walls". So: he starts in the Orbital Astronaut suit (mag boots) and FALLS down a shaft of confident
-// nonsense, the camera on its side (the two walls are the floor and the ceiling of the course). ↑ flings him to the other
-// wall. Every sung word is stuck to one wall or the other: be on the other wall when it comes. Glitch words (wrong,
-// fake, invent, shut…) span the whole shaft: glitch through. Words he glitches through become his SOURCES — they're
-// filed into the References list on the wall (story-confidently-incorrect.mjs), and on "I GOT SEVENTEEN CITATIONS AND
-// NONE OF 'EM LOAD" the whole list jams into one gold armored word, CITATIONS: grab the download on "Actually, Potato,
-// that doesn't seem true", then V (mag pulse) blasts through it.
 import { parseWords as kitParse, wordCourse } from './kit.mjs';
 import { story } from './story-confidently-incorrect.mjs';
 export const meta = { id: 'confidently-incorrect', n: 3, title: 'Confidently Incorrect', place: 'the shaft of wrong', song: 'songs/confidently-incorrect.mp3',

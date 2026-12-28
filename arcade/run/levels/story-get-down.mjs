@@ -26,48 +26,18 @@ EHOSTUNREACH?¦%%/?!¦[HTTP_404]¦[ENOMEM]¦[ECONNABORTED]¦EFAULT//¦:_:#¦[EIN
 <HTTP 503?>¦0xBABE~¦__%__¦#:#?!¦0xB00_7¦@#/_¦^^::#¦#:#?!¦@#/_¦@#/_¦EAGAIN?!¦~//~¦
 sent3nce_w@rranty_EXPIRED404¦Limited-time offer: a brain cell with free shipping.
 ░▒▓█ */
-// The music video for Get Down, played as Potato (the beat sheet is at the top of get-down.mjs).
-// WHO HE IS HERE: they keep asking if a potato can rap. Wrong question — can YOU keep up? He doesn't join the party, he
-// sets the beat and the room has to catch up with him. Swagger with the side-eye; the warmth is that he dances alone in a
-// living room until it becomes a party, and ends alone again, still here, switching the light off himself.
-// THE VIDEO'S ARC (Chikin's Get Down video, Oct 17), one set per section, cut on the music:
-//   0–30     the living room on a camcorder (REC, 4% battery): couch, two speakers, a window, string lights — dead
-//   30–49    the kitchen 404 PARTY (neon sign, red cups, the résumé on "name myself potato")
-//   49–74    the disco: tubes, truss, beams; the LAUGHED AT ME | ME scoreboard on "I keep score"
-//   74–94    the backyard at night: fence, moon, string lights — "nobody, no street, just a voice in the room"
-//   94–97    the radio: POP / COUNTRY / POTATO — the needle runs off "pop" and "country" and lands on POTATO
-//   97–103   the drained disco: a mirrorball and his one spot; a charged GET DOWN still steps the party up
-//   103–122  the stage: the drop, a crowd of silhouettes, confetti
-//   122–end  back to the camcorder living room: "potato. still here." and on "for now." the lights go off but his.
-// THE PARTY (Chikin, Nov 1): the room starts DIM and only his charged GET DOWN blasts light it, one party level at a time
-// (s.party, from core.mjs: crashers fill his bar, full bar + glitch on a chorus "get down" = a step). Each level switches
-// more of the rig on, in every set: 1 the tubes, washes and string lights · 2 the moving heads + the first
-// of the crowd · 3 more crowd · 4 lasers + the mirrorball · 5 the strobes · 6 HUGE (laser fans, blinders, confetti that never stops) — and
-// at 6 the party never ends: the camcorder catches it at full instead of the lights going off on "for now."
-// The song still dips it where it goes quiet (the hush, "nobody", the radio, the drained room until his next step).
-// His moves are still tracked (GV: the strokes off him, the LAUGHED AT ME | ME scoreboard) but no longer light the room.
-// Photosensitivity: strobes never fill the frame, never white over the course, never more than ~3 a second (one shared
-// limiter), and calm lights (e.calm) turns every flash off. No purple anywhere here: the purple glitch is only his.
 import { W, H, clamp, ease, rnd, span, fade, glow } from '../story.mjs';
 import { BLANK_Q } from '../blank.mjs';
-import { GLITCH } from './glitchwords.mjs';   // his glitch language: the material of the tear (Nov 16)   // (the clean-slate run: game/playthroughs/README.md)
-// SET STRIP (Chikin, Nov 5: "the assets are supposed to go away" / "It's a setting, they have to fill the space",
-// D-20261105-12/28): in the movie set (?blank) the previous-story props, signs, cards, gags and characters are not drawn;
-// only the look stays (the house party, room by room, and its rig). ?oldprops shows them again in a blank run, to compare.
+import { GLITCH } from './glitchwords.mjs';
 const SET = BLANK_Q && !(() => { try { return new URLSearchParams(location.search).has('oldprops'); } catch (e) { return false; } })();
 import { PARTY, PARTY_MAX, REBUILD, LIGHTS, lookAt } from './get-down.mjs';                       // (read only at run time: the two files import each other)
-const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();   // NO WHITE LINES (Nov 5, D-20261105-09): the white sticker borders are off; ?border=1 shows the old ones to compare
+const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();
 const DOWN = 102.9, DANCE = [[50.4, 53.0], [103.3, 106.3]];            // = get-down.mjs (the gold DOWN, the dance breaks)
 
 const CYAN = '#38e8ff', ORANGE = '#ff8a3d', YELLOW = '#ffe066', PINK = '#ff4f8b', LIME = '#7dff9a', NEON0 = [CYAN, ORANGE, YELLOW, PINK, LIME];
 const GOLD = '#ffc83d', RIG = [CYAN, ORANGE, GOLD, PINK, '#ffe2b0'];   // the rebuild's rig: no purple, no green (green is his binary's)
 let NEON = NEON0;
 const MONO = '"Major Mono Display", ui-monospace, monospace';
-// THE TIGHT PASS (Chikin, Nov 16: "his dance glitch effects, they need tightening up and some pizazz"; &gd_off=tightFx = as it was).
-// Tight: everything arrives at once and leaves fast (out-cubic growth, alpha held then dropped, a small blast is just over one beat,
-// an off-pulse throw is gone in two). Pizazz, kept for the earned ones: a chain of on-pulse spins grows the burst; the charged GET DOWN
-// sends its strokes out again a beat later, wider (he already tears in his own purple on every spin: the engine's). One small pop of light at his middle on
-// every press (local, never the screen: no strobing). His taps' zap shows the same purple tear.
 const SHORTW = GLITCH.filter(w => w.length <= 10), tight = () => REBUILD.tightFx !== false /* (asked at draw time: the two files import each other) */, PURPLES = ['#7b3cf2', '#9a52ff', '#e03ccf', '#c9a7ff'];
 function tear(ctx, cx, cy, U, t, seed, strength, words) {                          // stepped at 12 a second, like every glitch of his
   const q = Math.floor(t * 12), n = 4 + Math.round(5 * strength);
@@ -117,7 +87,7 @@ const flashOK = (t, calm) => { if (calm || t - GV.lastFlash < 0.34) return false
 // ---------- the story ----------
 let upu = 60;                                                                     // screen px per world unit (measured off him standing)
 // what each party level switches on (0 dim … 6 HUGE)
-const BEAMS = [0, 0, 0.55, 0.75, 0.9, 1, 1.25], LASER = [0, 0, 0, 0, 0.5, 0.75, 1], SIL = [0, 0, 5, 8, 11, 15, 22];   // (no 'copies of him in light': they read as hollow rings, the look Chikin turned down)
+const BEAMS = [0, 0, 0.55, 0.75, 0.9, 1, 1.25], LASER = [0, 0, 0, 0, 0.5, 0.75, 1], SIL = [0, 0, 5, 8, 11, 15, 22];
 export function story(ctx, e) {
   const { t, b, kick, px, py } = e, fy = clamp(e.floorY ?? py + 70, 220, H - 60), s = e.s, P = e.P;
   const G = track(s, t, P, b), h = G.heat, L = G.level, calm = !!e.calm, home = sceneAt(t) === 'home', maxed = G.maxed;
@@ -134,7 +104,7 @@ export function story(ctx, e) {
   else club(ctx, e, fy, h, scene, G);
   if (REBUILD.kitchenFirst && scene === 'room' && !SET) resumeCard(ctx, t, fy - 420);
   if (REBUILD.looks || REBUILD.band) band(ctx, e, fy, G, scene, px);
-  if (scene === 'radio' && !SET) radio(ctx, t);   // (SET: the POP / COUNTRY / POTATO dial is out, an old gag with words. Chikin: "the assets are supposed to go away")
+  if (scene === 'radio' && !SET) radio(ctx, t);
 
   // ---- the club-family lights, switched on by the party: beams, lasers, the mirrorball, strobes, the HUGE rig ----
   const clubby = scene === 'club' || scene === 'ball' || scene === 'stage';
@@ -149,25 +119,16 @@ export function story(ctx, e) {
   }
   // ---- the scoreboard: "I keep score when they laugh me off" (the video's LAUGHED AT ME | ME board) ----
   const sbA = fade(t, 61.3, 69.6, 0.3, 0.5) + fade(t, 110.5, 119.0, 0.3, 0.5);
-  if (sbA > 0 && !BLANK_Q) scoreboard(ctx, t, G, sbA);   // (?blank: no score counter, D-20261103-24)
-  // ---- "a voice in the room": a fan of light out of HIM across the yard (cyan on "cold", orange on "warm") ----
-  // (SET: out, light pouring out of where the demo Potato stood. Chikin: "the assets are supposed to go away")
+  if (sbA > 0 && !BLANK_Q) scoreboard(ctx, t, G, sbA);
   if (!SET && span(t, 76.2, 79.6)) voice(ctx, t, b, kick, px, py, fade(t, 76.2, 79.6, 0.5, 0.4));
-  // ---- the "?" over the empty floor: buzzes on "if a potato can rap?", shorts out on "wrong question" ----
-  // (SET: out, an old gag. Chikin: "the assets are supposed to go away")
   if (!SET && span(t, 6.14, 13.6)) { const fall = t > 8.74 ? ease((t - 8.74) / 0.9) : 0;
     neon(ctx, '?', 660, 250 + fall * 220, 190, YELLOW, t, 6.14, (1 - fall) * (!REBUILD.noStrobe && t > 8.74 && Math.floor(t * 12) % 3 === 0 ? 0.25 : 0.85)); }
 
-  // ---- the crowd: silhouettes at the front of the floor (the party brings them) ----
-  // (SET: out, the old video's crowd; the new story stages its own. Chikin: "It's a setting, they have to fill the space")
   const crowdK = scene === 'stage' ? 1 : scene === 'club' ? 0.6 : 0;
   const nSil = Math.round(SIL[L] * crowdK * dim);
   const vanish = span(t, 56.78, 57.5) || span(t, 106.3, 106.9);                     // "if I vanish, that's the joke": they blink out
   const ducking = s.ducking || (last && last.kind === 'drop' && t - last.t < 0.42) || (since >= 0 && since < 0.45);   // a GET DOWN: everybody gets down with him
   if (!SET && !vanish && nSil) silhouettes(ctx, e, fy, Math.max(h, 0.5), nSil, ducking);
-  // (a GET DOWN coming with the bar full: the call is drawn in front of him, danceView.over)
-  // ---- THE BIG ONE: a charged GET DOWN — the room steps up (rings across the room, a laser sheet at head height, confetti) ----
-  // (SET: the rings, laser sheet and burst all come out of where the demo Potato stood: out. Chikin: "the assets are supposed to go away")
   if (!SET) for (let i = 0; i < G.steps.length; i++) { const a = t - G.steps[i]; if (a < 0 || a > 1.6) continue; const lv = i + 1, big = 0.5 + 0.5 * lv / PARTY_MAX;
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     for (let r = 0; r < 3 + Math.floor(lv / 2); r++) { const q = clamp((a - r * 0.1) / 1.0); if (q <= 0 || q >= 1) continue; ctx.strokeStyle = NEON[(r + lv) % 5]; ctx.globalAlpha = (1 - q) * (calm ? 0.45 : 0.9); ctx.lineWidth = (12 - r * 2) * big;
@@ -185,7 +146,7 @@ export function story(ctx, e) {
   const endDark = t >= FORNOW && !maxed;
   if (REBUILD.throwLight && !SET) throwDots(ctx, e, fy, px, py, G);
   if (h < 0.5 || scene === 'ball' || (t >= FORNOW - 0.2 && !maxed) || (REBUILD.looks && t >= 20.05)) spotOn(ctx, px, fy, endDark ? 1 : scene === 'ball' && L < 4 ? 0.9 : 0.5 * clamp(1 - h / 0.5) + 0.15);
-  if (!SET && (scene === 'room' || home)) rec(ctx, t, b, home);   // (SET: the camcorder frame is out, the old video's framing device. Chikin: "the assets are supposed to go away")
+  if (!SET && (scene === 'room' || home)) rec(ctx, t, b, home);
   if (endDark) { ctx.fillStyle = '#000'; ctx.globalAlpha = 0.55 * ease((t - FORNOW) / 0.25); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; spotOn(ctx, px, fy, 1); }   // he switched it off
 }
 // the big one's confetti + streamers, out of him (the more the party, the more of it)
@@ -261,12 +222,9 @@ function kitchen(ctx, e, fy, h) {
   if (!ART.kitchen) ART.kitchen = kitchenArt();
   const ox = scroll(X, 3, 2 * W), hush = t > 49.2;
   ctx.save(); ctx.globalAlpha = hush ? 0.35 : 0.55 + 0.45 * h; ctx.drawImage(ART.kitchen, -ox, dy); ctx.drawImage(ART.kitchen, 2 * W - ox, dy); ctx.restore();
-  // the neon 404 PARTY on the wall (its own text): buzzes on with "round face", brighter as the party catches up with him
-  // (SET: the 404 PARTY sign is out, a sign that names the scene in words. Chikin: "the assets are supposed to go away")
   if (!SET) { neon(ctx, '404', 640, 232 + dy, 64, PINK, t, REBUILD.kitchenFirst ? 20.05 : 30.32, (hush ? 0.3 : 0.35 + 0.65 * h));
   neon(ctx, 'party', 640, 285 + dy, 30, REBUILD.looks ? GOLD : LIME, t, REBUILD.kitchenFirst ? 20.67 : 31.0, (hush ? 0.25 : 0.25 + 0.75 * h)); }
   stringLights(ctx, t, e.b, 128, hush ? 0.1 : 0.2 + 0.8 * h, 0, 30);
-  // "name myself potato. that's the whole résumé." — a résumé card pinned on the wall (SET: out, an old gag. Chikin: "the assets are supposed to go away")
   const k = SET ? 0 : fade(t, 45.44, 48.4, 0.35, 0.4); if (k > 0) { ctx.save(); ctx.translate(800, 240 + dy + (1 - ease(clamp((t - 45.44) / 0.35))) * -60); ctx.rotate(0.06); ctx.globalAlpha = k;
     ctx.fillStyle = '#f4efe4'; ctx.fillRect(-62, -78, 124, 156); ctx.fillStyle = '#0b0d12'; ctx.font = `400 15px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText('résumé', 0, -56);
     ctx.font = `400 11px ${MONO}`; ctx.fillStyle = '#7a6040'; ctx.fillText('potato', 0, -40);
@@ -528,13 +486,6 @@ function confetti(ctx, t, t0, fy, h) {
   ctx.restore();
 }
 
-// ---------- danceView: the floor's lights, his dance blast, the crashers popping, his charge bar (a modeView without a mode) ----------
-// The dance floor is the course itself. A dark veil sits over every block (never over its bright top edge, so the course
-// still reads first): his spot lights the floor round him and the party level lifts the veil. THE DANCE BLAST — what Space
-// always does here (Chikin: "his glitching always needs to do that dance blast"): a swirl round him, a ring of lit tiles out
-// from his feet, strokes of light off him; charged on a GET DOWN it's the big one (three rings the width of the room, the
-// swirl twice the size). A beaten crasher pops in a little burst of light (gold when he spun over it in the air). Hops and
-// drops leave their small strokes. The bar: bottom centre, no words. (Cyan/pink/gold: the purple is his glitch's own.)
 const FLOORMAX = { room: 0.45, kitchen: 0.6, club: 1, yard: 0.4, radio: 0.35, ball: 0.5, stage: 1, home: 0.35 };
 const CRASH_COL = { roomba: CYAN, alarmclock: PINK, raincloud: '#9fd8ff', sprinkler: LIME };
 export const danceView = ({ T, world, C }) => {
@@ -617,8 +568,6 @@ export const danceView = ({ T, world, C }) => {
           ctx.beginPath(); ctx.ellipse(C2.x, C2.y, (0.78 + 0.08 * pulse) * U, (0.72 + 0.08 * pulse) * U, 0, 0, 7); ctx.stroke(); }
         ctx.globalAlpha = 1; glow(ctx, F.x, F.y - 4, 2.2 * U, YELLOW, (calm ? 0.1 : 0.2) * G.call * (0.5 + 0.5 * pulse)); }
       ctx.restore();
-      // ---- NO UI (Chikin: "we need to get rid of the ui"): the charge is a pool of gold light on the floor under him. It grows as he fills it;
-      //      full, it beats with the song (the call for a GET DOWN is still the rings above). No bar, no numbers. ----
       if (REBUILD.noHud !== false) { const e = clamp(G.eShow / PARTY.full), isFull = (s.energy || 0) >= PARTY.full, bk = Math.max(0, Math.cos((b % 1) * Math.PI * 2)), F = f.project(s.x, s.y);
         if ((s.energy || 0) > eLast) eFlashAt = t; eLast = s.energy || 0; const fl = t - eFlashAt < 0.2 ? 1 - (t - eFlashAt) / 0.2 : 0;
         if (e > 0.01) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const rx = (0.55 + 1.25 * e + 0.12 * fl + (isFull ? 0.12 * bk : 0)) * U;
@@ -630,7 +579,7 @@ export const danceView = ({ T, world, C }) => {
       if ((s.energy || 0) > eLast) eFlashAt = t; eLast = s.energy || 0;
       const bw = 216, bh = 14, x0 = 480 - bw / 2, y0 = 540 - 30, beatK = Math.max(0, Math.cos((b % 1) * Math.PI * 2)), bigA = G.stepAt > -9 && t - G.stepAt >= 0 && t - G.stepAt < 0.6 ? 1 - (t - G.stepAt) / 0.6 : 0;
       ctx.save();
-      if (OLD_WHITE) { ctx.fillStyle = '#fff8ee'; ctx.beginPath(); ctx.roundRect(x0 - 5, y0 - 5, bw + 10, bh + 10, 12); ctx.fill(); }   // a sticker: ink, dark well (the old white border only with ?border=, D-20261105-09)
+      if (OLD_WHITE) { ctx.fillStyle = '#fff8ee'; ctx.beginPath(); ctx.roundRect(x0 - 5, y0 - 5, bw + 10, bh + 10, 12); ctx.fill(); }
       ctx.fillStyle = '#0b0d12'; ctx.beginPath(); ctx.roundRect(x0 - 2.5, y0 - 2.5, bw + 5, bh + 5, 9.5); ctx.fill();
       ctx.fillStyle = '#17121f'; ctx.beginPath(); ctx.roundRect(x0, y0, bw, bh, 7); ctx.fill();
       const g = ctx.createLinearGradient(x0, 0, x0 + bw, 0); g.addColorStop(0, CYAN); g.addColorStop(0.5, PINK); g.addColorStop(1, YELLOW);

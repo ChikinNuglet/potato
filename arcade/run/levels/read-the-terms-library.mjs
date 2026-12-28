@@ -26,20 +26,10 @@ ATTITUDE_CHECKSUM?!¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think�
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦^^::#¦[HTTP_404]¦#:#?!¦ERR:418¦<HTTP 503?>¦@#/_¦#:#?!¦
 [HTTP_404]¦0xBABE~¦!?%~¦@_@?!¦<HTTP 503?>¦zrrk¦<404:CHILL_NOT_FOUND>¦418?!_tzz¦0007?!
 ░▒▓█ */
-// levels/read-the-terms-library.mjs: READ THE TERMS, PLAYED THROUGH A LIBRARY BUILT TO HIS SIZE (team seat 1, the library builder, Nov 20 2026).
-// ?play=read-the-terms-library   AN EXPERIMENT, THIS MAC ONLY, NEVER PUSHED. It plays only from the repo-root server:
-//   http://127.0.0.1:8790/pushwork/potato-site/arcade/run/?play=read-the-terms-library
-// ChikinNuglet, Nov 20: "I think read the terms is a library" / "it needs the size treatment" (~1.55 m, 20 lb: 1 u = 1.24 m) / "can we make
-// the pages turn?" / "arent they paper flying" / "the books can at least open right?". The library is built in
-// game/experiments/read-the-terms-library/ (lib.mjs the plan, build.mjs the parts, bake.mjs -> lib.bin, libworld.mjs the page).
-// WHAT IS THE SAME: everything that plays, and everything Read the Terms 56 draws. This file calls read-the-terms-56.mjs's own build() and its
-// own view (its camera: side-on, him in the middle, with depth; its scroll, tears, pop-up stacks and falls for the first 30 s; his suit) and
-// changes none of it: same-course-library.mjs and bot.mjs prove it. WHAT DIFFERS: the id, and the library drawn round the course.
-// What the page is doing: window.RTTL (state, build time, cost a frame, an error if any).
 import * as RTT56 from './read-the-terms-56.mjs';
 export const parseWords = RTT56.parseWords, TURNS = RTT56.TURNS, SKIP = RTT56.SKIP;
 export const meta = { ...RTT56.meta, id: 'read-the-terms-library' };
-const DIR = '/game/experiments/read-the-terms-library/';
+const DIR = '/level-parts/read-the-terms-library/';
 export function build(words, map, viz) {
   const def = RTT56.build(words, map, viz);
   return { ...def, modeView: viewLib(def.modeView) };

@@ -26,23 +26,6 @@ hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦__%__¦::?!::¦^^::#
 %_?!%¦<HTTP 503?>¦<HTTP 503?>¦#:#?!¦0xBABE~¦^^::#¦@_@?!¦ch@tb0t_REMEMBERS_y0u//trial_EXPIRED¦
 !?_##¦@_@?!
 ░▒▓█ */
-// caution-tape.mjs: CAUTION TAPE, strewn (team of one 'Work In Progress', Nov 28 2026; D-20261128-67; STUDIO-CHECK + DONE in
-// game/experiments/studio56-room/caution-tape/). Chikin: "my room and the studio room should have caution tape with work in progress just strewn
-// everywhere messily, also made inthe studio". SHARED by the Studio 56 hall and Chikin's room.
-//
-//   import { buildTape } from '<site>/studio56/lib/caution-tape.mjs';
-//   const tape = await buildTape({ T, scene, data: await fetch('tape/hall.json').then(r => r.json()) });   // -> { group, stats, meshes }
-//
-// THE MATTER (the shelf's rows, copied here because the page can't import game/: materials.mjs 'polyethylene film', optics.mjs
-// 'caution yellow print' + 'ink black'): LDPE film 924 kg/m3 (SOURCED), 50 um (RECALLED range 51-76 um, OURS pick), 75 mm wide (RECALLED),
-// E 0.228 GPa (SOURCED), n 1.51 (RECALLED): F0 = ((n-1)/(n+1))^2 = 4.1 %. The yellow = ISO solid process yellow (memory), the black = ISO solid
-// K (memory), both from the shelf; roughness 0.3 GUESS (glossy film).
-// THE SHAPE: settled OFFLINE by the studio's engine (strew.mjs: each piece dropped or flung, seeded, falling under gravity onto the room's
-// boards and measured things until it stopped). The data is its last frame: per node the middle of the tape and its two edges. Nothing is
-// keyframed, nothing is drawn by hand. Static here (no live sim): if the room's own physics later knocks a post over, the tape stays where it lay.
-// ONE mesh, one material, one texture (one draw call). THE PRINT: black ink laid on the yellow film by this module (a canvas, at load): repeating CAUTION / WORK IN PROGRESS between bands of 45 deg
-// stripes, in our own stroke letters (no font file). It IS what the tape says (printed on the object), so it isn't a label on the room.
-// The tape is NOT added to anything's hit list and is never a collider in the page: presses and walking go through it.
 
 export const FILM = { name: 'polyethylene film', density: 924, t: 50e-6, w: 0.075, E: 0.228e9, n: 1.51,
   yellow: [0.84, 0.7344, 0.02],    // optics 'caution yellow print' albedo (linear 3-band): ISO 12647-2 solid Y, L* 89 a* -5 b* 93 (memory), clipped
@@ -105,8 +88,6 @@ export function printCanvas({ pxPerM = 2600 } = {}) {
   return { canvas: cv, len: L.len, W, H };
 }
 
-// ---------------------------------------------------------------- the ribbons (ALL pieces in ONE geometry: one draw call, no lights, no shadows,
-// so a slow laptop runs the room as before: Chikin, Nov 28: "i dont want someone on a slow computer to miss out")
 function ribbons(T, pieces, tileLen) {
   let nv = 0, ni = 0; for (const pc of pieces) { nv += 3 * pc.pts.length; ni += 12 * (pc.pts.length - 1); }
   const P = new Float32Array(3 * nv), UV = new Float32Array(2 * nv), I = new Uint32Array(ni), lens = []; let v0 = 0, k = 0;
@@ -121,10 +102,6 @@ function ribbons(T, pieces, tileLen) {
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('uv', new T.BufferAttribute(UV, 2)); g.setIndex(new T.BufferAttribute(I, 1)); g.computeVertexNormals(); g.computeBoundingSphere();
   return { geo: g, lens }; }
 
-/**
- * Builds every piece in `data` (a room's tape json from strew.mjs) as two-sided film ribbons carrying the print.
- * @returns {{ group, stats: { name, made, mass_kg, size_m, more, pieces, total_m }, meshes }}
- */
 export async function buildTape({ T, scene = null, data, pxPerM = 2600 }) {
   const pr = printCanvas({ pxPerM }), tex = new T.CanvasTexture(pr.canvas);
   tex.colorSpace = T.SRGBColorSpace; tex.wrapS = T.RepeatWrapping; tex.wrapT = T.ClampToEdgeWrapping; tex.anisotropy = 8; tex.needsUpdate = true;

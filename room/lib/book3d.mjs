@@ -25,15 +25,6 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 ^^::#¦[HTTP_404]¦ERR:418¦ERR:418¦@#/_¦#//?!¦0xAC1D?!¦!?%~¦ANT1V1RUS_bec@me_V1RUS_0xFF¦
 cl@im_PR1ZE//l0ading…l0ading¦prrkz¦Limited-time offer: a brain cell with free shipping.
 ░▒▓█ */
-// book3d.mjs: THE STUDIO 56 BOOK, lying on Chikin's workbench (Nov 28 2026; game/experiments/studio56-book/). Chikin: "throw everythign from
-// the studio into a book and put the book on my desk in my room" / "have them pick up the book". A real hardback, from the shelf's numbers
-// (materials.mjs, the way studio56/objects/hidden-book.mjs made its book): a text block of 80 gsm printer paper (0.1 mm a leaf), two 2.5 mm
-// greyboard boards (1538 gsm) covered in undyed cotton cloth (130 gsm) with a cloth spine, 140 gsm endpapers. Royal octavo, 156 x 234 mm
-// (RECALLED: the usual trim for a substantial hardback; OURS, a call). Its page count is the book's own: the reader laid out every page
-// (studio56/book/book.json, measure.py), so its thickness and weight follow from what's in it. No title on the cloth (no foil on the shelf:
-// a GAP, as the hidden book). TWO meshes (the cloth, the page edges), the room's own materials, no lights, no shadows.
-// It lies on the red rag at the bench's front-right corner (clear of the tape: the nearest strand lies over the bench lip at z 2.62-2.66),
-// spine toward the room.
 const SHELF = { paper: { gsm: 80, cal: 0.0001 }, greyboard: { gsm: 1538, cal: 0.0025 }, cotton: { gsm: 130, cal: 0.0003 }, endpaper: { gsm: 140, cal: 0.00016 } };   // materials.mjs rows
 export const TRIM = [0.156, 0.234];
 export async function buildBook({ T, scene, R, mat = null, at = [3.095, 3.425], turn = 0.55, rest = 0.010 }) {

@@ -25,7 +25,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦%_?!
 #//?!¦@_@?!¦#//?!¦0xB00_7¦ERR:418¦__%__¦0xB00_7¦l0cal_s1ngles_in_y0ur_c@che¦yep—ep—¦#//?!¦
 so—so_7
 ░▒▓█ */
-// test robot for game/play: reads the level's course and presses keys like a careful player (not shipped)
 (() => {
   const log = []; window.__log = log; let lastDying = 0, lastSec = '';
   setInterval(() => {

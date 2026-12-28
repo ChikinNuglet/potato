@@ -25,14 +25,8 @@ h0ld—¦[ENOMEM]¦[ENETDOWN]¦EHOSTUNREACH?¦<HTTP 503?>¦[ETIMEDOUT]¦EHOSTUNR
 EIO::?¦0xBABE~¦h0ld—¦0xBABE~¦0xAC1D?!¦[HTTP_404]¦@#/_¦__%__¦%_?!%¦[HTTP_404]¦0xBABE~¦0xAC1D?!¦
 ::?!::¦#//?!¦~//~¦rout—e?¦101_?!¦ret_r_y#418¦inv0ice_0V3RDUE//imaginary_7
 ░▒▓█ */
-// outfits3d.mjs — clothes for the 3D Potato, ported from the code-drawn 2D outfits (draw/potato-draw.js).
-// Each outfit returns { canvas, puff(t, th), parts, update }:
-//   canvas  — paint in his skin's layout: across = round him (th -pi..pi, 0 = his front), down = height from his top (t 0..1)
-//   puff    — how far it pushes his surface out there (his ink + white shells follow, so it gets real sticker edges)
-//   parts   — solid 3D pieces (hat brims, the crown, the chef's puff) that ride his deformed head every frame
-// The 2D versions used cos(th) terms to fake "a ring seen from above"; in 3D that's real, so those terms are gone.
 export const TW = 2048, TH = 1024, RM = 0.42, ARC = 2 * Math.PI * RM;  // paint in arc units (RM = a typical radius) so lines aren't stretched
-export const W = 1.046;                // the 2D outfits measure in body widths; his width / height (Vega's front view)
+export const W = 1.046;
 export const INKU = 0.026;                    // ink width in body heights (2D: ink = 2.6% of his height)
 export const INK = '#120a05', clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k;
 export const fu = (th, w) => { const f = th / w; return Math.abs(f) < 1 ? Math.sqrt(1 - f * f) : 0; };   // a U-dip at his front
@@ -83,7 +77,6 @@ export function loftGeo(H, n) {
   return g;
 }
 
-// ============ CONSTRUCTION CREW: hi-vis vest + hard hat ============
 export function constructionCrew(H) {
   const P = painter(), { x } = P;
   const neck = th => 0.6 + 0.175 * fu(th, 0.72), s1 = () => 0.8, s2 = () => 0.85, HAT = 0.27;

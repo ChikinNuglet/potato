@@ -26,7 +26,6 @@ h0ld—¦::?!::¦__%__¦[HTTP_404]¦__%__¦<HTTP 503?>¦__%__¦@#/_¦0xAC1D?!¦0
 0xAC1D?!¦brzzk¦Claim thirty bonus lives. Emotional damage not included.¦sszzt¦
 Download confidence. No intelligence required.
 ░▒▓█ */
-// lightpack.mjs: read the bake's packed light back (seat 3 Clyde). Used by still.mjs (Node) and the page (browser): the same code both sides.
 import { FACE_AXES } from './room.mjs';
 /** packed deltas (Uint16, channel-planar) -> Uint16 half floats, texel-interleaved RGB */
 export function unpack(q) { const n = q.length / 3, out = new Uint16Array(q.length);

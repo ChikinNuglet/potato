@@ -26,28 +26,11 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xAC
 ~//~¦!?%~¦%_?!%¦@#/_¦0xBABE~¦ERR:418¦::?!::¦@#/_¦EIO::?¦wait—ait—¦fr33_p3rsonality_UPGR@DE_0x00¦
 Y0U_W0N_MORE_ACC0UNTS_404
 ░▒▓█ */
-// levels/fact-factory.mjs: CONFIDENTLY INCORRECT, PLAYED THROUGH THE FACT FACTORY (step 2 of the one pilot; team The Section Line, seat 1
-// the level builder, Nov 20 2026).   ?play=fact-factory   AN EXPERIMENT, THIS MAC ONLY, NEVER PUSHED. It plays only from the repo-root server:
-//   http://127.0.0.1:8790/pushwork/potato-site/arcade/run/?play=fact-factory
-//
-// ChikinNuglet (game/experiments/fact-factory/NOTES.md): "the level is the structure of the building, it can be made to fit inside a building
-// right, like make it move around the corners and stairs" / "build a factory, and then design the level into the factory using the current
-// confidently we just made as a template" / "build a building, we hide the story in the building. the building is cut in half, that is the
-// level, a side scroller" / "potato must stay construction potato in this room". About CI 56: "this is the level, now it only needs
-// aesthetics and pizazz".
-//
-// WHAT IS THE SAME: everything that plays. This file calls Confidently Incorrect 56's own build() (its course on every sung word, its rules
-// modes/confidently-incorrect-56.mjs, its outfit, its PROFESSOR, its laptop intro) and changes none of it: the course, the keys, the climb back
-// up, the tokens, the presses and the gates are CI 56's, exactly (game/experiments/fact-factory/step2/bot.mjs proves the same run).
-// WHAT DIFFERS: WHERE it is. The view (below) draws the Fact Factory (step 1's mill, baked factory.json) cut in half, with the course laid along
-// his lane through it (step2/route.mjs): the building is turned and moved round him every frame so his way is the screen's right, the cut side
-// faces the camera, the floor or stair under him is at his feet, and at T1 and T2 the picture swings round him as he turns the corner.
-// What the page is doing: window.FFL (state, build time, cost a frame, where he is in the building, an error if any).
 import * as CI from './confidently-incorrect-56.mjs';
 import { G, prep } from '../modes/confidently-incorrect-56.mjs';
 export const parseWords = CI.parseWords;
 export const meta = { ...CI.meta, id: 'fact-factory' };
-const DIR = '/game/experiments/fact-factory/step2/';
+const DIR = '/level-parts/fact-factory/step2/';
 const BACK = 11.0, UP = 2.2, AHEADX = 0.6, HALF = 20 * Math.PI / 180, LOOK_LINE = 3.35, LOOK_LOW = 2.35, INTRO_AHEAD = 4.6, INTRO_END = 13.18;   // (CI 56's camera, unchanged)
 
 export function build(words, map, viz) {

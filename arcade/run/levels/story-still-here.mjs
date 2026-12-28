@@ -26,26 +26,13 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 0xB00_7¦#//?!¦[HTTP_404]¦0xAC1D?!¦!?%~¦<HTTP 503?>¦<HTTP 503?>¦0xB00_7¦@#/_¦::?!::¦!?%~¦
 ch@tb0t_REMEMBERS_y0u//trial_EXPIRED¦h@ndsh—¦~//~¦flus—h//
 ░▒▓█ */
-// The music video for Still Here — ONE place: the top of the castle's outer wall, the wall-walk, seen side on from his level.
-// Behind him the keep (five towers, ~60 warm windows), a telephone wire from the keep down to the moat, the moon. The antivirus
-// dragon circles; the castle burns in steps to find him ("the whole castle should be on fire, its potato getting through the
-// firewalls"); quarantine shutters slam; the dragon crashes through the timber roof for the fight; sunrise on a scorched,
-// standing castle, the banner on the keep stitched in gold, one stitch per token he ate. (Plan: game/stories/still-here.md.)
-// Two painters: story() draws the castle + every course thing behind him (stones, grates, beams, cages, tokens, bats, the slabs,
-// the dragon); modeView().over() draws in front (the firewalls, the sword, the claw, the cue ring, letterbox, world text,
-// asides, the token gauge, the card). Purple = his glitch only (the sword is his glitch). The antivirus speaks in cold white +
-// alert red, a clean sans; he speaks in `> ` asides (DRAFT).
 import { W, H, clamp, ease, rnd, span, glow } from '../story.mjs';
 import { prep, batPos, headAt, beamY, eyeBox, cutAt, killEnd, G as RG, vAt } from '../modes/still-here.mjs';
 import { SFX } from '../../play/sfx.mjs';
 import { BLANK_Q } from '../blank.mjs';
-// SET STRIP (Chikin, Nov 5: "the assets are supposed to go away" / "It's a setting, they have to fill the space",
-// D-20261105-12/28): in the movie set (?blank) the previous-story props, signs, cards, gags and characters are not drawn;
-// only the look stays (the castle, its fires, the night to dawn). ?oldprops shows them again in a blank run, to compare.
 const SET = BLANK_Q && !(() => { try { return new URLSearchParams(location.search).has('oldprops'); } catch (e) { return false; } })();
-const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();   // NO WHITE LINES (Nov 5, D-20261105-09): the white sticker borders are off; ?border=1 shows the old ones to compare
+const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();
 
-// ---- the song's own beat (the tracker in songs/still-here.audio.json, every 24th quarter): [s, quarter] ----
 const TRK = [[0.067, 0], [8.0, 24], [15.933, 48], [23.867, 72], [31.733, 96], [39.633, 120], [47.533, 144], [55.433, 168], [63.333, 192], [71.267, 216],
   [79.167, 240], [87.067, 264], [94.967, 288], [102.867, 312], [110.767, 336], [118.7, 360], [126.667, 384], [134.6, 408], [142.533, 432], [150.5, 456], [158.433, 480]];
 const lerpT = (A, x, i0, i1) => { let i = 0; while (i + 2 < A.length && A[i + 1][i0] <= x) i++; const a = A[i], b = A[i + 1]; return a[i1] + (b[i1] - a[i1]) * (x - a[i0]) / (b[i0] - a[i0]); };
@@ -276,10 +263,8 @@ export function story(ctx, e) {
     for (let x = 0; x <= W; x += 40) ctx.lineTo(x, hy - 40 - 26 * Math.sin(x * 0.006 + 1) - 14 * Math.sin(x * 0.017)); ctx.lineTo(W, H); ctx.fill(); }
   // ---- the keep ----
   const kx = keepX(t, A), kb = floorY - 1.25 * u;   // its foot hides behind the parapet
-  const fd = look.C.def.blank ? null : farDragon(t, s, kx, kb);   // (?blank: no dragon — game/playthroughs/README.md)
+  const fd = look.C.def.blank ? null : farDragon(t, s, kx, kb);
   const sunT = (x) => t >= T_.sun;
-  // the telephone wire: from the keep down into the moat (there all along; No Answer's hand-off)
-  // (SET: out. Chikin: "the assets are supposed to go away": it was the hand-off to the old No Answer, that story is gone)
   if (!SET) { ctx.strokeStyle = '#08070c'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(kx + 360, kb - 150); ctx.quadraticCurveTo(kx + 520, kb - 40, kx + 700, kb + 30); ctx.stroke();
   ctx.fillStyle = '#08070c'; ctx.fillRect(kx + 356, kb - 158, 4, 160); }
   for (let ti = 0; ti < TOWERS.length; ti++) { const T = TOWERS[ti], x0 = kx + T.x - T.w / 2, top = kb - T.h;
@@ -299,8 +284,6 @@ export function story(ctx, e) {
     if (st === 'dark') { ctx.fillStyle = '#0a0810'; ctx.fillRect(x, y, 12, 18); continue; }
     const c = st === 'burn' ? (Math.sin(t * 13 + w.k * 3) > 0 ? FIRE : FIRE2) : st === 'warm' ? '#ffd890' : WARM;
     ctx.fillStyle = c; ctx.fillRect(x, y, 12, 18); ctx.fillStyle = INK; ctx.fillRect(x + 5, y, 2, 18); }
-  // the banner on the keep: the cloth stays, the STILL HERE stitched WORDS are OFF (Chikin, Nov 5: "That needs to go away" / "Just the
-  // words, the castle is good", D-20261105-27; that space should tell the story). ?banner shows the old words for comparison.
   banner(ctx, kx, kb - KH + 40, t, s, sunK);   // (the cloth stays: "Just the words, the castle is good")
   // tower fires (they grow per stage; out in a ring from him on the kill)
   for (let ti = 0; ti < TOWERS.length; ti++) { const T = TOWERS[ti]; if (t < BURN_AT[ti]) continue; const tx = kx + T.x, top = kb - T.h - (T.keep ? 18 : T.w * 0.6);
@@ -308,7 +291,6 @@ export function story(ctx, e) {
     if (t >= T_.quar && t < T_.smoke) a *= 1 - clamp((t - T_.quar) / 1.0) * 0.9;
     flames(ctx, tx, top + 10, T.w + 20, (40 + 60 * F + 25 * bass) * a, t, ti * 7, Math.min(1, a * 1.4));
     if (a > 0.1) glow(ctx, tx, top - 20, 140, '#ff6a2a', 0.25 * a + 0.1 * kick); }
-  // QUARANTINE stamps across the keep (SET: out, a big word card. Chikin: "the assets are supposed to go away")
   if (!SET && t >= T_.quar && t < T_.smoke + 2) { const k = clamp((t - T_.quar) * 2.5), a = t > T_.smoke ? 1 - (t - T_.smoke) / 2 : 1;
     ctx.save(); ctx.translate(kx, kb - 120); ctx.rotate(-0.06); ctx.scale(1 + 0.8 * (1 - ease(k)), 1 + 0.8 * (1 - ease(k))); ctx.globalAlpha = k * a;
     ctx.font = `800 54px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const tw = ctx.measureText('QUARANTINE').width + 34;
@@ -321,11 +303,8 @@ export function story(ctx, e) {
     dragon(ctx, fd.x, fd.y, fd.k, o);
     if (fd.perch && s.flare && t > T_.flare && t < T_.flare + 1.6) { const k = (t - T_.flare) / 1.6;   // the flare's verdict, on it
       if (s.flare === 'big') { ctx.fillStyle = '#f4f7fb'; ctx.save(); ctx.translate(fd.x - 22 * fd.k - 120 * k, fd.y + 10 * fd.k + 160 * k * k); ctx.rotate(k * 4); ctx.fillRect(-7, -8, 14, 16); ctx.restore(); } } }
-  // the verse-2 breath across the whole skyline (SET: out, the dragon's breath with no dragon. Chikin: "the assets are supposed to go away")
   if (!SET && span(t, T_.verse2, T_.verse2 + 1.3)) { const k = (t - T_.verse2) / 1.3; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.6 * (1 - k);
     const g = ctx.createLinearGradient(0, kb - 420, 0, kb - 100); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.5, FIRE); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(W * (1 - k * 1.2), kb - 420, W, 320); ctx.restore(); }
-  // the scan beam: white = it's looking (harmless), red = found
-  // (SET: out, it was aimed at where the demo Potato ran and staged the old THREAT FOUND beat. Chikin: "the assets are supposed to go away")
   if (!SET) { const beamOn = t < T_.lift ? (t < 5.03 || span(t, 13.2, 14.6) ? 1 : 0.35) : t < T_.found ? 1 : span(t, T_.meter - 0.2, 70.9) ? 1 : 0;
     if (beamOn > 0.05) { const red = t >= T_.lift && t < T_.found, me = P(s.x, 0.6), ex = kx + 10, ey = kb - KH + 30;
       let tx = me.x, ty = me.y; if (t < 5.03) { const k = ease(t / 4.2); tx = me.x + (1 - k) * 400 * Math.sin(t * 0.9); } else if (t < T_.lift && !span(t, 13.2, 14.6)) tx = me.x + 300 * Math.sin(t * 0.7) + 260;

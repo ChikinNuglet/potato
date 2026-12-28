@@ -24,11 +24,6 @@ h0ld—¦[HTTP_404]¦ERR:418¦EILSEQ::¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW
 hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦@#/_¦::?!::¦0xAC1D?!¦^^::#¦%_?!%¦!?%~¦0xAC1D?!¦
 #:#?!¦::?!::¦@#/_¦ERR:418¦!?%~¦brrk-t¦0xFEED%¦n0p%¦AA_09_FF
 ░▒▓█ */
-// dev.mjs — DEV MODE (Chikin, Nov 2: "next studio publish I need to be able to choose where I am in the song, we need a dev mode").
-// Turn it on with ` (backtick) or by opening the page with #dev. A small panel on the stage: pick a level (Boo too), play / watch
-// (the demo) / video, a time bar for the whole song with the sections marked, section buttons, and [ ] = 5 s back / on
-// (shift: 15 s). While a level runs the bar follows the song; drag it and let go to jump there. Everything goes through window.RUN
-// (main.mjs), so the game itself is unchanged when dev mode is off. Remembered per browser.
 const EXTRA = [{ id: 'boo-not-found', n: 404, title: '404 Boo Not Found (secret)' }];
 const fmt = t => (t < 0 ? '-' : '') + Math.floor(Math.abs(t) / 60) + ':' + String(Math.floor(Math.abs(t) % 60)).padStart(2, '0');
 let on = false, how = 'start', dragging = false, el = null, busy = false;

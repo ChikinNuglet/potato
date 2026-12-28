@@ -128,13 +128,6 @@ export function pile(world, specs, o = {}) {
     }
   };
   body.onReset = (w) => { for (const P of props) { w.state.set(P.q0, P.qOff); w.state[P.qOff + 4] = 0; } };
-  // prop vs prop: each prop's particles against the other props' oriented boxes (both directions, so every pair is
-  // handled from both sides). Only the particle that is inside moves; its shape match turns that into a push + a
-  // torque on its own prop. Share by the contact normal (shock propagation): pushed UP out of the prop below = 0.95,
-  // pushed DOWN into what's beneath = 0.05, sideways = 0.5, so stacks rest instead of being driven into the floor.
-  // Friction against the other prop's motion this substep (static below mu_s * depth, else kinetic), so crates on
-  // crates stay put until something knocks them (Nov 2 look strips: frictionless stacks crept sideways and collapsed,
-  // then crates were pushed into each other).
   if (props.length > 1) {
     const C = new Float64Array(3 * props.length), Cp = new Float64Array(3 * props.length), M = new Float64Array(9 * props.length);
     const muS = o.friction ?? 0.6, muK = o.kineticFriction ?? 0.45, iters = o.contactIters ?? 2;
@@ -180,7 +173,7 @@ export function pile(world, specs, o = {}) {
     quaternion(out4 = new Float64Array(4)) { out4.set(world.state.subarray(P.qOff, P.qOff + 4)); return out4; },
     /** Kinetic energy (tests). */
     energy() { let e = 0; for (const id of P.ids) { const q = 3 * id, v = world.v; e += 0.5 * (v[q] * v[q] + v[q + 1] * v[q + 1] + v[q + 2] * v[q + 2]) / world.w[id]; } return e; },
-    ids: P.ids, spec: P.spec, half: P.half,   // spec + half: read by Studio 56's fasteners (where a nail sits in the box), Nov 19
+    ids: P.ids, spec: P.spec, half: P.half,
   }));
   return { body, props: out };
 }

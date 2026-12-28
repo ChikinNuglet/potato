@@ -27,38 +27,6 @@ ATTITUDE_CHECKSUM?!¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think�
 !?%~¦@_@?!¦ERR:418¦[HTTP_404]¦!?%~¦>?!<¦Your aura has a driver conflict. Upgrade now.¦#~!?¦
 w3ll//
 ░▒▓█ */
-// modes/read-the-terms-story.mjs — READ THE TERMS, REDONE FROM ITS CHAPTER (team Both Rooms, Nov 18 2026). ?play=read-the-terms-story
-// This file is the level's RULES (mode.init + mode.step, run by the runner after every step of its own through def.onStep)
-// and its PICTURES (story(): the page behind him; hatOver(): the hard hat, in front). The course itself, its physics and its
-// 3D (books slamming in, stamps, the search bar, the girder) are the built level's, imported and never edited
-// (levels/read-the-terms.mjs). The plan: game/proposals/2026-11-18-levels-b/read-the-terms-story/LEVEL-PLAN.md.
-//
-// CHIKIN'S RULES FOR THIS PASS, AND WHERE EACH ONE LIVES HERE:
-//  "i think read is done tbh" / "i like read the terms levels current asthetic"   the painter below is the built one
-//        (levels/story-read-the-terms.mjs), COPIED WHOLE because it exports only story(). Every piece is kept: finePrint,
-//        deskLight, pageTurn, turnPage, checkbox, cursor, circled, chorus, scroll, bubble, lens, shelf, mirror, caution,
-//        redPen, chaser, hole. New things are marked "+ (plan row N)".
-//  "TELL THE STORY IN THE BACKGROUND"   the + pictures, each on a sung line, each inside THE PLATE (x 420-820, right of
-//        him, under the lyric line) so he never covers it. See the strip map in the plan.
-//  "if a costume should have a power ... an animation should fit" / "glitch plus back seems to work"   READ IT BACK: ← then
-//        Space. The page rewinds a line at his eye; a clause is struck. At the gap it brings the girder.
-//  "strictly level design and game mechanics" / "dont worry about scoring yet"   nothing is counted for the player. (nMiss and
-//        nPow below are for the bot only; nothing shows them.)
-//  "keep it side" / "dont get crazy like that"   no camera change: the built level's camera, untouched.
-//  no hands, no arms in the suit, purple is his alone: the only purple here is 40 px of the read-back band at his eye.
-//
-// OUT, as old story or against the chapter (the plan's list): the red VOID stamp in hole(); the dead eye() (the giant eye,
-// already removed by Chikin Nov 8); the BUTTON draft line; the floating power packet and the V key (level file); dying and
-// restarting the song (level file: invincible).
-// LEFT IN, one for Chikin: the words "accept" on the blue button and "i agree" by the first box (the page's own words).
-//
-// FIXER (Nov 18, after TEST.md; every change below is marked FIXER with the test line it answers):
-//  test 1 "the power cannot be seen where it counts": Space spent as the power no longer hops him (he was thrown off the top
-//        of the screen on "soul"); the band rides HIS eye line, is drawn OVER the scroll, stays under the lyric, and its purple
-//        touches him; the girder HE brings is run over in highlighter (the one the song brings is bare).
-//  test 2 "the new pictures sit behind the course": the plate lifts clear of the columns ahead (plateY()).
-//  test 3 "the family does not read as potatoes": inkSpud is a printed potato (tan, spots, the side-eye), and bigger.
-//  also: the hat stays on his head in a turn; row 13's five things come back IN their row; row 1's four cells get a card.
 import { W, H, clamp, ease, rnd, span, fade, glitchText, lightSpud, glow } from '../story.mjs';
 import { PW, PH, PH_DUCK } from '../core.mjs';
 
@@ -91,7 +59,6 @@ export const mode = {
   // what the power did, puts him back on his line after a miss, and says how his body sits. It never changes his speed.
   step(s, inp, t, C) {
     const D = s.rb || mode.init(s), P = C.P; CRS = C;
-    // ---- THE POWER: READ IT BACK (the suit's Highlighter). Chikin: "glitch plus back seems to work". ----
     if (inp.L) D.backAt = t;
     const fire = t - D.powAt >= RULES.coolBeats * P && ((inp.G && t - D.backAt <= RULES.spin) || (inp.L && !inp.G && t - D.gAt <= RULES.together && D.gAt > D.powAt));
     if (inp.G) D.gAt = t;
@@ -142,7 +109,6 @@ let FP = null;                                                                  
 const BK0 = 107.2, SCR0 = 108.4, SIGN = 108.75, SOUL = 109.05, SCR1 = 109.05, SCR_END = 110.43, RUN_V = V2;   // (the scroll's end = the gold SKIPPED at the lip of the hole)
 const rt = { lands: [], on: null, last: -1, upu: 0, my: null };
 const NONE = { pows: [], misses: [], nPow: 0, powAt: -9, backAt: -9 };
-// + the new pictures' times (words tsv, his taps Oct 11; beats where the taps are placeholders)
 const CLICK = 113.24;                                                             // "it cooks": the click that lands (plan row 12)
 const STAMPS = [[91.76, 'phone'], [92.55, 'coin'], [93.06, 'files'], [95.27, 'calendar'], [96.00, 'tabs']];   // page nine: one clause per stamp (row 9)
 const GIVEN = [[114.23, 'phone'], [115.41, 'tabs'], [116.16, 'coin'], [117.33, 'files'], [120.01, 'calendar']];   // they go to him after the click (row 13; "tabs" on "tabs")
@@ -257,15 +223,8 @@ export function story(ctx, e) {
   if (t > 125.8) { const a = fade(t, 125.8, 140, 0.4, 1); if (t > 127.2) { ctx.fillStyle = HL; ctx.globalAlpha = 0.5 * a; ctx.fillRect(MX - 30, MY - 52, 140 * ease((t - 127.2) / 0.6), 92); ctx.globalAlpha = 1; }
     checkbox(ctx, MX + 40, MY - 6, t > 127.0, a, '#2b8a3e', 4.4 * (t > 127.0 && t < 127.35 ? 1.15 : 1));   // round 16: HIS box, big (it was a crumb on an empty page)
     thankYou(ctx, MY, t, a); }                                                    // + row 14 / plan 5: the tablet, the van, same day
-  // (no line under his box: Chikin, no words on screen but the lyrics and the page's own)
 }
 
-// ---------- + THE NEW PIECES (Nov 18) ----------
-// FIXER (test 2: "the plate is hidden whenever the course's front columns are tall ... a fixed plate cannot dodge a course
-// that climbs 6 units"). The built spot is fy-150 (never above 210). When a column standing under the plate (x 400 to 1000,
-// so it lifts before the column arrives) is taller than his own floor, the plate lifts so its foot clears that column's top,
-// up to y 150 (its top then reaches y 100: under a one-line lyric, behind the second line of a long one). On flat ground
-// it is exactly the built spot. It rises fast and comes back down slowly, so it does not bob. One line to undo: return built.
 function plateY(e, fy) {
   const built = clamp(fy - 150, 210, 330); if (!CRS || !e.project) return built;
   let top = 1e9; for (const q of blocksOf(CRS)) { if (q.cue) continue; const a = e.project(q.x0, q.y1); if (a.x > 1000) continue; if (e.project(q.x1, q.y1).x < 400) continue; if (a.y < top) top = a.y; }
@@ -273,12 +232,6 @@ function plateY(e, fy) {
   if (rt.my == null || e.t < rt.last - 0.3 || e.t > rt.last + 0.5) rt.my = want; else rt.my += (want - rt.my) * Math.min(1, (e.dt || 0.016) * (want < rt.my ? 10 : 3));
   return rt.my;
 }
-// THE POWER, SEEN (Chikin: "an animation should fit with the power"). The page rewinds one line: at his eye line a yellow
-// band 70 tall runs the full width, purple only for the 40 px beside him, and the grey bars in it go solid ink and slide
-// RIGHT (against the scroll) for half a second.
-// FIXER (test 1): the band was at the FLOOR's eye line (fy-115) and floated above him on a jump or a lower step; it rides
-// HIS eyes now (py is his middle on screen), never higher than y 136 (the lyric's two lines end at 130), and the 40 px of
-// purple start under his face (px+52: he is about 64 wide each side) instead of 100 px ahead of him.
 function readBack(ctx, t, px, py, pows) {
   for (const p of pows) { const a = t - p; if (a < 0 || a > 0.7) continue;
     const k = ease(a / 0.5), al = a < 0.5 ? 1 : 1 - (a - 0.5) / 0.2, y0 = clamp(py - 52, 136, H - 110);
@@ -502,7 +455,6 @@ function chorus(ctx, e, d, c0, fy, MX, MY, girder) {
     glitchText(ctx, 'accept', bx, by + (press ? 4 : 0), 28, '#ffffff', t, c0 + 0.4, { alpha: a });
     if (d < 3.2) cursor(ctx, bx + 40 + (1 - ease((d - 1.6) / 1.5)) * 220, by + 6 + (1 - ease((d - 1.6) / 1.5)) * 160, a);
     if (d > 3.07) for (let i = 0; i < 26; i++) { const q = d - 3.1 - rnd(i, 4) * 0.8; if (q > 0) checkbox(ctx, 100 + rnd(i, 5) * 820, 170 + rnd(i, 6) * (fy - 200), true, a * 0.55, BLUE, 0.8); } }
-  // (the giant eye: removed, Chikin Nov 8. Its function is gone from this copy too.)
   if (!second && span(d, 15.3, 19.4)) { const a = fade(d, 15.3, 19.4, 0.3, 0.5);                       // everything you ever typed drifts into his light
     glow(ctx, px, py, 150, 'rgba(255,214,90,0.6)', a * 0.8);
     for (let i = 0; i < 9; i++) { const q = ((d - 15.3) * 0.45 + rnd(i, 7)) % 1, sx = 420 + rnd(i, 8) * 480, sy = 190 + rnd(i, 9) * (fy - 240);

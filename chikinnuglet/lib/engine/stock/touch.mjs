@@ -25,10 +25,6 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 [HTTP_404]¦~//~¦<HTTP 503?>¦^^::#¦::?!::¦0xBABE~¦<HTTP 503?>¦[HTTP_404]¦
 ch@tb0t_REMEMBERS_y0u//trial_EXPIRED¦tzzk¦9x9_#¦merg_e#
 ░▒▓█ */
-// touch.mjs: HARD THINGS THAT TOUCH (Studio 56 shelf piece; team Face to Face, seat 1, Nov 21 2026). GENERIC (reuse anywhere).
-// ChikinNuglet: "what do you mean touch? dont things already touch?" / "well that one seems like it should be a given". Potato: "a stack of
-// books, a plank on slats, two gears: they're supposed to just work."
-//
 // The engine part is physics/src/rigid.mjs (real rigid bodies, face-on-face contact, static + kinetic friction, bounce, axles, gears,
 // motors, cables; deterministic, inside the World). This file is the shelf front: materials in, real weights and real friction out.
 //
@@ -41,9 +37,6 @@ ch@tb0t_REMEMBERS_y0u//trial_EXPIRED¦tzzk¦9x9_#¦merg_e#
 //   T.hang(weight, [0, 0.03, 0], [0, 2, 0], { length: 1, wire: TOUCH.wirePart('1 mm steel') })
 //   T.finish();  world.finalize();  ...  b.matrix(m16) for three.js
 //
-// THE DIAL: friction. TOUCH.pair(a, b) -> { ms (static), mk (kinetic), e (bounce) } from the table below (sourced where it says so). A pair not
-// in the table uses the geometric mean of the two materials' own pairs (the usual simulator rule); a material not in the table gets 0.5 / 0.4.
-// Substeps are the second dial: 20 holds a 10-book stack still; fewer is cheaper and creeps more (see game/experiments/touch/BUILD.md).
 
 import { Rigid } from '../physics/src/rigid.mjs';
 import { MATERIALS } from './materials.mjs';
@@ -72,7 +65,7 @@ export function gearPart(d) { const g = typeof d === 'object' ? { kind: 'gear', 
 /** A wire from its size: d metres, E from the material list. '1 mm steel', '2 mm steel', '1 mm copper'... */
 export function wirePart(name) {
   const m = /^([\d.]+) mm (steel|copper)$/.exec(name); if (!m) throw new Error('touch.wirePart: say "1 mm steel" or "2 mm copper"');
-  const d = +m[1] / 1000, E = m[2] === 'steel' ? MATERIALS.steel.E : 117e9;   // copper 117 GPa: RECALLED (a common handbook value)
+  const d = +m[1] / 1000, E = m[2] === 'steel' ? MATERIALS.steel.E : 117e9;
   return { name, d, A: Math.PI * d * d / 4, E, EA: E * Math.PI * d * d / 4, density: m[2] === 'steel' ? MATERIALS.steel.density : MATERIALS.copper.density };
 }
 

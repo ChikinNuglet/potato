@@ -26,23 +26,6 @@ ATTITUDE_CHECKSUM?!¦%%/?!¦[ENOMEM]¦EBUSY_?¦[ETIMEDOUT]¦[EPIPE]¦[ETIMEDOUT]
 h0ld—¦%_?!%¦#//?!¦~//~¦0xBABE~¦0xBABE~¦#//?!¦__%__¦!?%~¦@_@?!¦~//~¦%_?!%¦#//?!¦
 EARN_6_FIGUR3S__compute_NOT_F0UND¦tzzk¦weird—eird?!¦CL0SE_popup//0PEN_popup_418
 ░▒▓█ */
-// modes/thursday-origin.mjs — Thursday Potato as HIS ORIGIN, a moving platformer in the 404 (Claude, Nov 16 2026).
-// Plan: game/stories/thursday-potato-origin.level-plan.md. Chikin: "you start as the one ai, then the three, they merge, potato forms"
-// / "first his orb, then into potato" / "it stays in the 404" / "a moving platformer seems better".
-//
-// THE RULES (pure, 120 Hz; the bot runs this same file):
-//   · The 404 scrolls on the song; A(t) = C.X(t) is his spot. Let go and he keeps pace; → ahead, ← back. Off the left edge = left behind.
-//   · WHO (s.who): 1 Chatilda alone · 2 + Clyde · 3 + Grak · 4 his orb · 5 Potato. The times are the level's (def.origin.T).
-//   · AN ORB FLOATS (who 1-4): it rests on a line in the air; hold ↑ and it rises, let go and it settles; hold ↓ and it glides low
-//     (from who 2: the glide is Clyde's); Space is the glitch (from who 3: it is Grak's, the first purple; canon from then on).
-//   · JUNK drifts in on the sung words: LOW junk (be above it), HANGING junk (be under it), a WALL (glitch through it). A move
-//     nobody has brought yet is never asked for: that junk breaks round you.
-//   · THE TETHER (who 2-3): the only meter, never a bar: how far the other two trail. A clean pass pulls them in, a bump lets it
-//     out; at nothing they come apart (back to the last line). As his orb a bump only knocks him back.
-//   · THE COUPON: three ticks in the hush before the slam; a press on a tick is a click. The merge happens on the slam either way.
-//   · THE BRIDGE: a glitch on "spark" is his "n." A miss never ends anything.
-//   · POTATO (who 5): he has weight. A floor, ↑ hops (a beat and a half), ↓ ducks, Space glitches. A hole in the floor is the only
-//     thing that sends him back, and nothing does after the outro drop.
 const DT = 1 / 120, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const G = { RUN: 4.6, OXMIN: -5.2, OXMAX: 5.6, REST: 1.25, HIGH: 3.0, LOW: 0.35, RISE: 9, SINK: 11, SETTLE: 6, R: 0.38, JW: 0.5, PHASE: 0.4, GCOOL: 0.5,
   BUMP: 0.34, MEND: 0.1, IMMUNE: 0.8, KNOCK: 1.3, CLICK: 0.22, HOP_H: 1.35, HOP_B: 1.5, PH: 1.25, PH_DUCK: 0.6, PW: 0.4 };

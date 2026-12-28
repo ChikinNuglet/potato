@@ -26,11 +26,6 @@ __%__¦0xAC1D?!¦<HTTP 503?>¦#//?!¦0xBABE~¦__%__¦m@yb_e¦
 Meet emotionally available error logs tonight.¦l0cal_g0blins_request_L0CATI0N?!¦
 s1ngle_FIREW@LLS_n3ar_y0u//
 ░▒▓█ */
-// lava.mjs: A LAVA LAMP THAT MOVES BECAUSE IT IS WARM (Studio 56 hall, spot 'lava-lamp', "start here"; team of one, Nov 28 2026).
-// Chikin: "Lava lamp, as Start here: wax in water over a bulb, moving on real heat and buoyancy."
-// Copied UNCHANGED to pushwork/potato-site/studio56/objects/lava-lamp/lib/lava.mjs (the page can't import from game/). Pure JS, no imports:
-// the water's laws come IN from the shelf (temperature.mjs waterDensity / waterViscosity / WATER_HEAT), so this file never retypes them.
-//
 // WHAT IT IS (a REDUCED model, said plainly):
 //   - the WATER is a column of N layers up the tapered globe, each with its own temperature. Heat moves up between layers by conduction,
 //     and, where a layer is warmer than the one above it, by the water's own convection (the Rayleigh-Benard flux law, Nu = 0.1 Ra^1/3).
@@ -76,7 +71,7 @@ export const LAMP = {
   watts: 40, lmPerW: 12.6,  // SOURCED S5 (a 40 W 120 V bulb, the top of the 25-40 W lava lamp range: RECALLED for big lamps)
   intoGlobe: 0.45,          // share of the bulb's 40 W that goes up into the globe's bottom (the rest heats the base and leaves by its vents). FITTED:
                             // chosen so the running globe sits ~45-55 C, what a running lamp's glass feels like (RECALLED "hot to touch, not scalding")
-  room: 20,                 // C, the hall (its STUDIO-CHECK)
+  room: 20,
   epsGlass: 0.92, kGlass: 1.0, wall: 0.004,   // glass emissivity, conductivity W/mK: RECALLED; wall 4 mm GUESS (a thick bottle)
   waxShare: 0.12,           // wax volume / liquid volume. GUESS (looks like real lamps: a fist of wax in a bottle of water)
   Tneutral: 47,             // C where the wax mix weighs the same as the water: the share of CCl4 is SOLVED for it (OURS: what a maker tunes; the trade secret is this number)

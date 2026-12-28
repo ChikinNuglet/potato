@@ -25,14 +25,6 @@ hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦::?!::¦%_?!%¦::?!:
 <HTTP 503?>¦@#/_¦~//~¦^^::#¦~//~¦@_@?!¦!?%~¦Your cloud storage misses you. Desperately.¦007—x¦
 ::?!::¦ch@tb0t_REMEMBERS_y0u//trial_EXPIRED
 ░▒▓█ */
-// room.mjs v2: CHIKIN'S ROOM, redone (team of one, Nov 28 2026; STUDIO-CHECK.md here; D-20261128-61). v1 (white walls, bare pine, one bulb)
-// is room-v1.mjs. Chikin: "Redo my room so it isn't part of the backrooms ... It should be me, Chikin. All made in the studio, piece by piece."
-// The garage's format, unchanged: every board, every BRICK, its own box of a named material, read by the bake (plain Node) and the page alike.
-// x across (0 = the riff wall, 3.6 = the bench + kitchen wall), z along (0 = the back wall with the two doors, 4.2 = the wall behind you), y up.
-// KEPT from v1 (same numbers, so the wormhole, the presses and window.ROOM don't move): ROOM, the two doors, the void, Studio 56's passage and
-// its shop light, the mail (moved along the left wall to sit by Potato's door), MOUTH.
-// Lamps: each baked into its own light map (light adds up). Things that aren't boxes (pipes, bulbs, the neon, the bench's clutter, the pans,
-// the pot on the boil) are meshes in the page (room/lib/things.mjs), lit by three.js lights matching these lamps.
 export const ROOM = { w: 3.6, l: 4.2, h: 2.5, wall: 0.1 };
 export const FACE_AXES = [[0, 1, 2, 1], [0, -1, 2, 1], [1, 1, 0, 2], [1, -1, 0, 2], [2, 1, 0, 1], [2, -1, 0, 1]];
 const F = { px: 0, nx: 1, py: 2, ny: 3, pz: 4, nz: 5 };
@@ -58,7 +50,7 @@ export const TRAY = { x0: 0.06, x1: 0.38, z0: 0.3, z1: 0.62, y0: 0.75, y1: 0.83 
 export const BENCH = { x0: 2.95, x1: 3.6, z0: 1.72, z1: 3.62, top: 0.92 };     // the workbench: right wall (OURS: a 1.9 x 0.65 m bench, 920 mm high, RECALLED usual bench height 860-960)
 export const STOVE = { x0: 3.0, x1: 3.6, z0: 0.36, z1: 0.92, top: 0.86 };      // a little stove, 560 wide (RECALLED: compact/apartment ranges 50-60 cm), 860 high
 export const COUNTER = { x0: 3.0, x1: 3.6, z0: 0.94, z1: 1.5, top: 0.9 };
-export const RIFF = { x: 0.0105, z0: 1.25, z1: 2.85, y0: 1.0, y1: 1.88 };    // the big sheet on the left wall (riffwall.py SHEET)
+export const RIFF = { x: 0.0105, z0: 1.25, z1: 2.85, y0: 1.0, y1: 1.88 };
 export const BRICK_FACE = 0.01;   // bricks stand 10 mm proud of the mortar (a raked joint: RECALLED 6-10 mm on old exposed brick)
 
 // ---- the shell: brick walls (each brick a box), mortar behind ----
@@ -84,8 +76,7 @@ function brickWall(name, axis, c, inward, u0, u1, v0, v1, holes) {
 brickWall('wall left', 0, 0, +1, 0, L, 0.1, H, []);
 brickWall('wall right', 0, W, -1, 0, L, 0.1, H, []);
 brickWall('wall front', 2, L, -1, 0, W, 0.1, H, []);
-brickWall('wall back', 2, 0, +1, 0, W, 0.1, H, [POTATO_DOOR.map((v, i) => i === 0 ? v - 0.07 : i === 2 ? v + 0.07 : i === 3 ? v + 0.07 : v)]);   // Studio 56's door bricked up (D-20261128-70): one door now, Potato's
-// the floor: pine planks, oiled (shelf 'pine varnished' as the oiled board: GUESS they read alike), 14 cm with 3 mm gaps
+brickWall('wall back', 2, 0, +1, 0, W, 0.1, H, [POTATO_DOOR.map((v, i) => i === 0 ? v - 0.07 : i === 2 ? v + 0.07 : i === 3 ? v + 0.07 : v)]);
 for (let x = 0; x < W - 0.01; x += 0.143) B('floor board', 'pine varnished', [x, -0.02, 0], [Math.min(W, x + 0.14), 0, L], { only: ['py'], texel: 0.05 });
 // a red cotton rug, worn (OURS: 1.6 x 1.25 m, in front of the two doors)
 B('rug', 'cotton red', [0.95, 0, 0.75], [2.55, 0.006, 2.0], { only: ['py', 'px', 'nx', 'pz', 'nz'], texel: 0.05 });
@@ -117,9 +108,6 @@ B('void side L', 'powder coat', [PD[0] - 0.02, 0, -0.42], [PD[0], PD[3], -T], { 
 B('void side R', 'powder coat', [PD[2], 0, -0.42], [PD[2] + 0.02, PD[3], -T], { only: ['nx'], see: false });
 B('void top', 'powder coat', [PD[0], PD[3], -0.42], [PD[2], PD[3] + 0.02, -T], { only: ['ny'], see: false });
 
-// ---- STUDIO 56'S DOOR: GONE (Nov 28, D-20261128-70; Chikin: "take out the studio door and only have the potato door" / "its just so slow,
-// and i dont want someone on a slow computer to miss out"). Its hole is brick again; S56_DOOR stays exported only so old code still loads.
-// Everything Studio 56 made is in the book on the bench. The two-door room is room-v2-two-doors.mjs.
 
 // ---- THE MAIL (KEPT: the same tray + envelopes, the same press; the table moved next to his door) ----
 const TB = TABLE;
@@ -133,15 +121,11 @@ for (const [a, b] of [[[TR.x0, TR.y0, TR.z0], [TR.x1, TR.y1, TR.z0 + 0.004]], [[
   for (let i = 0; i < 9; i++) { const dx = (r() - 0.5) * 0.03, dz = (r() - 0.5) * 0.02, y = TR.y0 + 0.004 + i * 0.0035;
     B('envelope', 'paper', [TR.x0 + 0.04 + dx, y, TR.z0 + 0.02 + dz], [TR.x0 + 0.04 + dx + 0.22, y + 0.003, TR.z0 + 0.02 + dz + 0.11 * 2.1], { only: ['py', 'px', 'pz'], texel: 0.02, press: 'mail' }); } }
 
-// ---- THE SIGN-UP TABLE (Chikin, Nov 28: "a pad of paper, they can type their email, and it folds up and goes into a box by the door ... like
-// on a little table with a glass and a pitcher of water"): a small stained pine side table in front of the brick pier between the two doors,
-// under his neon. The pad, the glass, the pitcher and the box are meshes (room/lib/pad.mjs). 560 x 360 mm, 620 mm high (OURS: a side table).
 export const SIDE = { x0: 1.595, x1: 2.155, z0: 0.06, z1: 0.42, top: 0.62 };
 { const S = SIDE; B('side table top', 'pine varnished', [S.x0, S.top - 0.025, S.z0], [S.x1, S.top, S.z1], { only: ['py', 'ny', 'px', 'nx', 'pz'], texel: 0.02 });
   for (const x of [S.x0 + 0.02, S.x1 - 0.055]) for (const z of [S.z0 + 0.02, S.z1 - 0.055]) B('side table leg', 'pine varnished', [x, 0, z], [x + 0.035, S.top - 0.025, z + 0.035], { texel: 0.03 });
   B('side table rail', 'pine varnished', [S.x0 + 0.02, S.top - 0.09, S.z1 - 0.045], [S.x1 - 0.02, S.top - 0.025, S.z1 - 0.025], { only: ['pz', 'ny'], texel: 0.03 }); }
 
-// ---- THE RIFF WALL: a long sheet of kraft paper pinned to the brick (its arrows + marks are pen strokes: riffwall.py); the notes are meshes ----
 B('riff sheet', 'cardboard', [BRICK_FACE, RIFF.y0, RIFF.z0], [RIFF.x, RIFF.y1, RIFF.z1], { only: ['px'], texel: 0.03, pic: 'riff' });
 
 // ---- THE WORKBENCH: a 40 mm stained pine top, 70 mm pine legs, a low shelf, a back rail ----
@@ -206,7 +190,7 @@ export function layout(boxes = BOXES, ATW = 2048) {   // (the garage's atlas lay
   for (const i of order) { const it = items[i], W2 = it.w + 2, H2 = it.h + 2; if (x + W2 > ATW) { x = 0; y += rowH; rowH = 0; } rects[i] = { ...it, x: x + 1, y: y + 1 }; x += W2; rowH = Math.max(rowH, H2); }
   return { W: ATW, H: y + rowH, rects };
 }
-export const BAKE = { G0: [-0.3, -0.2, -1.6], G1: [3.9, 2.7, 4.5], probes: { o: [0.2, 0.15, -1.15], step: 0.45, n: [8, 6, 12] }, out: 'pushwork/potato-site/room/light/' };
+export const BAKE = { G0: [-0.3, -0.2, -1.6], G1: [3.9, 2.7, 4.5], probes: { o: [0.2, 0.15, -1.15], step: 0.45, n: [8, 6, 12] }, out: 'light/' };
 // brick has no optics on the shelf yet (GAP logged): RECALLED red-brick reflectance ~0.30 / 0.16 / 0.10 (610 / 550 / 465 nm; the iron-oxide
 // rise of the shelf's 'rust' curve, lighter), five shades +-12 % (GUESS: firing), the top courses 25 % darker (OURS: grime).
 const BRICK = [0.30, 0.16, 0.10], sh = k => BRICK.map(v => +(v * k).toFixed(4));

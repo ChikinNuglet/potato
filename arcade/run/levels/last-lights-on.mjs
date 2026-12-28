@@ -25,84 +25,6 @@ EHOSTUNREACH?¦[EOVERFLOW]¦%%/?!¦[ENOMEM]¦EFAULT//¦:_:#¦[EINTR]¦ECONNRESET
 think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦@_@?!¦0xBABE~¦!?%~¦^^::#¦#:#?!¦%_?!%¦
 ^^::#¦0xB00_7¦ERR:418¦@#/_¦[HTTP_404]¦^^::#¦anyw@y%¦0NE_TR1CK_l0se_ALL_TABS?!¦zzk—tk¦EILSEQ::
 ░▒▓█ */
-// Level 10 — LAST LIGHTS ON. 260.8 s, 141.7 bpm (beat 0.4235 s, bar 1.694 s, bar lines on beats 0, 4, 8 … from 0.086 s). v5 (Nov 2, THE POTATO ARMY) is
-// at the bottom of this header and overrides the costume lines below (he stays bare; his copies wear the costumes).
-// v4 (Nov 1): back on the street, closer to the music video (last-lights-v2: ONE street at night from street level that
-// slowly transforms: warm lamps -> windows die -> sirens -> cyan binary towers rise -> sparks -> white-out -> the city is
-// his). The plan: game/stories/last-lights-on.md (its Album pass wins) · the rules: run/modes/last-lights-on.mjs · the look:
-// run/levels/story-last-lights-on.mjs · the long map: game/LAST-LIGHTS-MAP.md.
-// Chikin, in force: "more interaction. I love the models in the windows, I think that should rack up a score. He should go back
-// to waddling and jumping, but no pits … jump and spin … glitches like crazy and occasionally, a big big glitch and a bunch of
-// models fill windows" · "the first part up until clock hits zero is the buildup, clocks hit zero, potato is the singularity,
-// we just dont know it yet, but there will be clues" · "the one model builds two, two models build ten … actual potato
-// models" · the neuralese "needs waaaay more storytelling" · the ending: "split into all of his costumes, fill up the screen,
-// then merge together, then explode into potato code" · "no more v key, just space bar" · many-eyes on the eye lines.
-// The hits (checked against loudness + kicks, NOT the music map's drops): 23.74 · 37.30 · 60.89 · 86.26 · 93.00 · 101.46 ·
-// 115.1 · 121.75 · 128.51 · 158.94 · 165.82 · 196.10 · 230.0 · 243.44 · 258.47.
-//
-// ===== BEAT SHEET (time · lyric / music · what happens) =====   CUT = control taken (letterbox) · BEAT = the world does one thing
-//   0.0–4.5  pad, "Yeah." 2.82 · CUT OPENING: black, one amber window, a silhouette looking up at the dark clock; the street
-//            fades up lamp by lamp; a purple glitch on the pavement forms him as the cyborg (1.5–2.8); the window blinks on
-//            "Yeah."; `> walking home.` (DRAFT)
-//   4.5–12.6 "Everybody keeps asking…" · TEACH jump: bins 6.86 / 8.56 / 10.25, each jump throws a copy into a dark window.
-//            Shop TVs run a news crawl; on "machines" (9.64) every screen flicks cyan.
-//  14.49     "question." · practice ring 1 (Space icon in it): the lamp over him turns green, the first green in the city.
-//  16.1      bin + the ←/→ icon: spin in the air = more of him.
-//  17.98–22.39 "What happens after the last human plan fails?" · a window up the clock tower per word; ring 2 on "fails?": 9.
-//  22.5–23.74 he fizzes; a barrier puts him in the air on the bass: BIG GLITCH 1 (a block fills with him).
-//  23.80–35.66 the countdown 8…1 on the bar lines (2 and 1 the clock's own digits, never lyrics); a band of amber windows dies
-//            each bar from the tower toward him; one hop a bar, two from "3".
-//  35.66–37.30 near-silence: the ring over the silence. 37.30 "Clock hits zero": SPACE: the cyborg breaks into circuit traces.
-//  37.30–39.9 CUT ZERO: blackout rolling out from him; only his windows + the old quarter's people stay lit; total dark
-//            38.2–38.75 and a pinprick of light over the tower; 39.0 a cyan wave wakes every empty window. Out as the GHOST.
-//  41.2–47.1 sirens (43.37: red/blue, the people draw their curtains) · "singularity" 44.46: a crack of white in the sky.
-//  48.57     "nobody" · ring: the sheet tears; a little ghost in every window that ISN'T his. Out as the KNIGHT.
-//  57.18     "walls" · ring: the knight bursts through the code-chewed wall slab (purple crack). Out as DISCO.
-//  57.2–60.89 the lift: nothing to hit. 60.89 chorus 1 lands: the beam climbs to the light; BIG GLITCH 2.
-//  62.63     "last lights ON" · ring: smash through the glass shop front (mirror shards). Out as the CREW.
-//  65.89     "gone": one beat of blackout; only his windows stay lit. The old quarter's amber never comes back.
-//  77.81–79.54 "Machines go vertical" · ring: cyan binary towers slam up out of the skyline, one per word. Out as the DIVER.
-//  80.41–84.25 "End of the world…" · BEAT: pull back, the whole skyline so far. 86.26 BIG GLITCH 3.
-//  87.51     verse 2: the crystal ball cracks on "ball"; DRONES arrive (white-and-yellow light).
-//  92.59–96.5 "swallowing whole" ring · CUT RECURSION: zoom into one of his windows, a copy in a room with a window and a copy
-//            in that; snap out on 93.00; "One" "two" "two models" "ten": the real model splits 1, 2, 4, 10 and they zap into
-//            windows. Out as the ASTRONAUT.
-//  98.08     "why": every copy in every window side-eyes the camera; 99.50 "then": they all blink.
-// 100.39–101.46 the music cuts, the frame freezes (frost); ring on "hall": he shatters it like glass.
-// 102.07    the rooftop screen's loading spinner never finishes; 104.2 office floors go dark (new windows to fill).
-// 106.16    "centuries" ring: the astronaut's jets fire; THE GLIDE 106.16–111.20 over the shop roofs, can't be hit.
-// 111.20    lands: the astronaut breaks, he's the DETECTIVE. 111.57 "won't kneel": every copy bows, he doesn't (plants, side-eye).
-// 113.13–115.1 the gatehouse slides in under the tower; the lens finds PULL; ring on "gate" (counts through the roll to the crash).
-// 114.72–116.97 CUT GATE: white floods out of the crack; the far side: the same street in lines of light. `> numbers now.`
-// 116.97–142.06 THE NETWORK RIDE (play-along, no hazards): the ring pulses on every bar, Space fires the mind; his windows lift
-//            out as points of light and build a mind over the tower (its size = your city); 121.75–125.14 nine memories open,
-//            one a beat: each song's last frame with its footprint lit (the album's twist); 126.8–128.5 his glitch language
-//            becomes readable words. 128.51–130.53 CUT BRAIN: every point fires: the mind is Potato-shaped.
-//            `> translation:` `> they sound like me.` · 139.0 `> one potato. on purpose.` · its points go out bar by bar.
-// 142.06    back on the street, wired: light lines on every building. Cyborg again. 146.96 "more": every screen flicks on.
-// 148.60    "one eye on the system's design": he glitches into MANY-EYES (eyes all round him, each its own life); 149.89 the
-//            light in the sky opens one giant eye: HIS. 152.17 / 153.77 more eyes wake on him; EXIT sign 152.98.
-// 157.52–158.94 "Yes that's too many eyes": every eye stares at the camera; ring on the hit: the eyes fly off him into every
-//            window and screen on the street. Cyborg again.
-// 162.31    "The future is weird": one beat upside down on "weird". 162.8 `> weird. noted.` 165.01 "Keep up": the road jumps a gear.
-// 165.82    BIG GLITCH 4 · 167.83–183.2 CHORUS 2, the hardest stretch, beam twice as wide and green.
-// 170.69 glass tower ring · 173.99 "gone" blackout (exactly what's his) · 177.43 bus-stop ad with his face (a render) ring.
-// 183.2–188.5 the parade: three rings in a row like rhythm notes (185.01, 185.96, 187.63): each slams up a cyan tower.
-// 188.54–192.28 BEAT: pull back, a scan of light over the whole skyline. 196.10 BIG GLITCH 5.
-// 195.87–208.85 four "Maybe"s: a quarter of HIS windows go grey on each; dawn-blue for one beat on "blue" (203.29).
-// 211.25    "preparation" ring: scaffolding, a building made of his copies; a good hit brings the greys back. Out as the CHEF.
-// 215.92    the rooftop screen: grainy footage of a small lumpy shape walking out of the gate. `> oh. they're scared of me.`
-// 218.05 / 218.45 / 218.84 "game, freeze, wait": three cyan rule-gates, three rings in a row.
-// 222.14    "meme" ring: his meme on the big screen; 223.57 "falls": the dead towers tip like dominoes. Out as the KING.
-// 225.43    "unlocked" ring · CUT UNLOCKED 225.43–232.08: the crown flies up, the light opens: HIS FACE (the 3D model); 230.0
-//            every copy fires a column of light; the sky's progress bar fills to your city % on "potato" (232.08).
-// 232.08–243.44 the victory lap (nothing to hit): to the edge of the road, side-eye; 238.83 "catastrophic": a purple tear
-//            through him + everything that's his (not the sky, not the road); 242.55 "Potato out": every light out but his.
-// 243.44    ring (can't fail) · CUT ENDING: he splits into his costumes, 2, 4, 8… ~150 of him fill the screen (the album's
-//            ten up front); 249.9 they dance; 252.4 they rush back in while he flicks through every outfit; 257.6 the light
-//            falls into him, white-hot, bare; 258.47 ring (can't fail): he explodes into potato code, edge to edge, settling
-//            into the street and the tower; 259.7 the code becomes the score card. `> it was me. the whole time.`
-//
 // Text on screen: the lyrics (small, upper left), the world's own (the clock's digits, EXIT, PULL, the calendar, the TVs),
 // the `> ` asides (DRAFT, calm stretches only), his glitch language where it IS the picture (the network, the code).
 import { parseWords } from './kit.mjs';
@@ -113,26 +35,6 @@ export const meta = { id: 'last-lights-on', n: 10, title: 'Last Lights On', plac
   map: 'songs/last-lights-on.map.json', words: 'words/last-lights-on.tsv', viz: 'songs/last-lights-on.viz.json', power: null };
 
 
-// ===== v5 (Nov 2) THE POTATO ARMY (D-20261102-31 · the plan: game/stories/last-lights-on.level-plan.md) =====
-// Chikin: "my idea is for him to create copies of himself and they go into the city, and we see chaos happening in the
-// background … like you see little potatos jumping into buildings and chasing people … they can all be different potatos too".
-//   · The hero stays BARE all song (always the one you find). The old costume chain moved to his COPIES: every ring that used
-//     to dress him now splits off a copy wearing that look (SPLIT below); up to four walk behind him to the left (the squad)
-//     and hop where he hopped. A bump sends the rearmost one off into the city; a missed ring's copy splits dizzy and wanders off.
-//     Skins kept on him: many-eyed (148.66 → 158.94). No sheet-ghost on anyone (it hides his face).
-//   · A hop's copy goes to what it's next to: a GREEN DOOR on his street (hop while passing it → a copy dives in at his size,
-//     the building right behind the lane flips to his side-eye floor by floor, +100 (+25 a squad copy) × combo); from 142 a lit
-//     HIGH WINDOW (only an on-beat spin's flight reaches it, +300 × combo). Doors and windows are optional: a miss costs nothing
-//     but the building.
-//   · RUNNERS: a shop door bursts open + a yelp a beat before a person runs out at him, a costumed copy chasing a beat behind.
-//     Hop them (they close fast: earlier than a bin). They always escape (phone box, revolving door, lamp post); nobody is
-//     hurt or caught. A bump: -200, the combo, the rearmost squad copy.
-//   · Set pieces: 37.30 the split (disco tears off him, demonstrates the first dive 40.5, rejoins) · 60.89 the squad leaps with
-//     him (in the air on the hit = the diver joins) · 185.01 / 185.96 / 187.63 (3:05) THE TEN: three drop in, three more, all
-//     ten leap with him · 128.51 the city of lights: every lit window one of him, all side-eyeing (no potato-shaped mind).
-//   · Chat's people + painted backgrounds go in through run/levels/art-last-lights-on.mjs (code placeholders until then).
-// Open (Chikin decides; built with the defaults): the arcade score box + combo stays as is · bare all song · the `> ` asides
-// only on the rooftop screen · drones kept · Chat's art through the swap file · the runners' escape gags.
 export const SPLIT = { 37.30: 'disco-legend', 48.57: 'orbital-astronaut', 57.18: 'castle-knight', 60.89: 'deep-sea-diver', 62.63: 'construction-crew',
   77.81: 'noir-detective', 101.46: 'suit-tie', 158.94: 'circuit-cyborg', 170.69: 'tin-robot', 177.43: 'royal-king', 211.25: 'kitchen-chef', 222.14: 'many-eyed' };   // (222.14: many-eyed, not a 2nd disco: the D-31 review's one-of-each)
 export function build(words, map) {
@@ -212,7 +114,7 @@ export function build(words, map) {
     ll: { rings: RINGS, obs, drones, netBars: [116.97, 118.66, 120.36, 122.05, 123.75, 125.44, 127.14, 130.53, 132.23, 133.92, 135.62, 137.31, 139.01, 140.70],
       doors: DOORS.sort((a, b) => a[0] - b[0]).map(([t, demo]) => [+t.toFixed(3), demo]), runners: RUNT.map(([t]) => t), highWins: HW, splits, heat,
       ten: { rings: [185.01, 185.96, 187.63], extra: ['kitchen-chef', 'suit-tie', 'circuit-cyborg', 'tin-robot', 'royal-king', 'noir-detective'] },
-      pull: [[60.6, 63.3, 0.12], [80.41, 84.1, 0.16], [185.0, 192.1, 0.2]], perfect: 55869,   // (perfect: the perfect bot's card score; the grade is the share of it. Nov 2 v5 review pass: 55869 with doors + high windows + runners)
+      pull: [[60.6, 63.3, 0.12], [80.41, 84.1, 0.16], [185.0, 192.1, 0.2]], perfect: 55869,
       quake: [[37.30, 0.32], [65.89, 0.2], [93.0, 0.22], [101.46, 0.3], [115.1, 0.3], [128.51, 0.4], [158.94, 0.3], [225.43, 0.35], [230.0, 0.35], [238.83, 0.45]] },
     faces: [[2.9, 'skeptical', 1.4], [14.49, 'question', 1.0], [38.2, 'skeptical', 1.4], [43.37, 'shock', 0.9], [65.89, 'wide', 1.0], [80.6, 'smirk', 1.4], [98.08, 'skeptical', 1.4], [111.57, 'skeptical', 1.2],
       [149.89, 'wide', 1.0], [157.52, 'startled', 1.2], [162.31, 'question', 0.9], [165.01, 'smirk', 1.2], [173.99, 'wide', 0.9], [195.87, 'thinking', 1.4], [204.99, 'sleepy', 1.0],
@@ -224,7 +126,6 @@ export function build(words, map) {
     sections: [['the last street', 0, 1], ['keep up', 165.01, 1.25], ['victory lap', 232.08, 0.8], ['potato out', 243.44, 0.4]],
     objs: [], boosts: [], signs,
     lights: () => -1, glow: () => 0,
-    // fair.mjs (opt-in, this level only): he can't die, so "lives" = no extra bump; runners and drones are moving things
     fair: { bumps: true, things: fairThings }, graceStart: 4.4,   // (graceStart: control comes back at 4.4, after the opening)
     end: 260.4, start: 0, P, NET,
   };

@@ -25,21 +25,6 @@ h0ld—¦EFAULT//¦[ENOMEM]¦%%/?!¦0xBABE~¦EFAULT//¦[EOVERFLOW]¦[ECONNABORTE
 h0ld—¦<HTTP 503?>¦0xBABE~¦#//?!¦<HTTP 503?>¦#:#?!¦~//~¦0xAC1D?!¦^^::#¦0xAC1D?!¦#:#?!¦[HTTP_404]¦
 0xB00_7¦AA_09_FF¦4_04_4¦cycl_e//¦[E_VIBES_UNVERIFIED]
 ░▒▓█ */
-// modes/no-answer.mjs — Level 8 as a LOOKING-FOR-SOMETHING game (Chikin: "a looking for something game"; "no answer should be
-// surreal"; "a light based level, where you are trying to keep light shining and the dark from consuming").
-// Each section of the song is one dark, surreal scene standing in a black sea. Potato's light is your cursor: the arrows steer
-// the beam of his lamp round the dark (held = glide), and he wanders after it on his own across the water. Somewhere out
-// there phones are ringing (a faint shimmer on the beat, and the ring itself, panned to where it is). Hold the light on one
-// and it lights up, rings out — no answer — and STAYS lit: a trail of light across the dark. When the song turns, the scene
-// moves on: what you didn't find, the dark takes, and every one it takes shrinks his light (each one you find feeds it).
-// If the light shrinks to nothing it goes out (the fail: gentle, but real).
-//   · Space: he CALLS OUT (his glitch, purple, his only): a ring of light runs out over the water and every phone still
-//     ringing in the scene glints back for a moment. It comes back every 4 beats.
-//   · V (after you find the download in the deep): the diver. The scene sinks under the water and the helmet lamp is the
-//     only light, a bigger beam for a stretch; the phones on the sea bed can only be reached down there.
-// The scenes, the phones and their times are authored in the level file (def.search); this file is the rules (pure,
-// deterministic, 120 Hz — the bot runs the same code) and the sound of the phones (modeView, browser only). The look of the
-// scenes and the dark is the story file (story-no-answer.mjs), because the whole game lives in the dark behind him.
 
 // ---------- shared geometry (the rules, the look and the bot all use these) ----------
 export const VW = 5.6 * 16 / 9;                       // the stage is always 16:9: 9.96 units across

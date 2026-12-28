@@ -24,23 +24,6 @@ h0ld—¦0xAC1D?!¦EIO::?¦0xBABE~¦EHOSTUNREACH?¦:_:#¦[EINTR]¦ECONNRESET…�
 think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦@_@?!¦__%__¦#:#?!¦!?%~¦#//?!¦!?%~¦
 ERR:418¦ERR:418¦#//?!¦#//?!¦@_@?!¦0xAC1D?!¦wh@t?!¦__%__¦fine—ine#¦flus—h//
 ░▒▓█ */
-// chat.mjs: the whole conversation as data, phone by phone. SCRIPT.md (Read by 43, the writer) is the source; STEPS.md (The Landing) gives the numbers.
-// Builder, team Downstairs Neighbours, Nov 6. Everything in Potato's mouth is a DRAFT for Chikin (keep / cut / not me / rewrite).
-// A row: t = when it lands (song seconds) · who = J S P D C T H (him) · text.
-//  glow: last moment it can be taken (the sung word it flips on) · to: his version, *stars* mark the words that turn into his glitch font · flip: 'press' = changes on the press, not on glow
-//  alt: { of, text } shows this text if row `of` was never taken · only: { of } the row only happens if `of` was taken · kev: a Kevin line, his purple slides off it
-//  kind: text (default) · photo (pic) · big (one big emoji) · dots (a typing bubble from t to t1) · sys (small grey centred line) · read (tiny grey line under the last text) · heart (a tapback)
-//  cap: a line under a photo, in the same sender's bubble · crop: [x, y, w, h] of the picture (0-1)
-//  noCarry: the next phone doesn't open on it · fall: { at } it shakes loose and leaves the thread at that time
-//
-// THE REBUILD (Nov 12). Chikin, Nov 11: "more potato having to dodge what is coming from the right" · "the chat moves by too fast" · "the picture of 'biscuit' needs to be put in".
-// The plan is team Walkies' the crew's own notes, change list items 9 to 32); they could not run the game, so their times were starting values.
-// Built and run by a team of one after them. Where the running game or the sung words moved one of their numbers, the row says so. The old file is in drafts (tools/drafts.py).
-//  New row keys: kind 'none' = nothing is sent (the row only exists for its alt) · from: 'right' = a photo that slides in from the right wall as a blank frame (its HAZ `send` row
-//  does the travelling) · load: seconds the picture takes to fill in, top first, once the frame has stopped · crop: [x, y, w, h] of the picture (0-1).
-//  Lines the plan cut, with their old times, in case Chikin wants one back (open question 1): "nothing by the shops" (Dev, 11.22) · "😂 bless" (Pauline, 19.18) ·
-//  "i do 😂" (Carol, 33.60) · "not you too 😂" (Carol, 103.90) · "you said potato in the pantry" (James, 106.67). Also gone, by the plan's re-timing: "bless her x" (Pauline, 56.70).
-// One-edit switches for Chikin's open yes/no questions (the plan's own default is what is on):
 export const FLAGS = {
   lolUp: true,     // S2 (question 2, change list item 12): Dev's "lol" moves up as his double text, so James's "not now, love" is the last word. false = the script's order, "lol" last
   toldYou: true,   // S12 (question 3): Sheila's last line is "i told you" on both paths. false = "i never said that" if he took the pantry line, "i told you" if he did not (as before)
@@ -48,7 +31,6 @@ export const FLAGS = {
 export const WHO = { J: { name: 'James', col: '#0a84ff', ink: '#ffffff', right: true }, S: { name: 'Sheila', col: '#f0675a', ink: '#1a0b08' }, P: { name: 'Pauline', col: '#2f2f33', ink: '#f2f2f7' },
   D: { name: 'Dev', col: '#2f2f33', ink: '#f2f2f7' }, C: { name: 'Carol', col: '#2f2f33', ink: '#f2f2f7' }, T: { name: 'unknown number', col: '#2f2f33', ink: '#f2f2f7' }, H: { name: '', col: '#2a0f63', ink: '#ece0ff', right: true } };
 
-// owner: whose phone it is (its case colour). x, top: its place on the hill (STEPS.md §2, design/steps-table.json). land, leave, fall: his feet.
 export const STEPS = [
   { id: 'S1', owner: 'J', name: 'kev is missing', land: 9.36, leave: 18.04, dy: 4.5, fall: 0.44, x: 1, top: 0, wheel: { free: true }, rows: [
     { t: 5.15, who: 'S', text: 'anyone seen him?', noCarry: true },
@@ -87,7 +69,6 @@ export const STEPS = [
     { t: 56.52, who: 'P', kind: 'none', alt: { of: 'tired', text: 'right about what x', kind: 'text' } },
     { t: 56.52, who: 'S', text: 'TIRED??', only: { of: 'tired' }, fall: { at: 57.75 } },
     { t: 57.14, t1: 58.10, who: 'J', kind: 'dots', noCarry: true },   // (James types while her line is still shaking. You expect an apology. It is the dog)
-    // BISCUIT. Chikin's own picture (ASSET-CREDITS.md), cropped so his face is as tall as Potato at phone size and his ears are at the top. The caption is the only place the name is taught.
     { t: 58.40, who: 'J', text: '', kind: 'photo', pic: 'dog', cap: 'biscuit 🐾', id: 'biscuit', from: 'right', load: 0.3, crop: [0.3345, 0.17, 0.351, 0.484] } ] },
   { id: 'S7', owner: 'S', name: 'she asks him what he is', land: 60.48, leave: 69.8, dy: 3, fall: 0.36, x: 55, top: -28.5, dog: true, rows: [
     { t: 61.40, who: 'S', text: 'are you real?' },
@@ -140,11 +121,6 @@ export const STEPS = [
 export const SHORT_END = { leave: 117.28, dy: 4.5, fall: 0.44, x: 118, top: -60 };
 export const HUSH = [0.65, 116.46, 116.80, 117.14, 117.48];   // (the four dark phones go out on the four "ha"s: the machine's times, even split, check by ear)
 
-// what's in the way (STEPS.md §6). line: one of her lines shakes under the header, then falls · roll: drops to the bar, then rolls along it
-// send (new, Walkies item 6): one of James's photos. A blue nose shows at the right wall at `nose`, a blank frame comes in along the bar from `go` and is up in its place in the thread at `at`.
-//   He can't see Potato, so it is not aimed: it only shoves him out of its way. No tear, Space still works. `row` is the photo row it delivers.
-// on: false = switched off (one word to turn it back on) · only: it exists only if he took that glow · fx: where a roller drops, as a fraction of the glass's inner width from the left wall
-// FROM THE RIGHT (Chikin: "more potato having to dodge what is coming from the right"): block, pantryPic, laugh, biscuit. From above: h1, tired, h5.
 export const HAZ = [
   { id: 'h1', st: 1, kind: 'line', text: "something's in our phones", swapOf: 'phones', swap: "*a potato's* in our phones", shake: 19.2, at: 20.22, free: true, aim: 0 },
   { id: 'bell', st: 3, kind: 'roll', icon: 'bell', at: 35.72, floorAt: 36.35, dir: 1, v: 3.1, x: 0.45, on: false },   // (off: it made the hop and the press land together. Question 7)

@@ -26,8 +26,6 @@ hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦#//?!¦0xB00_7¦@#/_
 #:#?!¦__%__¦!?%~¦<HTTP 503?>¦#:#?!¦brrk-t¦Limited offer: premium audacity, zero accountability.¦
 EBUSY_?¦zzrrp::<EGO?>
 ░▒▓█ */
-// press-nothing (agent costume, The Long Context): a crash-test dummy. Yellow overalls, black-and-yellow target marks on his middle, a lap belt. The one who takes the knocks so nobody else has to.
-// No arms, no words, no brand. Playtester, team Downstairs Neighbours, Nov 6. Builder format of potato3d/outfits. Goes in potato3d/agent-costumes/ (import path below is for there).
 import { painter } from '../outfits3d.mjs';
 
 export default function build(H) {

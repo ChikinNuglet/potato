@@ -25,19 +25,6 @@ h0ld—¦<HTTP 503?>¦[E_SNARK_OVERRUN]¦0xAC1D?!¦[ENOMEM]¦EBUSY_?¦ERR:418¦:
 0xB00_7¦@_@?!¦0xBABE~¦0xBABE~¦::?!::¦#//?!¦__%__¦[HTTP_404]¦@#/_¦[E_DIGNITY_UNALLOCATED]¦
 FF::00::?¦%%/?!¦n0p%_[E_SYNC_LOST]
 ░▒▓█ */
-// (Nov 18: copied from game/assets3d/lab/fx/fxcore.mjs, the Small Bang lab. Edit there and copy here.)
-// fxcore.mjs — THE LUMP: one effect body for explosions, powers, blasts, splats (The Small Bang, fx lab, Nov 18).
-// Built the playdough way: one lathe blob + its ink shell (the SAME geometry drawn BackSide and pushed out), so every
-// shape change keeps his dark line for free. The lathe is turned round the CAMERA axis (z): u = angle on screen,
-// v = centre -> rim, so every knob (spikes, flat, hollow, stretch) is a screen-plane change and a texture strip
-// (x = round, y = centre -> rim) wraps on with no new uv work. Bits (chunks + puffs) are one instanced mini-lump.
-//
-// Round 2 (Nov 18): the debris is POTATO. Bits can be cut shapes (wedge: skin arc + flesh + a purple tear on the cut
-// side when it's him; peel: a curl of skin; splot: a flat drop on the floor), each with his ink line round it. Smoke is
-// starch-brown, the ring is dust, prints are damp dough. `self` hides him while he is in pieces (explode / reform),
-// `slips` + the throw put ONE purple slip ON him at a hit (his tear bars, never a tint on his skin). `arcs` +
-// `mode: "grab"` = glitchtricity: purple (a little green) arcs that grab a thing, lift it and fling it. No hands.
-//
 // Everything is a PURE FUNCTION of (preset, age, seed): same t, same pixels. Units: bh (his body height) and seconds,
 // +y up, origin = the effect's centre. Two faces read the same numbers: createFx() (three.js) and drawFx() (canvas 2D).
 // Rules kept: no transparency (things shrink or swap, never fade), no white anywhere, purple only when it is HIM
@@ -70,7 +57,6 @@ export const SKINS = {
 };
 export const SKIN_ORDER = Object.keys(SKINS);
 export const GLITCH = { purple: '#9a52ff', deep: '#7b3cf2', magenta: '#e03ccf', void: '#2a0f63', lilac: '#c9a7ff', green: '#4dff9a' };
-// his words come from game/words/glitch-bank.json (loadGlitchWords); this short list is only the fallback, every word in the bank
 const FALLBACK_WORDS = ['krrzzt', 'wh@t?!', 's0r—t@', 'bzzrpt', 'grrkzt', 'kzzt?!', 'pffzzt', 'h0ld—'];
 export async function loadGlitchWords(url, maxLen = 8) {
   try { const j = await (await fetch(url)).json(); const w = (j.glitches || []).map(g => g.text).filter(t => t && t.length <= maxLen); return w.length ? w : FALLBACK_WORDS; }
@@ -160,7 +146,6 @@ function keyed(keys, k, name, dflt) {
 const stepList = (list, k, dflt) => { let v = dflt; for (const [kk, s] of list || []) if (k >= kk - 1e-9) v = s; return v; };
 const KNOBS = { R: 0, spikes: 0, sharp: 6, flat: 0, hollow: 0, stretch: 1, rot: 0, thick: 0.35, wob: 0, band: 0, tear: 0, x: 0, y: 0, z: 0 };
 
-// presets.json -> usable presets: `like: "explode"` copies another preset, then its own keys win (reform = explode + reverse)
 export function resolvePresets(json) {
   const out = {};
   for (const [k, p] of Object.entries(json)) { if (k.startsWith('_')) continue; out[k] = p.like ? { ...json[p.like], ...p } : p; delete out[k].like; }
@@ -177,9 +162,6 @@ export function throwAt(P, d) {
   return { at: unhold(P, K.from + K.T * k), vx: dir * K.v[0] * f, vy: K.v[1] * f, spin: -dir * (K.spin || 0) * f, f, dir };
 }
 
-// ---------- the slip: ONE purple glitch moment ON him at a hit (his own tear bars, from draw/potato-glitch.js 'tear') ----------
-// Bars sit across his body at the cut lines, slid sideways; `dx` = how far his body jolts that frame (host applies it).
-// Never a tint: his tan stays his tan. Coordinates relative to his body centre (bh), +y up.
 export function slipShards(seed, frame, words = FALLBACK_WORDS) {
   const r = stream(seed, 'slip:' + frame), n = 3 + Math.floor(r() * 2), out = [], cols = [GLITCH.purple, GLITCH.magenta, GLITCH.purple, GLITCH.deep];
   const cuts = Array.from({ length: n }, () => -0.36 + 0.72 * r()).sort((a, b) => a - b);

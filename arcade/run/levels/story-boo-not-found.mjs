@@ -26,26 +26,9 @@ h0ld—¦[EOVERFLOW]¦EHOSTUNREACH?¦[ENOMEM]¦EBUSY_?¦ATTITUDE_CHECKSUM?!¦%%/
 EIO::?¦0xBABE~¦h0ld—¦0xAC1D?!¦__%__¦0xBABE~¦0xB00_7¦0xB00_7¦__%__¦@#/_¦::?!::¦<HTTP 503?>¦__%__¦
 [HTTP_404]¦::?!::¦88::13¦n0p%¦0xFEED%¦This ad blocker needs an ad blocker.
 ░▒▓█ */
-// 404 BOO NOT FOUND — the music video + the cast on the course (plan: game/stories/boo-not-found.md, BUILD PLAN F + B).
-// Two parts, Thursday's pattern:
-//   `story(ctx, e)`  paints the background (a 960x540 canvas behind the course): the town in three depths (bare trees, houses
-//                    with porch lights, power poles + wires), the moon, the light ladder (warm → frozen white → flicker → the
-//                    porches die left to right after HIS wipe → moonlit → candlelit mansion → one warm line under a door), the
-//                    background cast reacting on their words, world text (HALLOWEEN.EXE, THREAT LEVEL, OCT 31, MONSTERS ONLY,
-//                    the Ouija letters, 3 FT, RENT DUE), the sheet thread, the three-voices bubble, and both endings.
-//   `booView(...)`   (the level's modeView) puts the CAST ON THE COURSE in 3D: every hazard is a playdough monster / prop
-//                    (sprites baked from the GLBs in assets3d/boo, the level's own sticker drawings where no asset exists) —
-//                    THE HITBOX IS THE LIMB: what's at head height is what you duck, what's on the floor is what you hop, what
-//                    fills the lane is what you glitch. Plus the 3D bits: the TAKE ONE hoop (its O stands in his lane: back
-//                    half behind him, front half in front), the bowl on his head (the secret's HUD), the blank anatomy figure
-//                    (a real GLB) in his place for one beat, three jack-o-lantern GLBs that turn to watch him, the cue ring.
-// Both read the sim: s.deleted (his DELETE wipe: the ghosts gone, the wires fried), s.bowl (the key), s.sc.cue (bigger tears).
-// House style: ink #120a05, NO white borders (D-20261105-09; ?border= shows the old ones), flat colour + one cel band. PURPLE ONLY FOR HIS GLITCH.
-// No Potato images anywhere: the only Potato is the one you play. No lines in Potato's voice here (lyrics are the engine's).
-// Module scope never touches document/Image (node imports this file for solve / fair): everything is made lazily.
 import { W, H, clamp, ease, rnd, span } from '../story.mjs';
 import { BOO_STYLE } from '../kitchen-boo.mjs';
-const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();   // NO WHITE LINES (Nov 5, D-20261105-09): the white sticker borders are off; ?border=1 shows the old ones to compare
+const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();
 
 const INK = '#120a05', ORANGE = '#ff8a2b', AMBER = '#ffb04a', GOLD = '#ffd84a', SICK = '#8fdc3a', MOON = '#cfe6ff', MOON2 = '#9fb8dc', BONE = '#f1ead2',
   PURPLE = '#9a52ff', MAG = '#e03ccf', MONO = '"Major Mono Display", ui-monospace, monospace', PXU = 96.4;
@@ -66,7 +49,6 @@ const frozenK = t => t >= CRASH && t < GOOD ? 1 : t >= GOOD && t < GOOD + 0.35 ?
 const deletedOf = s => s && s.deleted != null;
 const bowlOf = s => !!(s && s.bowl);
 
-// =========================== sprites (assets3d/boo/sprites: the playdough cast, baked with dark ink, no white border: D-20261105-09) ===========================
 const SPR = new URL('../../assets3d/boo/sprites/', import.meta.url).href;
 const IMG = new Map();
 function img(n, a = '35') { const k = n + '-' + a; let i = IMG.get(k); if (!i) { if (typeof Image === 'undefined') return null; i = new Image(); i.src = SPR + k + '.webp'; IMG.set(k, i); } return i.complete && i.naturalWidth ? i : null; }
@@ -304,7 +286,7 @@ export function story(ctx, e) {
   if (t < INSIDE + 0.2) {
     // the moon (a sticker: ink ring, no white one)
     const mx = 196, my = 88, kk = kickEnv(t); if (fk < 0.5) glowS(ctx, mx, my, 130 + 20 * kk, '#cfe6ff', 0.22 + 0.15 * moonK);
-    if (OLD_WHITE) { ctx.beginPath(); ctx.arc(mx, my, 54, 0, 7); ctx.fillStyle = '#ffffff'; ctx.fill(); } ctx.beginPath(); ctx.arc(mx, my, 50, 0, 7); ctx.fillStyle = fk > 0.5 ? '#c9c5bb' : INK; ctx.fill();   // (the old white sticker ring only with ?border=, D-20261105-09; the glow stays)
+    if (OLD_WHITE) { ctx.beginPath(); ctx.arc(mx, my, 54, 0, 7); ctx.fillStyle = '#ffffff'; ctx.fill(); } ctx.beginPath(); ctx.arc(mx, my, 50, 0, 7); ctx.fillStyle = fk > 0.5 ? '#c9c5bb' : INK; ctx.fill();
     ctx.beginPath(); ctx.arc(mx, my, 46, 0, 7); ctx.fillStyle = fk > 0.5 ? '#ffffff' : '#f1ead2'; ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(0,0,0,.08)'; ctx.beginPath(); ctx.arc(mx + 18, my + 10, 46, 0, 7); ctx.fill(); ctx.restore();
     for (const [a, b, r] of [[-14, -8, 8], [12, 14, 6], [6, -18, 4]]) { ctx.beginPath(); ctx.arc(mx + a, my + b, r, 0, 7); ctx.fillStyle = fk > 0.5 ? '#eeeeee' : '#ddd4b8'; ctx.fill(); }
     dialog(ctx, t, s);
@@ -319,7 +301,6 @@ export function story(ctx, e) {
   // the background cast + their moments
   cast(ctx, e, moonK, inK > 0.5);
   threatDial(ctx, e); scanner(ctx, e);
-  // OCT 31 on a street sign (verse 1 opens) and MONSTERS ONLY (the invitation, flying past at 164.72)
   if (span(t, 28, 38)) { const x = sx(e, 33.4, 0.85), y = fy - 30; if (x > -100 && x < W + 100) { ctx.fillStyle = '#5a5a5a'; ctx.fillRect(x - 4, y - 150, 8, 150); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.strokeRect(x - 4, y - 150, 8, 150); card(ctx, 'oct 31', x, y - 160, 20, '#ffffff', '#1f6b3a', -0.04); } }
   if (span(t, 164.72, 166.6)) { const u = (t - 164.72) / 1.9; card(ctx, 'monsters only', W + 120 - u * (W + 300), 150 + Math.sin(u * 6) * 30, 26, '#ffd9a0', '#3a0e0e', Math.sin(u * 9) * 0.3); }
   // the Ouija letters (BEWARE → LOL → WHO → SATAN), on the board's own card, and 3 FT on the stick
@@ -368,7 +349,6 @@ const ART = {
   doll: { s: 'doll', h: 0.62 }, 'doll--lunge': { s: 'doll--lunge', h: 0.68 }, stampdown: { d: 'stampdown', h: 1.5, w: 0.9, y: 0.86 },
   candle: { s: 'candle', h: 0.5, rot: 1.45, y: 0.22, roll: true }, portrait: { d: 'portrait', h: 0.9, w: 0.75, y: 0.9, swing: true },
 };
-// the level's own sticker drawings (ink + flat colour + one band; the old white border only with ?border=, D-20261105-09), painted once into textures
 function stk(x, path, fill, lw = 5) { path(); x.lineJoin = 'round'; x.lineCap = 'round'; if (OLD_WHITE) { x.lineWidth = lw + 7; x.strokeStyle = '#ffffff'; x.stroke(); } x.fillStyle = fill; x.fill(); x.lineWidth = lw; x.strokeStyle = INK; x.stroke(); }
 const DRAW = {
   cape(x, w, h) { stk(x, () => { x.beginPath(); x.moveTo(w * 0.05, h * 0.2); x.quadraticCurveTo(w * 0.5, -h * 0.05, w * 0.95, h * 0.2); for (let i = 0; i <= 5; i++) x.lineTo(w * (0.95 - i * 0.18), h * (i % 2 ? 0.7 : 0.92)); x.closePath(); }, '#16121c'); x.fillStyle = '#7a1a22'; x.fillRect(w * 0.3, h * 0.28, w * 0.4, h * 0.12); },

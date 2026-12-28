@@ -28,25 +28,6 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 Meet emotionally available error logs tonight.¦
 Limited-time offer: a brain cell with free shipping.¦sarc@sm_SUBSCR1PTI0N_overdue_7¦krk—pt
 ░▒▓█ */
-// modes/confidently-incorrect-56.mjs: CONFIDENTLY INCORRECT 56, the rules (team The Drive Train, the Level Builder, Nov 20 2026).
-// A COPY of modes/confidently-incorrect-story.mjs (team Both Rooms, Nov 18; that file is not changed). Its keys, its fall and its
-// climb back up are kept exactly; every change below is marked `56`. Chikin, Nov 19 (game/experiments/confidently-incorrect-56/NOTES.md):
-//   "i like that you dont die, but have to climb back up ... but it costs potato tokens" (D-20261119-31) / "if you run out of tokens, you die" (D-32)
-//      -> 56 TOKENS: he carries a stack of copper tokens on the bottom belt. Each climb back up after HE was knocked off costs COST of them,
-//         paid when the hard hat starts to build (COST slugs hop off the stack into the box). The factory pays for its own breaks: the three
-//         forced falls and the fold are free. Tokens float over some crates on the line: touch one and it is thrown onto the stack.
-//         No tokens left when he has to climb: he can not build, and that is the only death (s.dead). Nothing is written on screen.
-//   "real parts, not a game, a simulation that is a game"
-//      -> 56 THE PRESS AND THE GATE ARE THE MACHINES: a press head knocks him off only where its ram really is (the slider-crank of the
-//         machinist's song-size press, one stroke every 2 beats, bottom of the stroke on the head's sung word); a jam gate blocks only while
-//         its board is really down (the machinist's cam: low 200 deg, rise 40, high 80, fall 40, one turn every 8 beats, the low dwell
-//         centred on the word). Ducking always clears a press (ram bottom 1.0 over the line, ducked 0.6). The machine numbers are copied
-//         from game/experiments/confidently-incorrect-56/machines/machines.mjs songSize() (the drawing plays their bake back).
-//   "hes not dressed like a construction worker" (D-33) -> 56: the level pins the construction-crew outfit (the level file); the hard
-//         hat glitch at the bottom is still his glitch, he already wears the hat.
-//   "if you are at the top, potato glitches into professor potato, then glitche back ... if you are at the bottom you are getting back up" (D-33)
-//      -> 56 PROFESSOR (211.40): on the line at that moment: a glitch in (s.profAt) and a glitch back out at 213.30 (s.profOff), before the
-//         gate at 213.89. Anywhere else: nothing. HOW he looks as Professor Potato is the Potato seat's (no outfit exists; not faked here).
 const DT = 1 / 120, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const G = {
   LINE: 3.6,                                   // the line's top, in units over the bottom belt (the plan's strip map: 390 px and 660 px on the real screen)
@@ -64,10 +45,7 @@ export const G = {
   NEED: 1.19, WAIT: 2.4, UP: 0.38, OFF: 6,     // back onto the line: two beats of floor, or after 2.4 s any floor; the old boxes ride off left at 6 a second
   END_LAD: 1.4, END_OXMAX: 1.2, BROKE: 1.6,   /* 56: how long he stands at his empty stack */                // the last ladder: 1.4 high, leaning on nothing
   EAGLE_Y: 1.35, EAGLE_R: 1.2,
-  // 56: TOKENS (his food, D-20261115-02; the cost of getting back up, D-20261119-31/32). Picked by the bot runs (BUILD.md): a careful player
-  // ends with plenty, a masher runs out in the second chorus.
   TOK0: 5, COST: 1, WAKE: 6, COIN_EVERY: 3, COIN_UP: 0.75, COIN_R: 0.6,
-  // 56: THE MACHINES (copied from machines.mjs songSize(), metres; 1 unit = 0.15 m)
   M_U: 0.15, PR_R: 0.045, PR_L: 0.20, PR_BOTTOM: 0.150, PR_RAM: 0.09, PR_BEATS: 2,
   GA_DOWN: 0.012, GA_RISE: 0.11, GA_BEATS: 8, GA_SEG: [200, 40, 80, 40],
   PROF: 211.40, PROF_OUT: 213.30,                 // the rechargeable eagles: this high over the line; they throw him on if he is within 1.2 of one
@@ -75,9 +53,9 @@ export const G = {
 };
 // song times the mode acts on (the level's lists come through def.fac)
 export const FOLD = 241.3, STOP = 234.9;       // the factory folds / the line stops for good behind the blank crate
-const TAPS = [[1.134, 0.45, 0.65], [2.73, 0.45, 0.65], [5.63, 0.80, 1.0]];   // Chikin's three tapped glitches in the intro: [song time, how long, how hard]
+const TAPS = [[1.134, 0.45, 0.65], [2.73, 0.45, 0.65], [5.63, 0.80, 1.0]];
 const SHAKES = [62.65, 62.82, 63.03, 242.47];  // PO-TA-TO, and the slam (the built level's own two camera shakes)
-export const LIVE = { hat: true };             // 56: the construction-crew outfit is on him all level (pinned): no arms in costume
+export const LIVE = { hat: true };
 // 56: the press: how high its ram's bottom face is over the line (units) at song time t, for a head whose sung word is tm. Slider-crank:
 // crank r, rod L, phi = 0 at the bottom of the stroke (on the word). One stroke every PR_BEATS beats (the machinist's synchronous drive).
 export function ramFace(t, tm, P) { const r = G.PR_R, L = G.PR_L, phi = 2 * Math.PI * (t - tm) / (G.PR_BEATS * P);
@@ -160,7 +138,6 @@ export const mode = {
     const A = Pp.X(t), VA = (A - Pp.X(tp)) / DT;
     const upEdge = !!inp.J || (!!inp.Uh && !s.upWas); s.upWas = !!inp.Uh;
     const L = !!inp.Lh, R = !!inp.Rh;
-    // ---- Chikin's three tapped glitches in the intro (1.134, 2.73, 5.63): they happen to him, no key ----
     for (const [lt, bl, k] of TAPS) if (cross(lt)) { s.blink = Math.max(s.blink, bl); s.blinkFrom = { x: s.x, y: s.y }; glitchFx(s, t, k, 'glitch'); }
     // 56: PROFESSOR (211.40, D-33): at the top he glitches in, and back out at 213.30. At the bottom he is busy getting back up: nothing.
     if (cross(G.PROF) && s.cs === 'line') { s.profIn = t; s.blink = Math.max(s.blink, 0.5); s.blinkFrom = { x: s.x, y: s.y }; glitchFx(s, t, 1.0, 'glitch'); }
@@ -170,7 +147,6 @@ export const mode = {
     // ---- SPACE: his tear. Purple, on him only (the engine draws it from s.blink / s.glitchAt / s.phase). ----
     if (s.blink > 0) s.blink = Math.max(0, s.blink - DT);
     if (inp.G) {
-      // THE POWER, THE LADDER GLITCH (Chikin: "glitch plus back seems to work"): space with ← after he has been knocked off, even mid-fall.
       if (L && (s.cs === 'down' || s.cs === 'sit' || s.cs === 'hop' || s.cs === 'shake')) s.pwr = true;
       else if (s.cs !== 'hat' && (s.glitchAt == null || t - s.glitchAt >= G.GCOOL)) { s.glitchAt = t; s.glitchKind = 'blink'; s.glitches = (s.glitches || 0) + 1; tear(s, t);
         // "NOW WATCH ME INVENT A SOURCE" (96.09, as built): his tear at the pit turns the invented source solid under him
@@ -270,14 +246,12 @@ export const mode = {
       const u = clamp((t - s.csT) / G.UP, 0, 1), up = under(Pp, s, A + s.ox, G.LINE + 2.2, t), ty = up ? up.top : G.LINE;   // (onto the line, or onto the pallet that is there by now)
       s.y = G.BOX2_H + (ty - G.BOX2_H) * u + Math.sin(Math.PI * u) * G.STEP_ARC; s.ground = true;
       if (u >= 1) { s.y = ty; s.vy = 0; s.ground = true; s.landedAt = t; s.lastGround = t; s.cs = 'line'; s.csT = t; s.rvx = 0; s.airJumped = false;
-        // back on the line he tears back into himself (D-20261108-22: in costume he does what the costume does, then glitches back)
         s.hatOff = t; tear(s, t, 0.6); s.safeUntil = t + G.SAFE; s.build.gone = t; s.backAt = t; s.backs.push(+t.toFixed(2)); }
     } else if (s.cs === 'top') { s.facing = 0.9; s.walking = false; }
     else if (s.cs === 'broke') {
-      // 56: no tokens left. He looks at the empty place on the belt where his stack was, side-eye, and that is the end (D-20261119-32).
       s.walking = false; s.facing = -0.9; drift(s); if (t - s.csT >= G.BROKE) { s.dead = true; s.deadBy = 'tokens'; } }
 
-    s.hat = true; LIVE.hat = true;   // 56: the construction-crew outfit is pinned (the level file); he never takes the hat off
+    s.hat = true; LIVE.hat = true;
     s.wake = s.tok >= G.WAKE;        // 56: enough tokens left to wake him for the next interview (read at the end; shown nowhere while he plays)
     if (s.cs !== 'shake') { s.shx = 0; if (s.cs !== 'line' && !/^(climb|endclimb)/.test(s.cs)) s.tilt = 0; }
     if (s.cs !== 'sit') s.sq = 1;

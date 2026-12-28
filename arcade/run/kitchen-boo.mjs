@@ -26,18 +26,6 @@ h0ld—¦[ENOBUFS]¦[ETIMEDOUT]¦EHOSTUNREACH?¦0xAC1D?!¦EIO::?¦ERR:418¦EFAUL
 ::?!::¦::?!::¦^^::#¦ERR:418¦Claim thirty bonus lives. Emotional damage not included.¦
 [EOVERFLOW]¦>?!<¦dec0d—
 ░▒▓█ */
-// kitchen-boo.mjs — THE HALLOWEEN KITCHEN (the secret 11th room, under the MONSTERS ONLY mansion). Plan: game/stories/boo-not-found.md §6 + G.
-// It's his kitchen, rebuilt under the scariest house in town, full of the trophies of everyone who tried to scare him tonight:
-// the ONE raisin in a glass case (one-star plaque), the demon's laptop (a spreadsheet glow), the three mugs (one tea, steaming),
-// the cauldron bubbling orange on the stove, a pumpkin for an oven, jars on the shelf (orange, sick green, moon blue) with the
-// pink bottle from the park, the witch's broom with her L plate, RENT DUE pinned up like a wanted poster, a coat rack where the
-// fridge would be (his sheet hanging, finally just a sheet; the werewolf's vet cone on the top hook), candy-corn floor tiles.
-// It's lit from BELOW, orange (the reverse of every other room). Purple nowhere: purple is only ever him.
-//
-// Same shape as a kitchens.mjs `S` entry (id, name, outfit, badge, dark, base, under, anim, emblem, props) + its door + its strip.
-// It IMPORTS NOTHING (its own copy of the small drawing kit) so kitchens.mjs can import it without a cycle. NOT WIRED IN YET:
-// the wiring is in game/stories/boo-not-found.md §I (index.mjs, main.mjs, kitchens.mjs, intro.mjs — the engine owners' files).
-// paintRoom(ctx, t, lit, P, me, o) paints it alone on a 1600 x 900 canvas, unsqueezed (the level's ending + game/boo/kitchen.html).
 const INK = '#120a05', TAU = Math.PI * 2;
 const rnd = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
 const hx = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
@@ -214,7 +202,6 @@ export const BOO_STYLE = {
     { id: 'counter', kind: 'hop', x0: 820, x1: 1450, top: 450, y0: 440, y1: 470, sfx: { land: 'thunk' } },
   ],
 };
-// paint the room alone, 1600 x 900, unsqueezed (the level's ending, game/boo/kitchen.html); the base is cached
 let BASE = null;
 BOO_STYLE.paintRoom = (ctx, t = 0, lit = 1, P = {}, me = null, o = null) => {
   if (!BASE) { BASE = document.createElement('canvas'); BASE.width = 1600; BASE.height = 900; const b = BASE.getContext('2d'); b.lineJoin = 'round'; b.lineCap = 'round'; BOO_STYLE.base(b); }

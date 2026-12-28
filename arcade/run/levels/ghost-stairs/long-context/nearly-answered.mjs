@@ -25,8 +25,6 @@ h0ld—¦EFAULT//¦ERR:418¦0xBABE~¦EBUSY_?¦EAGAIN?!¦ATTITUDE_CHECKSUM?!¦%%/
 [EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦%_?!%¦0xB00_7¦@#/_¦
 __%__¦0xBABE~¦%_?!%¦~//~¦@#/_¦0xAC1D?!¦^^::#¦%_?!%¦[HTTP_404]¦007—x¦0x404_FF¦resu—me¦r1gh—0x00
 ░▒▓█ */
-// nearly-answered (agent costume, The Long Context): the night caretaker of a block of flats. Grey-green work coat, a belt, a ring of keys at his side with one coral tag, a flat cap.
-// The one who goes down every stair last and checks the lights. No arms, no words, no brand. Foreman, team Downstairs Neighbours, Nov 6. Builder format of potato3d/outfits. Goes in potato3d/agent-costumes/.
 import { painter } from '../outfits3d.mjs';
 
 export default function build(H) {

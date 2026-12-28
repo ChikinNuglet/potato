@@ -25,18 +25,6 @@ h0ld—¦[ENOMEM]¦EINVAL…¦EHOSTUNREACH?¦[ETIMEDOUT]¦0xAC1D?!¦[EOVERFLOW]�
 0xAC1D?!¦#:#?!¦%_?!%¦0xAC1D?!¦@_@?!¦0xB00_7¦0xBABE~¦!?%~¦::?!::¦0xB00_7¦!?%~¦p1ng—?¦zrrk¦
 0NE_TR1CK_l0se_ALL_TABS?!¦look—ook…
 ░▒▓█ */
-// optics.mjs: HOW STUFF TAKES LIGHT, at room size (team The Lit Garage, seat 2 Chatilda, Nov 25 2026; home: studio56-showcase; GENERIC, reuse anywhere).
-// The room-scale cousin of zebrafish-look/optics.mjs (that one is light INSIDE thin tissue; this one is light OFF and THROUGH everyday stuff).
-// ONE DIAL: the material name.   optics('pine') -> { albedo:[R,G,B], n, k?, F0:[R,G,B], roughness, absorb?:[R,G,B] per mm, kind, source, sure }
-//   kind 'diffuse'   : matte stuff. albedo = diffuse reflectance per band (linear, 0..1). n = its surface's index (for the Fresnel glint).
-//   kind 'coated'    : diffuse stuff under a clear coat (varnish, paint): albedo under the coat, n of the coat.
-//   kind 'metal'     : no diffuse. F0 = reflectance straight on, from the measured complex index n + ik per band.
-//   kind 'clear'     : glass, water, ice. n per band (dispersion), absorb = absorption coefficient per mm per band (Beer: T = exp(-absorb * mm)).
-//   optics('sand', { wet: 1 }) -> albedo darkened by wet.mjs's Lekner & Dorf rule (the shelf's own wet-colour law), same as darken().
-// LAMPS: lamp('led4000' | 'tungsten2700' | 'flame', { T }) -> { band:[R,G,B] relative power, normalised so the 3-band luminance is 1, lm, source, sure }
-// Three bands stand for R, G, B like the fish: centres WL = 610/550/465 nm; a band's value is the MEAN over its window (BANDS), never one spike.
-// SURE: 'sourced' (numbers from the named source), 'guess' (said plainly), 'mixed' (field by field in `source`). Sources in
-// game/experiments/studio56-showcase/SPECS-optics.md (tags O#). Roughness is ALWAYS a guess: no source gives a garage's surface finish.
 import { planck } from './glow.mjs';
 import { wetAlbedo } from './wet.mjs';
 
@@ -112,9 +100,6 @@ export const OPTICS = {
   'char': { ...diffuse([0.04, 0.04, 0.04], 1.95, 0.9, 'charred paper / wood: albedo ~0.04 (O14: carbon is black; soot/charcoal reflect a few per cent; the number is a GUESS inside that); n of carbon O14'), sure: 'mixed' },
   'soot': { ...diffuse([0.03, 0.03, 0.03], 1.95, 1.0, 'a soot deposit: O14 Bond & Bergstrom 2006 soot index m = 1.95 - 0.79i at 550 nm; a fluffy deposit reflects ~3% (GUESS inside "black")'), sure: 'mixed' },
 
-  // ---- round 6 (Nov 26, The Lit Garage seat 2): colours the garage lacked. Plastics: the HUE is our pick (which RAL), the colour NUMBERS are
-  // keep(): no real pigment reflects 0 (body reflectance floor 0.02, GUESS) and ink can't beat its paper (cap 0.84 = lamplit paper).
-  // RAL Classic CIELAB (O18, via Wikipedia's RAL table, which calls them approximations; the fan deck is binding). n ~1.49-1.54 (O19 memory).
   'plastic red': { ...diffuse(keep(labToBand(40.511, 59.32, 47.967)), 1.52, 0.35, 'colour: O18 RAL 3020 traffic red (L* 40.5 a* 59.3 b* 48.0); n O19 (moulded PP/ABS, memory); roughness GUESS (satin moulded). Clipped where outside the 3-band gamut'), sure: 'mixed' },
   'plastic blue': { ...diffuse(keep(labToBand(48.193, -13.907, -36.485)), 1.52, 0.35, 'colour: O18 RAL 5015 sky blue (48.2 / -13.9 / -36.5); n O19; roughness GUESS'), sure: 'mixed' },
   'plastic green': { ...diffuse(keep(labToBand(57.587, -35.153, 42.334)), 1.52, 0.35, 'colour: O18 RAL 6018 yellow green (57.6 / -35.2 / 42.3); n O19; roughness GUESS'), sure: 'mixed' },
@@ -130,11 +115,6 @@ export const OPTICS = {
   // a printed label = 'printer paper lamplit' where blank + an ink entry where printed (the ink numbers are measured ON paper)
 };
 
-// ---------- OUTDOORS, SPECTRAL (team The Clay Render, seat 2 Chatilda, Nov 25 2026; home: photoreal-landscape; GENERIC) ----------
-// Each entry ALSO carries `spectrum`: diffuse reflectance at the 8 wavelengths of stock/sky-numbers.mjs WL8 (420..700 nm, 40 nm apart), for the
-// spectral renderer; `albedo` (3 bands) is read off that spectrum, so the two never disagree. Leaves carry `transmit` too (light through a blade).
-// Sources M# in game/experiments/photoreal-landscape/SPECS-materials.md. Most are 'recalled' (the SHAPE of a published spectrum from memory) or
-// 'guess': said per entry. Nothing here was tuned to Chikin's photo.
 export const WL8 = [420, 460, 500, 540, 580, 620, 660, 700];
 const at8 = (s, nm) => lerpTable(WL8.map((l, i) => [l, s[i]]), nm)[0];
 const spectral = (s, n, rough, source, sure, extra = {}) => ({ ...diffuse(WL.map(l => +at8(s, l).toFixed(4)), n, rough, source), spectrum: s, ...extra, sure });

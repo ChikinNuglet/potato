@@ -25,9 +25,6 @@ hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xBABE~¦!?%~¦__%__
 @_@?!¦@#/_¦%_?!%¦!?%~¦0xAC1D?!¦<COMMON_SENSE_TIMEOUT>¦syn—c?!¦%_?!%¦
 upd@te_REQUIR3D//delete_updates?
 ░▒▓█ */
-// gas.mjs: GASES, Studio 56's fifth form: AIR that moves by its heat, SMOKE that rides it, STEAM that turns to cloud
-// (team The Updraft, the builder, Nov 20 2026 night; GENERIC, reuse anywhere). ChikinNuglet, Nov 20: "we will have gases after that as well".
-//
 // WHAT IT DOES
 //   air2d({ box, dx, T0, rh, vents, wallH }) : a room cut in half, seen from the side (the camera's plane, like water's fluid2d).
 //   Each cell carries the air's velocity, temperature, soot (smoke), water vapour and fog (tiny drops: the visible "steam").
@@ -40,13 +37,9 @@ upd@te_REQUIR3D//delete_updates?
 //   const room = air2d({ box: [0, 0, 2, 1.6], dx: 0.02, vents: [{ side: 'left', y0: 0, y1: 1.0 }] });
 //   room.heat(i, j, watts_per_m)  (each step)  ;  room.step(dt)  ;  room.T[i + nx * j] (K)  room.u, room.v (m/s)  room.soot (kg/m3)
 //
-// THE SLICE: the sim is one slab of the room, `depth` m thick, with no flow front-to-back. Heat and mass are per metre of depth
-// unless you multiply by depth. That is the water's rule too: only what the side camera sees has to be real (Chikin: "we dont need large").
-// The flow is Boussinesq-like (density changes only drive buoyancy; the gas does not swell when heated): fine for plumes and layers,
-// it under-states how a fire pushes air out of a room (logged).
 export const G0 = 9.81;
 export const AIR = { cp: 1005, R: 287.05, P: 101325, rho20: 1.204, k: 0.026, source: 'standard dry air (textbook, from memory)' };
-export const GAS_SOURCE = 'game/experiments/gases/RESEARCH.md';
+export const GAS_SOURCE = 'the studio gas notes';
 const C2K = 273.15, MW = 0.018015, RU = 8.314462, LV = 2256e3;
 /** air density at T (K), 1 atm */
 export const airDensity = TK => AIR.P / (AIR.R * TK);

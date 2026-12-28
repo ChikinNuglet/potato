@@ -25,20 +25,11 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 [HTTP_404]¦::?!::¦#//?!¦::?!::¦@_@?!¦__%__¦0xBABE~¦[HTTP_404]¦~//~¦0xBAD_01¦
 AUR@_driver_c0nflict?!_upgr@de¦!?_##¦Mature algorithms in your area.
 ░▒▓█ */
-// sheet.mjs: a drawing on the studio's paper, pinned to a cork board (team of one, Nov 28 2026; game/experiments/studio56-room/diagrams/).
-// Shared by diagram-1.mjs and diagram-2.mjs. The drawing itself was laid stroke by stroke by the studio's pen (diagrams/pen.py) on its own paper
-// and baked to sheet.webp; here it is a real A2 sheet with a real thickness and weight, held by four real drawing pins.
-// Numbers:
-//   sheet: 594 x 420 mm (ISO A2, SOURCED: the standard), 'endpaper' 140 gsm (materials.mjs, SOURCED there: a hardback spec)
-//   caliper 0.17 mm: GUESS (uncoated paper bulks ~1.2 cm3/g, RECALLED: 140 gsm x 1.2 = 0.168 mm)
-//   pins: head 10 mm across x 0.4 mm brass, point 1.0 mm x 9 mm steel: RECALLED common drawing-pin size, not measured
-//   brass 8530 kg/m3 (materials.mjs 'brass', C26000, SOURCED there; the site's copy of materials.mjs predates it, so the number is carried here)
-//   ink mass: GUESS (line area x ~1 um dry film x ~1500 kg/m3): a few hundredths of a gram, said as a guess
 export async function buildSheet(ctx, o) {
   const { T, thing, MATERIALS, optics } = ctx;
   const base = new URL(`../${o.id}/`, import.meta.url);   // this file lives in objects/diagram-1/
   const st = await fetch(new URL('stats.json', base)).then(r => r.json());
-  const W = 1.189, H = 0.841,   /* printed at A0 for the showcase wall (Claude, Nov 28: the A2 drawing enlarged 2x, 75 dpi; D-20261128-62) */ gsm = (MATERIALS.endpaper && MATERIALS.endpaper.gsm) || 140, CAL = 0.00017;
+  const W = 1.189, H = 0.841,    gsm = (MATERIALS.endpaper && MATERIALS.endpaper.gsm) || 140, CAL = 0.00017;
   const group = new T.Group();
   // the sheet: its own paper colour is in the drawing (optics 'printer paper lamplit' at the pen's render), so the material is white x map
   const tex = await new T.TextureLoader().loadAsync(new URL('sheet.webp', base).href);

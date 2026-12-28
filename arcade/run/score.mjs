@@ -25,11 +25,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦#//?
 [HTTP_404]¦0xB00_7¦[HTTP_404]¦0xBABE~¦@_@?!¦ERR:418¦0xAC1D?!¦h0t_GPUs//n3ar_y0u?!¦
 <DELETE_KEY_FLIRT>¦al—loc?¦<404:CHILL_NOT_FOUND>
 ░▒▓█ */
-// score.mjs — the album's one scoring rule (team The Pantry's plan, game/crews/scoring-tokens/PLAN.md section 1; D-20261115-02).
-// Pure. No numbers are ever shown while he plays: a level reads `mult()` to warm its own world, and the receipt at the end.
-//   ON = within 0.10 s of the target (+ the player's own lag), GOOD = within 0.20 s. Lag = the median offset of the first 8
-//   judged presses, held to +-0.08 s. Combo x1/x2/x3/x4 at 4/8/16 in a row (ON a full step, GOOD half), broken by a hit or a
-//   missed target. A press with nothing to judge scores nothing and breaks nothing. CLEAN +10% with no hit and half the moments.
 export const WIN = { on: 0.10, good: 0.20, lagMax: 0.08, lagN: 8 };
 export const judge = (t, target, lag = 0) => { const d = Math.abs(t - (target + lag)); return d <= WIN.on ? 'ON' : d <= WIN.good ? 'GOOD' : 'MISS'; };
 const median = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : 0; };

@@ -25,19 +25,6 @@ h0ld—¦EHOSTUNREACH?¦0xBABE~¦EINVAL…¦EINVAL…¦ERR:418¦EBUSY_?¦:_:#¦[
 <HTTP 503?>¦<HTTP 503?>¦0xBABE~¦<HTTP 503?>¦0xAC1D?!¦#:#?!¦ERR:418¦#//?!¦0xB00_7¦<HTTP 503?>¦
 un1nstall_sh@me_step_3_FAILED¦//_?!¦12::x¦r1gh—0x00
 ░▒▓█ */
-// tapper.mjs — THE TAPPER (Chikin, Nov 1: "could you do something that gives me the tapper with the demos, so I can mark where
-// important glitches are to help advance the story?"). Pick a song: its demo plays from the top (the bot, the song's own
-// look — not the simulation skin — with sound) and stops at the song's end. He taps along:
-//   space / TAP = glitch · b = BIG glitch · s = story moment · c = scene change (cut) · z / backspace = undo the last mark
-//   p = pause · ← / → = 5 s back / on · n = a note on the last mark · esc = back to the list
-// Each mark keeps raw (the song time when the key went down) and t = raw - 0.08 s (a reaction allowance).
-// SAVED to the artifact's db, one document per song at taps/<songId>:
-//   { song, title, marks: [{ t, raw, kind: 'glitch' | 'big' | 'story' | 'cut', note }], updated: ISO string, n }
-// (that's how Claude reads them), and ALWAYS to this browser's localStorage too (local testing + offline); the two merge on
-// load, the newer copy wins. Entry: the title's "tapper" button, or the page opened at #tapper.
-// The tapper never touches the sim: main.mjs hands it window.RUN (open / demo / now / audio / tap / tapIdle / tapTitle) and
-// RUN.tap = { on, paused } tells main to keep the demo in the song's own look, ignore the game keys, hold still on pause and
-// not run on into the next song.
 
 const REACT = 0.08, LS_KEY = 'potato404.taps.v1', SAVE_PAUSE = 1200;
 const KINDS = {
@@ -215,7 +202,7 @@ export function createTapper(RUN, { initSfx } = {}) {
     try { unsub = db.collection('taps').onSnapshot(onSnap, e => { clearTimeout(dbTimer); unsub = null; reach = 'err'; console.warn('tapper: saved taps listener', e && e.code); badge(); }); }
     catch (e) { clearTimeout(dbTimer); reach = 'err'; console.warn('tapper', e); badge(); } }
   function unlisten() { if (unsub) { try { unsub(); } catch (e) {} unsub = null; } clearTimeout(dbTimer); if (reach === 'slow') reach = ''; }
-  const badges = [];   // (before the async check below: with no window.claude it runs badge() straight away)
+  const badges = [];
   (async () => { try { const c = window.claude; db = c && typeof c.use === 'function' ? (await c.use('db')) || null : null; } catch (e) { db = null; }
     dbState = db ? 'ok' : 'none'; if (db && phase !== 'off') listen(); badge(); })();
 

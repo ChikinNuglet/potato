@@ -26,10 +26,6 @@ ATTITUDE_CHECKSUM?!¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think�
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦<HTTP 503?>¦__%__¦__%__¦~//~¦%_?!%¦::?!::¦^^::#¦0xAC1D?!¦~//~¦
 #:#?!¦~//~¦#//?!¦THOUGHT_PACKET_LOST¦0xBABE~¦al—loc?¦SARCASM_RATE_LIMIT?!
 ░▒▓█ */
-// Between Messages — FADING TEXT MESSAGES over a city at night (Claude, Nov 16 2026 night). Rules: modes/between-messages-sky.mjs.
-// Chikin: the movement of the heist is right, the burglar street was wrong. Now: a superhero in the sky, the ground is messages that
-// fade, emojis are the enemies, the potato emoji is the power-up, and enemies arrive on HIS taps. Beside the old level; ?play=between-messages-sky.
-// Every hop, drop and height is still the street's word-timed list (between-messages-street.mjs MOVES): only what it IS has changed.
 import { parseWords, MOVES, ground, TIER, V, END } from './between-messages-street.mjs';
 import { mode, life, foeX, G as RULES } from '../modes/between-messages-sky.mjs';
 import { glow, clamp, rnd, W, H } from '../story.mjs';

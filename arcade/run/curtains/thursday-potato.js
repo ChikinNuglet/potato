@@ -26,18 +26,6 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 0xB00_7¦0xB00_7¦^^::#¦0xBABE~¦[HTTP_404]¦!?%~¦@#/_¦0xBABE~¦ERR:418¦ERR:418¦__%__¦
 s1ngle_FIREW@LLS_n3ar_y0u//¦[ECONNABORTED]¦0xBEEF//bzz¦th1nk…k
 ░▒▓█ */
-// THURSDAY POTATO's curtain. ARTIST-A, the curtain crew (The Seam Crew), Nov 15 2026. Revised by REVISER-A the same day (the Potato
-// seat's + the comedian's pointers: bulbs off his feet, glitch words that break instead of sit, the last 1% is him, his line).
-// The world: the inside of his head while it boots, minute one (levels/thursday-potato.mjs). The curtain IS the boot:
-//  · the cloth is woven of his own binary ("potato", bit by bit), a cursor blinking in it; his purple glitch words break through it
-//    for a frame and are gone (a stutter, not a decoration). When it has loaded his head goes quiet: no more glitch words;
-//  · two inked wires over the stage carry pulses of thought (the level's wires);
-//  · over his head hangs the boot bar, stuck at 99% (the song's 9.9 s). When the level has loaded the last block snaps in, and it's
-//    HIS colour, potato tan, not green: he's the last 1%. One `wh@t?!` flickers once beside it (his own reaction), then nothing;
-//  · the stage floor is the memory-block floor he runs on, the first step up has THU on its face;
-//  · the controls are the boot log: green lines, a > in front, each piece its own token (a phone wraps between them, no dangling dots),
-//    a block cursor after the last.
-// His line (the comedian's): "booted. mostly."   Nothing downloaded: inline SVG + CSS. Reduced motion: nothing loops.
 (function () {
   var C = window.PotatoCurtains = window.PotatoCurtains || {};
   var BITS = 'potato'.split('').map(function (c) { return ('0000000' + c.charCodeAt(0).toString(2)).slice(-8); });   // his name, as he boots
@@ -64,7 +52,7 @@ s1ngle_FIREW@LLS_n3ar_y0u//¦[ECONNABORTED]¦0xBEEF//bzz¦th1nk…k
            '<svg class="tp-thu" viewBox="0 0 100 52"><path d="M4 50 L5 8 Q5 4 9 4 L92 3 Q96 3 96 7 L96 50 Z" fill="#0c2a1a" stroke="#120a05" stroke-width="4" stroke-linejoin="round"/>' +
              '<path d="M8 9 L92 8 L92 15 L8 16 Z" fill="#1f4a33"/><text x="50" y="40" text-anchor="middle" font-family="Major Mono Display,monospace" font-size="19" fill="#4dff9a">thu</text></svg>',
     front: '<div class="tp-bulbs">' + BULB + '</div>',
-    say: 'booted. mostly.',   // the comedian's line (Nov 15)
+    say: 'booted. mostly.',
     dress: function (root) {   // each control piece its own token, so a phone wraps BETWEEN them (no "tap jump ·" left hanging)
       [].forEach.call(root.querySelectorAll('.pws-ctl span'), function (s) { var t = s.textContent.split(/ ·\s/); s.textContent = '';
         t.forEach(function (p, i) { if (i) s.insertAdjacentHTML('beforeend', '<i class="pws-sr"> · </i>');

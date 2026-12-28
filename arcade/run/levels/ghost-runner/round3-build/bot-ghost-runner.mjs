@@ -26,15 +26,6 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 @_@?!¦!?%~¦ERR:418¦@#/_¦::?!::¦~//~¦0xAC1D?!¦Free trial: unlimited bad decisions.¦
 Limited offer: premium audacity, zero accountability.¦EINVAL…¦zzk—tk
 ░▒▓█ */
-// bot-ghost-runner.mjs — plays the Ghost TRUE RUNNER (?ghost=runner: run/modes/ghost-runner.mjs, pass 2) and writes its demo.
-// It plays like a careful human on the keyboard: no ← →, only ↑ jump, ↓ duck, Space. It reads the course the screen shows (the next
-// wall, the dots, the badges, what's shaking loose above him) and presses a little before each one, with a human wobble (--seed).
-// Before every press it tries the press in a copy of the game (the same pure rules) and keeps the earliest timing that lives 1.5 s on.
-// Usage (from game/): node tools/bot-ghost-runner.mjs [--seed=N] [--dry] [--verbose] [--out=FILE] [--rewrite=0..1]
-//   --idle / --spam / --jumpspam: the naive runs (DESIGN-v3 §10 checks 1-3): where they die
-//   --tipper=early|none: the WRONG tipper runs (check 4): Space at the wall 0.6 s before the word, or never
-//   --noblock: skip the Space for BLOCKED (check 5: it must squish)
-//   --late=S: a sloppy player: every wall pressed S seconds after he meets the glass (lag recovery, DESIGN-v3 §10)
 import fs from 'fs';
 const G0 = new URL('..', import.meta.url).pathname, id = 'ghost-runner';
 const { makeCourse, makeSim, DT } = await import(G0 + 'run/core.mjs');

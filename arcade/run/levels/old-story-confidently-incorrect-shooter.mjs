@@ -29,26 +29,6 @@ hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦~//~¦[HTTP_404]¦<H
 #:#?!¦ERR:418¦::?!::¦0xBABE~¦%_?!%¦__%__¦[EINTR]¦<COMMON_SENSE_TIMEOUT>¦
 AUR@_driver_c0nflict?!_upgr@de¦buff%ring
 ░▒▓█ */
-// The music video behind Confidently Incorrect — space, as a CARDBOARD STAGE SET (round 20, Chikin: "It would be cool if that
-// level looked like a cardboard set with little strings holding up the planets and stars and stuff, the strings would not
-// have any effect on potato").
-// Logline: Potato blasts off into the knowledge cosmos, shooting down his own confidently incorrect facts as they fly at
-// him. It's a school-play universe: a painted backdrop cloth cranked slowly across, cardboard planets, moons and stars hung
-// on thin strings from a batten up top (they sway, and jump on the kick), masking tape where the strings hold, stage lights.
-// The rocks and the alien ships are the real thing in it — hot-rimmed, inked — so what hurts never blends into the set.
-// Beats:
-//  -14–0   THE OPENER: the stage, lights down, a spot on him. Hold ←/→ to walk the boards, ↑ hop (+ spin), Space glitch. The
-//          question types itself in a box at the top centre (Chikin: "the text box can be center in the middle at the top of the
-//          screen"), sends, pours into his head as binary; on the music he glitches into his tiny ship and the floor drops away
-//  0–22    lift-off: the cardboard Earth on its pole is lowered out of shot
-//  15–62   deep space: planets slide by on their tracks; on "quantum spaghetti" the ringed planet's ring is yellow yarn
-//  62–97   the chorus: a paper-plate sun with cut-card rays rises, rays pumping on the kick; the gold wall of citations
-//  97–140  the asteroid belt of plausible nonsense: a long painted flat of rocks and one big crumpled-paper asteroid
-//  140–193 Kevin: a little moon on a string tags along; the words he shoots light a string of fairy lights in the shape of
-//          a potato ("he's in the data now"); "I'm on fire today": an orange cellophane sheet sweeps across
-//  193–206 Everest is a sandwich: the set piece hangs on strings in the sky, then becomes the course (unchanged)
-//  206–246 the last chorus: crepe-paper streamers blown by the stage fan (hyperspace); the Institute — a cardboard trophy —
-//          lights up once the mothership is down, and he flies in
 import { W, H, clamp, ease, rnd, span, fade, glow } from '../story.mjs';
 const LN = [0.7, 1.6, 2.5, 3.4, 4.3], EV = 203.5, SHOW = 202.35, SPEED = 7;   // (must match the level: lanes, the wall's arrival, when it shows)
 const CAMY = 2.9, UPX = H / 7.6, FLOOR_FEET = 1.2 - 0.62;                     // (the level's camFix + viewH; the opener's stage boards)
@@ -259,9 +239,6 @@ function bossDown(e) { const { t, s } = e;
   if (bossSt.down == null && t > 241.5 && (e.dt || 0) > 1.5) bossSt.down = 240.2;
   return bossSt.down != null && bossSt.down <= t ? bossSt.down : null; }
 
-// ---- THE OPENER ----
-// (Chikin, earlier: "from the youtube video, dear potato what is the capital of, then the text starts to spel out Nippl, then
-// backspaces ti Ni then finishes - Niepal" … "It should say in all 'Dear Potato, what is the capital of Niepal. thanks, Kevin'")
 const PRE = 'Dear Potato, what is the capital of ';
 const MSG = PRE + 'Niepal.  thanks, Kevin';
 const KEYS = [[-13.0, ''], [-7.0, PRE], [-6.3, PRE + 'Nippl'], [-4.8, PRE + 'Nippl'], [-4.4, PRE + 'Ni'], [-3.6, PRE + 'Niepal.'], [-2.2, MSG], [-1.95, MSG]];   // ("it has to get to Nippl, then back up, thats the joke")

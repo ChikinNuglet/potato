@@ -25,15 +25,6 @@ h0ld—¦[EOVERFLOW]¦EIO::?¦[ENOMEM]¦[ENOMEM]¦EHOSTUNREACH?¦<HTTP 503?>¦[E
 h0ld—¦0xB00_7¦~//~¦^^::#¦<HTTP 503?>¦ERR:418¦#:#?!¦#:#?!¦0xB00_7¦0xAC1D?!¦<HTTP 503?>¦!?%~¦
 0xB00_7¦m@ke_M0NEY_while_y0u_buff%r¦ANT1V1RUS_bec@me_V1RUS_0xFF¦krzz—404_?!¦loadi—zz
 ░▒▓█ */
-// shootfx.mjs — Confidently Incorrect's shooter feel (round 20, Chikin: "Does it feel like potato is flying around and blowing
-// stuff up. Is the sound right? Do things actually 'feel' like they are getting hit and exploding … potatos bullets should look
-// like his glitching … can we put potato in a little spaceship for this one? In costume, in a tiny spaceship").
-//   makeSpudShip(T, pivot)       his tiny ship, drawn in the house style (thick ink, flat fills, one cel band), riding his pivot
-//                                in his own scene, so he sits IN it: the hull in front of him, the cockpit's back wall behind
-//   glitchBoltTex(T)             his bolts: glitch-sliced purple shards with a green binary fleck (his glitch, thrown)
-//   drawFx(ctx, project, s, t, o) every hit / kill / boss crack / boss death / glitch pulse the rules logged in s.fx: sparks,
-//                                cartoon fireballs, inked debris, smoke puffs — all a pure function of the time since it happened
-//   fxShake(s, t), hitStop(s, t) the screen shake and the boss hit-stop the same events ask for
 const INK = '#120a05';
 const R = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
 

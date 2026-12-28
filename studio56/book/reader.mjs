@@ -25,14 +25,9 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 <HTTP 503?>¦0xB00_7¦::?!::¦#:#?!¦#//?!¦0xBABE~¦::?!::¦@#/_¦merg_e#¦f1n—e¦
 Free trial: unlimited bad decisions.¦[ENOMEM]
 ░▒▓█ */
-// reader.mjs: THE STUDIO 56 BOOK, read (Nov 28 2026; game/experiments/studio56-book/). ONE reader for both places it is read: the book on
-// Chikin's workbench (room/chikin.mjs: press it) and its own plain page, thursdaypotato.com/studio56/ (no 3D: fast on a slow laptop).
-// Chikin: "throw everythign from the studio into a book" / "make sure the contents page flips to what you want" / "can we have a link lead
-// straight to the book" / "i dont want someone on a slow computer to miss out".
-//
 // WHAT IS IN IT: a title page, the contents, every science report (lab/reports/index.json + <id>.md, set by report.mjs's own markdown rules,
-// copied below: its figures are the notebook's own charts and stills), each with its da Vinci plate in front of it when room/book/plates/
-// index.json lists one (skipped quietly when it doesn't), then every lab notebook entry (lab/notebook.json, drawn by lab/render.mjs's own
+// copied below: its figures are the notebook's own charts and stills), each with its da Vinci plate in front of it when
+// one is listed (skipped quietly when it doesn't), then every lab notebook entry (lab/notebook.json, drawn by lab/render.mjs's own
 // entryHTML). Only what the lab's own build published (it filters the private work); nothing added.
 // THE PAGE: royal octavo, 156 x 234 mm, laid out at 520 x 780 px (3.33 px a mm) and scaled to the screen, so a page holds the same words on
 // every screen and the page numbers are the book's own. Text flows in CSS columns, one column = one page; each part starts on a new spread.
@@ -120,10 +115,6 @@ function parts({ NB, IDX, PL, MEAS, DG }) {
     const sig = /^\*[^*].*\*$/.test(last.trim()) ? last.trim().slice(1, -1) : null; const S_ = sig ? lines.slice(0, -1).join('\n') : src;
     return `<div class="op">${md(S_)}</div>` + (sig ? `<p class="sig"><i>${esc(sig)}</i></p>` : ''); } });
   S.push({ id: 'contents', kind: 'contents', title: 'contents', html: async () => contentsHTML(S, MEAS) });
-  // ONE CHAPTER PER SUBJECT (Chikin: "the book looks like it has duplicate entries"): each report, then its plate, then "from the lab notebook":
-  // that subject's entries in date order (the trial and error behind it). An entry that only repeats its report has no pages of its own:
-  // whatever chart, still or video of it the report doesn't already show goes under the report as "more from the notebook", and its id
-  // lands on the report. Old ids keep working (S.alias).
   const DUP = { materials: 'materials', plugin: 'plugin', cyclotron: 'cyclotron', 'memory-chip': 'memory-chip', 'power-room': 'power-room', 'drawn-processor': 'drawn-processor',
     'ooze-potato': 'ooze-potato', garage: 'garage', 'resource-loop': 'resource-loop', 'water-flow': 'water-flow', 'larva-eye': 'larva-eye', 'little-universe': 'little-universe',
     'chikins-room': 'chikins-room', 'site-door': 'front-door', gases: 'gases-and-fire', 'element-table': 'elements', 'rust-and-colour': 'light-and-colour', 'full-spectrum': 'light-and-colour',
@@ -174,7 +165,7 @@ async function plateMore(el) { const slug = el.dataset.plate, pl = PLATE_DATA.ge
     (st.pen ? `<p class="tw">the pen: ${esc(st.pen.strokes)} strokes, ${esc(st.pen.metres_of_line)} m of line, ${esc(st.pen.dips)} dips</p>` : '') +
     (st.weak && st.weak.length ? `<h3>what's weak</h3><ul>${st.weak.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : '') +
     (st.sources && st.sources.length ? `<h3>where every line comes from</h3><pre class="src">${st.sources.map(esc).join('\n')}</pre>` : '') +
-    (st.more && st.more.length ? st.more.join('') : ''); }   // (the wall diagrams' own pages: their crew's words, studio56/objects/diagram-N.mjs)
+    (st.more && st.more.length ? st.more.join('') : ''); }
 function contentsHTML(S, MEAS) { const pg = id => { const s = MEAS && MEAS.sections && MEAS.sections.find(x => x.id === id); return s ? s.start + 1 : ''; };
   const line = (s, label, cls = '') => `<li class="${cls}"><a href="#${esc(s.id)}" data-go="${esc(s.id)}"><span class="t">${label || esc(s.title)}</span><span class="d"></span><span class="p">${pg(s.id)}</span></a></li>`;
   const open = S.filter(s => ['title', 'about', 'opinion'].includes(s.kind) || (s.kind === 'plate' && !s.of));

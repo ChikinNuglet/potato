@@ -1,5 +1,5 @@
-# Turn Me Off: word timing from the Oct 21 machine listen (whisper small/tiny, words.json on claude/studio-camera).
-# Chikin chose machine timing on Oct 28. 'untapped' = placed between heard words (shown, never used for hits).
+# Turn Me Off: word timing from the Oct 21 machine listen.
+# 'untapped' = placed between heard words (shown, never used for hits).
 # Chorus 2 rows are chorus 1 + offset. Words the album doesn't sing are left out.
 seconds	line	word	note
 0.90	1	yeah	heard (tiny)

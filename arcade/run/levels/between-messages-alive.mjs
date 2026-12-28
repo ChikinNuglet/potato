@@ -26,65 +26,6 @@ ERR:418¦[EOVERFLOW]¦[EOVERFLOW]¦0xBABE~¦[EPIPE]¦ERR:418¦[EOVERFLOW]¦%%/?!
 h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦@#/_¦^^::#¦^^::#¦0xB00_7¦^^::#¦%_?!%¦%_?!%¦~//~¦0xAC1D?!¦
 ::?!::¦[HTTP_404]¦0xAC1D?!¦b0ot…?¦sarc@sm_SUBSCR1PTI0N_overdue_7¦12::x¦0xA11CE?
 ░▒▓█ */
-// BROUGHT TO LIFE (the game dev crew, Nov 18 2026 night): this file starts as an exact copy of the dark version (between-messages-dark), which
-// stays untouched beside it so ChikinNuglet can play both. Every change the crew makes is marked ALIVE.
-// ALIVE, THE BUILDER'S PASS (team One Beat Longer, Nov 18 2026 night), from FEEL-PLAN.md, LOOK-PLAN.md and POTATO-SEAT.md. NOT TRIED BY HAND:
-// no browser at this seat, so none of this has been seen. Every change is marked ALIVE where it is made. The mechanics, the movement, the
-// five things and the camera are as they were.
-// THE LOOK, one idea (the World Lead): HE DREW THIS STREET HIMSELF, AND HE ONLY INKS WHAT HE HAS READ. An unread house is pencil (a ghost
-// outline, a breath of colour). The bell, its wire and any lit window are always full strength. A read house inks outward from its bell
-// and gets its material and ONE thing on its step. The cold house is the one thing he did not draw: ruled, flat, printed.
-//   three constants undo it: ALIVE_INK, ALIVE_SHEETS, ALIVE_BEAM (and ALIVE_PLANT for the cold sliver on the horizon).
-//   OUT: the moon, the stars, the sky gradient, the road's dashes, the window glint, the far 3 px dots and pole line, the pole's bolt, the
-//   thin half-seen service wires (one real wire per belled house instead).
-// THE FEEL (the Game-Feel Lead): a row is a thin bar-less STRIPE thrown by a curtain open a hand's width (it opens two beats ahead, a
-// stripe shuts when he hops it); headlights are a hard band at head height with DARK under it; a page corner shows in an unread bell; the
-// one pot stays broken where it fell. grinLock (he does not laugh on a street he is sneaking down). modeCam (the pot's one small shake).
-// ALIVE FIX, THE FIXER'S PASS (team One Beat Longer, Nov 18 2026 late night), answering TEST.md and BLIND.md. Each change is marked ALIVE FIX with the line it answers:
-//   TEST 1 (purple that is not him): the render wall and the bell plate lose their violet; the lyric line's glitch colours lose their magenta.
-//   TEST 3 (what he earns is drawn behind him): the house inks WHILE he reads it (he is standing there), and the last of it closes on the put-back;
-//     the ladder is on the side he stands on; the mirror is a standing mirror, not a round thing on a post.
-//   BLIND (stripes read as road paint): a row's stripe lies on the pavement and kerb he runs on, not out across the road.
-//   BLIND (the headlamp floats over the car), BLIND (lyrics not faint). TEST 2 is in the mode (the smirk lands with his feet; seen = still first).
-// levels/between-messages-dark.mjs — Between Messages, THE DARK VERSION (Claude alone, Nov 18 2026 evening; a duck job, T023).
-// Played at ?play=between-messages-dark. Forked from levels/between-messages-story.mjs: the street, the houses, the doors, the read and
-// every picture are that file's. What this one changes is marked DARK: rows of small lit squares to hop on the beat, cars whose
-// headlights he ducks, ONE pot (on a shelf over door 5) instead of a pot on every sill, and that pot falling straight down.
-// Rules: modes/between-messages-dark.mjs. Plan: game/stories/between-messages-dark.level-plan.md. Not played by anyone yet.
-// ---- what follows is the story version's file, as it was ----
-// Between Messages, REDONE FROM ITS CHAPTER (team One Coaster Out, the Builder, Nov 18 2026). Played at ?play=between-messages-story.
-// Chikin, after playing last night's version (between-messages-lights): "ok, so we have the idea here, but its blah....it looks like an ai
-// made this." The idea and the rules he approved stay. What was missing was the REASON, which the chapter gives: he is the burglar who
-// READS the letters and PUTS THEM BACK, there to know who lives there; he leaves a small potato on every step to stand guard; nothing
-// hunts him yet; it ends when every door he reached has a guard and no window is lit.
-// His rules for this pass, and where each one lands in this file:
-//   "strictly level design and game mechanics" / "dont worry about scoring yet"  -> no points, pips, rings, streaks or receipts anywhere.
-//   "make them moving platformers when fitting, and runners when fitting"        -> a MOVING PLATFORMER (his ruling for this song, D-20261116-52):
-//                                                                                   a level about stopping at doors needs a street that waits.
-//   "no switcing perspectives to 3d" / "keep it side" / "dont get crazy like that" -> one fixed side-on camera, only pulled back (theme.viewH).
-//   "TELL THE STORY IN THE BACKGROUND"                                            -> THE PICTURES below: each lands on its sung line, behind him.
-//   "if a costume should have a power that does something, an animation should fit with the power" / "glitch plus back seems to work"
-//                                                                                -> space with ← held: he tears in place, the pages run back up the wire.
-//   "remember you can be obscure a bit in video games"                           -> nothing here is explained on screen. No word is painted on anything.
-// DUCKED, not invented (Chikin's method):
-//   · the ground, the word times, the song's ON / OUT light list, the end times: between-messages-street.mjs (imported, untouched)
-//   · the street painter: story-between-messages-street.mjs, COPIED below (it may not be edited, and its old-story props are only stripped
-//     under ?blank). Changed in the copy: the porch chair and the camera-lens bell are OUT (old-story props); the small grey bell is now THE
-//     DOORBELL DRAWN BIGGER THAN THE DOOR; lamps are down to embers; a pot sits on every sill; porch lights stay off until the end.
-//   · the movement, the street that waits, the pots, the three strikes: modes/between-messages-lights.mjs (copied into modes/between-messages-story.mjs)
-//   · the lights on HIS taps: between-messages-sky.taps.mjs and last night's add() builder
-// OUT, because each was an app's picture of a thing (the Potato seat's table): the purple wifi arcs, the green loading ring, the pip row,
-// the green pop ring, the warm dot with wave marks, the soft cone + oval + glow of a stage spotlight, the left-edge dark fade, the
-// full-screen flash on a strike, the flat dark wash over a borrowed street. In their place: the bell, pages on a wire, a guard on a step,
-// a hard square of window light on the pavement.
-// THE FIXER'S PASS (same day, after the Tester's hidden look: "you never see the potato you leave", "the camera is too close for a
-// background that tells the story", "the core verbs have no feedback you can see"). Each change is marked FIX where it is made:
-//   · the camera is pulled back further (viewH 10.4) and the houses are narrower with wider yards, so a STREET is on screen, not one wall
-//   · the guard lands clear of his body and hops as it lands; on "found," the guards are on the steps that are ON SCREEN on the word;
-//     in the ending the street he is gone from carries the guards he left, one step after another, in the dark
-//   · pages, pots and the wire are drawn big enough to read; being seen wakes the house that saw him (every window on for a breath)
-//   · the doorbell lost its three grille lines (it read as a speaker); the junction box lost its three dots (a typing bubble);
-//     the cold house's light is a blue spill, not thin white lines; the lyric line is fainter
 import { parseWords, FLIPS, litAt, ground, TIER, V, END, BLAZE, OUT0 } from './between-messages-street.mjs';
 import { mode, G, wireX, rowShut } from '../modes/between-messages-alive.mjs';   // ALIVE: rowShut
 import { TAPS } from './between-messages-sky.taps.mjs';
@@ -102,10 +43,8 @@ const ALIVE_INK = true;      // pencil until read; false paints every house inke
 const ALIVE_SHEETS = true;   // the taped sheets (joins, two paper tones, tape, the paper's bottom edge)
 const ALIVE_BEAM = true;     // a car's beams show the unread street in ink while they cross it, then take it away
 const ALIVE_PLANT = true;    // the cold house, small on the horizon from the first bar (the worm study's one proven move: plant early, land late)
-const PENCIL = '#3b4466', PAPER = '#05060f', PAPER2 = '#070915';   // (the pencil line is a dim blue-grey: never to be brightened toward white, D-20261105-09)
+const PENCIL = '#3b4466', PAPER = '#05060f', PAPER2 = '#070915';
 const PAGE = '#efe6d2', SQUARE = '#ffe2aa', SQUARE_DIM = '#8a7a5a', SKIN = '#da9643', STRIPE_D = '#17141a', STRIPE_L = '#e9e4d8';
-// THE DESIGNER'S CALL, one constant so Chikin can flip it: a guarded house's bell holds steady WARM. The chapter's page says no purple on the
-// street but him tearing; the brief's line says the house's signal turns purple. For purple, set BELL_KEPT to '#9a52ff'.
 const BELL_WARM = '#ffcf8a', BELL_KEPT = '#ffcf8a';
 const T_FOUND = 102.04, T_TALKING = 107.02, T_YOU = 108.78;   // hook 2's held words (bible sheet, "as sung")
 const mlag = i => (S_.mlag && S_.mlag[i]) || 0;               // how far the street had been held when picture i landed (the mode keeps it)
@@ -121,8 +60,6 @@ function backOn(t, h, i, keep) { if (blazing(t)) return true; if (t >= ST.out0) 
   if (t >= 19.5 && t < 28) { const k = lastBigTap(t); return k >= 0 && t - TAPS.big[k] < 0.17 && rnd(h.i * 5 + i, k) < 0.3; }
   return t >= 28 && ST.litAt(t - 0.4 - keep * 0.5) && keep < 0.28; }
 
-// ---------- the small things, each drawn as the thing itself ----------
-// a flowerpot (last night's painter, Chikin: "i like that the flower pots bounce with the beat, they should alwasy do that")
 function pot(ctx, X, Y, u, sc, rock, alpha, t) { const w = 0.3 * u * sc, h = 0.36 * u * sc; ctx.save(); ctx.globalAlpha = alpha; ctx.translate(X, Y); ctx.rotate(Math.sin(Math.PI * t / D.P) * 0.06 * rock); ctx.strokeStyle = INK; ctx.lineWidth = Math.max(1.6, 0.06 * u * sc); ctx.lineJoin = 'round';
   for (let k = -1; k <= 1; k++) { ctx.fillStyle = k ? '#3f7a3a' : '#4f9447'; ctx.beginPath(); ctx.ellipse(k * w * 0.55, -h * 1.25 - (k ? 0 : h * 0.25), w * 0.42, h * 0.62, k * 0.5, 0, 7); ctx.fill(); ctx.stroke(); }
   ctx.fillStyle = '#b5623a'; ctx.beginPath(); ctx.moveTo(-w * 0.85, -h * 0.55); ctx.lineTo(w * 0.85, -h * 0.55); ctx.lineTo(w * 0.6, h); ctx.lineTo(-w * 0.6, h); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -134,8 +71,6 @@ function page(ctx, X, Y, u, rot, alpha = 1, flat = 1) { const w = 0.34 * u, h = 
   if (flat === 1) { ctx.beginPath(); ctx.moveTo(w / 2 - c, -h / 2); ctx.lineTo(w / 2 - c, -h / 2 + c); ctx.lineTo(w / 2, -h / 2 + c); ctx.stroke(); } ctx.restore(); }
 const PG = 1.7;   // FIX: pages were pea-sized at this distance
 const stack = (ctx, x, y, n) => { for (let j = 0; j < n; j++) page(ctx, sx(x + (rnd(j, 3) - 0.5) * 0.1), sy(y + 0.07 + j * 0.09), BX * PG, (rnd(j, 7) - 0.5) * 0.3, 1, 0.42); };
-// THE GUARD (the chapter: "he leaves a small potato on every step to stand guard"). Half his height, the same stripes, no arms, no hands,
-// facing out, never moves, never glitches (the glitch is his alone). No white line round it (D-20261105-09).
 function guardPx(ctx, cx, by, Hh) { const W2 = Hh * 0.43, cy = by - Hh * 0.53, lw = Math.max(1.6, Hh * 0.07); ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   ctx.fillStyle = INK; for (const k of [-1, 1]) { ctx.beginPath(); ctx.ellipse(cx + k * W2 * 0.45, by - Hh * 0.02, W2 * 0.32, Hh * 0.06, 0, 0, 7); ctx.fill(); }   // tiny foot nubs
   const body = () => { ctx.beginPath(); ctx.ellipse(cx, cy, W2, Hh * 0.5, 0.05, 0, 7); };
@@ -186,7 +121,6 @@ function backGuards(ctx, t) { if (t < T_TALKING || !L) return; const B = para(0.
 // a window (light in the seams: round the door, under the eave). No bell. No wire going in. Nothing on the sill. On the door a scorch the
 // shape of something spiky. The door is fine. Nothing falls here and nothing he does opens it (it is not in the list of doors).
 function coldDoor(ctx, h, d) { ctx.save();
-  // FIX: the light in the seams was thin white lines (NO WHITE LINES, D-20261105-09). Now it is blue light spilling: a pool under the door, a band under the eave.
   const BLUE = '#6fb2ee'; glow(ctx, sx(d.x + 0.41), sy(d.y + 0.05), BX * 1.5, BLUE, 0.5); glow(ctx, sx(d.x + 0.41), sy(d.y + 0.8), BX * 1.3, BLUE, 0.22);
   ctx.fillStyle = BLUE; ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.moveTo(sx(d.x - 0.05), sy(d.y + 0.07)); ctx.lineTo(sx(d.x + 0.87), sy(d.y + 0.07)); ctx.lineTo(sx(d.x + 1.5), sy(d.y)); ctx.lineTo(sx(d.x - 0.7), sy(d.y)); ctx.closePath(); ctx.fill();
   { const g = ctx.createLinearGradient(0, sy(h.hh - 0.05), 0, sy(h.hh - 0.9)); g.addColorStop(0, 'rgba(111,178,238,0.5)'); g.addColorStop(1, 'rgba(111,178,238,0)'); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(sx(h.x0 + 0.1), sy(h.hh - 0.05), BX * (h.x1 - h.x0 - 0.2), BX * 0.85); }
@@ -245,10 +179,7 @@ function rowWire(ctx, t, xRight) { for (const l of D.lights) { if (l.warm > t) b
 function speakerLight(ctx, h, t) { if (h.trait !== 'goodnight' || t < 76.64 || blazing(t) || t >= ST.out0) return; const w = h.wins.find(q => !q.row2 && q.f === 0) || h.wins[0]; if (!w) return;
   const X = sx(w.x + w.w * 0.3), Y = sy(w.y + w.h * 0.28), q = BX * 0.11; ctx.fillStyle = INK; ctx.fillRect(X - q * 2, Y - q * 1.3, q * 4, q * 2.9); ctx.fillStyle = '#bfe9ff'; ctx.fillRect(X - q * 0.5, Y - q * 0.5, q, q); glow(ctx, X, Y, BX * 0.7, '#bfe9ff', 0.35); }   // (FIX: it was 3 px)
 
-// =====================================================================================================================================
-// THE STREET, painted: copied from levels/story-between-messages-street.mjs (Streetlight Crew, Nov 4 2026), with the changes listed above.
-// =====================================================================================================================================
-const OLD_WHITE = false;   // NO WHITE LINES (D-20261105-09)
+const OLD_WHITE = false;
 const ST = { runs: [], trenches: [], moves: [], litAt: () => false, flips: [], V: 7.2, TIER: [0, 0.9, 1.8, 2.7, 3.6], blaze: [177.58, 187.3], out0: 187.3, end: 192.4, P: 0.56206 };
 const LEFT_ON = true;                                   // the bold choice (see the header): false = every light goes out
 
@@ -335,8 +266,6 @@ function winOn(t, h, w, px, wx) {
   const on = litK(t, wx, px);
   return on ? (w.keep < 0.3 ? 1 : 0) : (w.tv ? 0.75 : 0);
 }
-// (story pass) LAMPS DOWN TO EMBERS (picture 1), so the only bright light on the pavement is a window that can see him. Lowest on "void" (72.30).
-// THREE STRIKES (D-20261117-82): each time he is seen the street wakes a step: the lamps come up; at two they flicker. A guard on a step calms it.
 const lampK = (t, l, px) => { if (blazing(t) || (t >= ST.out0 && t < ST.out0 + clamp((l.x - (px - 14)) / 34) * 4.4)) return 1; if (t >= ST.out0) return 0;
   if (l.flicker && t >= l.flicker[0] && t < l.flicker[1]) return rnd(Math.floor(t * 18), l.k) < 0.45 ? 0.05 : 0.9;   // "flickers" 40.32
   const heat = Math.min(2, S_.heat || 0); if (heat >= 2) return rnd(Math.floor(t * 14), l.k) < 0.4 ? 0.35 : 0.8; if (heat === 1) return 0.5;
@@ -558,7 +487,6 @@ function street(ctx, t, x0v, x1v) {
     ctx.fillStyle = PAVE; ctx.fillRect(sx(s0), yTop, sx(s1) - sx(s0), yKerb - yTop);
     // slab joints
     ctx.strokeStyle = '#0c0e18'; ctx.lineWidth = 1.5; for (let x = Math.ceil(s0 / 1.6) * 1.6; x < s1; x += 1.6) { ctx.beginPath(); ctx.moveTo(sx(x), yTop + 2); ctx.lineTo(sx(x - 0.1), yKerb); ctx.stroke(); }
-    // the edge he runs on: ink on the top line (the old night-white sticker edge only with ?border=, D-20261105-09)
     ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sx(s0), yTop); ctx.lineTo(sx(s1), yTop); if (OLD_WHITE) { ctx.strokeStyle = STK; ctx.globalAlpha = 0.55; ctx.lineWidth = 6; ctx.stroke(); ctx.globalAlpha = 1; } ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke();
     ctx.beginPath(); ctx.moveTo(sx(s0), yKerb); ctx.lineTo(sx(s1), yKerb); ctx.lineWidth = 2; ctx.stroke();
   }
@@ -602,8 +530,7 @@ function lineRun(ctx, r, t, px) {   // tier 3: the phone line. tier 4: the trunk
   wire(ctx, r.x0, r.x1, ST.TIER[r.tier] - 0.03, r.tier === 4 ? 0.05 : 0.07, r.tier === 4 ? 7 : 5.5, lit);
   // insulators where the wire meets a pole or ends
   for (const ex of [r.x0, r.x1]) { wrect(ex - 0.08, ST.TIER[r.tier] - 0.32, ex + 0.08, ST.TIER[r.tier] - 0.02, ex * 3, 0.01); inkFill(GLASS, 2); }
-  if (r.tier === 4) { const bx = (r.x0 + r.x1) / 2; wrect(bx - 0.6, 3.6 - 0.75, bx + 0.6, 3.6 - 0.08, 404, 0.02); inkFill('#3a4458', 3, true); }   // (FIX: its three dots are out: on a dark box they read as a typing bubble, D-20261117-80)
-  // the mid poles' tops pass under a continuous run (the wire just rests on them)
+  if (r.tier === 4) { const bx = (r.x0 + r.x1) / 2; wrect(bx - 0.6, 3.6 - 0.75, bx + 0.6, 3.6 - 0.08, 404, 0.02); inkFill('#3a4458', 3, true); }
 }
 
 // ---------------- the frame ----------------
@@ -672,17 +599,12 @@ function storyPaint(ctx, E) {
   if (!L) return; const u = BX;
   // ---- what he left: beside every guarded door the stack is still there (Potato seat, picture 3: "The stack is still there.") ----
   D.doors.forEach((d, i) => { const p = s.pile && s.pile[i]; if (!p || !s.got[i] || sx(p[0]) < -60 || sx(p[0]) > W + 60) return; stack(ctx, p[0], p[1], G.PAGES); });
-  // ---- A PAGE LOOSE ON THE WIRE ("I'm a file you can't hold": 58.16, 104.12, 160.2). Chikin: "you should have to spin while you move
-  // sometimes". A bell sits still, so it means stop; this travels the phone line, so it means travel with it. Spinning under it, it comes
-  // down to him; caught, it goes straight back up and on down the line. Nothing is kept. ----
   D.wires.forEach((w, i) => { if (t < w.t - G.WIRE_IN || t > w.t + G.WIRE_LIFE + 1.2) return; const got = s.wgot && s.wgot[i];
     const x = wireX(D.V * w.t - 1, w.t, t, D.V, s.wlag && s.wlag[i]), top = [x, TIER[3] + 0.12]; if (sx(x) < -60 || sx(x) > W + 60) return;
     let k = s.wire ? s.wire[i] || 0 : 0; if (got) { const a = (t - got) / 0.45; if (a > 1.6) return; k = Math.max(0, 1 - a); }
     const to = [s.x, s.y + 1.25], X = top[0] + (to[0] - top[0]) * k, Y = top[1] + (to[1] - top[1]) * k * k;
     if (k > 0.02) { ctx.beginPath(); ctx.moveTo(sx(top[0]), sy(top[1])); ctx.lineTo(sx(X), sy(Y)); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke(); }
     page(ctx, sx(X), Math.max(LYRIC_FLOOR + 14, sy(Y)), u * PG, 0.25 * Math.sin(t * 9 + i) + k * 0.4); });
-  // ---- THE POT OVER HIM (Chikin: "i want him to have stuff fallin on him when hes standing still, so you have to glitch"; his pick:
-  // flowerpots, D-82). The tell: it rocks harder on its sill, and its shadow grows on the pavement where it will land. Then it comes down.
   onePot(ctx, t); carsPaint(ctx, t);
   if (s.drop) { const d = s.drop, from = [d.x, d.fromY ?? d.y + 2.6], tell = clamp((t - d.tellAt) / Math.max(0.05, d.fallAt - d.tellAt)), fall = clamp((t - d.fallAt) / Math.max(0.05, d.landAt - d.fallAt));
     ctx.save(); ctx.fillStyle = INK; ctx.globalAlpha = 0.2 + 0.45 * Math.max(tell * 0.6, fall); ctx.beginPath(); ctx.ellipse(sx(d.x), sy(d.y) + 3, (0.14 + 0.3 * tell) * u, 0.07 * u, 0, 0, 7); ctx.fill(); ctx.restore();
@@ -699,10 +621,6 @@ function storyPaint(ctx, E) {
   // blur into rings. Pages come down the wire from the bell to him, one each half-beat, and stack beside him. ----
   if (s.rd) D.doors.forEach((d, i) => { const rd = s.rd[i]; if (!(rd > 0) || s.got[i] || !s.pileAt[i]) return; const n = Math.floor(rd * G.PAGES + 1e-6), f = rd * G.PAGES - n, p = s.pileAt[i], a = bellPos(i), b = [p[0], p[1] + 0.2 + n * 0.09];
     wireTo(ctx, a, b); stack(ctx, p[0], p[1] - (n > 0 && s.pageAt != null && t - s.pageAt >= 0 && t - s.pageAt < 0.05 ? 0.04 : 0), n);   /* ALIVE: the stack dips as each page lands */ if (n < G.PAGES) { const q = bez(a, b, f); page(ctx, sx(q[0]), sy(q[1]), u * PG, -0.5 + f * 0.5); } });
-  // (FIX: the stripe rings were drawn behind his body and showed as two faint arcs. They are out: he really turns now, one turn a beat: the mode's s.facing.)
-  // ---- THE POWER, PUT BACK (space with ← held; Chikin: "an animation should fit with the power" / "glitch plus back seems to work").
-  // He tears top to bottom, purple, where he stands (the engine's own tear: the only purple on the street). The pages run back up the wire
-  // in the order they came. The stack stays; the wire goes slack and is gone; the guard is on the step (stepGuards, in the house). ----
   if (s.pb && t - s.pb.t >= 0 && t - s.pb.t < G.BACK + 0.25 && s.pb.at) { const a = (t - s.pb.t) / G.BACK, A0 = bellPos(s.pb.i), b = [s.pb.at[0], s.pb.at[1] + 0.45];
     if (a < 1.3) wireTo(ctx, A0, b); for (let j = 0; j < G.PAGES; j++) { const q = clamp((a - j * 0.13) / 0.6); if (q >= 1) continue; const P = bez(A0, b, 1 - q); page(ctx, sx(P[0]), sy(P[1]), u * PG, -q * 0.6, 1 - q * 0.25); } }
   // ---- SEEN: a light has him. No flash, no stamp: every page he had goes back up the wire at once, and the street is a little more awake

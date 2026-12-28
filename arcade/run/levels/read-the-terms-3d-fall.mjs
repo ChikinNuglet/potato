@@ -26,55 +26,16 @@ EAGAIN?!¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hm
 EIO::?¦0xBABE~¦h0ld—¦0xB00_7¦[HTTP_404]¦[HTTP_404]¦^^::#¦0xBABE~¦^^::#¦0xB00_7¦0xBABE~¦%_?!%¦
 #:#?!¦^^::#¦::?!::¦—%—¦un1nstall_sh@me_step_3_FAILED¦g0t_it?¦vrrzt
 ░▒▓█ */
-// levels/read-the-terms-3d-fall.mjs — READ THE TERMS IN 3D, AND THE STACKS COME DOWN (team The Falling Clause, Nov 19 2026).   // FALL
-// ?play=read-the-terms-3d-fall   ·   AN EXPERIMENT, THIS MAC ONLY, NEVER PUSHED. It plays only from the repo-root server:        // FALL
-//   http://127.0.0.1:8790/pushwork/potato-site/arcade/run/?play=read-the-terms-3d-fall                                         // FALL
-//
-// A COPY of the first crew's levels/read-the-terms-3d.mjs (team Things With A Back, Nov 18 2026: the first 30 s of Read    // FALL
-// the Terms as real things; that file and the approved level are not changed). Every line that differs from THEIR level    // FALL
-// is marked FALL. Their own marks (3D) are kept as they wrote them.                                                         // FALL
-//
-// Chikin, Nov 18: "stacks of books that can collapse onto the track, you have to dodge them".                               // FALL
-// WHAT IS ADDED (the design: game/experiments/read-the-terms-3d-fall/DESIGN.md; the rulings: POTATO-SEAT.md there):         // FALL
-//   - the three tall towers come down, by the physics expert's fall.mjs: its OWN world, stepped by song time only. It       // FALL
-//     never hears his feet or his presses, so each tower falls the same way every run. The fall is LIVE (not recorded).     // FALL
-//   - tower 1 ("ha" / "i READ everything"): 13 books, shoved once on beat 32, down behind him. Its rocking before the       // FALL
-//     shove is DRAWN (a pose of a sleeping tower), the fall is simulated.                                                   // FALL
-//   - tower 2 ("the THING"): its top, one TIED bundle of two, THROWN by one kick, lands inside the approved "thing" box.    // FALL
-//     The approved "thing" keeps its box, its word and its press; it only becomes `soft` (a miss there never ends the run). // FALL
-//   - tower 3 ("SECRET" / "i THINK"): one TIED bundle THROWN over the wall. Where it comes to rest is ONE NEW soft thing     // FALL
-//     in the way: its box is read from the fall's own run when the level is built, never typed in. One new press: a hop.    // FALL
-//   - a PRINT of every book that will move, standing where it will lie, faint ink, from the start (tower 3's is a solid     // FALL
-//     black block). Books land dead, by a rule of the physics expert's (fall.mjs, the thud rule).                           // FALL
-// WHAT DID NOT CHANGE: the course's blocks, every other thing in the way, the speed and the beat, the movement numbers,     // FALL
-// the camera, the lyric line, his suit. The proof, with no browser: game/tools/bot-read-the-terms-3d-fall.mjs.              // FALL
-// What is and is not built: game/experiments/read-the-terms-3d-fall/BUILD.md.                                               // FALL
-//
-// THE APPROVED LEVEL IS NOT CHANGED AND NOT COPIED: this file imports levels/read-the-terms.mjs and calls its build().
-// FALL: what comes back is used as it is, but for one flag, one added thing in the way and one added press (see build()).
-// FALL: after 30.0 s the approved flat world carries on: the seam is shown plain, no fade (the first crew's Potato seat, choice 8).
-//
-// Two switches, for testing only (the URL):  &rtt3d=off   the approved flat world, nothing loaded
-//                                            &rtt3d=force never give up on the 3D world for being slow (hidden test browsers are slow)
-// What the page is doing: window.RTT3D (state, build time, cost a frame, what is asleep; .fall = the falling towers).   // FALL
 import * as BUILT from './read-the-terms.mjs';
-import { createFall, TOWERS, COL as FCOL } from '../../../../../game/experiments/read-the-terms-3d-fall/fall.mjs';   // FALL: five folders up is the repo root, in Node (the bot) and on port 8790. The course needs the fall's rest places when it is built, so this is not a late import
+import { createFall, TOWERS, COL as FCOL } from '../../../../../level-parts/read-the-terms-3d-fall/fall.mjs';
 export const parseWords = BUILT.parseWords, TURNS = BUILT.TURNS, SKIP = BUILT.SKIP;
-export const meta = { ...BUILT.meta, id: 'read-the-terms-3d-fall' };                              // FALL: the id (everything else is the approved meta)
+export const meta = { ...BUILT.meta, id: 'read-the-terms-3d-fall' };
 export const CUT_T = 30.0;                                                                        // 3D: THE STRETCH ends here (song time)
-const WORLD3D = '/game/experiments/read-the-terms-3d/world3d.mjs';                                // 3D: by absolute path from the repo root (port 8790 only)
+const WORLD3D = '/level-parts/read-the-terms-3d/world3d.mjs';
 
-// ---------- FALL: the three towers, and where their books come to rest (from the fall's own run, never by eye) ----------
-// Towers 1 and 2 are the physics expert's TOWERS, number for number. Tower 3 differs in two things:                          // FALL
-//  - DRESS ONLY (the Potato seat, choice 15: "tied, and SHOW the tie"): a band round its bundle, like tower 2's.            // FALL
-//  - ONE NUMBER OF THE PHYSICS, and it is the level builder's, not the physics expert's: the kick is 7.1 forward, not 6.2.  // FALL
-//    Why: with 6.2 the bundle lies from x 190.42 and the bot found the hop clears it only when pressed from 24.20 to 24.36  // FALL
-//    s: the sung "think" (24.36) was the LAST good step, so a press a hair late always bumped. Swept once in Node (6.2 to   // FALL
-//    7.2): the bundle lands flat, at the same moment (down 23.92, still 24.12), 0.64 units further per unit of kick. At     // FALL
-//    7.1 it lies from x 191.00 and the word sits in the middle of the press (the bot prints the window). BUILD.md has it.   // FALL
 export const T3_KICK = [7.1, 2.6, 0];                                                                                       // FALL
 export const SPEC = { t1: TOWERS.t1, t2: TOWERS.t2, t3: { ...TOWERS.t3, kicks: [{ i: 0, v: T3_KICK }], strips: { 0: [0.16, FCOL.band] } } };   // FALL
-const BEAT0 = 0.3578, OFF0 = 0.3354;                                                                                        // FALL: fall.mjs's own (the approved map's beat and offset; the bot checks them against the course)
+const BEAT0 = 0.3578, OFF0 = 0.3354;
 export function newFall(T = null) { const fall = createFall({ T, beat: BEAT0, off: OFF0 }); const towers = [fall.tower(SPEC.t1), fall.tower(SPEC.t2), fall.tower(SPEC.t3)]; fall.finalize(); return { fall, towers }; }   // FALL
 let REST = null;                                                                                                            // FALL
 /** FALL: the whole stretch run ahead once (1,800 steps, no pictures): each book where it stood and where it lies at 30 s. Pure: the same every time. */
@@ -82,27 +43,27 @@ export function fallRest() { if (REST) return REST;                             
   const { fall, towers } = newFall(null); fall.to(0); const stood = towers.map(th => th.books()); fall.to(CUT_T); const lies = towers.map(th => th.books());   // FALL
   const box = b => ({ x0: b.box[0], x1: b.box[1], y0: b.box[2], y1: b.box[3] });                                             // FALL
   return (REST = { places: fall.placeHash(), stood, lies, clump2: box(lies[1][0]), clump3: box(lies[2][0]) }); }             // FALL
-const isThing = o => o.k === 'word' && o.wk === 'low' && o.text === 'thing' && o.t > 19.5 && o.t < 20.5;                    // FALL: the approved small stack on "the THING"
-export const CLUMP3_WORD = 'think';                                                                                         // FALL: the sung word the new hop sits on (24.36 in game/words/read-the-terms.tsv)
+const isThing = o => o.k === 'word' && o.wk === 'low' && o.text === 'thing' && o.t > 19.5 && o.t < 20.5;
+export const CLUMP3_WORD = 'think';
 
 export function build(words, map, viz) {
   const def = BUILT.build(words, map, viz);
   const R = fallRest(), c3 = R.clump3, floor3 = SPEC.t3.floor;                                                              // FALL
-  const objs = def.objs.map(o => isThing(o) ? { ...o, soft: true } : o);                                                    // FALL: tower 2's fallen bundle stands in for the approved "thing": the same box, word and press; a miss is a bump, never the end (the Potato seat, choice 1)
-  objs.push({ k: 'word', t: c3.x0 / def.speed, wk: 'low', text: CLUMP3_WORD, filler: true, w: c3.x1 - c3.x0, y0: floor3, y1: c3.y1, soft: true, fallen: 3 });   // FALL: tower 3's fallen bundle: the one new thing in the way. Its box is the bundle's own, as it lies. Added LAST, so every approved thing keeps its number
+  const objs = def.objs.map(o => isThing(o) ? { ...o, soft: true } : o);
+  objs.push({ k: 'word', t: c3.x0 / def.speed, wk: 'low', text: CLUMP3_WORD, filler: true, w: c3.x1 - c3.x0, y0: floor3, y1: c3.y1, soft: true, fallen: 3 });
   const plan = [...def.plan, [24.36, 'J']].sort((a, b) => a[0] - b[0]);                                                     // FALL: the one new press, a hop on "i THINK"
   return {
-    ...def,                                                                                       // speed, coyote, jumpBuffer, readRefill, sections, cutscenes, theme, costume, story, end: the approved object's own   // FALL: (objs and plan are set just under)
+    ...def,
     objs, plan,                                                                                   // FALL
-    onStep,                                                                                       // 3D: reads his feet each step, writes nothing to the sim (the approved level has no onStep)   // FALL: and one face, see onStep
-    modeView: view3D(def.modeView),                                                               // 3D: the approved bookView exactly as it is, then the 3D world over the first 30 s
+    onStep,
+    modeView: view3D(def.modeView),
   };
 }
 
 // ---------- his feet, by song time (READ ONLY: nothing in here touches s, so the run cannot change) ----------
 // One log per sim (the game makes a new sim on every restart, and may make more than one): keyed by the sim's own state.
 const LOGS = new WeakMap(), KEEP = CUT_T + 3;
-const BUFFET_T = 24.89;                                                                           // FALL: the sung "buffet" (game/words/read-the-terms.tsv)
+const BUFFET_T = 24.89;
 const MISS_HOLD = 0.07, MISS_K = 0.22;                                                            // FALL (the tester): a miss: nothing for 0.07 s, then one small tear of his own. 0.22 of the 0.9 he arrives with: round 2 tried 0.4 and the engine printed one of his glitch phrases right across a third of the screen (it does that above 0.25 of full: glitchfx.mjs line 119). On him only means under that
 function onStep(s, inp, t, C) {                                                                   // FALL: takes the course too (the core passes it)
   if (t > KEEP) return;
@@ -133,10 +94,9 @@ function feetIn(L, t) {
 export const feetOf = s => t => feetIn(LOGS.get(s), t);                                           // (for the bot: the same feet the view gives the world)
 export const loggedTo = s => { const L = LOGS.get(s); return L && L.T.length ? L.T[L.T.length - 1] : null; };
 
-// ---------- the view: the approved one first, then the world ----------
 function view3D(builtView) {
   return o => { const base = builtView ? builtView(o) : null;
-    if (typeof document === 'undefined' || /[?&]rtt3d=off\b/.test(location.search)) return base;  // Node (the bots), or switched off: the approved view alone
+    if (typeof document === 'undefined' || /[?&]rtt3d=off\b/.test(location.search)) return base;
     const W = world3D(o);
     return { draw(f) { if (base && base.draw) base.draw(f); W.draw(f); }, ...(base && base.over ? { over: (ctx, f) => base.over(ctx, f) } : {}) }; };
 }
@@ -146,7 +106,7 @@ function view3D(builtView) {
 function fallWorld(T, C) {                                                                                                  // FALL
   const { fall, towers } = newFall(T), R = fallRest(), group = new T.Group(); group.add(fall.group);                        // FALL
   // FALL: tower 3 under its black strip: the stump that stays. NOT a body of the fall: a second world that is never stepped, used only for the physics expert's own book dress.
-  const s3 = SPEC.t3, lo = s3.floor - 0.6, nS = 7, dress = createFall({ T, beat: BEAT0, off: OFF0 });                         // FALL: the wall's box runs from the floor - 0.6 (the approved level); its top is where the bundle rests (the strip's top)
+  const s3 = SPEC.t3, lo = s3.floor - 0.6, nS = 7, dress = createFall({ T, beat: BEAT0, off: OFF0 });
   dress.tower({ x: s3.x, floor: s3.floor, base: lo, n: nS, book: [s3.book[0], (s3.base - lo) / nS, s3.book[2]], kind: 'redact', win: [1e8, 1e8 + 1], strips: { [nS - 1]: [1.2, FCOL.black] } });   // FALL: its top book is the black strip
   dress.finalize(); dress.to(0); group.add(dress.group);                                                                    // FALL
   // FALL: THE PRINTS (the Potato seat, choices 3 and 18): the side shape of each book as it WILL lie, standing in its spot behind the lane, faint ink. Taken from the run itself.
@@ -179,11 +139,11 @@ function world3D({ T, world, C }) {
   import(WORLD3D).then(async M => { const t0 = now(), gen = M.build({ T, C, feet, until: CUT_T }); let r;
     for (;;) { const a = now(); do r = gen.next(); while (!r.done && now() - a < 7); if (r.done) break; await new Promise(z => setTimeout(z, 0)); }   // a few things a turn: the page never freezes
     const { stage, L } = r.value;
-    for (const p of L.piles) { const g = gOf(p.q), c = g ? g.children.filter(k => k.isGroup)[p.i] : null;                                              // the approved flat chunk this pile stands in for
+    for (const p of L.piles) { const g = gOf(p.q), c = g ? g.children.filter(k => k.isGroup)[p.i] : null;
       p.flat = c && Math.abs(c.position.x - p.cw * (p.i + 0.5)) < 1e-3 ? c : null; if (!p.flat) ST.flatMissing++; }
     if (ST.flatMissing) console.error('read-the-terms-3d-fall: ' + ST.flatMissing + ' pile(s) found no flat chunk to stand in for (the two will be drawn on top of each other there)');   // FALL: the name
-    for (const k of L.things) k.fallen = (k.type === 'tower' && (k.h.text === 'ha' || k.h.text === 'secret')) || !!k.h.soft;   // FALL: the first crew's shapes this level replaces: towers 1 and 3 (the falling tower, the stump) and the small stacks where the two clumps come to rest. Tower 2's trunk is still theirs
-    const fa = now(); F = fallWorld(T, C); stage.group.add(F.group); ST.fallBuildMs = Math.round(now() - fa);               // FALL: in the first crew's group, so their colour fix below reaches it and it hides when they hide
+    for (const k of L.things) k.fallen = (k.type === 'tower' && (k.h.text === 'ha' || k.h.text === 'secret')) || !!k.h.soft;
+    const fa = now(); F = fallWorld(T, C); stage.group.add(F.group); ST.fallBuildMs = Math.round(now() - fa);
     ST.fall = { places: F.R.places, clump2: F.R.clump2, clump3: F.R.clump3, ms: 0, worstMs: 0, awake: 0, towers: F.towers, world: F };   // FALL
     ST.recoloured = M.showColoursAsWritten(T, stage.group);                                                                                             // the game's renderer passes colours straight through; the world was tuned on a bench that does not
     world.add(stage.group); W3 = { stage, L }; ST.piles = L.piles.length; ST.things = L.things.length; ST.buildMs = Math.round(now() - t0); ST.state = '3d'; ST.stage = stage; ST.layout = L;
@@ -205,14 +165,13 @@ function world3D({ T, world, C }) {
       { const fm = now() - fa; if (!fresh) { F.ms += (fm - F.ms) * 0.05; F.worstMs = Math.max(F.worstMs, fm); } ST.fall.ms = +F.ms.toFixed(2); ST.fall.worstMs = +F.worstMs.toFixed(1); ST.fall.awake = F.towers.filter(th => th.awake()).length; ST.fall.t = ft; }   // FALL
       const reach = f.span * 0.75 + 2; let awake = 0;
       for (const p of L.piles) { const on = tt >= p.t0, near = Math.abs(p.x - f.cx) < reach;
-        if (p.flat) p.flat.visible = !on;                                                          // print on the page (the approved ghost) until the real pile starts to fall
+        if (p.flat) p.flat.visible = !on;
         if (p.thing.group) p.thing.group.visible = on && near; if (on && near && tt < p.until) awake++; }
       for (const k of L.things) if (k.thing.group) k.thing.group.visible = !k.fallen && !f.videoMode && Math.abs(k.x - f.cx) < reach + 2;   // FALL: !k.fallen
       F.group.visible = !f.videoMode;                                                              // FALL
       for (const th of F.towers) if (th.group) th.group.visible = Math.abs(th.x - f.cx) < reach + 12;   // FALL: (a fallen tower lies up to 9 units from where it stood)
       for (const p of F.prints) p.g.visible = ft < p.until && Math.abs(p.x - f.cx) < reach + p.half;   // FALL: the print is on the page from the start; it goes when its books have stopped on it
       ST.awake = awake;
-      // the approved flat word things of the stretch: hidden (the view builds each as a group at z 0.1, view.mjs line 547)
       for (const g of world.children) { if (!g.isGroup || Math.abs(g.position.z - 0.1) > 1e-6) continue;
         for (const k of L.things) if (Math.abs(g.position.x - k.x) < 0.2) { if (g.visible) { g.visible = false; hid.add(g); } break; } }
       ST.hiddenWords = hid.size;

@@ -25,9 +25,6 @@ h0ld—¦0xAC1D?!¦0xBABE~¦[EOVERFLOW]¦EHOSTUNREACH?¦EAGAIN?!¦ERR:418¦%%/?!
 hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦%_?!%¦@_@?!¦0xB00_7¦#//?!¦0xB00_7¦0xB00_7¦#//?!¦
 @_@?!¦@_@?!¦@#/_¦#:#?!¦~//~¦0xABAD//¦m33t_em0tional_err0r_l0gs_t0night¦0xABAD//¦p@cket…?
 ░▒▓█ */
-// castle-knight (3D) — ported from draw/outfits/castle-knight.js (Chat's 021).
-// A rounded steel helmet over his head and shoulders with ONE broad open face window (cut out: his own face shows),
-// a blue crest of three lobes along the top front-to-back, over a short steel breastplate with blue trim.
 import { painter, ringPts, fu, W, INKU, INK, RM, ARC, clamp, lerp } from '../outfits3d.mjs';
 
 export default function build(H) {
@@ -36,7 +33,6 @@ export default function build(H) {
   const HELM = 0.035 * W, PLATE = 0.016;
   // helmet bottom edge: low at his front (a gentle dip), higher round his back
   const bot = th => 0.67 + 0.025 * Math.cos(th) + 0.15 * fu(th, 0.8);
-  // the face window: a squarish superellipse centred a little to his right (where Vega's side-eye sits)
   const WC = 0.12, AW = 1.02, VC = 0.5, HV = 0.31, SQ = 0.6;
   const se = v => Math.sign(v) * Math.pow(Math.abs(v), SQ);
   const inWin = (t, th) => { const a = Math.atan2(Math.sin(th - WC), Math.cos(th - WC)) / AW, b = (t - VC) / HV;

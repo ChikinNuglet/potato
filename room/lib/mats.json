@@ -1,5 +1,4 @@
 {
- "from": "game/assets3d/stock/optics.mjs (colour, roughness) + materials.mjs (density): numbers unchanged (mats.mjs)",
  "mats": {
   "brass": {
    "metal": true,

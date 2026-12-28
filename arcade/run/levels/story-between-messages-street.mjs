@@ -28,22 +28,9 @@ ERR:418¦EHOSTUNREACH?¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦thin
 @#/_¦^^::#¦@_@?!¦@_@?!¦@#/_¦12::x¦R1CH_0VERN1GHT?!_results_im@ginary¦9x9_#¦
 s1ngle_FIREW@LLS_n3ar_y0u//
 ░▒▓█ */
-// story-between-messages-street.mjs — THE STREET, painted (Streetlight Crew, Nov 4 2026). The picture behind the new Between
-// Messages runner (levels/between-messages-street.mjs): a night neighbourhood, house to house, the phone line strung between
-// the poles, a doorbell by every door. An aesthetic template for the movie crew: the world and its light, nothing else.
-//
 // The ground he walks is painted HERE, from the very runs the level's blocks are made of (ST.runs, through the real camera:
 // E.project), so every porch, roof, wire and pavement edge sits exactly where his feet do. view.mjs leaves those blocks
 // invisible (style 'painted').
-//
-// Back to front, in story px (960 x 540): the sky (gradient, stars, a thin moon) · the far suburb (parallax 0.15: a low
-// roofline, a far pole line) · the back row of houses (0.45) · HIS side of the street (world-locked): the houses, their
-// windows, doors and doorbells, the poles, the lamps · the walkable things: pavement + kerb + road, cable trenches, porch
-// decks and garden walls, porch roofs on posts, the phone line, the trunk cable on the tallest poles.
-// Style: Vega's sticker language at night. Thick dark ink (#120a05), flat muted colour, a little hand wobble on every
-// straight line, a thin white sticker edge only on the near things (porches, roofs, poles, wires, bells). Warm comes only
-// from windows and lamps. NO purple anywhere in the street: purple is only Potato's own glitch. No people, no text, nothing
-// in front of him.
 //
 // The light (ST.litAt, the old level's ON / OUT list): lit while they type (windows amber, porch lights and lamps on), out
 // when they stop (windows go dark in a ripple out from him, lamps dim to 30 %, a few blue TVs stay on). It never touches
@@ -56,11 +43,8 @@ s1ngle_FIREW@LLS_n3ar_y0u//
 // someone left it on, and he runs toward it as the song ends.
 import { W, H, clamp, ease, rnd, glow } from '../story.mjs';
 import { BLANK_Q } from '../blank.mjs';
-// SET STRIP (Chikin, Nov 5: "the assets are supposed to go away" / "It's a setting, they have to fill the space",
-// D-20261105-12/28): in the movie set (?blank) the previous-story props are not drawn; only the look stays (the street, its
-// houses, bells, wires and light). ?oldprops shows them again in a blank run, to compare. The playable game is unchanged.
 const SET = BLANK_Q && !(() => { try { return new URLSearchParams(location.search).has('oldprops'); } catch (e) { return false; } })();
-const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();   // NO WHITE LINES (Nov 5, D-20261105-09): the white sticker borders are off; ?border=1 shows the old ones to compare
+const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();
 
 export const ST = { runs: [], trenches: [], moves: [], litAt: () => false, flips: [], V: 7.2, TIER: [0, 0.9, 1.8, 2.7, 3.6], blaze: [177.58, 187.3], out0: 187.3, end: 192.4, P: 0.56206 };
 const LEFT_ON = true;                                   // the bold choice (see the header): false = every light goes out
@@ -236,7 +220,6 @@ function house(ctx, h, t, px) {
     inkFill('#e8fbff', 2); glow(ctx, sx(bx), sy(by), BX * (0.6 + (since < 0.6 ? 0.9 * (1 - since / 0.6) : 0)), '#e8fbff', 0.55 * k);
     if (since < 0.9) for (const dd of [0, 0.25]) { const q = (since - dd) / 0.65; if (q < 0 || q > 1) continue; ctx.save(); ctx.globalAlpha = 1 - q; ctx.strokeStyle = '#e8fbff'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(sx(bx), sy(by), r + BX * 0.9 * q, 0, 7); ctx.stroke(); ctx.restore(); } }
   else { inkFill(b ? '#6a7088' : '#4a5066', 2); if (b && h.trait === 'new') { ctx.fillStyle = '#7fd8ff'; ctx.fillRect(sx(bx) - 1.5, sy(by) - 1.5, 3, 3); } }
-  // (set strip: the lens is a one-word gag prop, Chikin "the assets are supposed to go away": a plain bell in the set)
   if (!SET && h.trait === 'million' && b) { ctx.fillStyle = '#0d1020'; ctx.beginPath(); ctx.arc(sx(bx), sy(by + 0.12), 2.6, 0, 7); ctx.fill(); }   // the camera bell: a little lens (the mirror he doesn't own)
 }
 
@@ -285,7 +268,6 @@ function street(ctx, t, x0v, x1v) {
     ctx.fillStyle = PAVE; ctx.fillRect(sx(s0), yTop, sx(s1) - sx(s0), yKerb - yTop);
     // slab joints
     ctx.strokeStyle = '#0c0e18'; ctx.lineWidth = 1.5; for (let x = Math.ceil(s0 / 1.6) * 1.6; x < s1; x += 1.6) { ctx.beginPath(); ctx.moveTo(sx(x), yTop + 2); ctx.lineTo(sx(x - 0.1), yKerb); ctx.stroke(); }
-    // the edge he runs on: ink on the top line (the old night-white sticker edge only with ?border=, D-20261105-09)
     ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sx(s0), yTop); ctx.lineTo(sx(s1), yTop); if (OLD_WHITE) { ctx.strokeStyle = STK; ctx.globalAlpha = 0.55; ctx.lineWidth = 6; ctx.stroke(); ctx.globalAlpha = 1; } ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke();
     ctx.beginPath(); ctx.moveTo(sx(s0), yKerb); ctx.lineTo(sx(s1), yKerb); ctx.lineWidth = 2; ctx.stroke();
   }
@@ -315,8 +297,6 @@ function porch(ctx, r, t, px) {   // tier 1: a porch deck (with steps up from th
   wrect(r.x0, y - 0.22, r.x1, y, seed + 2, 0.015); inkFill(WOOD2, 3, true);
   ctx.strokeStyle = '#2a1e18'; ctx.lineWidth = 1; for (let x = r.x0 + 0.5; x < r.x1; x += 0.5) { ctx.beginPath(); ctx.moveTo(sx(x), sy(y - 0.04)); ctx.lineTo(sx(x), sy(y - 0.2)); ctx.stroke(); }
   if (r.steps) for (let i = 0; i < 2; i++) { const sx0 = r.x0 - 0.55 * (2 - i), sy1 = 0.3 * (i + 1); wrect(sx0, 0, r.x0, sy1, seed + 10 + i, 0.01); inkFill(WOOD, 2.4, true); }
-  // the chair on house 6's porch ("neither does your chair"): a little porch chair, nobody in it
-  // (set strip: the chair is Kevin's empty-chair callback, a story prop; Chikin "the assets are supposed to go away")
   if (!SET && L.chair > r.x0 && L.chair < r.x1) { const cx = L.chair; wrect(cx, y, cx + 0.5, y + 0.45, 77, 0.01); inkFill(WOOD, 2.2); wrect(cx + 0.38, y + 0.45, cx + 0.5, y + 1.1, 78, 0.01); inkFill(WOOD, 2.2); }
 }
 function roofRun(ctx, r, t, px) {   // tier 2: a porch roof on posts (open under it: a dark porch, a hanging light), shingled, its front edge inked

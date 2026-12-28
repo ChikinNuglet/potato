@@ -25,11 +25,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦!?%~
 @#/_¦@_@?!¦0xAC1D?!¦[HTTP_404]¦@#/_¦<HTTP 503?>¦[HTTP_404]¦prem1um_AUD@CITY//0_accountability¦
 buff%ring¦EIO::?¦EARN_6_FIGUR3S__compute_NOT_F0UND
 ░▒▓█ */
-// coil.mjs: THE COPPER COIL for Studio 56's hall (Nov 28 2026; game/experiments/studio56-room/coil/STUDIO-CHECK.md + DONE.md).
-// The garage's coil, wound by the studio hand (wire/coil.mjs round 4, seed 7): its own 601 points (coil/coil.json, moved rigidly onto a peg),
-// drawn as a 1.5 mm tube through them. Copper's look: F0 per band from its measured n + ik (Johnson & Christy 1972, optics.mjs), a metal that
-// reflects the hall itself (a cube capture of the hall from where the coil hangs, made once at build: OURS; copper seeing copper is a GAP).
-// Weight: wire length x pi r^2 x 8960 kg/m3 (elements.mjs Cu), worked out by make.py from the shelf. It hangs still: the run ended at rest.
 export async function build(ctx) {
   const { T, thing, renderer, scene } = ctx;
   const C = await fetch(new URL('./coil/coil.json', import.meta.url)).then(r => r.json());

@@ -26,9 +26,6 @@ ERR:418¦^^::#¦[HTTP_404]¦[HTTP_404]¦__%__¦__%__¦0xBABE~¦
 Buy one existential crisis, get one free.¦fr33_p3rsonality_UPGR@DE_0x00¦418?!_tzz¦
 Make money while you buffer.
 ░▒▓█ */
-// trace.mjs — one row per Potato per step, kept in a ring (60 s for five), dumped as CSV. Every move proves itself here.
-// tags are a bit mask; names below. judge.mjs reads the rows; tools/bench.py writes them to strips/curves/.
-// Game-feel and physics engineer (seat 3).
 export const COLS = ['k', 'id', 'mode', 'x', 'y', 'vx', 'vy', 'roll', 'spin', 'yaw', 'sy', 's1', 's2', 'axis', 'pitch', 'shear', 'dx', 'dy',
   'm_squash', 'm_leanX', 'm_wob', 'm_yaw', 'glitch', 'lod', 'tags', 'strain', 'grudge',
   'lidL', 'lidR', 'gx', 'gy', 'browL', 'browR', 'flat', 'expr'];   // final round (Potato seat + animator asked): the face AS PAINTED, so the judge can see a wink. expr = index into face.mjs EXPRS, -1 = no face plug-in

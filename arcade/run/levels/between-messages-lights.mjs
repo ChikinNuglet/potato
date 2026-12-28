@@ -26,10 +26,6 @@ ERR:418¦[EOVERFLOW]¦[EOVERFLOW]¦0xBABE~¦[EPIPE]¦ERR:418¦[EOVERFLOW]¦%%/?!
 hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦__%__¦%_?!%¦0xBABE~¦!?%~¦<HTTP 503?>¦%_?!%¦~//~¦
 ^^::#¦@#/_¦::?!::¦@_@?!¦^^::#¦0k@—y¦[ETIMEDOUT]¦think—ink…¦yep—ep—
 ░▒▓█ */
-// Between Messages — THE BURGLAR AND THE LIGHTS (Claude, Nov 17 2026; first playable, D-20261117-71).
-// DUCKED: the street, its houses, its word times and its painter are the Streetlight Crew's (between-messages-street.mjs); the burglar and the
-// way he moves are the first pass's (between-messages-heist); the lights come on on Chikin's own taps, baked for the sky version
-// (between-messages-sky.taps.mjs). The rules are modes/between-messages-lights.mjs. It sits BESIDE the other versions: ?play=between-messages-lights.
 import { parseWords, MOVES, FLIPS, litAt, ground, TIER, V, END, BLAZE, OUT0 } from './between-messages-street.mjs';
 import { story, ST } from './story-between-messages-street.mjs';
 import { mode, G, wireX } from '../modes/between-messages-lights.mjs';
@@ -40,12 +36,10 @@ export const meta = { id: 'between-messages-lights', n: 5, title: 'Between Messa
   map: 'songs/between-messages.map.json', words: 'words/between-messages.tsv', viz: 'songs/between-messages.viz.json' };
 // ---------- what you SEE, drawn over the street's own painting (same camera: E.project). Shown, never labelled. ----------
 const D = { houses: [], lights: [], wires: [], V: 7.2, P: 0.56206 };
-const LYRIC_FLOOR = 126;   // the lyric line lives above this (screen y, of 540): nothing the team pass added is ever drawn higher
+const LYRIC_FLOOR = 126;
 const INK = '#120a05', WARM = '#ffe2aa', PUR = '#9a52ff', GRN = '#3dff8f';
 function lightsStory(ctx, E) {
   story(ctx, E);
-  // the street's own lamps and lit windows go down to embers, so the only bright light on screen is one that can see him (first look, Nov 17:
-  // its painted lamp pool read exactly like a dangerous one)
   { const hs = E.s || {}, hk = Math.min(2, hs.heat || 0) / 2, hp = hs.heat >= 2 ? 0.5 + 0.5 * Math.sin(E.t * 9) : 0, m = (c, d) => Math.round(c + (d - c) * (hk * 0.75 + 0.12 * hp));   // THREE STRIKES: every time he is caught the street is a bit more awake (lighter, warmer); on two it flickers
     ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgb(${m(88, 232)},${m(84, 200)},${m(122, 168)})`; ctx.fillRect(0, 0, 960, 540); ctx.restore(); }
   const t = E.t, s = E.s, pr = E.project, u = Math.abs(pr(1, 0).x - pr(0, 0).x);
@@ -65,8 +59,6 @@ function lightsStory(ctx, E) {
     const br = 0.5 + 0.5 * Math.sin(t * 4 + i); ctx.save(); ctx.strokeStyle = PUR; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(2, 0.07 * u);
     for (let k = 0; k < 3; k++) { ctx.globalAlpha = (0.25 + 0.6 * br) * (1 - k * 0.22); ctx.beginPath(); ctx.arc(c.x, c.y + 0.2 * u, (0.16 + k * 0.17) * u, -2.4, -0.74); ctx.stroke(); }
     ctx.globalAlpha = 0.5 + 0.5 * br; ctx.fillStyle = PUR; ctx.beginPath(); ctx.arc(c.x, c.y + 0.2 * u, 0.05 * u, 0, 7); ctx.fill(); ctx.restore(); });
-  // ---- (team pass) A MESSAGE IN FLIGHT ON THE WIRE. Chikin: "you should have to spin while you move sometimes". A signal that sits still over a
-  // door means stop for it; this one TRAVELS (a warm dot with a tail, running the line), so it means travel with it. No word says so. ----
   D.wires.forEach((w, i) => { if (t < w.t - G.WIRE_IN || t > w.t + G.WIRE_LIFE + 1.2) return; const got = s.wgot && s.wgot[i]; if (got && t - got > 0.5) return;
     const x = wireX(D.V * w.t - 1, w.t, t, D.V, s.wlag && s.wlag[i]), c = pr(x, TIER[3]), cy = Math.max(LYRIC_FLOOR, c.y); if (c.x < -60 || c.x > 1020) return;
     if (got) { const a = t - got; ctx.save(); ctx.strokeStyle = PUR; ctx.lineWidth = 4; ctx.globalAlpha = 1 - a / 0.5; ctx.beginPath(); ctx.arc(c.x, cy, (0.2 + a * 2.4) * u, 0, 7); ctx.stroke(); ctx.restore(); return; }
@@ -81,17 +73,10 @@ function lightsStory(ctx, E) {
   // the message coming down to him: its ring fills purple (it is becoming his)
   if (s.wI >= 0 && s.wire && !s.wgot[s.wI] && s.wire[s.wI] > 0) { const r = pr(s.x, s.y + 1.75), ry = Math.max(LYRIC_FLOOR, r.y); ctx.save(); ctx.globalAlpha = s.wiring ? 1 : 0.5; ctx.lineWidth = Math.max(4, 0.11 * u); ctx.lineCap = 'round';
     ctx.strokeStyle = 'rgba(60,50,90,0.9)'; ctx.beginPath(); ctx.arc(r.x, ry, 0.3 * u, 0, 7); ctx.stroke(); ctx.strokeStyle = PUR; ctx.beginPath(); ctx.arc(r.x, ry, 0.3 * u, -1.5708, -1.5708 + 6.2832 * s.wire[s.wI]); ctx.stroke(); ctx.restore(); }
-  // ---- (team pass) THE TYPING BUBBLE. Chikin: "i want him to have stuff fallin on him when hes standing still, so you have to glitch".
-  // Somebody upstairs is starting to type. THE TELL: the bubble swells in over his head, its three dots light one, two, three, and a soft mark
-  // grows on the pavement where it will land. Then it drops. It is their colour (warm), never purple: the glitch stays his. ----
-  // (Nov 17, Chikin: "i dont lkke the speech bubbles" -> his pick: FLOWERPOTS.) A pot on the sill over his head: it rocks harder, one, two, three,
-  // then it comes down. Same rule, same timing, same mark on the pavement; only what it is has changed.
   const bubble = (bx, by, sc, lit3, alpha) => { const w = 0.3 * u * sc, h = 0.36 * u * sc; ctx.save(); ctx.globalAlpha = alpha; ctx.translate(bx, by); ctx.rotate(Math.sin(Math.PI * t / D.P) * 0.06 * (1 + lit3)); ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2, 0.06 * u); ctx.lineJoin = 'round';
     for (let k = -1; k <= 1; k++) { ctx.fillStyle = k ? '#3f7a3a' : '#4f9447'; ctx.beginPath(); ctx.ellipse(k * w * 0.55, -h * 1.25 - (k ? 0 : h * 0.25), w * 0.42, h * 0.62, k * 0.5, 0, 7); ctx.fill(); ctx.stroke(); }
     ctx.fillStyle = '#b5623a'; ctx.beginPath(); ctx.moveTo(-w * 0.85, -h * 0.55); ctx.lineTo(w * 0.85, -h * 0.55); ctx.lineTo(w * 0.6, h); ctx.lineTo(-w * 0.6, h); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#c9724a'; ctx.beginPath(); ctx.roundRect(-w, -h * 0.85, w * 2, h * 0.42, h * 0.1); ctx.fill(); ctx.stroke(); ctx.restore(); };
-  // Chikin, Nov 17: "i like that the flower pots bounce with the beat, they should alwasy do that". A pot on a sill every few steps along the
-  // whole street, each one hopping on the beat (neighbours take turns). The one over him is the one that comes down.
   const hopAt = k => Math.abs(Math.sin(Math.PI * (t / D.P + (k & 1) * 0.5))) ** 3 * 0.16 * u;
   { const k0 = Math.floor((s.x - 14) / 4.2), k1 = Math.ceil((s.x + 22) / 4.2); for (let k = k0; k <= k1; k++) { const wx = k * 4.2 + 1.3; if (s.drop && Math.abs(wx - s.drop.x) < 2.1) continue;
       const c = pr(wx, 2.75), y = Math.max(LYRIC_FLOOR + 0.4 * u, c.y); if (c.x < -60 || c.x > 1020) continue; bubble(c.x, y - hopAt(k), 0.82, 0, 0.92); } }
@@ -115,7 +100,6 @@ function lightsStory(ctx, E) {
     const c = pr(s.x, s.y + 1.0); for (let i = 0; i < 9; i++) { const an = i * 0.7; ctx.fillStyle = i % 2 ? PUR : GRN; ctx.globalAlpha = 1 - a; ctx.beginPath(); ctx.roundRect(c.x + Math.cos(an) * a * 2.2 * u - 0.09 * u, c.y - Math.abs(Math.sin(an)) * a * 2 * u + a * a * 2.4 * u, 0.18 * u, 0.1 * u, 0.05 * u); ctx.fill(); } ctx.globalAlpha = 1; }
   // ---- what he has: one small green chip for each house he has taken, along the bottom ----
   { const n = s.haul || 0; for (let i = 0; i < D.houses.length; i++) { ctx.globalAlpha = i < n ? 1 : 0.22; ctx.fillStyle = i < n ? GRN : '#6a5a90'; ctx.beginPath(); ctx.roundRect(22 + i * 15, 512, 10, 14, 3); ctx.fill(); }
-    // (team pass) and a smaller round one for each message caught on the move
     D.wires.forEach((w, i) => { const g = s.wgot && s.wgot[i]; ctx.globalAlpha = g ? 1 : 0.22; ctx.fillStyle = g ? PUR : '#6a5a90'; ctx.beginPath(); ctx.arc(22 + (D.houses.length + i) * 15 + 5, 519, 4, 0, 7); ctx.fill(); }); ctx.globalAlpha = 1; }
   // ---- the left edge is the night catching up: it darkens as the song leaves him behind (the cost of standing still) ----
   if (s.ox != null && s.ox < -2.0) { const k = clamp((-2.0 - s.ox) / 3.0), g = ctx.createLinearGradient(0, 0, 340, 0); g.addColorStop(0, `rgba(3,4,11,${0.9 * k})`); g.addColorStop(1, 'rgba(3,4,11,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 340, 540); }
@@ -134,8 +118,6 @@ export function build(words, map) {
   const OFF = [0.0, 2.3, -2.1, 3.5, -3.3, 1.2, -1.1]; let last = -9, n = 0;
   for (const tp of taps) { if (tp < 9 || tp > END - 4) continue; const gap = tp < 60 ? 2.6 : tp < 120 ? 1.9 : 1.4; if (tp - last < gap) continue; last = tp; add(tp, OFF[n++ % OFF.length], 1.15); }
   lights.sort((a, b) => a.t - b.t);
-  // (team pass, Nov 17) Chikin: "you should have to spin while you move sometimes": one message in flight on the wire in each chorus, on the line
-  // "I'm a file you can't hold" (the thing on the wire is exactly that). Times come from the word file; the three numbers are the fallback.
   const fl = words.filter(w => /^file/i.test(w.word)).map(w => +w.t0.toFixed(2)), wires = (fl.length ? fl : [58.16, 104.12, 160.2]).map(t => ({ t }));
   // the typing bubbles: only on someone who lingers until the fifth house ("mirror"); from there the first one lands inside the take (Level seat).
   // And the places where nothing falls at all: the first house (learn the take in peace), the bridge (nobody is typing: they are replacing him),

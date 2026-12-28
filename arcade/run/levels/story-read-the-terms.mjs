@@ -26,55 +26,6 @@ h0ld—¦[EOVERFLOW]¦EHOSTUNREACH?¦[ENOMEM]¦EBUSY_?¦ATTITUDE_CHECKSUM?!¦%%/
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦%_?!%¦__%__¦~//~¦__%__¦0xBABE~¦0xB00_7¦@#/_¦@_@?!¦0xB00_7¦
 0xB00_7¦!?%~¦__%__¦EARN_6_FIGUR3S__compute_NOT_F0UND¦7/0/7?¦D0CT0RS_H@TE_TH1S_P0TAT0?!¦6/6/?
 ░▒▓█ */
-// The music video for Read the Terms — round 2 (Chikin: "clean, one story").
-// LOGLINE: everyone clicked ACCEPT without reading; Potato reads every word of the endless contract as he runs it —
-// and on the second "you skipped it" he drives a steel girder through the contract and tears it open.
-// ONE SET: one endless terms-and-conditions page (cream paper, grey fine print sliding past, a red margin, a scroll bar
-// whose thumb is the size of a crumb). Palette: paper, ink, highlighter yellow, link blue, red pen — the only paper-white
-// level. Crossovers: the highlighter follows him all song (the line he runs along is the line he read); the girder
-// goes off from him on the power.
-// BEATS
-//  1. everyone clicked accept (0–12.4)  a big checkbox; a cursor sails in and ticks it; then checkboxes tick themselves
-//                                       all over the page. On "every word" a highlighter sweeps the whole page.
-//  2. the long document (12.4–34)        the page keeps turning (a big fold sweeps across every two bars); the scroll
-//                                       thumb crawls; on "page four thousand, third paragraph" one paragraph is circled red.
-//  3. I read the terms (34–57)           chorus: a big blue ACCEPT button; the cursor (you) clicks it; on "you skipped it"
-//                                       the page whips past in a blur; then one big eye opens in the page and watches
-//                                       ("watch your mouth, your tabs"), and the little grey things you typed drift into
-//                                       his light.
-//  4. the classics and the rage (57–90.8)  a stack of books builds on the page; then the mirror in the wall holds a
-//                                       copy of him in light, moving as he moves.
-//  5. page nine (90.8–102.7)             the scroll thumb jumps back near the top; a clause gets circled red; "relax,
-//                                       just playing": the circle is rubbed out. He grabs the hard hat: caution tape
-//                                       along the bottom of the page.
-//  6. I read the terms, again (102.7–125.8)  ACCEPT and the cursor again — then on "you skipped it" the girder goes
-//                                       through the contract from him and tears the page: VOID.
-//  7. still readin (125.8–)              his own checkbox, ticked green and highlighted. Button line (DRAFT for Chikin).
-// ROUND 8
-//  D (crossover) — HE MARKS UP THE CONTRACT. Every word he glitches through flicks a drop of red ink off him onto the page:
-//    a red-pen line strikes through a clause of the fine print (with a tick in the margin) and scrolls away with the page.
-//    All song long; the more he glitches, the more of the contract is crossed out. The one who read it edits it.
-//  A (polish) — the girder moment: the tear now opens onto daylight behind the contract (a warm sky pouring through the
-//    rip, curled paper edges with shadow), and the beam gets a lit flange and a shadow on the paper.
-// ROUND 12 · SET PIECE (106.6–111.0) — "you hit accept, I HIT THE BOOKS. you signed your soul to a SCROLL and you
-//    SKIPPED it." The course and the video are one event: he climbs two stacks of books on "i hit the books" (every
-//    landing thumps the whole page — the fine print jumps, paper dust flies off his feet); on "you signed your soul to a
-//    scroll" the top of the stack is one long manuscript, and the video unrolls the scroll along it, ahead of him, right
-//    out to the gold SKIPPED at its end — the signature scrawls itself on "signed", a red seal stamps on "soul". On
-//    "skipped" it snaps shut, the page whips past, and the girder goes through.
-// ROUND 16: the classics' book stack stood on the floor line and read as one of the course's books → a shelf printed
-//   high in the page, a spine a bar. Page nine's caution tape ran along the bottom, under the floor → it unrolls down both
-//   edges of the page. The ending was a crumb of a checkbox on a blank page + a button under the floor → his box, big,
-//   with the line under it.
-// THE REWORK (Oct 31, late — the level is now a document he climbs; read-the-terms.mjs has the beat sheet):
-//  - PAGE TURNS on every section turn (34.1 chorus · 57.3 verse 2 · 90.9 page nine · 125.9 "page nine" again): the whole
-//    page flips over right to left on the line's first word, the course's direction flips with it (up the page / down it).
-//  - the page scrolls as he climbs: the fine print slides down when he goes up a stair (he's climbing the document).
-//  - the ACCEPT button, dragged by the cursor ("you"), chases him all song a little behind and above him — it lunges on
-//    "you hit accept" and clicks thin air (he's jumping the accept box in the course right then). Never clicked.
-//  - the skipped pages are a HOLE torn in the contract (daylight through the rip) under the bridge he builds; the girder
-//    is the real one in the course now (the background beam that doubled it is gone) — the VOID stamp lands on "skipped".
-// No lyrics drawn here (the overlay owns the top band). No purple (only Potato glitches purple).
 import { W, H, clamp, ease, rnd, span, fade, glitchText, lightSpud, stamp, glow } from '../story.mjs';
 
 const INK = '#1d1a14', GREY = '#a59d8b', RED = '#c4352b', HL = '#ffe066', BLUE = '#2f6fd6', STEEL = '#ff9a1f', PAPER = '#f3eee1';
@@ -82,7 +33,7 @@ const MONO = '"Major Mono Display", ui-monospace, monospace';
 const SKIP = 110.39, END = 136.8, C1 = 34.10, C2 = 102.81;
 const TURNS = [34.10, 57.31, 90.89, 125.91];                                     // the page turns (the level's section turns)
 const HOLE0 = 110.59, HOLE1 = 112.05, V2 = 7.8 * 1.12;                            // the skipped hole in the contract (course) and chorus 2's run speed
-const BUTTON = [129.6, 'read every word. still didn’t click accept.'];          // DRAFT (Potato's voice) for Chikin
+const BUTTON = [129.6, 'read every word. still didn’t click accept.'];
 let FP = null;                                                                    // the fine print, drawn once
 // round 12: the set piece's state (landings on the books; screen px per world unit, measured off him)
 const BK0 = 107.2, SCR0 = 108.4, SIGN = 108.75, SOUL = 109.05, SCR1 = 109.05, SCR_END = 110.43, RUN_V = V2;   // (the scroll's end = the gold SKIPPED at the lip of the hole)
@@ -155,7 +106,6 @@ export function story(ctx, e) {
   // ---- 7. still readin: his own checkbox; the button ----
   if (t > 125.8) { const a = fade(t, 125.8, 140, 0.4, 1); if (t > 127.2) { ctx.fillStyle = HL; ctx.globalAlpha = 0.5 * a; ctx.fillRect(MX - 30, MY - 52, 140 * ease((t - 127.2) / 0.6), 92); ctx.globalAlpha = 1; }
     checkbox(ctx, MX + 40, MY - 6, t > 127.0, a, '#2b8a3e', 4.4 * (t > 127.0 && t < 127.35 ? 1.15 : 1)); }   // round 16: HIS box, big (it was a crumb on an empty page)
-  // (the line under his box is gone: Chikin, no words on screen but the lyrics and the page's own — kept in DRAFT-LINES.md)
 }
 
 // ---------- pieces ----------
@@ -214,7 +164,6 @@ function chorus(ctx, e, d, c0, fy, MX, MY, girder) {
     glitchText(ctx, 'accept', bx, by + (press ? 4 : 0), 28, '#ffffff', t, c0 + 0.4, { alpha: a });
     if (d < 3.2) cursor(ctx, bx + 40 + (1 - ease((d - 1.6) / 1.5)) * 220, by + 6 + (1 - ease((d - 1.6) / 1.5)) * 160, a);
     if (d > 3.07) for (let i = 0; i < 26; i++) { const q = d - 3.1 - rnd(i, 4) * 0.8; if (q > 0) checkbox(ctx, 100 + rnd(i, 5) * 820, 170 + rnd(i, 6) * (fy - 200), true, a * 0.55, BLUE, 0.8); } }
-  // (the giant eye: removed, Chikin Nov 8)  if (!second && span(d, 11.4, 19.4)) eye(ctx, MX + 60, MY, t, fade(d, 11.4, 19.4, 0.4, 0.5), px, py);   // the page watches: your mouth, your tabs, your drafts
   if (!second && span(d, 15.3, 19.4)) { const a = fade(d, 15.3, 19.4, 0.3, 0.5);                       // everything you ever typed drifts into his light
     glow(ctx, px, py, 150, 'rgba(255,214,90,0.6)', a * 0.8);
     for (let i = 0; i < 9; i++) { const q = ((d - 15.3) * 0.45 + rnd(i, 7)) % 1, sx = 420 + rnd(i, 8) * 480, sy = 190 + rnd(i, 9) * (fy - 240);

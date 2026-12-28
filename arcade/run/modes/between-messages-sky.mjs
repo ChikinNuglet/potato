@@ -26,24 +26,6 @@ ATTITUDE_CHECKSUM?!¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think�
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xBABE~¦^^::#¦#//?!¦~//~¦#:#?!¦%_?!%¦!?%~¦^^::#¦~//~¦0xAC1D?!¦
 [HTTP_404]¦^^::#¦well—ell?!¦Y0U_W0N_MORE_ACC0UNTS_404¦zrrk¦0xF00D//
 ░▒▓█ */
-// modes/between-messages-sky.mjs — Between Messages: FADING TEXT MESSAGES in the night sky over a city (Claude, Nov 16 2026 night).
-// Chikin, in order: "i think the movement is right, but the seting and story are wrong" / "I like it like fading text messages" /
-// "movign platforms" / "emojis as enemies" / "potato emoji as a poweup" / "spinning kills enemies" / "and juming over some" /
-// "different moves for different enemies" / "go with the lyrics and beats when enemies hit, make him move to the music" /
-// "superhero" / "its in the sky" / "and a city" (an alien invasion: "no thats too much").
-// The movement is the heist's (modes/between-messages-heist.mjs), with his canon keys. What is new here:
-//   · EVERYTHING HE STANDS ON IS A MESSAGE, and a message FADES: it is solid from a little before the song reaches it until a little
-//     after the song has passed it (FADE), then it is gone. Keep with the song and the ground is always fresh; hang back and it goes.
-//   · The moving ones (the old phone line) still come in from behind, some off his spot.
-//   · EMOJIS are the enemies, each beaten by a different canon move:
-//       roll  low, rolling at him            -> hop over it (a spin does not stop it)
-//       sit   tall, sat on the message       -> spin (left or right) pops it
-//       float across at head height          -> duck under it
-//       watch a column of them in the gap    -> glitch through
-//     A hit knocks him back along the message and breaks the combo. Only falling into the dark below sends him back.
-//   · THE POTATO EMOJI is the power-up: for POWER seconds every message on screen is full again and stops fading, and any emoji
-//     that touches him pops.
-//   · Enemies arrive ON HIS OWN TAPS for this song (the level file places them), never on a beat he did not mark.
 import { makeScore } from '../score.mjs';
 const DT = 1 / 120, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const G = { RUN: 4.4, OXMIN: -5.0, OXMAX: 5.4, FOOT: 0.28, COYOTE: 0.08, JBUF: 0.1, HOP_H: 1.35, FLIP: 0.72, PHASE: 0.4, GCOOL: 0.56, SPIN: 0.36,

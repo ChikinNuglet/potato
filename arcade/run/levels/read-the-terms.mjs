@@ -25,21 +25,6 @@ ERR:418¦EBUSY_?¦[EINTR]¦[EOVERFLOW]¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW
 hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦__%__¦#:#?!¦~//~¦!?%~¦0xAC1D?!¦#//?!¦[HTTP_404]¦
 @_@?!¦%_?!%¦#:#?!¦#:#?!¦[HTTP_404]¦look—ook…¦d0wnl0ad_c0nfidence_99%?!¦ERR:418¦0xA11CE?
 ░▒▓█ */
-// Level 4 — Read the Terms: the book runner, reworked (Oct 31, late). 139 s, 167.7 bpm (a beat = 0.358 s, a bar = 1.43 s).
-// Chikin: "read the terms … needs to be harder than thursday potato, but it also needs to be a different layout with different
-// things happening" · "the platforms should all be books and manuscripts that fall into place instead of already being set" ·
-// "instead of spikes and blocks, its books and papers" · "make the music the most impactful part".
-// THE IDEA: Thursday is a street. This is a DOCUMENT you climb. Every verse he climbs a page (book stairs that slam into
-// place on the beat, ahead of him); every section turn the page TURNS and the layout flips (the chorus runs back DOWN the
-// page, ledge to ledge, over the gaps where the pages were skipped). The obstacles are the song's own things: the accept
-// box (jump it — he never clicks it), hanging contract pages and the fine print unspooling (duck), the redaction bar, the
-// drunk post, the mirror in the wall (glitch through), the tabs, the mic, the coat of a million of you, page nine's stamps
-// slamming down on the beat. The hard hat comes on "relax, i'm just playing"; on the second "you SKIPPED it" the skipped
-// pages are a hole in the contract, and the girder (V) slams across it and the contract pages stack onto it on the beat:
-// he builds his own bridge, and runs it on "i signed mine to a rhyme and it cooks".
-// Every obstacle sits on Chikin's tapped word (game/words/read-the-terms.tsv; no beat snap), offset so the PRESS lands on the
-// word. The intro's taps are placeholders: the intro is laid on the beat.
-//
 // BEAT SHEET (time · lyric / music · what happens)
 //   0.0   intro, spoken over the beat        the page lies on the desk; the cursor ticks ACCEPT for everyone (story). Grace.
 //   7.2   "y'all clicked accept" (beats)     LESSON: jump the accept box · jump books · duck a page · duck the fine print ·
@@ -203,7 +188,7 @@ export function build(words, map, viz) {
 
   return {
     speed: 7.8, coyote: 0.08, jumpBuffer: 0.1, readRefill: true,
-    costume: 'suit-tie',   // COSTUME (Chikin): he wears it the whole song; the power does its effect, never changes his clothes (construction keeps its bridge)
+    costume: 'suit-tie',
     story, modeView: bookView,                                                     // the level's own 3D: books slam into place, stamps, the search bar, the bridge
     cutscenes: [[CUT[0], CUT[1], 'float']],                                         // "i read the terms (again)": he rises over the page
     theme: { igOff: true, platStyle: 'books', objects: { low: 'bookstack', high: 'papers', wall: 'paperwall' },
@@ -217,15 +202,6 @@ export function build(words, map, viz) {
   };
 }
 
-// ---------- the level's own 3D (view.mjs's modeView hook; it runs for runner levels too) ----------
-// 1. The books FALL INTO PLACE (Chikin): every pile of books / manuscript slams down into its spot ON A BEAT, 1.5–2.5 beats
-//    (0.55–0.9 s) before he gets there, on screen. Until it lands, its spot shows as a faint ghost of the pile — the exact
-//    shape, from the moment it's on screen (S3: you see it coming ~1 s ahead). (The engine's own drop finished off screen,
-//    where nobody saw it; this re-times it on the course's own piles.)
-// 2. A missed beat leaves a stack teetering: land off the beat and the pile under him wobbles and settles.
-// 3. Page nine's rubber stamps slam down on the beat ahead of him (the hazard is the stamp; the painter only marks its spot).
-// 4. The search bar: a long thin bar over a hole. 5. The bridge: a blueprint over the skipped hole until V; then the girder
-//    slams across and the contract pages stack onto it, landing just ahead of him as he runs it.
 const FALL = 0.45, DROP = 3.6;                                                      // a pile's slam: beats, height
 function bookView({ T, world, C }) {
   if (typeof document === 'undefined') return null;

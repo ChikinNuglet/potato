@@ -25,9 +25,6 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 0xAC1D?!¦<HTTP 503?>¦%_?!%¦0xAC1D?!¦@#/_¦~//~¦<HTTP 503?>¦::?!::¦dec0d—¦
 cl@im_PR1ZE//l0ading…l0ading¦R1CH_0VERN1GHT?!_results_im@ginary¦0xAC1D?!
 ░▒▓█ */
-// render.mjs: how a lab-notebook entry is drawn (charts as plain SVG from the entry's own numbers). Shared by the lab page and the Studio 56 room.
-// lab.mjs: draws the lab notebook from notebook.json (built by game/experiments/lab-notebook/build.py from the runs' own files).
-// Charts are plain SVG drawn from the numbers in the file; nothing here adds a number.
 export const ST = { PASS: 'pass', FAIL: 'fail', PARTIAL: 'partial', RUNNING: 'running', BUILT: 'built', PAUSED: 'paused', 'NOT RUN': 'notrun' };
 const COL = ['--c1', '--c2', '--c3', '--c4', '--c5', '--c6'].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -65,7 +62,7 @@ export function barChart(c) {
   g += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#6d655a"/><text transform="translate(12 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" fill="#9a8f7e" font-size="11.5">${esc(c.y)}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">${g}</svg>`;
 }
-export let MEDIA_BASE = '';   // where lab/media/ is, seen from the page showing the entries ('' on the lab page)
+export let MEDIA_BASE = '';   // where the media folder is, seen from the page showing the entries ('' on the lab page)
 export const setMediaBase = b => { MEDIA_BASE = b; };
 export function media(m) { const src = m.src && !/^(https?:|\/)/.test(m.src) ? MEDIA_BASE + m.src : m.src;
   if (m.kind === 'still') return `<figure><a href="${src}" target="_blank" rel="noopener"><img src="${src}" loading="lazy" alt=""></a><figcaption>${esc(m.from)}</figcaption></figure>`;

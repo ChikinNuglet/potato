@@ -1,6 +1,6 @@
 // qr.js: a QR code maker for the browser, so every Potato can make his own QR on the picker's phone with nothing downloaded.
 // QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase, MIT license (http://www.opensource.org/licenses/mit-license.php), as vendored in
-// qrcode-terminal 0.12.0 (Apache-2.0). Bundled unchanged into one file by Claude, Nov 12 2026; see ASSET-CREDITS.md.
+// qrcode-terminal 0.12.0 (Apache-2.0). Bundled unchanged into one file.
 // The word "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
 // Use:  const m = PotatoQR(text);  m.size, m.dark(row, col)
 (function(){var M={};function require(n){return M[n.replace('./','')].exports}

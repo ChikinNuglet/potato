@@ -24,17 +24,6 @@ h0ld—¦0xB00_7¦ERR:418¦EAGAIN?!¦EAGAIN?!¦:_:#¦[EINTR]¦ECONNRESET…¦[EO
 hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦__%__¦~//~¦__%__¦@_@?!¦#:#?!¦~//~¦#//?!¦
 <HTTP 503?>¦ERR:418¦@_@?!¦0xB00_7¦[HTTP_404]¦uhh_7¦[HTTP_404]¦42//0¦[E_AUDACITY_OVERFLOW]
 ░▒▓█ */
-// bell.mjs: THE BRASS BELL (Studio 56 hall; sound crew for ChikinNuglet, Nov 28 2026; D-20261128-60). Chikin: "Add a brass bell as a menu
-// object: press it and it rings from its real metal and shape, with its sound wave graphed beside it."
-//  - THE BELL: a church-bell section at 160 mm, turned (lathed) from objects/bell/bell.json: the profile the studio TUNED by its shape
-//    (game/experiments/studio56-room/sound/belltune.mjs) and solved with finite elements (stock/axisym.mjs, checked on a ring to 0.3 %).
-//    Brass C26000: rho 8530, E 110 GPa, nu 0.331 (materials.mjs, sourced there), its colour = brass n + ik (optics 'brass').
-//  - THE CLAPPER: a steel ball (18 mm) on a 3 mm steel rod, hung from the crown. Press: it gets a push and SWINGS as a pendulum (gravity), hits
-//    the soundbow, bounces back (restitution 0.5, GUESS), may hit the far side, and settles: each hit rings the bell at the speed it really
-//    hit with (Hertz contact, steel on brass), through lib/sound.mjs (the shelf's, copied unchanged). Nothing is a recording.
-//  - THE TRACE: a strip of printer paper on the bench beside it; the ink pen draws the pressure wave as you hear it (min/max per column: a pen
-//    can't draw 2,000 wiggles a second, it draws their reach), and under it the spectrum of the last ring with the partials marked.
-//    Press the PAPER to open the bell's lab notebook entry (and its book of numbers).
 import * as S from './bell/lib/sound.mjs';
 export async function build({ T, thing, MATERIALS, optics, camera, renderer, hall }) {
   const B = await fetch('objects/bell/bell.json').then(r => r.json());

@@ -26,26 +26,6 @@ ERR:418¦[EOVERFLOW]¦[EOVERFLOW]¦0xBABE~¦[EPIPE]¦ERR:418¦[EOVERFLOW]¦%%/?!
 hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xB00_7¦^^::#¦ERR:418¦0xAC1D?!¦%_?!%¦#//?!¦
 ::?!::¦__%__¦!?%~¦^^::#¦ERR:418¦@#/_¦p1ng—?¦h@ndsh—¦que—ue_7¦[ENETDOWN]
 ░▒▓█ */
-// modes/between-messages-heist.mjs — Between Messages as a MOVING PLATFORMER (Claude, Nov 16 2026; plan: game/stories/between-messages.level-plan.md).
-// Chikin: "lets try a moving platformer" / "its a moving platformer" / "that keeps the timing" / "games tied to songs should always be
-// tied to the length of a song". He is a burglar going house to house on the network outside (D-20261103-78).
-//
-// THE RULES (pure, 120 Hz, no browser: the bot runs this same file):
-//   · The street scrolls on the song (the anchor A(t) = C.X(t) is his spot on screen). Let go and he keeps pace; → runs ahead,
-//     ← turns back. Fall off the left edge of the screen and he is left behind (back to the last house).
-//   · THE CANON KEYS (Chikin, Nov 16: "you forgot canon controlls in between"; the house's list, game/crews/take-control/BOARD.md):
-//     ← → move · ↑ hops (one beat in the air) · ↑ again in the air = his flip, one per jump · ↓ ducks while held · Space = his glitch.
-//   · The ground is the street's own (the pavement, porches, roofs, the phone line), each ledge one you can land on from above.
-//   · MESSAGES: the phone line is not ground. Messages come down it from behind, each one under him for a stretch of the song,
-//     then gone ahead. Hop from one to the next on the word; stay on one too long and it leaves without him.
-//   · TRENCHES in the pavement: fall in and it is back to the last house. Nothing else ends a stretch.
-//   · LIGHTS: a porch light warms, then throws a pool. STANDING in it he is seen and the last paper gets away (never the run):
-//     duck in the hedge's shadow (↓), glitch through (Space), or be in the air or up on a roof.
-//   · DOORBELLS: touch one while it is live (from two beats before its word to a little after) and that house's paper is his.
-//     STASHES: a paper that shows for a moment near each house: ahead of him (run for it) or behind him (turn back for it).
-//   · SPACE: his glitch, canon (the engine's own look; he passes through for 0.4 s). Its job here is the lights, not built yet.
-//   · SCORE (hidden, score.mjs): a hop on a word that has a move, a bell on its word, the top of the tallest pole.
-// NOT BUILT YET: the sagging wires, his taps moving him, the end picture (seen / delivered / sent).
 import { makeScore } from '../score.mjs';
 const DT = 1 / 120, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const G = { RUN: 4.4, OXMIN: -5.0, OXMAX: 5.4, FOOT: 0.28, COYOTE: 0.08, JBUF: 0.1, HOP_H: 1.35, MSG_HW: 1.0, BELL_R: 0.75, FLIP: 0.72, PHASE: 0.4, GCOOL: 0.56, BELL_LEAD: 2, BELL_TAIL: 0.4, STASH_R: 0.7, STASH_LIFE: 4 };
@@ -94,9 +74,6 @@ export const mode = {
     const upEdge = !!inp.J || (!!inp.Uh && !s.upWas); s.upWas = !!inp.Uh;
     const dnEdge = !!inp.D || (!!inp.Dh && !s.dnWas); s.dnWas = !!inp.Dh;
     const L = !!inp.Lh, R = !!inp.Rh;
-    // SPACE = HIS GLITCH, CANON (Chikin, Nov 16: "glitch should be canon"): the engine's own (purple, on him, his glitch words, the tear),
-    // the same press and the same look as every level. It does what it does everywhere: for a moment he passes THROUGH (s.phase).
-    // Nothing in this level stands in his way yet; the lights that see him are what it is for, when they are built.
     if (s.blink > 0) s.blink = Math.max(0, s.blink - DT);
     if (inp.G && (s.glitchAt == null || t - s.glitchAt >= G.GCOOL)) { s.blinkFrom = { x: s.x, y: s.y }; s.blink = 0.22; s.glitchAt = t; s.glitchKind = 'blink'; s.glitches = (s.glitches || 0) + 1; }
     s.phase = s.glitchAt != null && t - s.glitchAt < G.PHASE ? 1 - (t - s.glitchAt) / G.PHASE : 0;

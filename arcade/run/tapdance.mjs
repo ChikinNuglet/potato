@@ -26,10 +26,6 @@ __%__¦0xB00_7¦ERR:418¦0xBABE~¦%_?!%¦::?!::¦@_@?!¦[HTTP_404]¦#:#?!¦ERR:4
 ADBL0CKER_requires_ADBL0CKER//¦7x?!—krr¦Limited offer: premium audacity, zero accountability.¦
 v3rify_HUM@NITY_403_continue
 ░▒▓█ */
-// tapdance.mjs — plays a level's dance cues (his own Tapper marks, baked by game/tools/tapcues.mjs) on Potato's body.
-// Pure: no browser, no clock of its own. The level asks at(t) with the song time and gets { sy, roll, dy, glitch, move }.
-// The keys are the living model's (moves-tracks.mjs is its track player, copied unchanged). A new cue cuts the old one;
-// time going backwards (a retry) starts the roll again from there. After team Open Drawer, Nov 16 2026.
 import { makeTrack, evalTrack, capMap } from './moves-tracks.mjs';
 const CH = ['sy', 'roll', 'dy'], REST = { sy: 1, roll: 0, dy: 0 };
 export function makeTapDance({ CUES, MOVES, SPRINGS, CAP }) {

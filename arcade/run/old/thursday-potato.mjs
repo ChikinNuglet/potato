@@ -26,10 +26,6 @@ ATTITUDE_CHECKSUM?!¦%%/?!¦EINVAL…¦[ENOMEM]¦EHOSTUNREACH?¦0xBABE~¦EHOSTUN
 h0ld—¦::?!::¦#:#?!¦@_@?!¦0xBABE~¦__%__¦~//~¦0xB00_7¦[HTTP_404]¦ERR:418¦#:#?!¦#:#?!¦@_@?!¦
 [E_REALITY_DESYNC]¦0xF00D—pffzzt¦brzzk¦8_8_00
 ░▒▓█ */
-// Level 1 — Thursday Potato: he comes to in the 404. Dark, green binary. Song 106 s, 183.6 bpm (a beat = 0.327 s).
-// No power (Chikin: "the first level can be without powers"). It teaches, in order: hop on a word → a firewall word
-// (glitch) → a held word (jump + double jump + glitch) → a launch pad ("that's the naaame") → chorus chains → the
-// bridge, where "vanish" and "quit" are firewalls. The words that stand in the way are the ones being sung.
 import { pickCues, layout, parseWords } from './kit.mjs';
 export { parseWords };
 export const meta = { id: 'thursday-potato', n: 1, title: 'Thursday Potato', place: 'the 404', song: 'songs/thursday-potato.mp3',

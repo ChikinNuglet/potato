@@ -25,10 +25,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦<HTT
 0xBABE~¦!?%~¦#//?!¦#:#?!¦@_@?!¦@_@?!¦0xAC1D?!¦%_?!%¦0xB00_7¦0xCAFE?!¦0x0B__¦l0ok…k¦
 m@ture_alg0rithms_in_y0ur_area404
 ░▒▓█ */
-// clock.mjs — the one clock. A fixed step of 1/60 s; k is the step count and the only time the engine knows.
-// No setTimeout, no Math.random, no performance.now in here. Real time only decides HOW MANY steps run this frame.
-// Everything delayed goes through after(frames, fn), so a strip replays exactly.
-// Game-feel and physics engineer (seat 3), team Not A Screensaver.
 export const HZ = 60, DT = 1 / 60;
 
 export function createClock() {

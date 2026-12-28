@@ -25,19 +25,6 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 <HTTP 503?>¦@_@?!¦!?%~¦__%__¦#:#?!¦<HTTP 503?>¦<HTTP 503?>¦right—ight?¦weird—eird?!¦
 AUR@_driver_c0nflict?!_upgr@de¦weird—eird?!
 ░▒▓█ */
-// music.mjs — the song's music map, read off its stems (tools/musicmap.py -> play/songs/<id>.music.json). Chikin: "can you
-// read the music to get better matching with visual beats". Every level gets it as map.music (at build time, for set-up
-// events) and C.music (for the view and the story layer). Everything is a pure function of the song time t.
-//   const M = makeMusic(json)
-//   M.kick(t) / M.snare(t) / M.hat(t)   0..1 envelope: 1 on the hit, decaying (speakers pump, lights flash, things twitch)
-//   M.lastKick(t) / M.nextKick(t)       times (also lastSnare/nextSnare, lastHat/nextHat)
-//   M.bass(t) / M.loud(t) / M.high(t)   0..1 curves (smoothly interpolated)
-//   M.singing(t)                        true while the voice is on
-//   M.drops                             [{t, k, from}] the big hits (k 0..1; from = where its build starts); M.bigDrops(k) filters
-//   M.build(t)                          0..1 how far into the build of the next drop we are (0 = none, 1 = on the hit) — for set-ups
-//   M.dropHit(t)                        0..1 envelope right after a drop (scaled by its k)
-//   M.inBreak(t)                        true in a dip (the band drops out) — the set-up before a drop
-// A level without a map gets null: always guard (if (M) …).
 export function makeMusic(J) {
   if (!J) return null;
   const fps = J.fps || 20, at = (A, t) => { const x = t * fps, i = Math.floor(x); if (i < 0) return A[0] / 99; if (i >= A.length - 1) return A[A.length - 1] / 99; const k = x - i; return (A[i] + (A[i + 1] - A[i]) * k) / 99; };

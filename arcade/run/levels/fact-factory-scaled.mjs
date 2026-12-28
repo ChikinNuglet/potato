@@ -27,24 +27,11 @@ ERR:418¦[HTTP_404]¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think�
 [HTTP_404]¦0xB00_7¦!?%~¦<HTTP 503?>¦p1ng—?¦recon%ct¦
 Meet a chatbot who remembers your birthday. Trial expires tomorrow.¦[EOVERFLOW]
 ░▒▓█ */
-// levels/fact-factory-scaled.mjs: CONFIDENTLY INCORRECT, PLAYED THROUGH THE FACT FACTORY BUILT TO HIS SIZE (the scale rebuild; team The
-// Storey Pole, seat 1 the rebuilder, Nov 20 2026).   ?play=fact-factory-scaled   AN EXPERIMENT, THIS MAC ONLY, NEVER PUSHED. It plays only
-// from the repo-root server:   http://127.0.0.1:8790/pushwork/potato-site/arcade/run/?play=fact-factory-scaled
-// The first mill (?play=fact-factory, kept playable to compare) was laid out round a 19 cm potato. ChikinNuglet, Nov 20: "Assume potato
-// would be the size of an average human, maybe a bit shorter" (D-20261120-36) / "Treat him like he weighs 20 lbs" (-40). So here 1 game unit
-// = 1.24 m (he is 1.25 u = 1.55 m) and the mill fits HIM: the course (2,285 u) is 2.83 km of route through the whole mill complex: the wagon
-// yard and the receiving dock, Mill No. 1, the bridge over the race, Mill No. 2, the T1 stair tower, the main mill (east row), the T2 lift
-// tower, the finishing mill (north row) and its roof run to T3. His belt is a conveyor gallery 4.46 m over the floor; a stair is 180 mm
-// risers he climbs; the presses stand taller than him. Built in game/experiments/fact-factory/scale/ (mill.mjs, build.mjs, millworld.mjs).
-// WHAT IS THE SAME: everything that plays. This file calls Confidently Incorrect 56's own build() (its course, rules, outfit, PROFESSOR,
-// laptop intro) and changes none of it (scale/bot.mjs proves the same run, line for line). The camera is CI 56's (in game units it already
-// frames him at his size: 13.6 m back on the cut side, a 10 m tall picture at him), plus step 2's eagle lift. WHAT DIFFERS: where.
-// What the page is doing: window.FFL (state, build time, cost a frame, where he is in the mill, an error if any).
 import * as CI from './confidently-incorrect-56.mjs';
 import { G, prep } from '../modes/confidently-incorrect-56.mjs';
 export const parseWords = CI.parseWords;
 export const meta = { ...CI.meta, id: 'fact-factory-scaled' };
-const DIR = '/game/experiments/fact-factory/scale/';
+const DIR = '/level-parts/fact-factory/scale/';
 const BACK = 11.0, UP = 2.2, AHEADX = 0.6, HALF = 20 * Math.PI / 180, LOOK_LINE = 3.35, LOOK_LOW = 2.35, INTRO_AHEAD = 4.6, INTRO_END = 13.18;   // (CI 56's camera, unchanged)
 
 export function build(words, map, viz) {

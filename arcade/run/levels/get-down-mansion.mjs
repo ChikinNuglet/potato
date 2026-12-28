@@ -26,35 +26,13 @@ h0ld—¦[EPIPE]¦ERR:418¦EHOSTUNREACH?¦%%/?!¦[HTTP_404]¦[ENOMEM]¦[ECONNABO
 %_?!%¦%_?!%¦@_@?!¦0xB00_7¦#//?!¦@#/_¦!?%~¦!?%~¦@_@?!¦@#/_¦101_?!¦42//0¦
 R1CH_0VERN1GHT?!_results_im@ginary¦0NE_TR1CK_l0se_ALL_TABS?!
 ░▒▓█ */
-// levels/get-down-mansion.mjs: GET DOWN, PLAYED THROUGH THE MANSION (step 2 of the mansion; team The Baize Door, seat 1 the level builder,
-// Nov 20 2026).   ?play=get-down-mansion   AN EXPERIMENT, THIS MAC ONLY, NEVER PUSHED. It plays only from the repo-root server:
-//   http://127.0.0.1:8790/pushwork/potato-site/arcade/run/?play=get-down-mansion
-//
-// ChikinNuglet (game/experiments/get-down-mansion/NOTES.md): "Ok, let's do get down. It should be inside a mansion. Same concept" (the Fact
-// Factory's: "build a building, we hide the story in the building. the building is cut in half, that is the level, a side scroller").
-//
-// WHAT IS THE SAME: everything that plays. This file calls get-down.mjs's own build() (D-20261118-75: that version is the base) and keeps
-// its course (every crasher, laser, curtain, riser, the pit, the charge bar, the GET DOWN windows, the six party steps, both dance breaks,
-// the ending), its rules (onStep: the spin, the bar, his dance, the gags, his taps), its faces, his Disco Legend costume and its sections.
-// game/experiments/get-down-mansion/step2/bot.mjs proves it: the same presses give the same run, line for line.
-// WHAT DIFFERS: WHERE. The 2D sets (story-get-down.mjs) are replaced by the mansion (step 1's house, baked mansion.json), cut in half and
-// seen from the cut side. The house is moved and turned round him every frame (step2/gdworld.mjs): the kitchen, up the back stair, through
-// the green baize door, the library, the great hall, the dining room, the terrace, the glass house, up the grand stair, the ballroom, the
-// bandstand. The rooms wake on their beats by their own fixtures; the crashers he beats dance at the back of the rooms; the camera turns with
-// him at the three corners and pulls back at both dance breaks.
-// What the page is doing: window.GDL (state, build time, cost a frame, where he is in the house, an error if any).
 import * as GD from './get-down.mjs';
 import { PAINT } from '../obstacles.mjs';
 export const parseWords = GD.parseWords;
 export const meta = { ...GD.meta, id: 'get-down-mansion', place: 'the mansion' };
 export { REBUILD, MOVES, LIGHTS, lookAt, DANCE, PARTY } from './get-down.mjs';
-const DIR = '/game/experiments/get-down-mansion/step2/';
+const DIR = '/level-parts/get-down-mansion/step2/';
 const MU = 0.15;
-// THE CAMERA. Seat 1 (DONE.md point 6) had it 2.4 m out, 0.45 m up, looking 0.5 m up: the house read, he was ~10 % of the picture's
-// height, and the dance breaks pulled back to 7.5 / 8 m where he was ~2 % ("a crumb on the dance floor"). SEAT 2 (the Potato seat):
-// "it's MY party. make me read." His size is canon, so the camera comes to him (rule 8: side view, him in the middle, depth):
-// 1.75 m out, 0.40 m up, looking 0.30 m up (him a little below the middle, the floor and the room above him), 0.5 m ahead: ~14.5 %.
-// The dance breaks pull back to the ROOM ROUND HIM, not the building: 2.7 m out, 0.75 m up, 46 deg (~8 %), his crowd in the frame.
 const CAM = { dist: 1.75 / MU, up: 0.40 / MU, look: 0.30 / MU, lead: 0.5 / MU, fov: 42 };
 const PULL = [[50.4, 53.0, { dist: 2.7 / MU, up: 0.75 / MU, look: 0.5 / MU, lead: 0.2 / MU, fov: 46 }], [103.3, 106.3, { dist: 2.7 / MU, up: 0.75 / MU, look: 0.5 / MU, lead: 0.2 / MU, fov: 46 }]];
 const EASE_IN = 0.6, EASE_OUT = 8 * 0.31;
@@ -100,8 +78,6 @@ function viewMansion(o) {
     half = F.fov / 2 * Math.PI / 180; const T2 = Math.tan(half);
     cam.position.set(X0 + sx, camY + F.up + sy, F.dist); cam.up.set(0, 1, 0); cam.lookAt(X0 + sx, camY + F.look + sy, 0); cam.updateMatrixWorld();
     cam.projectionMatrix.makePerspective(-N * T2 * w / h, N * T2 * w / h, N * T2, -N * T2, N, 6000); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-    // THE ENDING (the approved level's, story-get-down.mjs): on "for now." the lights go out but his spot, unless the party is maxed. The
-    // house's fixtures fade (gdworld.mjs); the room itself goes dark round him with view.mjs's own veil (a hole where his light is)
     veil ??= world.children.find(m => m.isMesh && m.renderOrder === 20 && m.frustumCulled === false && m.material.uniforms && m.material.uniforms.r) || false;
     if (veil && t >= GD.FORNOW_T && (s.party || 0) < GD.PARTY_MAX) { const k = Math.min(1, (t - GD.FORNOW_T) / 0.25), U = veil.material.uniforms, v = new T.Vector3(s.x, s.y + 0.6, 0).project(cam);
       veil.visible = true; U.k.value = 0.94 * k * k * (3 - 2 * k); U.c.value.set(v.x * 0.5 + 0.5, v.y * 0.5 + 0.5); U.aspect.value = w / h; U.r.value = 0.09; }

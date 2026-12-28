@@ -602,6 +602,5 @@
  "reports": 22,
  "entries": 44,
  "plates": 6,
- "measured": "2026-12-01 05:09",
- "how": "game/experiments/studio56-book/measure.py: every part laid out at 520 x 780 px pages (156 x 234 mm), each part from a new spread"
+ "measured": "2026-12-01 05:09"
 }

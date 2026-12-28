@@ -27,32 +27,15 @@ ATTITUDE_CHECKSUM?!¦%%/?!¦[ETIMEDOUT]¦EFAULT//¦0xAC1D?!¦[ENOMEM]¦EBUSY_?¦
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦%_?!%¦0xB00_7¦::?!::¦%_?!%¦0xBABE~¦#//?!¦<HTTP 503?>¦~//~¦
 0xBABE~¦<HTTP 503?>¦0xBABE~¦#:#?!¦recon%ct¦FR33_TR1AL//b@d_decisi0ns¦#~!?¦EINVAL…
 ░▒▓█ */
-// The music video of Confidently Incorrect: THE FACT FACTORY (plan: game/stories/confidently-incorrect.factory-plan.md v2, §2 + §4 + §5).
-// Two layers, both pure functions of song time t (plus the sim state s for where he is and the grab):
-//   story(ctx, e)        behind the course (960×540): Kevin's room + the laptop, the factory's back wall in its zone's palette,
-//                        the machines working on the music (kick: presses twitch · snare: stamps puff · hats: chase lights ·
-//                        bass: furnace/reactor glow · breaks: everything freezes but the bass glow), the output conveyor, the
-//                        LIES SHIPPED counter + the output stack, the hopper, the reactor far behind, the zone set pieces.
-//   ciView → over(ctx,f) in front of the floors (Potato is drawn after everything, so nothing here covers him): the belt and
-//                        the crates/presses/gates painted where the course puts them, the gantry monitor (Kevin's and Mom's
-//                        messages), the thought bubble, the tether, Kevin's FRAGILE crate, the crown, the hats, the fold, the
-//                        desk at dawn, the newspaper.
-// Sticker style throughout: ink #120a05, NO white border (D-20261105-09; ?border= shows the old one), flat fill + one cel band, Major Mono for
-// world text. Purple belongs to Potato only (his glitch, his tether, the router blink = him arriving / still out there). The
-// laptop's tears are green/RGB. No brand art (the Caesar crate ships as SALAD, no real names; the granola bar has no logo; the hand-pie no brand;
 // MIT is a generic arch). No hands on anyone (Kevin, the inspectors, the crane).
 import { W, H, clamp, ease, rnd, span, fade, glow } from '../story.mjs';
 import * as D from './ci-factory.mjs';
 import { CI_STICKERS } from './ci-stickers.mjs';
 import { VIDEO_STICKERS, VIDEO_STAMPS } from './ci-video-stickers.mjs';   // (the YouTube video's own sticker order: REBUILD.videoStickers)
-import { BLANK_Q } from '../blank.mjs';   // (the clean-slate run: game/playthroughs/README.md)
-// SET STRIP (Chikin, Nov 5: "the assets are supposed to go away" / "It's a setting, they have to fill the space",
-// D-20261105-12/28): in the movie set (?blank) the previous-story props, signs, cards, gags and characters are not drawn;
-// only the look stays (the factory, its zone palettes, the machines on the music, the belts, the roof). ?oldprops shows
-// them again in a blank run, to compare. The playable game (no ?blank) draws exactly what it drew before.
+import { BLANK_Q } from '../blank.mjs';
 const SET = BLANK_Q && !(() => { try { return new URLSearchParams(location.search).has('oldprops'); } catch (e) { return false; } })();
-const R = D.REBUILD;   // the Nov 12 rebuild's switches (ci-factory.mjs)
-const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();   // NO WHITE LINES (Nov 5, D-20261105-09): the white sticker borders are off; ?border=1 shows the old ones to compare
+const R = D.REBUILD;
+const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();
 export const KEYTICKS = D.KEYTICKS;
 
 const INK = '#120a05', PAPER = '#fff6e0', CARD = '#c9a26a', CARD2 = '#a77f4a', CARD_HOT = '#e6b36a', DECOR = '#6f6150', DECOR2 = '#5c5042', HAZ = '#ffcf4a', RED = '#e2412e', GREEN = '#4dff9a', PURPLE = '#9a52ff';
@@ -69,7 +52,7 @@ const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif';   // (rework: a p
 function txt(ctx, s, x, y, size, col, o = {}) { ctx.save(); ctx.font = o.font ? `${o.font} ${size}px ${SANS}` : `400 ${size}px ${MONO}`; ctx.textAlign = o.align || 'center'; ctx.textBaseline = 'middle';
   if (o.rot) { ctx.translate(x, y); ctx.rotate(o.rot); x = 0; y = 0; } if (o.stroke) { ctx.lineJoin = 'round'; ctx.lineWidth = o.stroke; ctx.strokeStyle = o.sc || INK; ctx.strokeText(s, x, y); }
   ctx.fillStyle = col; ctx.globalAlpha *= o.a ?? 1; ctx.fillText(s, x, y); ctx.restore(); }
-function box(ctx, x, y, w, h, fill, o = {}) {                     // a flat sticker box: fill · one cel band · ink (o.border = the old white edge, only with ?border=: D-20261105-09)
+function box(ctx, x, y, w, h, fill, o = {}) {
   ctx.save(); ctx.lineJoin = 'round';
   if (o.border && OLD_WHITE) { ctx.lineWidth = o.border; ctx.strokeStyle = '#ffffff'; ctx.strokeRect(x, y, w, h); }
   ctx.fillStyle = fill; ctx.fillRect(x, y, w, h);
@@ -80,9 +63,6 @@ function poly(ctx, pts, fill, ink = 3, border = 0) { ctx.save(); ctx.lineJoin = 
 function circ(ctx, x, y, r, fill, ink = 3) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = fill; ctx.fill(); if (ink) { ctx.lineWidth = ink; ctx.strokeStyle = INK; ctx.stroke(); } }
 function stripes(ctx, x, y, w, h, a = HAZ, b = INK, step = 14) { ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.fillStyle = a; ctx.fillRect(x, y, w, h); ctx.fillStyle = b;
   for (let k = -h; k < w + h; k += step * 2) { ctx.beginPath(); ctx.moveTo(x + k, y + h); ctx.lineTo(x + k + step, y + h); ctx.lineTo(x + k + step + h, y); ctx.lineTo(x + k + h, y); ctx.fill(); } ctx.restore(); }
-// ---------- Chat's art pack (from-chat/Potato_CI_Factory_Pack_v1, downscaled into run/assets/ci by the art pass, Nov 2) ----------
-// Every picture is optional: art(n) is null until it has loaded (or if it failed / in node), and every caller falls back to the
-// code drawing, so the level never breaks. Never decal_bezos (a real person's likeness); no BEZOS label either (review fix: the Caesar crate says SALAD).
 const ART_BASE = new URL('../assets/ci/', import.meta.url).href, ART = {}, PAT = {};
 const ART_LIST = ['decal_yak', 'decal_drgary', 'decal_spaghetti', 'decal_goblin', 'decal_granola', 'decal_handpie', 'decal_everest', 'decal_cornelius_bust',
   'decal_restaurant', 'decal_zipcode', 'decal_franklin', 'sign_answer', 'sign_lies_shipped', 'sign_mit', 'sign_quality', 'sign_days', 'stamp_fact', 'stamp_rejected', 'stamp_source',
@@ -144,7 +124,7 @@ let SECRET = null;   // (rework: the summit secret — set from s.ciSecret each 
 const shipped = t => { let n = 0; for (const a of SHIPT) if (a <= t) n++; else break; return n + (SECRET != null && t >= SECRET ? 10 : 0); };
 // the lies the shipped crates carry: [sung at, Chat's decal (or null: a name-only label), label]. A crate shows a lie only once it
 // has been sung (the review's low finding: back-belt crates used to show lie names before they were sung). (No BEZOS: the Caesar lie ships as SALAD.)
-const LIES = [[24.03, 'decal_yak', 'YAK'], [40.78, null, 'SALAD'], [49.15, null, 'DR. GARY']   /* (the blocky Dr. Gary decal is out: he has his own sticker, on the wall. Chikin, Nov 12 night) */, [55.10, 'decal_spaghetti', 'Q. SPAG'], [69.27, null, 'STEW'],
+const LIES = [[24.03, 'decal_yak', 'YAK'], [40.78, null, 'SALAD'], [49.15, null, 'DR. GARY']   , [55.10, 'decal_spaghetti', 'Q. SPAG'], [69.27, null, 'STEW'],
   [79.50, 'decal_restaurant', ''], [80.80, 'decal_zipcode', ''], [118.83, 'decal_goblin', 'S. GOB'], [130.19, 'decal_granola', ''], [176.60, 'decal_handpie', ''],
   [193.81, 'decal_everest', 'EVEREST'], [199.99, null, 'NEPAL'], [218.16, 'decal_franklin', ''], [236.46, 'decal_cornelius_bust', 'CORN.'], [239.12, null, 'MIT']];
 const liesSung = t => LIES.filter(l => l[0] <= t);
@@ -167,7 +147,7 @@ export function story(ctx, e) {
   if (M && !QUIET) QUIET = [...(M.breaks || []), ...STILLS].map(([a, b]) => [a, b]).sort((a, b) => a[0] - b[0]);
   const fz = frozen(t), kick = fz ? 0 : (M ? M.kick(t) : e.kick), snare = fz ? 0 : (M ? M.snare(t) : 0), hat = fz ? 0 : (M ? M.hat(t) : 0), bass = M ? M.bass(t) : 0.4, mt = mtime(t);
   const pal = palAt(t), U = ppu(), cx0 = proj(0, 0).x;
-  if (t < 13.18 && !SET) { room(ctx, e, t, U); return; }   // (set strip: Kevin's room + the laptop are the old opener (Chikin: "the assets are supposed to go away"): the factory runs from 0)
+  if (t < 13.18 && !SET) { room(ctx, e, t, U); return; }
   if (t >= 243.6 && !SET) { ctx.fillStyle = '#0a0d16'; ctx.fillRect(0, 0, W, H); return; }   // (the desk at dawn is painted in front)
   factoryBack(ctx, e, t, mt, pal, U, kick, snare, hat, bass);
 }
@@ -186,7 +166,7 @@ function room(ctx, e, t, U) {
   const sh = proj(s.x - 2.95, 3.0), sh2 = proj(s.x - 1.7, 2.85); box(ctx, sh.x, sh.y, sh2.x - sh.x, sh2.y - sh.y, '#6b4a2e', { ink: 2.5 });
   const r0 = proj(s.x - 2.65, 3.45), r1 = proj(s.x - 2.0, 3.0); box(ctx, r0.x, r0.y, r1.x - r0.x, r1.y - r0.y, '#2a2f38', { ink: 2.5, band: '#1d2128' });
   for (const k of [0.3, 0.7]) { ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(r0.x + (r1.x - r0.x) * k, r0.y); ctx.lineTo(r0.x + (r1.x - r0.x) * k + 4, r0.y - 22); ctx.stroke(); }
-  const blink = Math.max(span(t, -14.05, -13.65) ? 1 : 0, 0)   /* (on Chikin's tap −14.05) */, led = { x: r0.x + 10, y: (r0.y + r1.y) / 2 };
+  const blink = Math.max(span(t, -14.05, -13.65) ? 1 : 0, 0)   , led = { x: r0.x + 10, y: (r0.y + r1.y) / 2 };
   circ(ctx, led.x, led.y, 4, blink ? PURPLE : '#3dff8a', 1.5); if (blink) glow(ctx, led.x, led.y, 60, PURPLE, 0.8);
   // the laptop: desktop wallpaper (flat, one band), the chat window, the taskbar he stands on
   ctx.save(); ctx.beginPath(); ctx.rect(L.x, L.y, L.w, L.h);
@@ -222,9 +202,6 @@ const BOOT = [['> answer.exe', '#7dff9a'], ['> load facts ...... FAIL', '#ff6a5a
 function bootText(ctx, t, L) { if (t < 5.63 || t > 10.79) return; const n = Math.min(BOOT.length, 1 + Math.floor((t - 5.63) / 0.62));
   const x = L.x + L.w * 0.5, y0 = L.y + L.h * 0.36; box(ctx, x - 8, y0 - 22, L.w * 0.47, 26 + BOOT.length * 22, '#06120b', { ink: 3 });
   for (let i = 0; i < n; i++) { const [s, c] = BOOT[i], jit = i === n - 1 && rnd(i, Math.floor(t * 20)) < 0.3 ? (rnd(i, Math.floor(t * 30)) - 0.5) * 10 : 0; txt(ctx, s, x + jit, y0 + i * 22, 14, c, { align: 'left' }); } }
-// Kevin's chat bar on the laptop (top centre): sticker style, a plain ink send arrow. Rework: Chikin's exact wording on two lines in a
-// plain readable face ("Dear Potato, what is the capital of Neipal?" / "thanks, -Kevin"); after send every letter of the question
-// lifts off in reading order and streams into his head (deskFront); "Neipal?" waits glowing and goes in last, on 1.134.
 const CHAT_F = '600', CHAT_PX = 17, LIFT0 = -1.95, LIFT_STEP = 0.035, NEIPAL_PULL = 0.534, NEIPAL_LAND = 1.134;
 function chatLayout(ctx, L) {
   const bw = Math.min(L.w * 0.86, 640), bh = 76, bx = L.x + (L.w - bw) / 2, by = L.y + 16, out = [];
@@ -291,28 +268,12 @@ function factoryBack(ctx, e, t, mt, pal, U, kick, snare, hat, bass) {
     x: bgx(13.4, 0.7, t, 0.4), y: proj(0, 3.7).y }; if (hp.x > -200 && hp.x < W + 200) hopper(ctx, hp.x, hp.y, t, pal); }
   // ---- the zone set pieces in the background ----
   backSet(ctx, e, t, mt, pal, U, kick, bass, par, rk);
-  // the story stickers (Chikin: "large so we can see, but a bit transparent"), behind the belt, the crates and him
-  if (!SET) stickerLayer(ctx, e, t, U, kick, roof, deli, dark);   // (set strip: the story stickers + Kevin's sticker (Chikin: "the assets are supposed to go away"); the crew re-picks)
+  if (!SET) stickerLayer(ctx, e, t, U, kick, roof, deli, dark);
   // LIES SHIPPED: the counter on the wall + the output stack under it (left: what's behind him)
-  if (!BLANK_Q) liesCounter(ctx, t, pal);   // (?blank: no counter — D-20261103-24)
-  // the dark (175.19 → 178.33): lights out, only the bass glow
+  if (!BLANK_Q) liesCounter(ctx, t, pal);
   if (dark > 0) { ctx.fillStyle = '#05060a'; ctx.globalAlpha = 0.86 * dark; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; glow(ctx, W * 0.6, H * 0.8, 220, '#ff6a2a', dark * 0.25 * (0.3 + bass)); }
   if (still > 0) { ctx.fillStyle = '#0b0d14'; ctx.globalAlpha = 0.35 * still; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
 }
-// ---------- THE STORY STICKERS (rework §2): the song's own sticker set, each slapped on the wall on its sung word ----------
-// Review fix (Nov 2 late): BIG (from just under the lyric band down into the belt, 240 px to half the screen tall, up to 42% of
-// the width) and see-through (0.42), in front of the back-wall machines, behind the belt, the crates and Potato. ONE at a time:
-// a sticker whose word comes < 0.9 s after the one on the wall is skipped, and each peels off before the next slaps on. Its top
-// 14% fades out (the lyric band) and its bottom 24% melts into the belt.
-// *** OUT OF DATE, Nov 12: the next sentence ("Never Bezos ... not Einstein") was the Nov 2 art pass's call (D-20261102-08). It is
-// SUPERSEDED by D-20261103-57 (Chikin, Nov 3: "google says were good with bezos / its exactly what we have been doing"): the Bezos
-// cartoon sticker may be used in-game, on "Who was Caesar? Jeff Bezos", never labelled with his name, never in marketing; Einstein is in
-// as well. With REBUILD.stickerRework on (ci-factory.mjs) both are on the wall, faded in the back like the rest, each on its own lyric.
-// The old rule only still applies on the pre-rebuild path (every switch off = the level as it was). ***
-// Never Bezos (a real person's likeness) and not Einstein
-// (his estate enforces his likeness; Chikin plans to sell the game): the fax sticker covers that moment. Kevin's own sticker comes in
-// on "Kevin?" (145.52), gets worried on "Kevin?!" (146.71), SCARED on 147.09 (the same scared face as the kidnapped Kevin, shaking)
-// and breaks up into the factory's green binary on "HE'S" (147.82): he's in the data now.
 const STK_BASE = new URL('../../play/stickers-ci2/', import.meta.url).href, STK_IMG = {}, STK_FADE = {};
 const KEVIN_STK = 145.52, KEVIN_WORRY = 146.71, KEVIN_SCARE = 147.09, KEVIN_SHRED = 147.82, STK_GAP = 0.9, STK_TOP = 104;
 const STK_IN = R.stickerTable ? D.STK.tIn + 0.06 : 0.22, STK_OUT = R.stickerTable ? D.STK.tOut : 0.3;
@@ -326,7 +287,7 @@ const STICKS = (() => { const out = [], seen = {};
     return out; }
   if (R.stickerTable) {   // REBUILD: the curated table (once per name, a short life, bare wall in the quiet windows)
     const moms = D.MESSAGES.filter(m => m[2] === 'mom').map(m => m[0]);
-    for (const [st, key, where] of [...D.STICKERS, [KEVIN_STK, 'kevin', 'w']].sort((a, b) => a[0] - b[0])) { if ((key === 'bezos' || key === 'einstein') && !R.stickerRework) continue; if (where === 'b' && R.beltArt) continue; out.push({ t: st, key }); }   // (rework: both ON, D-20261103-57)
+    for (const [st, key, where] of [...D.STICKERS, [KEVIN_STK, 'kevin', 'w']].sort((a, b) => a[0] - b[0])) { if ((key === 'bezos' || key === 'einstein') && !R.stickerRework) continue; if (where === 'b' && R.beltArt) continue; out.push({ t: st, key }); }
     out.forEach((o, i) => { const n1 = out[i + 1]; let end = o.key === 'kevin' ? KEVIN_SHRED + 0.6 : Math.min(o.t + D.STK.life, n1 ? n1.t - 0.02 : 1e9);
       if (o.key !== 'kevin') for (const m of moms) if (m > o.t && m < end) end = m;   // (Mom's first keystroke knocks off whatever is up)
       o.end = end; });
@@ -415,7 +376,7 @@ function liesCounter(ctx, t, pal, front = false) {
     // (the painted sign keeps the old box's width and hangs higher, clear of his run spot: fix-pass review, it covered him at 280 wide)
     sl = ease((t - 148.27) / 0.5), x = lerp(14, W - w - 14, sl), y = lerp(sign ? 106 : 128, H - h - 22, sl);   // (on the upper floors: hung under the catwalk, bottom right)
   if (sign) {   // Chat's painted LIES SHIPPED sign; the counter's four flip digits sit in its empty right third
-    if (OLD_WHITE) { ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = '#fff'; ctx.strokeRect(x + 4, y + 4, w - 8, h - 8); ctx.restore(); } ctx.drawImage(sign, x, y, w, h);   // (the old white edge only with ?border=, D-20261105-09)
+    if (OLD_WHITE) { ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = '#fff'; ctx.strokeRect(x + 4, y + 4, w - 8, h - 8); ctx.restore(); } ctx.drawImage(sign, x, y, w, h);
     const shown = rolled ? (Math.floor(t * 30) % 2 ? '0000' : '9999') : String(Math.min(9999, n)).padStart(4, '0'), dw = 13, dx = x + w * 0.665;
     for (let i = 0; i < 4; i++) { box(ctx, dx + i * (dw + 1.5), y + h * 0.2, dw, h * 0.6, '#0b0c0f', { ink: 1.5 }); txt(ctx, shown[i], dx + i * (dw + 1.5) + dw / 2, y + h * 0.5, 11, '#fff2dc'); } }
   else { box(ctx, x, y, w, h, '#1b1d22', { border: 8, ink: 4 }); stripes(ctx, x, y, w, 9, HAZ, INK, 8);
@@ -429,10 +390,6 @@ function liesCounter(ctx, t, pal, front = false) {
 // ---- the set pieces that live on the back wall (by zone, with their set-ups before the drops) ----
 function backSet(ctx, e, t, mt, pal, U, kick, bass, par, rk) {
   const s = e.s;
-  // (set strip (Chikin: "the assets are supposed to go away"): every set piece below is an old-story prop / sign / gag / character and is off in the set (!SET);
-  //  only the chorus spotlights stay: they are the factory's lighting on the music)
-  // 22.91 → 24.03: the stamp press rises on "fax", slams on "battle" (it drops the YAK crate) — in front (see over)
-  // 31.75 → 32.14: a sign flickers, lights on the small drop; signs light one at a time through the intake
   if (!SET && t > 14.4 && t < 62.95) { const sx = proj(X(30.0), 3.6);   /* (review fix: was 5.4 — DAYS WITHOUT A FACT sat on the lyric) */ for (let i = 0; i < 4; i++) { const on = t > [18.42, 24.78, 32.14, 40.78][i] || (i === 2 && t > 31.75 && rnd(Math.floor(t * 18), 3) < 0.5);
       const x = sx.x + i * 230, y = sx.y; if (x < -200 || x > W + 50) continue; box(ctx, x, y, 170, 44, on ? '#2a1f12' : '#15171c', { ink: 3, border: 6 });
       for (let b = 0; b < 12; b++) circ(ctx, x + 8 + b * 14, y - 6, 3.2, on && (b + Math.floor(t * 10)) % 3 !== 0 ? HAZ : '#4a4636', 1);
@@ -550,8 +507,6 @@ export function ciView({ T, world, C, cam }) {
     over(ctx, f) {
       const { t, s } = f; if (!CC) return;
       const M = CC.music, fz = frozen(t), kick = fz ? 0 : (M ? M.kick(t) : f.kick), U = ppu(), mt = mtime(t);
-      // (set strip (Chikin: "the assets are supposed to go away"): the desk intro, the dawn desk + newspaper, Kevin, his crate, the monitor's messages, the bubble,
-      //  the crown, the fold and the push-through flash are the old story: in the set the belts run from 0 to the end)
       if (t >= 243.6 && !SET) { dawn(ctx, t, s); return; }
       if (t < 13.18 && !SET) { deskFront(ctx, t, s, U); bubble(ctx, t, s, U); return; }
       if (!SET && R.kevinAhead) kevinCrateAhead(ctx, t, s, U, crate);   // (REBUILD: on the far belt, so it is painted before his belt, the pallets and everything he jumps)
@@ -560,9 +515,9 @@ export function ciView({ T, world, C, cam }) {
       if (!SET) frontSet(ctx, t, s, U, mt, kick);
       if (!SET && !R.kevinAhead) kevinCrate(ctx, t, s, U, crate);
       if (!SET) monitor(ctx, t, s, U, crate);
-      if (!BLANK_Q) liesCounter(ctx, t, palAt(t), true);   // (?blank: the hung counter goes too, D-20261103-24)
+      if (!BLANK_Q) liesCounter(ctx, t, palAt(t), true);
       if (!SET) bubble(ctx, t, s, U);
-      if (!SET && !D.REBUILD.crownOut) crown(ctx, t, s, U);   // (Chikin: "The crown is an asset from a previous story")
+      if (!SET && !D.REBUILD.crownOut) crown(ctx, t, s, U);
       if (!SET && t >= 241.3) fold(ctx, t, s, U, crate);
       if (!SET && t >= 13.18 && t < 13.6) { ctx.fillStyle = '#eafff1'; ctx.globalAlpha = 1 - (t - 13.18) / 0.42; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
     },
@@ -577,9 +532,6 @@ function deskFront(ctx, t, s, U) {
   for (let r = 0; r < 3; r++) for (let i = 0; i < 15; i++) { const kx = 30 + i * 62 + r * 14, ky = deck + 10 + r * U * 0.48; if (kx > W - 60) continue; box(ctx, kx, ky, 52, U * 0.36, '#262b33', { ink: 2 }); }
   box(ctx, W * 0.42, deck + U * 1.55, W * 0.16, U * 0.5, '#3d444f', { ink: 2.5 });
   const mug = proj(s.x + 10.3, 0); box(ctx, mug.x, mug.y - U * 0.9, U * 0.6, U * 0.9, '#d9443a', { ink: 3.5, border: 5, band: '#b5352d' }); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(mug.x + U * 0.65, mug.y - U * 0.45, U * 0.18, -1.3, 1.3); ctx.stroke();
-  // send (−2.2): the question is digitally absorbed into his head (Chikin: "so we understand why he glitches"). Each letter lifts off
-  // the screen in reading order, glows, holds, then streams in an arc into his head, flipping to 0/1 halfway; "Neipal?" hangs
-  // glowing on the screen and goes in last, landing on 1.134. The sign-off "thanks, -Kevin" drops onto the desk as the slip.
   const [, sent] = D.MESSAGES[0], head = proj(s.x, s.y + 1.1);
   if (t >= sent && t < NEIPAL_LAND + 0.05) { const L = laptopRect(s), CL = chatLayout(ctx, L);
     ctx.save(); ctx.font = `${CHAT_F} ${CHAT_PX}px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -626,8 +578,6 @@ function belts(ctx, t, s, U, mt, kick) {
 const STORY_LEDGE = new Set(['pallet', 'wheel', 'paper', 'fake', 'bot', 'professor', 'para', 'chart', 'bread', 'lettuce', 'mountain', 'meat', 'brim']);
 function ledgeFace(ctx, q, x, y, w, h, t, U) {
   const what = q.text;
-  // (set strip (Chikin: "the assets are supposed to go away"): the ¶ crates, citation wheels, Stephanie's papers, the fake belt, the bots, the professor, the bar chart,
-  //  the sandwich + EVEREST and Cornelius' brim are painted as the plain factory ledge; the ledge itself is the course)
   if (SET && STORY_LEDGE.has(what)) { box(ctx, x, y, w, h, '#8a8f99', { ink: 4, band: '#71767f' }); return; }   // (plain steel, a steel cel band: a kraft band read as a crate on the long ones; the pad stays)
   // stage 2's floor pieces: chain tiles over the vats (they drop away a beat after he lands: crumble), the fake belt, the bots,
   // the professor he invents (dashed until his glitch wakes it)
@@ -678,9 +628,9 @@ function palletFace(ctx, x, y, w, h, U) {
 // ---------- the course's things, painted where the course puts them (stage 1: set dressing he hops / ducks / glitches on the word) ----------
 function courseThings(ctx, t, s, U, mt, kick) {
   if (!D.VIDEO) for (const hl of D.HOLES) vatHole(ctx, hl, t, U);
-  if (SET) return;   // (set strip (Chikin: "the assets are supposed to go away"): the eagles and the bot that agrees are old-story props on the course)
+  if (SET) return;
   for (const r of rows()) { if (r.kind === 'chute' || r.kind === 'dbl2' || r.kind === 'pad' || r.kind === 'step' || r.kind === 'dormant' && t > r.tp + 2) continue;
-    if (BLANK_Q && (r.kind === 'low' || r.kind === 'stack' || r.kind === 'hurdle' || r.kind === 'high' || r.kind === 'wall')) continue;   // (?blank: no crates to jump, press heads to duck or gates to glitch — they're the course's obstacles, D-20261103-24)
+    if (BLANK_Q && (r.kind === 'low' || r.kind === 'stack' || r.kind === 'hurdle' || r.kind === 'high' || r.kind === 'wall')) continue;
     if (!D.VIDEO && (r.kind === 'hole' || r.kind === 'dbl' || r.kind === 'crumble' || r.kind === 'fake' || r.kind === 'pump' || r.kind === 'dormant')) { if (r.kind === 'pump' && r.tp === 218.58) bot(ctx, r, proj(X(219.17), r.gy), U, t); continue; }   // (stage 2: the vats, chain pieces and the professor are the floor itself)
     const p = proj(r.x, r.gy); if ((p.x < -180 || p.x > W + 180) && r.kind !== 'orb' && !(r.tp === 15.89 && t > 13.18)) continue;
     const after = t - r.tp;   // < 0: coming · > 0: he's past it
@@ -710,8 +660,6 @@ function lowCrate(ctx, r, p, U, t, after, kick) {
   if (r.what === 'yak' && t < 23.79) { const k = clamp((t - 23.2) / 0.59); if (k <= 0) return; y = lerp(p.y - h - U * 3, y, k * k); }      // dropped by the press on "battle"
   if (r.what === 'hats' || (r.what === 'crown' && !D.REBUILD.crownOut)) return;                                                                                      // (their own pictures)
   if (r.what === 'overflow' || r.what === 'hurricane' || r.what === 'bigscrew') { const k = clamp(1 + after / 1.0); rot = (1 - k) * (r.what === 'hurricane' ? 6 : 3); x += (1 - k) * U * 3; }   // drawn rolling / tumbling in
-  // (review fix, Chikin's belt note at 12.8: the belt's first crate is on screen from the push-through: it rides the conveyor in at the
-  //  right edge and waits there until its real spot scrolls on — only extra warning, the hitbox never moves; drawn = real from ~14.9)
   if (r.tp === 15.89 && t > 13.18) { const edge = W - w - U * 0.5, x0 = x; x = Math.min(x, edge); if (x < x0) rot = Math.sin(t * 9) * 0.03; }
   // REBUILD (dropIn): a plain crate is dropped onto the belt from the chutes above, landing ON A BEAT. The plan asked for two beats
   // before its press; run, the screen only shows 1.29 s ahead of him (1.12 s on the roof), so two beats ahead lands off screen. It
@@ -732,7 +680,6 @@ function lowCrate(ctx, r, p, U, t, after, kick) {
   if (after > 0.15 && !fact) { const k = clamp((after - 0.15) / 0.3); if (!stampArt(ctx, 'stamp_fact', 0, h * 0.05, w * 0.95, k)) stamp(ctx, 0, 0, w * 0.32, k); }   // every lie he clears is stamped FACT
   ctx.restore();
 }
-// a crate he has to jump, centred on (0,0): bright kraft, ink (the old thick white border only with ?border=, D-20261105-09), a hazard band along its foot, the label on top
 const OWN_ENTRANCE = new Set(['yak', 'hats', 'crown', 'overflow', 'hurricane', 'bigscrew', 'fact']);   // (crates that already come in their own way)
 const BELT_ART = { yak: 'yak', toaster: 'toaster', gary: 'gary', walnut: 'walnut', rockets: 'rockets', hurricane: 'hurricane', narrator: 'narrator' };
 const STK_RAW = {}; function stkRaw(key) { if (typeof Image === 'undefined') return null; let im = STK_RAW[key]; if (!im) { im = STK_RAW[key] = new Image(); im.decoding = 'async'; im.src = STK_BASE + key + '.webp'; } return im.complete && im.naturalWidth > 0 ? im : null; }
@@ -827,7 +774,7 @@ function gate(ctx, r, p, U, t, after, s) {
     const fly = t >= 157.2 ? clamp((t - 157.2) / 0.9) : 0; ctx.save(); ctx.translate(x - U * 0.5 + fly * U * 7, gy - U * 0.45 - Math.sin(fly * Math.PI) * U * 3); ctx.rotate(fly * 8); box(ctx, -U * 0.4, -U * 0.3, U * 0.8, U * 0.6, '#2a5fa8', { ink: 3 }); txt(ctx, '2018', 0, 0, 10, '#fff'); ctx.restore(); }
   if (r.what === 'flag' && t > 181 && t < 183) { const dn = t >= 181.85 ? clamp((t - 181.85) / 0.15) : 0; ctx.save(); ctx.translate(x - U * 0.6, gy); ctx.rotate(-dn * 1.4); ctx.fillStyle = INK; ctx.fillRect(-2, -U * 2.2, 4, U * 2.2); poly(ctx, [[2, -U * 2.2], [U * 0.9, -U * 1.95], [2, -U * 1.7]], '#ffcf4a', 3); ctx.restore(); }
   if (r.what === 'factcheck' && t > 187.5 && t < 192.6) for (let i = 0; i < 3; i++) { const lx = x - U * (2.5 - i * 1.6), ly = gy - U * (3.8 - (i === 1 ? 0.6 : 0)) + (t >= 191.04 && t < 191.3 && i === 2 ? U * 0.6 : 0), knocked = t >= 191.4 ? clamp((t - 191.4) / 0.3) : 0;
-    ctx.save(); ctx.translate(lx + knocked * U * (i - 1) * 2, ly - knocked * U); ctx.rotate(knocked * (i - 1)); for (const [px, py, pr] of [[-0.2, 0.05, 0.2], [0.2, 0.05, 0.2], [0, -0.1, 0.25]]) circ(ctx, px * U, py * U, pr * U, PAPER, 3); for (const [px, py, pr] of [[-0.2, 0.05, 0.2], [0.2, 0.05, 0.2], [0, -0.1, 0.25]]) circ(ctx, px * U, py * U, pr * U - 1.5, PAPER, 0);   // (Nov 13, Chikin: no block row to bump: a doubt puff, like his own thought bubble)
+    ctx.save(); ctx.translate(lx + knocked * U * (i - 1) * 2, ly - knocked * U); ctx.rotate(knocked * (i - 1)); for (const [px, py, pr] of [[-0.2, 0.05, 0.2], [0.2, 0.05, 0.2], [0, -0.1, 0.25]]) circ(ctx, px * U, py * U, pr * U, PAPER, 3); for (const [px, py, pr] of [[-0.2, 0.05, 0.2], [0.2, 0.05, 0.2], [0, -0.1, 0.25]]) circ(ctx, px * U, py * U, pr * U - 1.5, PAPER, 0);
     if (!pic(ctx, 'picto_question', 0, 0, U * 0.42, U * 0.42)) txt(ctx, '?', 0, 0, 14, RED); ctx.restore(); }
   if (r.what === 'captain' || r.what === 'qc') { /* the QC booth / the QC lamp are on the back wall */ if (r.what === 'qc' && t < 26) { const lx = x + U * 0.12, ly = gy - h - U * 1.0; circ(ctx, lx, ly, U * 0.2, t < 24.38 ? '#6a6a6a' : t < 24.78 ? '#ffb347' : '#4dd07a', 3); if (t >= 24.38 && t < 24.78) glow(ctx, lx, ly, 70, '#ffb347', 0.6); } }
 }
@@ -859,7 +806,6 @@ function vat(ctx, r, p, U, t, after) { const w = r.kind === 'dbl' ? U * 0.75 * 1
   for (let i = 0; i < 6; i++) circ(ctx, x + w * (0.1 + 0.16 * i), gy - U * 0.9 + Math.sin(t * 6 + i) * 4 - boil * U * 0.3, U * (0.14 + 0.06 * (i % 2)), col, 2); ctx.restore();
   if (r.what === 'spaghetti') { ctx.save(); ctx.strokeStyle = '#f2c45a'; ctx.lineWidth = 3; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(x + w * (0.15 + 0.17 * i), gy - U * 0.95); ctx.bezierCurveTo(x + w * (0.2 + 0.17 * i), gy - U * (1.3 + boil), x + w * (0.1 + 0.17 * i), gy - U * (0.8 + boil * 0.8), x + w * (0.18 + 0.17 * i), gy - U * 0.2); ctx.stroke(); } ctx.restore(); }
   if (r.label) txt(ctx, r.label, x + w / 2, gy - U * 0.4, Math.min(12, w / (r.label.length * 0.62)), '#fff2dc', { stroke: 4 }); }
-// a vat cut out of the belt (stage 2): the tub under the gap, its slurry boiling on the bass, the label on its rim (Chikin's products only)
 const VATCOL = { spaghetti: '#f2c45a', stew: '#9a4a2a', eagles: '#6fc2b4', professor: '#3a3f4a', paper: '#7ad0c0', wheel: '#7ad0c0', fake: '#6fc2b4', bot: '#6fc2b4', vat: '#6fc2b4', launch: '#6fc2b4' };
 function vatHole(ctx, hl, t, U) { if (SET) hl = { ...hl, what: 'vat' };   // (set strip: a plain vat, no QUANTUM SPAGHETTI / STEW, no strands)
   const a = proj(hl.x0, hl.gy), b = proj(hl.x1, hl.gy); if (b.x < -40 || a.x > W + 40) return;
@@ -974,9 +920,6 @@ function kevinCrate(ctx, t, s, U, CR) {
   CR.x = cx; CR.px = p.x; CR.py = p.y;
 }
 function kevin(ctx, x, y, U, mood, t) { const sc = U / 60;
-  // Chat's Kevin (the same kid everywhere: the full figure while he's pulled out of the monitor, head + hoodie out of the crate after);
-  // he tips his head up to the screen when Mom types, bobs when the hats rain. Rework (Chikin: "make kevin look scared when he gets
-  // kidnapped"): 'worried' (brows) in the monitor, 'scared' / 'fullscared' when he's taken: a face drawn over the art, head shaking
   const full = mood === 'full' || mood === 'fullscared', fear = mood === 'scared' || mood === 'fullscared' ? 'scared' : mood === 'worried' ? 'worried' : null;
   if (full ? art('turn_kevin_front') : art('kevin_bust')) { ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
     if (fear === 'scared') ctx.translate(Math.sin(t * 2 * Math.PI * 30) * 2, Math.cos(t * 2 * Math.PI * 23) * 0.8);
@@ -1060,7 +1003,7 @@ function kevinCrateAhead(ctx, t, s, U, CR) {
 const kevinScared = (t, g) => (g != null && t >= g + 0.38 && t < 150.6) || span(t, 175.09, 175.89) || span(t, 241.67, 242.47);
 
 // ---------- the gantry monitor: Kevin's and Mom's messages (a thing in the world: hanging over the belt, then bolted to Kevin's crate) ----------
-function msgAt(t) { let m = null; for (const r of D.MESSAGES) if (t >= r[0] - 0.05) m = r; if (R.kevinKnock) return m && t < m[1] + 2.5 ? m : null;   /* (Chikin, Nov 12 night: "he sticks around with that speech bubble for the whole video": a message is up while it is typed and for 2.5 s after, then the screen goes) */
+function msgAt(t) { let m = null; for (const r of D.MESSAGES) if (t >= r[0] - 0.05) m = r; if (R.kevinKnock) return m && t < m[1] + 2.5 ? m : null;
   return m && (t < m[1] + 7 || m[2] === 'mom' || m[3] === 'its me kevin' || m[3] === 'potato?') ? m : null; }
 function monitor(ctx, t, s, U, CR) {
   if (t < 13.18 || t >= 242.5) return;
@@ -1173,7 +1116,6 @@ function dawn(ctx, t, s) {
   // the chair, empty, turned a little
   box(ctx, 880, 250, 70, 130, '#3a3f4a', { ink: 4, band: '#2c3038' }); box(ctx, 860, 380, 100, 20, '#3a3f4a', { ink: 3 }); ctx.fillStyle = INK; ctx.fillRect(905, 400, 6, 120); }
   ctx.fillStyle = 'rgba(255,200,140,' + (0.12 * d) + ')'; ctx.fillRect(0, 0, W, H);
-  // 246.63 → 247.30: the newspaper spins in on the beats and lands on Chikin's last big tap
   if (t > 246.63) { const k = clamp((t - 246.63) / 0.67), a = (1 - ease(k)) * 9, sc = 0.2 + 0.8 * ease(k); ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(a + (k >= 1 ? -0.04 : 0)); ctx.scale(sc, sc);
     box(ctx, -330, -200, 660, 400, '#f2eee2', { ink: 5, border: 10 }); txt(ctx, 'THE DAILY', 0, -168, 22, INK); ctx.fillStyle = INK; ctx.fillRect(-310, -150, 620, 4);
     txt(ctx, 'LOCAL BOY, KEVIN,', 0, -108, 40, INK); txt(ctx, 'MISSING.', 0, -60, 40, INK);

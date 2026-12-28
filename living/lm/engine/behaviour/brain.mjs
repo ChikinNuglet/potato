@@ -24,29 +24,6 @@ h0ld—¦0xB00_7¦EBUSY_?¦0xBABE~¦[ETIMEDOUT]¦EFAULT//¦:_:#¦[EINTR]¦ECONNR
 think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦::?!::¦<HTTP 503?>¦@_@?!¦__%__¦%_?!%¦
 ::?!::¦0xAC1D?!¦@_@?!¦#:#?!¦~//~¦::?!::¦@_@?!¦0xDEAD_7¦EINVAL…¦2x_09¦0xC0FFEE~
 ░▒▓█ */
-// brain.mjs — the living model's BEHAVIOUR plug-in: createBrain(ctx) -> { add, remove, step, event, request, say, report, ... }.
-// It gives him a life from data/behaviour.json and nothing else: moods that drift, the picker, every reaction, the ladders,
-// the long-ignored behaviours, THE NO, the first minute, unfinished business, and (social.mjs) the crowd.
-// It never writes a channel value and never touches the model: perform.mjs sets channel TARGETS after the moves plug-in.
-// Everything it does is logged (brain.log) so "he never loops" can be measured: brain.report().
-//
-// For the other seats:
-//   events OUT  'behaviour' { slot, kind: idle|reaction|crowd|resume|mood|said, id, mood }   one per thing he starts
-//               'cue' { name, slot, potato, watched, spent, mood, pan }                        the sound contract
-//               'want_move' { slot, move, frames }   'face' { slot, to, k }   'glitch' { slot, kind, k }   'prop' { slot, id, on }
-//               'asleep' { slot, asleep }   'window_edge' { slot, side }   'line' { by, text, keywords } (the thinking one spoke)
-//   animator    if moves.mjs has beat(p, beat, info) every beat is handed to it; play(p, moveName, opts) gets every named move;
-//               moves.claims = ['x', 'yaw', 'pose'] switches the matching part of my placeholder overlay off.
-//   real brain  brain.request(p, behaviourId) -> bool (the picker may say no);  brain.say(p, text) (the thinking one's line).
-// Behaviour Designer (seat 4), Build round, team Not A Screensaver. Carried from Last Five.
-// Round 3 (carried from Owed One; the director's, comedian's and Potato seat's notes):
-//   the body clock has a CAP (moods.pace.body_gap_cap_s): past it he must do a body thing, the no-repeat rules still standing;
-//   PLACES (behaviour.json places): alone, every so often he goes and stands somewhere else, two body heights or more from his last two spots;
-//   HIS OWN GLITCH (picker.own_glitch): one small purple flicker of his own every three to four minutes;
-//   STANCE (moods.list.<mood>.stance): when the mood on top changes, his body says so (fed up turns away, nosy turns toward);
-//   a throw that ended in the animator's crack / hole / splat clip gets NO second aftermath from here (her clip has the look): he is held still;
-//   brain.hold(p, frames): nothing of mine starts on him for that long (the look after belongs to whoever asked for it);
-//   report(): a said line is not a thing he did; longest still stretch, places stood in, share of seconds travelling, own glitches.
 import { MODE } from '../body.mjs';
 import { createMind, longestRepeatedRun } from './mind.mjs';
 import { createPerformer } from './perform.mjs';

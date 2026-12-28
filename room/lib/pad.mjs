@@ -24,25 +24,6 @@ h0ld—¦EINVAL…¦0xBABE~¦[HTTP_404]¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLO
 h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦%_?!%¦#//?!¦~//~¦@_@?!¦#//?!¦ERR:418¦@_@?!¦@#/_¦ERR:418¦
 ::?!::¦%_?!%¦0xAC1D?!¦0xBEEF//bzz¦[E_DIGNITY_UNALLOCATED]¦unl0ck_F0RBIDDEN_d0wnload.pdf?!¦::?!::
 ░▒▓█ */
-// pad.mjs: THE SIGN-UP PAD on the little table by the doors (team of one, Nov 28 2026; game/experiments/chikins-room/STUDIO-CHECK.md).
-// Chikin: "for the email sign up, can we have a pad of paper, they can type their email, and it folds up and goes into a box by the door?
-// like on a little table with a glass and a pitcher of water". And his standing rule: "all of the items should obey the physics too".
-//
-// WHAT'S HERE (sizes real; masses = volume x the shelf's density, mats.json):
-//   the PAD: A5 (148 x 210 mm), 50 sheets of 80 gsm paper (0.1 mm each, RECALLED copy-paper caliper), glued at the head (padding glue:
-//     'plastic red' as its colour stand-in, said), on a 1.5 mm card back ('cardboard').
-//   the WRITING: the studio's pen alphabet (studio56-room/diagrams/alphabet.py, exported unchanged as pen-glyphs.json), each letter's strokes
-//     laid as tapered ink lines in the browser (the full pen.py, with its reservoir and paper fibres, is too heavy to run live: said), ink =
-//     optics 'ink black' on the pen's paper tone.
-//   the FOLD: the sheet tears off and folds in half at a crease: the lower half swings over on a damped hinge (a stiff spring toward 180 deg,
-//     OURS numbers; bindery.mjs's crease is a full particle sheet, too heavy here: said). The crease holds: it stays folded.
-//   the DROP: an unseen hand (Potato's hands are usable, never visible: handbook 1) carries it over the box, edge down, and lets go. It falls
-//     by gravity against air drag: v' = g - g (v / vt)^2, vt = sqrt(2 m g / (rho Cd A)) for a sheet falling flat (fire.mjs settleSpeed's form,
-//     Cd 1.17), edge-first it falls faster: Cd x A taken as 1/4 of flat (OURS). It goes through the slot and is gone into the box.
-//   the GLASS and the PITCHER: soda-lime glass (n 1.52), water at its real level (volume / inner area). Touching the pitcher does nothing
-//     yet: the studio's water pieces (fluid2d) are a side slice, not a jug; a slosh would be made up, so it stays still (said).
-// THE EMAIL: typed into a hidden input, drawn on the top sheet, POSTed to the same list as Potato's door (the mail panel's endpoint, the same
-//   honeypot), then the sheet goes into the box and the letters are wiped: it is not kept anywhere else.
 export async function buildPad(T, scene, { at, mat, glassM, waterM, log, onLean }) {
   const PEN = await fetch('lib/pen-glyphs.json').then(r => r.json());
   const G = 9.81, RHO_AIR = 1.204, top = at.top;

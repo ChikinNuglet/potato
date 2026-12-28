@@ -27,30 +27,8 @@ ERR:418¦[EOVERFLOW]¦[EOVERFLOW]¦0xBABE~¦[EPIPE]¦ERR:418¦[EOVERFLOW]¦%%/?!
 <HTTP 503?>¦::?!::¦::?!::¦0xAC1D?!¦@#/_¦[HTTP_404]¦30_B0NUS_L1VES//damage_N0T_included¦ERR:418¦
 0xDEAD_7¦0x10_??
 ░▒▓█ */
-// modes/between-messages-hood.mjs: BETWEEN MESSAGES, THE BURGLAR IN THE NEIGHBOURHOOD: the rules (step 2 of the neighbourhood; seat 1, the level
-// designer and builder, Nov 20 2026). AN EXPERIMENT, THIS MAC ONLY, NEVER PUSHED. Pure: no DOM, no three.js (the bot runs it in Node).
-// Its level: levels/between-messages-hood.mjs. Its data: game/experiments/between-messages-street/step2/level.data.mjs (bake.mjs, from step 1's
-// real houses, lamps and light model). Nothing in the old Between Messages modes is changed; the way he moves is the lights version's
-// (modes/between-messages-lights.mjs, the movement Chikin liked: D-20261118-76/-77), re-made here for a neighbourhood that is real:
-//   * THE SCREEN SCROLLS ON THE SONG, at a SNEAK: the song's clock is lay.mjs KEYS (2.8 m/s on average, 1.2 under the alley floods, a near
-//     stop at the pole, a dash only across a road). The street no longer waits for him (the lights version held it while he stood): at a
-//     sneak the screen leaves a standing burglar in 3 to 5 s, time to stop, spin and take a house. The lamps are where they are.
-//   * WHAT HE STANDS ON IS WHAT IS THERE: lawns, porch decks, porch roofs, fence tops, garage roofs, the shop's parapet, the phone line (step
-//     1's checks: all hold 9.1 kg). Solid things (a porch deck, a fence, a garage, the shop) stop him below their top: he hops up (canon ↑,
-//     the flip carries him two tiers: deck -> porch roof). A step under 0.45 m (a kerb, a bungalow's deck) he just steps up.
-//   * LIGHT IS WHAT HE AVOIDS (D-20261118-77). On Chikin's taps a real dark lamp snaps on (a window, a porch light, a garage flood). A TELL
-//     first (1 s: a shadow crosses the curtain, the filament warms; a flood's sensor blinks): the view draws it. On: wherever its light really
-//     lands on him (baked: >= 1 lx at his middle, through its own window, blocked by anything solid), he is SEEN. Ducked (↓) his middle is
-//     lower: a porch rail, a fence, a roof's edge can hide him then. In his glitch (Space) he is not there to be seen. In the air he can be.
-//   * THREE STRIKES (D-20261117-82): each time he is seen the neighbourhood wakes a little (heat); the third time he is caught and goes back
-//     to the last house he took. Taking a house calms it. Left alone it settles. Nothing falls toward him (D-20261118-77): no pots.
-//   * STOP AND SPIN BY A HOUSE = DOWNLOAD IT (D-20261117-71): hold ← by one of the eight houses (on whatever he stands on), in the dark: he
-//     spins, its life comes down to him. Glitch + ← together = he phases where he stands (the costume's power, D-20261118-57, D-86).
-//   * A MESSAGE ON THE PHONE LINE (chorus 2, "a file you can't hold"): it travels the wire; he takes it spinning ON THE MOVE (→ tapped twice
-//     and held, or his flip), like the lights version (Chikin: "you should have to spin while you move sometimes").
-//   * "gone." (176.14): he is gone; nothing can see him; every house blazes without him. The song ends; the level ends with it.
 import { makeScore } from '../score.mjs';
-import LV from '../../../../../game/experiments/between-messages-street/step2/level.data.mjs';
+import LV from '../../../../../level-parts/between-messages-street/step2/level.data.mjs';
 export { LV };
 const DT = 1 / 120, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const MU = LV.MU;
@@ -128,8 +106,6 @@ export const mode = {
     const upEdge = !!inp.J || (!!inp.Uh && !s.upWas); s.upWas = !!inp.Uh;
     const L = !!inp.Lh, R = !!inp.Rh, gone = t >= G.GONE; s.gone = gone;
     if (s.blink > 0) s.blink = Math.max(0, s.blink - DT);
-    // SPACE: his glitch, canon (the engine's tear: s.blink / s.blinkFrom / s.glitchAt / s.phase). With → it is a little hop forward; with ↑ up;
-    // with ← he phases where he stands (the costume's power: glitch + back, D-20261118-57 / -86).
     if (inp.G && !gone && (s.glitchAt == null || t - s.glitchAt >= G.GCOOL)) { s.blinkFrom = { x: s.x, y: s.y }; s.blink = 0.22; s.glitchAt = t; s.glitchKind = 'blink'; s.glitches = (s.glitches || 0) + 1;
       const bx = L ? 0 : R ? 1 : 0; if (bx) { const nx = s.x + bx * G.BLINK; if (!blockedAt(Pp, s.x, nx, s.y)) s.x = nx; }
       if (inp.Uh && !bx && !L) { s.y += G.BLINK * 0.6; s.ground = false; s.sup = -1; s.vy = Math.max(s.vy, 0); s.lastGround = -9; } }

@@ -32,12 +32,6 @@ hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦ERR:418¦~//~¦%_?!%
 //      bone  squash / stretch about the pivot (sy, sx), shear (his top behind his feet), then down to his feet
 //       spud the model, untouched
 //
-// Every call into the model, in order, every step (ENGINE.md section 4):
-//   before step:  state.squash.to = 1 (cancels the model's breath sine exactly), state.leanX.to = 0, turnTo(yaw), glitch(k)
-//   step(time, 1/60)   or skipped while every model spring is at rest (level of detail C: he costs 0 ms of deform)
-//   after step:   spud.position.x and spud.rotation.z put back to 0 (position and roll are the rig's)
-//   never:        place, hop, land, jumped, duck, spin, snap
-// Game-feel and physics engineer (seat 3).
 import { DT, HZ } from './clock.mjs';
 import { IDX } from './channels.mjs';
 

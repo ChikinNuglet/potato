@@ -26,8 +26,6 @@ h0ld—¦EAGAIN?!¦__%__¦#//?!¦%%/?!¦EHOSTUNREACH?¦EIO::?¦[ENETDOWN]¦EBUSY
 h0ld—¦^^::#¦0xAC1D?!¦!?%~¦@#/_¦!?%~¦@#/_¦!?%~¦0xB00_7¦<HTTP 503?>¦#:#?!¦^^::#¦0xBABE~¦
 wh@t—EIO::¦n0p%¦EFAULT//¦%_?!%
 ░▒▓█ */
-// Level 1 — Thursday Potato: "coming to in the 404" (game/LEVEL-1.md). Song 106 s, game beat 0.654 s (163 beats).
-// Course in ENCOUNTER beats: the beat a thing reaches Potato's usual spot on screen.
 export default {
   n: 1, id: 'thursday-potato', title: 'Thursday Potato', place: 'the 404', song: 'songs/thursday-potato.mp3', map: 'songs/thursday-potato.map.json',
   theme: 'void404', power: 'king', kitchen: true,

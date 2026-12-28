@@ -26,12 +26,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xAC
 @#/_¦__%__¦ERR:418¦%_?!%¦^^::#¦0xBABE~¦0xAC1D?!¦brzzk¦loadi—zz¦EILSEQ::¦
 Limited-time offer: a brain cell with free shipping.
 ░▒▓█ */
-// Level 8 — No Answer, THE RUNNER (Night Shift Detectives, Nov 4). Behind ?noanswer=runner; the old level is untouched
-// (run/saved/no-answer-before-runner/). Chikin: "if we can make this a runner, we have something good. What stays, a darker
-// setting and the need of a flashlight… the key point of finding a password is what drives the level" · "use the movie as a
-// template for the aesthetics and storytelling". The crew's plan: levels/no-answer-runner/PLAN.md (DESIGN, LIGHTING, STORY,
-// STORY-READ, JOKES beside it). All times are song seconds, on the sung WORDS (words/delivery/no-answer.json).
-//
 // THE CASE OF THE BIGGEST DOOR. Black city, thin teal line art, ONE warm-white cone from the torch in his hatband, and the
 // ENTER MASTER PASSWORD box in the sky (top right) as the moon: the only goal, on screen all song. He runs. Whatever the beam
 // finds feeds the box: LEADS (warm glint) pin a card, he types the guess, DENIED, the light steps down; BLANKS (cold glint,
@@ -61,9 +55,6 @@ Limited-time offer: a brain cell with free shipping.
 //   161.66     "no answer" ⚡ UNLOCKED. the doors open one a beat, the first warm light · 167.42 "still here" · ~170 `> nobody ever set one.`
 //   172.85     inside         an empty room of screens, each one his small purple side-eye. 181.0 the end
 //
-// TEXT: the box (ENTER MASTER PASSWORD, his guesses, DENIED, UNLOCKED), THU on the calendar, the page's own field + its red 42.,
-// the faint lyric line top centre (SURE + LIKELY lines only), three lowercase thoughts in faint purple (DRAFTS for Chikin).
-// The look: modes/no-answer-runner.mjs (the box, cards, cone overlay, his glitches) + story-no-answer-runner.mjs (the city, the dark).
 import { parseWords as kitParse } from './kit.mjs';
 import { story } from './story-no-answer-runner.mjs';
 import { mode, modeView, hunt, retryAt, SHARED } from '../modes/no-answer-runner.mjs';

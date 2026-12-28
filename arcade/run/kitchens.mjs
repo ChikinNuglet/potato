@@ -25,17 +25,7 @@ h0ld—¦[ENOBUFS]¦[ETIMEDOUT]¦EHOSTUNREACH?¦0xAC1D?!¦EIO::?¦ERR:418¦EFAUL
 h0ld—¦[HTTP_404]¦%_?!%¦0xB00_7¦@#/_¦%_?!%¦0xBABE~¦<HTTP 503?>¦#//?!¦@_@?!¦0xAC1D?!¦^^::#¦!?%~¦
 th1nk…k¦n0p%¦<HTTP 503?>¦0xBEEF//bzz
 ░▒▓█ */
-// kitchens.mjs — Potato's kitchen, re-imagined for each of the album's ten songs (Chikin: "can you make origina kitchens and
-// icons for the different costumes"; then "for the kitchen can you take away the menu, you can narrow it to ten costumes,
-// each representing a song, with a door to the left of the screen that you walk through to start the level").
-// The kitchen IS the menu: glitching changes his costume + the room + the song; the door on the left starts that song.
-// Every room is painted in the same composition so he stands in it (window left, table centre with a lamp over it, counter
-// + fridge right; he stands at about (575, 707) on this 1600x900 canvas, ~220 tall), then squeezed into x 200..1416 so the
-// left wall can hold the DOOR (dressed for each room) with the song's sign over it (world text: its number + name), and the
-// right wall the WATCH door (the song's demo, hands-off).
-// House style (Vega's stickers): thick dark ink, flat fills with one cel-shade band, warm light. Purple is his glitch only.
-// STYLES[i] (album order, one per song) = { id, level, name, outfit (slug | null), badge, door, paint(ctx, t, lit, o), icon(ctx, size) }.
-const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();   // NO WHITE LINES (Nov 5, D-20261105-09): the white sticker borders are off; ?border=1 shows the old ones to compare
+const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();
 export const INK = '#120a05', WARM = '#ffcf8a';
 export const rnd = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
 const TAU = Math.PI * 2;
@@ -219,11 +209,6 @@ S.push({ id: 'disco-legend', name: 'the disco', outfit: 'disco-legend', badge: '
     x.fillStyle = 'rgba(18,10,5,.3)'; x.beginPath(); x.arc(cx + 10, cy + 10, R, 0, TAU); x.arc(cx, cy, R + 20, 0, TAU, true); x.fill(); x.restore();
     x.beginPath(); x.arc(cx, cy, R, 0, TAU); stroke(x, { lw: 5 }); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(74, 18); x.lineTo(77, 27); x.lineTo(86, 30); x.lineTo(77, 33); x.lineTo(74, 42); x.lineTo(71, 33); x.lineTo(62, 30); x.lineTo(71, 27); x.closePath(); x.fill(); x.lineWidth = 2.5; x.stroke(); } });
 
-// 9. the tin robot: Turn Me Off's room (Chikin: "kitchen will need redone, think jetsons or fantastic 4") — a 1960s space-age kitchen
-// of OUR OWN in that era's style (no show's characters, logos or looks): a bubble window on a sky city with flying cars, a boomerang
-// formica counter, atomic starbursts, chrome + mint / coral / cream / turquoise, push buttons and big dials, a flying-saucer lamp over
-// a tulip table, a meal-pellet dispenser fed by a whooshing glass tube, a little round TV on a stalk. And it's bedtime out there (the
-// song is a toy room at bedtime, him a wind-up toy): the sky's gone to dusk, the moon's up, the starburst clock says nine.
 const RF = { coral: '#ff7a62', cream: '#fff0cf', teal: '#2fb5ac', chrome: '#cdd6df', steel: '#9aa6b3', mustard: '#f4c04a', red: '#e8463a', glass: '#d5f1f0', screen: '#24352f' };
 const OVAL = () => 1 / ROOM.sx;   // (the room is squeezed sideways to fit the doors: round things here are drawn this much wider so they still read round)
 function burst(x, cx, cy, r, n, col, o = {}) {   // an atomic starburst: spokes of two lengths, a ball on every tip
@@ -927,17 +912,6 @@ S.push({ id: 'suit-tie', name: 'the break room', outfit: 'suit-tie', badge: '#2c
     x.strokeStyle = '#8c1c1a'; x.lineWidth = 4; for (let k = 0; k < 6; k++) { x.beginPath(); x.moveTo(30, 40 + k * 10); x.lineTo(70, 30 + k * 10); x.stroke(); } x.restore(); poly(x, [[45, 32], [55, 32], [64, 72], [50, 88], [36, 72]], 'rgba(0,0,0,0)', { lw: 5 });
     poly(x, [[42, 20], [58, 20], [55, 33], [45, 33]], '#a8241e', { lw: 4 }); } });
 
-// ---------- the props (Chikin, Nov 1: "we need the kitchen to be interactive") ----------
-// Each room lists things he can use, in the room's own (unsqueezed) coordinates:
-//   { id, kind: 'switch' | 'knock' | 'hop' | 'bump', x0, x1 (where he reaches it / stands on it), y0, y1 (the tap box; or hit: [x0, y0, x1, y1]),
-//     top (a surface he can land on), seat ([x0, x1] to stand on, if narrower), standIf(s, t), bump (walking into it sets it off),
-//     lamp (it's the room's light: drives `lit`), startOn, auto (switches itself off after n s), gravity (on = floaty jumps),
-//     sfx: { on, off, land, bump, done }, face: { on, off, land, bump, done } ([name, seconds]), after: { on: [[delay, sfx]] },
-//     loop: { every, first, sfx, face } (while it's on), hint: [x, y] (where the little sparkle sits when he's next to it) }
-// intro.mjs owns the rules (walk into it, hop onto it, E / a tap next to it) and keeps one state per prop:
-//   { on, t0 (last switch / knock / bump), land (when he last landed on it), lx (where), n }
-// and hands them to the room's painting as P[id], so each room draws its own reaction in its own style.
-// They all reset with the glitch to the next look. Nothing here glitches purple: that's his.
 export const Z = Object.freeze({ on: false, t0: -99, land: -99, lx: 0, n: 0 });
 const ON = Object.freeze({ on: true, t0: -99, land: -99, lx: 0, n: 0 });
 const since = (s, t) => t - s.t0, landed = (s, t) => t - s.land;
@@ -1193,7 +1167,7 @@ function ffLocker(x, k) {   // the locker's lower door swings open (hinged on th
     const la = -0.55 + 1.1 * bk; x.save(); x.translate(1404, 444); x.rotate(la); box(x, -5, -58, 10, 58, '#c3cad2', { r: 4, sh: 'r', f: 0.4, lw: 4 }); circ(x, 0, -60, 11, bs.on ? FF.green : FF.red, { lw: 4 }); x.restore(); circ(x, 1404, 444, 8, '#5b636e', { sh: 'n', lw: 3 });
     // the board: DAYS WITHOUT A FACT, and the digit that flips up to 1 now and then and snaps right back to 0
     const cy = (t + 2) % 7.5, up = cy < 0.25 ? ez(cy / 0.25) : cy < 1.3 ? 1 : cy < 1.42 ? 1 - (cy - 1.3) / 0.12 : 0, sq = Math.abs(Math.cos(up * Math.PI)), dig = up > 0.5 ? '1' : '0', shake = cy > 1.42 && cy < 1.8 ? Math.sin(cy * 60) * 2 * (1.8 - cy) / 0.38 : 0;
-    if (ffArt('sign_days')) {   // Chat's painted sign over the counter; the flip card sits on its printed 0. The locker's board gets the fact checker's REJECTED notice.
+    if (ffArt('sign_days')) {
       ffPic(x, 'sign_days', 1080, 182, 400, 100); ffPic(x, 'sign_quality', 440, 298, 260, 60);
       const dx = 1080 + 0.441 * 400 * unsq(x) + shake, dy = 182; box(x, dx - 13 * unsq(x), dy - 24 * sq, 26 * unsq(x), 48 * sq, '#f2c230', { r: 3, sh: 'n', lw: 3 }); if (sq > 0.2) { x.save(); x.translate(dx, dy); x.scale(1, sq); ffText(x, dig, 0, 1, 30, dig === '1' ? FF.green : INK, { w: 800 }); x.restore(); }
       if (!ffPic(x, 'stamp_rejected', 1525, 213, 84, 60, -0.18)) ffText(x, '?', 1525, 213, 30, FF.red, { w: 800 }); }
@@ -1342,14 +1316,6 @@ function poster(x, s, t) {   // knock it crooked: the one circle rolls down into
     const ma = landed(P.table || Z, t); if (ma >= 0 && ma < 0.7) { const u = ma / 0.7; for (let i = 0; i < 6; i++) { const vx = (i - 2.5) * 56, r = 9 - Math.abs(i - 2.5) * 1.4; circ(x, 837 + vx * u, 522 - 120 * u + 190 * u * u, r * (1 - 0.3 * u), '#5a3a20', { sh: 'n', lw: 3 }); } if (u < 0.5) poly(x, [[815, 520], [826, 496 - 30 * u], [837, 512], [848, 490 - 30 * u], [859, 520]], '#6a4426', { lw: 3 }); } };   // (a crown of coffee, then fat drops)   // he lands on the table: the coffee jumps out of the mug
 }
 
-// ---------- the door (Chikin: "a door to the left of the screen that you walk through to start the level") ----------
-// Each room is squeezed into x 200..1416 (round things kept round, see squeezable); the strip left of it is a plain stretch of
-// the room's own wall (STRIP, mirrored so it meets the room without a seam), and the door stands in it, dressed for the room, with the song's sign over it (number, name, and a lamp
-// that's lit once you've finished the song). The name comes in as the videos' glitch text on every change, then settles.
-// THE WATCH DOOR (Chikin: "I need a demo option for each in the kitchen, make it a door to the right, I need to watch without figuring
-// out what i am doing" + "this way I can see if you are beating it by cheesing"): the room now squeezes into x 200..1416 so the right
-// wall gets a strip of its own (plain wall again, never a copy of the fridge) with a second door in it, dressed the same, signed
-// WATCH. Through it the song's demo plays hands-off from the top, the whole song (intro.mjs: the same as the O key).
 export const ROOM = { ox: 200, sx: 0.76 };
 export const DOOR = { x0: 30, x1: 202, y0: 300, y1: 640 };    // the doorway (the casing sits round it)
 export const SIGN = { x0: 12, x1: 296, y0: 144, y1: 284 };
@@ -1489,7 +1455,6 @@ function plate(x, d, t, G) {   // a sign's plate, dressed for the room (strings,
 function wsign(x, st, t) {   // over the watch door: a play mark and WATCH, in the song sign's lyric green (world text)
   const G = WSIGN, cx = (G.x0 + G.x1) / 2, cy = (G.y0 + G.y1) / 2; plate(x, st.door, t, G);
   const tx = G.x0 + 36; poly(x, [[tx - 9, cy - 14], [tx - 9, cy + 14], [tx + 15, cy]], LY.color, { lw: 4 });
-  // the demo door is "machine learning" (Chikin: the demo is something Potato uses — the machine plays it, you watch it learn)
   x.save(); x.textBaseline = 'middle'; x.textAlign = 'center'; x.lineJoin = 'round';
   const room = (G.x1 - G.x0) - 70, words = ['machine', 'learning']; let size = 26; x.font = MONO(size);
   while (size > 14 && words.some(w => x.measureText(w).width > room)) { size -= 1; x.font = MONO(size); }
@@ -1583,7 +1548,7 @@ for (const st of S) {
       try { propMarks(ctx, st, t, P, o); } finally { ctx.__sq = 0; ctx.restore(); } }
     doorway(ctx, st, t, o ? o.open || 0 : 0); sign(ctx, st, t, o);
     ctx.save(); ctx.translate(WDOOR.x0 + WDOOR.x1, 0); ctx.scale(-1, 1); doorway(ctx, st, t, o ? o.open2 || 0 : 0, WDOOR); ctx.restore(); wsign(ctx, st, t); ctx.restore(); };
-  st.icon = (ctx, size = 48) => { ctx.save(); ctx.scale(size / 100, size / 100); ctx.lineJoin = 'round'; ctx.lineCap = 'round';   // a round sticker badge: ink ring, the colour, the costume's key shape (the old white border only with ?border=, D-20261105-09)
+  st.icon = (ctx, size = 48) => { ctx.save(); ctx.scale(size / 100, size / 100); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     if (OLD_WHITE) { ctx.beginPath(); ctx.arc(50, 50, 49, 0, TAU); ctx.fillStyle = '#fbf6ec'; ctx.fill(); } ctx.beginPath(); ctx.arc(50, 50, 44.5, 0, TAU); ctx.fillStyle = INK; ctx.fill();
     ctx.beginPath(); ctx.arc(50, 50, 40, 0, TAU); ctx.fillStyle = st.badge; ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle = dk(st.badge, 0.28); ctx.beginPath(); ctx.arc(62, 62, 40, 0, TAU); ctx.arc(50, 50, 60, 0, TAU, true); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.beginPath(); ctx.ellipse(36, 26, 18, 8, -0.6, 0, TAU); ctx.fill(); ctx.restore();

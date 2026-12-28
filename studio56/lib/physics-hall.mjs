@@ -25,28 +25,6 @@ EIO::?¦0xBABE~¦EAGAIN?!¦EAGAIN?!¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦
 h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦ERR:418¦0xBABE~¦__%__¦0xAC1D?!¦0xB00_7¦0xAC1D?!¦@#/_¦
 ERR:418¦ERR:418¦[HTTP_404]¦0xB00_7¦ERR:418¦[EINTR]¦//_?!¦zzrrp¦look—ook…
 ░▒▓█ */
-// physics-hall.mjs: THE SHOWCASE OBEYS THE STUDIO'S PHYSICS (Studio 56, Nov 28 2026, D-20261128-63).
-// Chikin: "all of the items should obey the physics too, of the studio, so if you pick stuff up, its in the studio, understand?"
-// Potato: "a museum where you can knock the rope over and pick up the lava lamp. nothing glued down, nothing faked."
-//
-// The studio's own engine, copied UNCHANGED from game/assets3d/physics/src/ into ./engine/physics/src/ (world.mjs, rigid.mjs, colliders, vec,
-// dmath): a spudphys World at 60 steps a second, one Rigid (XPBD rigid bodies: Mueller et al. 2020; contact manifolds: Catto 2007) with
-// 16 substeps. g = 9.81 (the engine's default 21.6 is the runner game's; this hall is real).
-//   STATIC: the floor, walls and ceiling as planes (infinite: the two doorways are closed to bodies, you press the moor door to go through);
-//           every solid box in room.mjs BOXES (plinths + brass tops, the carpet, the wormhole stand, the frames, the panel cases, the ledge).
-//   OBJECTS: every exhibit the crews built, ONE rigid box each, sized from its drawn meshes' bounds (its base clamped at its own origin), its
-//           weight = its own stats.mass_kg (the crews' parts x the shelf's densities). Rigid has no compound bodies: a book beside a lamp moves
-//           with its lamp (a GAP). Wall-hung things stay put: the two drawings (their frames are baked into the wall), the doorway, the worm hole.
-//   FRICTION: stock/touch.mjs's pair() (its FRICTION rows; else the geometric mean of the two materials' own rows; else 0.5 / 0.4) plus the
-//           PAIRS below, each labelled. An object touches with its heaviest material (GUESS: what it stands on is not recorded).
-//   YOU: Potato's body, 9.07 kg (his canon 20 lb), eye 1.55 m (room.mjs START): a 0.5 x 1.58 x 0.5 m box from 0.12 m to 1.70 m that cannot
-//           turn over (Rigid has no capsule: a GAP; the box's corners reach 0.35 m on the diagonals). It is held 12 cm off the floor by its legs
-//           (a stiff vertical spring that also carries its weight: OURS), so you step over a stanchion's 14 mm base and the carpet's edge. You walk by your feet's grip on the floor: up to mu 0.6 x your
-//           weight = 53 N (GUESS: rubbery skin on concrete), so you push light things and stanchions, and heavy ones push back.
-//   HANDS (usable, never seen: handbook 1): a spring from the thing's centre to a point in front of your eye; its pull is capped at 15 kg x g
-//           = 147 N (OURS: what a body Potato's size lifts) and its twist at 22 N m (OURS: that pull on a 15 cm lever). Heavier than 15 kg:
-//           it pulls, it can't lift.
-//   SLEEP: a group at rest for 0.6 s is frozen (made fixed, its joints set aside) until something moving touches it, or you grab it.
 import { World } from './engine/physics/src/world.mjs';
 import { Rigid } from './engine/physics/src/rigid.mjs';
 import { SHELF_FRICTION } from './physics-data.mjs';
@@ -172,7 +150,7 @@ export function makeHallPhysics({ T, scene, thing, optics, objects, BOXES, ROPES
       for (let i = 0; i < 3; i++) tq[i] += dmp[i]; const tl = Math.hypot(...tq), cap = HANDS.torque + LIFT * Math.hypot(rx, ry, rz); if (tl > cap) { const k = cap / tl; tq[0] *= k; tq[1] *= k; tq[2] *= k; }
       b.extT = tq; return; }
     // the hand's twist: stands it upright (the turn that takes its up axis to the world's up), heading kept, its spin about up stopped
-    const R9 = b.R, ux = R9[3], uy = R9[4], uz = R9[5], ax = -uz, az = ux,   // axis = up x Y (fixed Nov 28: the sign was flipped and tipped carried things over)
+    const R9 = b.R, ux = R9[3], uy = R9[4], uz = R9[5], ax = -uz, az = ux,
       sn = Math.hypot(ax, az), ang = Math.atan2(sn, uy);
     let wx = 0, wy = 0, wz = 0; if (sn > 1e-6) { const k = Math.min(4, ang * 6) / sn; wx = ax * k; wz = az * k; }
     const dw = [(wx - S[o + 10]) / 0.1, (wy - S[o + 11]) / 0.1, (wz - S[o + 12]) / 0.1], tq = IW(b, dw, [0, 0, 0]), tl = Math.hypot(...tq);

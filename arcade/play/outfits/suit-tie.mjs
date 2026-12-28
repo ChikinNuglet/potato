@@ -25,9 +25,6 @@ h0ld—¦[EOVERFLOW]¦[ENETDOWN]¦[ETIMEDOUT]¦EHOSTUNREACH?¦%%/?!¦EHOSTUNREAC
 h0ld—¦#:#?!¦#:#?!¦!?%~¦@#/_¦0xBABE~¦!?%~¦!?%~¦@#/_¦%_?!%¦<HTTP 503?>¦<HTTP 503?>¦0xB00_7¦13?37!¦
 88::13¦sszzt¦MOOD_DRIVER_MISSING?
 ░▒▓█ */
-// suit-tie (3D) — Thursday Potato's "Manager in the chair" look (Chikin: "glitch him to a suit and tie and then back").
-// A charcoal suit jacket wrapped round him from the shoulders down, a deep V at his front showing a white shirt with collar
-// points and a red tie, wide lapels, two buttons, a pocket square, a back seam. No hat: his face stays his.
 import { painter, fu, W, INKU, INK, RM, ARC, clamp, lerp } from '../outfits3d.mjs';
 
 export default function build(H) {

@@ -1,7 +1,7 @@
 {
  "format": "potato-behaviour",
  "version": "1 round3",
- "by": "Behaviour Designer, team Not A Screensaver (Design round: Last Five; Build round: the seat after, Nov 11 2026)",
+ "by": "Behaviour Designer, team Not A Screensaver (Design round: Last Five; Build round: the seat after)",
  "what": "How Potato behaves, written as data. A small engine of ours reads this file (and direction.json for the feel numbers) and runs him locally with no live brain. Nothing in here knows about a desktop: the host (desktop pet, game, door page) turns its own inputs into the events listed under inputs, and that is the only join. Plain-words manual: design/BEHAVIOUR.md.",
  "units": {
   "time": "seconds unless the key ends in _ms",
@@ -131,7 +131,6 @@
   "rule": "The behaviour layer is a pure function of (this file, direction.json, seed, the timed list of input events, the overnight state passed in). Same four things in, same timeline out, on any machine.",
   "generator": "mulberry32. One stream per Potato: seed XOR a 32-bit hash of the Potato's id. Every draw (which behaviour, every range, every side flip, every variant) comes from that stream in a fixed order. No Math.random, no wall clock, no frame count: time is the fixed 60 Hz step count.",
   "seed_sources": "bench.html?seed=1234 for strips; the pet uses the launch time as its seed and writes it in the trace header so any moment can be replayed.",
-  "fast_run": "The picker must run without rendering: simulate(seconds, seed, events) returns the timeline (time, potato, behaviour or reaction id, dominant mood, mood weights). tools/behaviour_check.py is a reference copy of the pick rule in Python that does this today and counts repeats.",
   "repeat_test": {
    "minutes": 10,
    "seeds": 20,
@@ -143,10 +142,7 @@
     "picks_matching_dominant_mood_at_least": 0.65,
     "longest_repeated_run_of_his_own_choices_at_most": 2
    },
-   "measured_design_round": "Nov 11, tools/behaviour_check.py, idles only (reactions stood in for by their mood pushes), 20 seeds x 3 scenarios (watched, bothered, alone) = 60 runs. 10 min: 0 back-to-back, 0 repeated triples, worst share 7.7%, 23 to 36 distinct behaviours a run, 74 to 84% of picks on-mood; time at home averages 56% watched, 38% bothered, 64% alone (single runs range from 19% to 89%). 60 min: 0 and 0 again, 37 to 47 distinct, worst share 6.9%. min_distinct started at 25 and was moved to 22 after measuring (worst run 23): said here so nobody thinks it always passed. Not measured: anything with reactions, a crowd, or a personality.",
-   "pass_if_note": "Pass marks re-measured in the Build round IN THE ENGINE (engine/behaviour/tools/life.mjs: the real brain.mjs on a paper body, and tools in strips/behaviour for the bench run). With the slower pace a ten-minute life has far fewer picks, so min_distinct_behaviours was re-set from the measurement and the old 22 no longer applies. Set Nov 11 from measured_build_round: worst run did 20 different things (mark = that minus 2) and matched its mood on 69% of picks (mark 65%; the Design-round mark was 70% on 50 picks a run, a run now has about 40).",
    "measured_build_round": {
-    "how": "engine/behaviour/tools/life.mjs: the real brain.mjs on the paper world (no model, a body that is only a position). Nov 11.",
     "watched": {
      "seeds": 20,
      "minutes": 10,
@@ -224,7 +220,6 @@
     }
    },
    "measured_build_round_crowd": {
-    "how": "engine/behaviour/tools/life.mjs: the real brain.mjs on the paper world (no model, a body that is only a position). Nov 11.",
     "watched": {
      "seeds": 20,
      "minutes": 3,
@@ -369,7 +364,6 @@
     }
    },
    "measured_round3": {
-    "how": "engine/behaviour/tools/life.mjs: the real brain.mjs on the paper world (no model, a body that is only a position). Nov 11.",
     "watched": {
      "seeds": 20,
      "minutes": 10,
@@ -489,7 +483,6 @@
     }
    },
    "measured_round3_crowd": {
-    "how": "engine/behaviour/tools/life.mjs: the real brain.mjs on the paper world (no model, a body that is only a position). Nov 11.",
     "watched": {
      "seeds": 20,
      "minutes": 3,
@@ -1232,7 +1225,6 @@
     7,
     16
    ],
-   "paced_by": "Chikin, Nov 12 2026 night: \"his model doesnt glitch on its own, hes supposed to glitch, it can be more subtle when hes just chilling or strolling\". Was every 170 to 225 s, first at 60 to 140 s (round 3). The measured own_glitches counts in this file are from the old pace.",
    "carrier_move": "late_twitch",
    "note": "Round 3 (director B1: he is a glitch character; one small purple flicker of his own at least every 3 to 4 minutes). When due, the picker is asked for a behaviour tagged self_glitch (glitch_flicker, aftershock_twitch, hiccup_glitch; try_the_glitch when you are gone). The animator claims the glitch channel and has no glitch verb, so until she gives one an idle glitch beat plays carrier_move (her own stepped purple twitch). A zap resets the clock. off: on = false."
   }
@@ -10044,8 +10036,7 @@
   "note": "Up to five in one scene. One is on the real brain, the rest run this file alone, each bent by a personality. A kitchen at 2 am, not a chorus line.",
   "max": 5,
   "who_is_who": {
-   "real": "One Potato, tan, may take words from the real brain. For movement it runs this same file like the others; the brain may only ASK for a behaviour by id (request), and the ask goes through the same picker rules and the same stage.",
-   "script": "Up to four. Each is given one personality id from game/personalities/first-batch.json, no two the same."
+   "real": "One Potato, tan, may take words from the real brain. For movement it runs this same file like the others; the brain may only ASK for a behaviour by id (request), and the ask goes through the same picker rules and the same stage."
   },
   "notice": {
    "radius_body_widths": 3.5,
@@ -12151,7 +12142,6 @@
   }
  },
  "personalities": {
-  "note": "How a script Potato's entry in game/personalities/first-batch.json BENDS this file. Nothing is forked: same idles, same reactions, same ladders. Five fields of the entry are read, nothing else.",
   "reads": {
    "change.dial + change.move": "Looks up dials below; every number in the dial is scaled by move / 2.",
    "tell.face": "His carriage face blends 0.25 toward it in every mood, and one 'tell' beat is added to his holds about once a minute: face to tell.face at k 0.7, hold 1 to 2 s, back.",
@@ -12470,7 +12460,6 @@
   "in_the_game": "The game passes its own save (or nothing). The desktop keeps one small local file. Nothing personal is stored: six numbers, three counters and a time."
  },
  "build_round": {
-  "note": "What changed after the Design round, and who asked. Run by engine/behaviour/ (brain.mjs). Edits are scripted in engine/behaviour/tools/patch_build_round.py.",
   "changes": [
    "pace: moods.list.*.body_gap_s added; gap_s is now the EYES (micro) clock only (Potato seat, director's ruling 11)",
    "whims may push only nosy, fed_up, low_power (Potato seat)",
@@ -12538,7 +12527,6 @@
   "spots_note": "at = 0..1 across the floor he can stand on. Also offered when they exist: under_hole, under_crack (engine/fx.mjs where())."
  },
  "round3": {
-  "note": "What changed in round 3 (notes on draft 1), and who asked. Scripted in engine/behaviour/tools/patch_round3.py; the Build-round file is tools/behaviour.build-round.json.",
   "changes": [
    "first_minute.seconds 60 -> 20 (director B2). In a crowd it stays 15.",
    "moods.pace: body_gap_cap_s 45 (hard), quiet_stretch_s 60-120 -> 32-42; body_gap_s unbothered 20-45 -> 16-34, low_power 25-60 -> 18-36 (director B1)",

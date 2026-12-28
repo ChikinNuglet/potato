@@ -25,18 +25,6 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 0xAC1D?!¦!?%~¦^^::#¦@#/_¦::?!::¦0xAC1D?!¦0xAC1D?!¦~//~¦ERR:418¦9x9—m@yb_e¦ret_r_y¦
 m33t_em0tional_err0r_l0gs_t0night¦0x10_??
 ░▒▓█ */
-// audio.mjs: THE HALL'S OWN ACOUSTICS (Claude Opus, Nov 28 2026). Chikin: "make sure his noise matches with the physics of the room".
-// One shared output for every sound in Studio 56 (Potato's steps, the stanchions, the bell, the cyclotron's hum, the tank): each sound is
-// played dry from where it happened (1/r to the listener, its delay r/c) and through ONE room response worked out from the room itself:
-//  - REVERB TIME per octave band by SABINE: T60 = 0.161 V / A, A = sum(S_i x alpha_i) + 4 m V (air absorption), from the room's own box list
-//    (room.mjs BOXES: every surface's area and material) and absorption coefficients per material and band (RECALLED from standard tables,
-//    labelled below: a GAP until the shelf has measured ones);
-//  - EARLY REFLECTIONS by the IMAGE-SOURCE method for the room's box (first and second order off the six walls), each attenuated by its walls'
-//    (1 - alpha) and 1/r, delayed r/c;
-//  - the LATE tail: noise decaying at each band's T60 (the standard statistical tail), summed with the early part into one impulse response,
-//    convolved in the browser (a ConvolverNode). Recomputed per listener position only on request (the room is fixed; OURS: one response
-//    from the middle of the hall, said).
-// The speaker waits for the visitor's first press (browsers block sound before it).
 import { BOXES, ROOM } from './room.mjs';
 
 const C = 343, BANDS = [125, 250, 500, 1000, 2000, 4000];

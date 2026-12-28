@@ -25,13 +25,6 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 <HTTP 503?>¦<HTTP 503?>¦~//~¦@#/_¦__%__¦__%__¦~//~¦[HTTP_404]¦#:#?!¦ERR:418¦0xAC1D?!¦buff%ring¦
 2x_09¦Your cloud storage misses you. Desperately.¦l0cal_s1ngles_in_y0ur_c@che
 ░▒▓█ */
-// eye-lamp.mjs: THE EYE'S LAMP (Studio 56 hall, spot `eye-lamp`; team of one, Nov 28 2026; game/experiments/studio56-room/eye-lamp/).
-// Chikin: "Larva eye: the lamp it steers toward."
-// A small desk lamp on the pine lamp table, switched on, its shade turned to the larva's tank. Parts and weights: eye-lamp/spec.json (made by
-// larva-tank/make.mjs: volume x the shelf's densities). The bulb is the shelf's LED '40W-eq' (electric.mjs: 6 W, 450 lm) with the shelf's
-// measured-type white LED spectrum (optics lamp('led4000'), CIE LED-B3; which product: GUESS). Its light in the hall is a three.js spot light
-// in candela, the hall's own unit rule: lm x the share that gets out of the shade (GUESS 0.8) / the solid angle of the shade's cone.
-// Press: the hall walks you over and opens its notebook entry (larva-eye: the steering result, results only).
 import { SPOTS } from '../lib/room.mjs';
 import { lamp } from '../../chikinnuglet/lib/optics.mjs';
 export async function build({ T, thing, optics, spot }) {

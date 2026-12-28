@@ -24,10 +24,6 @@ h0ld—¦0xB00_7¦[ENOMEM]¦[ETIMEDOUT]¦EAGAIN?!¦:_:#¦[EINTR]¦ECONNRESET…�
 think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦%_?!%¦%_?!%¦@#/_¦<HTTP 503?>¦@_@?!¦
 __%__¦[HTTP_404]¦@_@?!¦0xAC1D?!¦0xBABE~¦::?!::¦#:#?!¦grrkzt¦[ENOBUFS]¦f1n—e¦[E_EGO_CACHE_STALE]
 ░▒▓█ */
-// boil.mjs: THE POT ON THE BOIL in Chikin's room (team of one, Nov 28 2026; game/experiments/chikins-room/STUDIO-CHECK.md).
-// Chikin: "the stove should be on, with something on the boil. Real bubbles, steam and the bubbling sound, all from the studio's own heat and
-// water physics. Nothing generated." Plain JS, no three.js: the page draws what this says. GENERIC enough to move to the shelf (said in DONE.md).
-//
 // THE HEAT (temperature.mjs, the shelf's water numbers, unchanged): a 1500 W coil (RECALLED: 6-8 in. coil elements are 1200-2600 W), 74 % of
 // it into the pot (RECALLED: the US DOE test figure for electric coil hobs), minus what the pot loses from its side and its open top. Below
 // the boil: m c dT/dt = Q (water's c 4186 J/kgK). At boilingPoint(101325 Pa) = 100.0 C the temperature holds and the rest makes steam:
@@ -72,8 +68,6 @@ export function makeBoil(o = {}) {
   S.toggle = function (on) { S.on = on == null ? !S.on : !!on; return S.on; };
   S.step = function (dt) {
     S.t += dt; S.born.length = 0; const W = S.on ? COIL.watts : 0, Q = W * COIL.eff - lossW();
-    // the knob (Chikin: "is there any way to shut off the boiling water?"): off = no power in the coil. The water then does what water does: the
-    // boil stops at once (no heat in, so no steam), it cools by its own losses, and the coil itself cools toward the room over ~1 min (OURS tau 40 s).
     { const want = S.on ? coilTemperature(COIL.watts * (1 - COIL.eff)) : 20; S.coilC += (want - S.coilC) * Math.min(1, dt / 40); }
     if (S.T < Tb - 1e-6) { S.T = Math.min(Tb, S.T + Q * dt / (S.m * WH.cWater)); S.steam = 0; }
     else if (Q < 0) { S.T += Q * dt / (S.m * WH.cWater); S.steam = 0; }   // at the boil with less heat in than out (the knob off): it stops boiling and cools
@@ -98,8 +92,6 @@ export function makeBoil(o = {}) {
     // RECALLED; + the hot surface's own free convection, h 10 W/m2K over the open top, RECALLED)
     const i0 = Math.round((-POT.r + 0.3) / air.dx), i1 = Math.round((POT.r + 0.3) / air.dx), w = i1 - i0;
     const steamPm = S.steam / air.depth, heatPm = (S.steam * 2010 * (S.T - 20) + 10 * A * (S.T - 20)) / air.depth;
-    // the air runs in 1/240 s steps: at 1/60 s a source this strong makes gas.mjs's condense/evaporate step swing (+-60 C in the source cell,
-    // the plume stalls: found here, Nov 28, logged for the shelf); at 1/240 it is steady (the plume rises 0.3-0.6 m/s, linePlume() says 0.44)
     S.airDebt += dt; while (S.airDebt >= AIR_DT) { S.airDebt -= AIR_DT;
       for (let i = i0; i < i1; i++) { air.add('vap', i, 0, steamPm / w, AIR_DT); air.heat(i, 0, heatPm / w); }
       air.step(AIR_DT); }

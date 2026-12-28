@@ -27,19 +27,6 @@ h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦__%__¦0xBABE~¦[HTTP_404]¦#:#?
 0xAC1D?!¦::?!::¦0xB00_7¦0xAC1D?!¦@_@?!¦loadi—zz¦Meet emotionally available error logs tonight.¦
 b0ot…?¦Your cloud storage misses you. Desperately.
 ░▒▓█ */
-// CONFIDENTLY INCORRECT's curtain. ARTIST-A, the curtain crew (The Seam Crew), Nov 15 2026. Revised by REVISER-A the same day (Potato
-// seat + comedian: strips you can see through, a bigger blank crate, the press bouncing off it harder each time, Kevin's typo approved).
-// The world: THE FACT FACTORY, which can make anything except "i don't know" (levels/confidently-incorrect.mjs). So:
-//  · the cloth is a factory strip curtain: hanging plastic strips, smoky amber, dark slits between them, a few bottoms lifted, ticked
-//    all over by a machine that ticks everything. A strip curtain is a curtain you walk THROUGH without it opening: his move;
-//  · hazard stripes on the header; the stage floor is the conveyor belt, and it runs when the level has loaded;
-//  · in the right wing: shipped crates, stamped red, one addressed to 404 (where the lies go). On top, one bigger plain crate. When
-//    the line runs, the press slams down on it three times, bouncing off a little higher each time, and the stamp never takes: the
-//    cardboard stays blank. (The one real fact.)
-//  · Kevin's question hangs on an order ticket in the left wing: `neipal?`. When the line runs it gets the red tick: the factory
-//    answers a typo with total confidence;
-//  · the QC lamp on the wall turns when it's ready; the controls are safety-yellow stencil on the floor, hazard tape under each move.
-// His line (the comedian's): "never been wrong. it's stamped."   Nothing downloaded. Reduced motion: still belt, still press, still lamp.
 (function () {
   var C = window.PotatoCurtains = window.PotatoCurtains || {};
   var INK = 'stroke="#120a05" stroke-width="4" stroke-linejoin="round"';
@@ -74,7 +61,7 @@ b0ot…?¦Your cloud storage misses you. Desperately.
         '<path d="M34 70 H98 L94 84 H38 Z" fill="#c8321e" ' + INK + '/><path d="M40 84 H92 V90 H40 Z" fill="#7a1d12" stroke="#120a05" stroke-width="3"/></g>' +
         '<g class="ci-hit" stroke="#120a05" stroke-width="3" stroke-linecap="round"><path d="M22 104 l-9 -5 M20 114 l-11 0 M110 104 l9 -5 M112 114 l11 0"/></g>' +
         crate(26, 98, '', 1.33) + crate(4, 164, TO404) + crate(68, 164, TICK) + '</svg>',
-    say: "never been wrong. it's stamped.",   // the comedian's line (Nov 15)
+    say: "never been wrong. it's stamped.",
     dress: function (root) {   // each move its own stencil, hazard tape under it (a phone wraps between moves, never mid-move)
       [].forEach.call(root.querySelectorAll('.pws-ctl span'), function (s) { var p = s.textContent.split(/ ·\s/); s.textContent = '';
         p.forEach(function (x, i) { if (i) s.insertAdjacentHTML('beforeend', '<i class="pws-sr"> · </i>'); var b = document.createElement('b'); b.className = 'ci-pc'; b.textContent = x; s.appendChild(b); }); });

@@ -27,22 +27,9 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦[HTT
 0xAC1D?!¦[HTTP_404]¦#//?!¦0xAC1D?!¦#//?!¦^^::#¦0xB00_7¦@#/_¦krk—pt¦[E_DIGNITY_UNALLOCATED]¦
 th1nk…k¦Limited offer: premium audacity, zero accountability.
 ░▒▓█ */
-// THURSDAY POTATO — the music video: minute one, the inside of his head booting (plan: game/stories/thursday-potato.md).
-// ONE PLACE that fills up round him and never cuts away: black + a cursor → he's born out of his own glitch words → a boot bar →
-// LOADED (the first falling binary) → wires carrying thought on the real kicks → verse 1's thought cards, fed by sparks thrown off
-// him → compiled into POTATO in bulbs (chorus 1) → a tin keeps what he catches, glitched open = the space turns warm (verse 2) →
-// the stage + spotlight → a crown → the bridge's blue-grey selection greys his name ("clearing cache... potato.exe? y/n") → "n." →
-// the reboot → LOAD COMPLETE → black → everything lit gold for the first time → the rain parts, a door of light opens.
-// Two parts: `story` paints the background (a 960x540 canvas behind the course); `thuView` (the level's modeView) paints the
-// foreground (asides, the cue ring, letterbox bars, the blackout, the stage light, the dashed mascot/toy) and the 3D bits on the
-// course (the boot wire, the holes, the edge colour). Both read the sim's s.sc (the level's score + events) so the player's
-// run builds the picture: what you clear and catch is what lights his name.
-// House style: ink #120a05 outlines, flat fills, one cel band; cold mind green #2bff88; warm #ffbf73 / cream #ffe6c2 after the
-// tin; selection blue-grey. PURPLE ONLY FOR HIS GLITCH (his birth, his glitches flashing the wires + rain, the reboot beat).
-// Lines in Potato's voice are DRAFTS for Chikin (marked DRAFT below; source: stories/words/POTATO-LINES.md).
 import { W, H, clamp, ease, rnd, span, fade, glow, glitchText, stamp, lightSpud, glyph } from '../story.mjs';
-import { BLANK_Q } from '../blank.mjs';   // (the clean-slate run: game/playthroughs/README.md)
-const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();   // NO WHITE LINES (Nov 5, D-20261105-09): the white sticker borders are off; ?border=1 shows the old ones to compare
+import { BLANK_Q } from '../blank.mjs';
+const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();
 
 const INK = '#120a05', GREEN = '#2bff88', GREEN2 = '#7dff9a', WARM = '#ffbf73', CREAM = '#ffe6c2', GOLD = '#ffd84a', SEL = '#9bb4d6', SELD = '#4a6288',
   PURPLE = '#9a52ff', MAG = '#e03ccf', MONO = '"Major Mono Display", ui-monospace, monospace';
@@ -71,10 +58,6 @@ const evs = s => (s && s.sc && s.sc.ev) || [];
 const LOADED = 10.46, YEAH = 19.48, SLAM1 = 41.77, TIN_IN = 56.02, STAGE_HIT = 62.65, CROWN = 71.6, SEL0 = 72.0, FLOOR_GONE = 75.3, SPARK = 80.22,
   REBOOT = 80.62, RING = 80.92, SLAM2 = 83.51, COMPLETE = 92.65, SLOW = 95.75, BLACK = 98.7, SLAM3 = 99.16, PART = 103.09, DOOR = 104.1;
 const BLACKOUTS = [[46.34, 46.8], [88.06, 88.5]], SNAPS = [50.3, 92.0];
-// THE ENDING (Chikin's beat: Thursday ends with what Potato knows, a kitchen where he can cook — his agent side; then he's in the 404
-// and wants out). After LOAD COMPLETE his kitchen builds round him, one piece on each big outro hit (Chikin's taps), black, the slam
-// lights it and he dances; then each big hit pulls the camera back (def.zoomAt): the kitchen is one small lit room in the dark
-// 404, and the door of light opens out in the dark. The kitchen pictures are the game's own kitchen (play/sprites/thu-kitchen-*).
 const KSTEP = [[94.66, '02'], [95.87, '04'], [97.20, '06'], [98.10, '08'], [98.36, '09'], [99.16, '10']], KIT0 = KSTEP[0][0];
 const PULL = [[99.81, 0.7], [101.05, 0.48], [102.33, 0.34]];
 export const zoomAt = t => { if (BLANK_Q) return 1; let z = 1;   /* (?blank: no pull-back — it was the last cutscene's camera) */ for (const [a, v] of PULL) { if (t < a) break; const from = z; z = v; const u = ease((t - a) / 0.32); if (u < 1) return from + (v - from) * u; } return z; };
@@ -165,9 +148,6 @@ function wires(ctx, e, from) {
     if (span(t, YEAH, YEAH + 0.8)) { const u = (t - YEAH) / 0.8, p = bez(from, B, u); glowS(ctx, p[0], p[1], 30, CREAM, 1 - u); } }
 }
 
-// =========================== his name in bulbs (and the crown), the 404 dots ===========================
-// POTATO IN BULBS IS OFF (Chikin: "no more of that token potato word on screen, that space should tell the story"; Nov 5 "Yes",
-// D-20261105-28): the letters aren't drawn, and the crown is off too (Chikin: "The crown is an asset from a previous story"). ?namesign shows the old word for comparison.
 const OLD_WIRES = (() => { try { return new URLSearchParams(location.search).has('wires'); } catch (e) { return false; } })();
 const OLD_NAME = (() => { try { return new URLSearchParams(location.search).has('namesign'); } catch (e) { return false; } })();
 const GLYPH = { P: ['XXXX.', 'X...X', 'X...X', 'XXXX.', 'X....', 'X....', 'X....'], O: ['.XXX.', 'X...X', 'X...X', 'X...X', 'X...X', 'X...X', '.XXX.'],
@@ -223,7 +203,7 @@ function cards(ctx, e) {
     if (ck > 0) { const a = i / 7 * Math.PI * 2 + (t - 38.1) * (1.6 + ck * 3), r = 260 * (1 - ck) + 30, cx = letterC(2)[0] + 40, cy = NY0 + 40; x = x + (cx + Math.cos(a) * r - x) * ease(ck * 1.6); y = y + (cy + Math.sin(a) * r * 0.45 - y) * ease(ck * 1.6); }
     const fadeOut = t > 41.02 ? 1 - clamp((t - 41.02) / 0.5) : 1, w = 128 * (1 - 0.5 * ck), h = 60 * (1 - 0.5 * ck);
     ctx.save(); ctx.translate(x, y); ctx.rotate((rnd(i, 2) - 0.5) * 0.12); ctx.globalAlpha = born * fadeOut * (t > 46.34 && t < 46.8 ? 0 : 1);
-    if (solid && OLD_WHITE) { ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(-w / 2 - 5, -h / 2 - 5, w + 10, h + 10, 12); ctx.fill(); }   // (the old sticker border once it's loaded: only with ?border=, D-20261105-09)
+    if (solid && OLD_WHITE) { ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(-w / 2 - 5, -h / 2 - 5, w + 10, h + 10, 12); ctx.fill(); }
     if (!solid) { ctx.setLineDash([7, 6]); ctx.translate((rnd(i, Math.floor(t * 10)) - 0.5) * 6 * (1 - fill), 0); }   // still loading: dashed + jittery
     ctx.fillStyle = solid ? '#0b2418' : 'rgba(11,36,24,.45)'; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 9); ctx.fill();
     ctx.lineWidth = solid ? 5 : 3; ctx.strokeStyle = solid ? INK : GREEN2; ctx.stroke(); ctx.setLineDash([]);
@@ -347,7 +327,7 @@ export function story(ctx, e) {
   rain(ctx, t, s, M);
   // the 404 dots fade up where his name was (the bridge)
   const sk = selK(t); if (sk > 0) { ctx.fillStyle = SEL; for (const d of DOT404) { ctx.globalAlpha = 0.16 * sk * (t < REBOOT ? 1 : clamp((RING + 0.4 - t) / 0.4)); ctx.beginPath(); ctx.arc(letterC(2)[0] + 40 + d.dx, NY0 + 40 + d.dy, 9, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
-  if (OLD_WIRES) wires(ctx, e, from);   // NO WIRES, NO BOXES out of his head (D-20261103-83; Chikin Nov 5: "The wires are supposed to be gone"); ?wires = the old look
+  if (OLD_WIRES) wires(ctx, e, from);
   if (OLD_WIRES && t >= LOADED && !(span(t, BLACK, SLAM3) || BLACKOUTS.some(([a, b]) => span(t, a, b)))) { glowS(ctx, from[0], from[1], 22 + 10 * kickEnv(t), moodCol(t, s, false), 0.8); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(from[0], from[1], 3.5, 0, 7); ctx.fill(); }
   if (OLD_WIRES) cards(ctx, e);
   nameSign(ctx, e);
@@ -384,8 +364,6 @@ export function story(ctx, e) {
   void fy;
 }
 
-// =========================== the foreground (the level's modeView): asides, cue ring, bars, light, the course's own bits ===========================
-// asides: one small terminal box beside him at a time, in calm stretches. DRAFT = Potato's voice (for Chikin: keep / cut / rewrite)
 function asideAt(t, s) {
   const out = [];
   if (t >= 4.6 && t < LOADED) {   // the boot log (DRAFT, three lines max): it asks as each thing comes, then answers what he really did

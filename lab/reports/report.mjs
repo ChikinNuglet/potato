@@ -25,12 +25,6 @@ h0ld—¦EBUSY_?¦ERR:418¦EINVAL…¦[ENOMEM]¦EBUSY_?¦EHOSTUNREACH?¦:_:#¦[E
 %_?!%¦~//~¦[HTTP_404]¦[HTTP_404]¦~//~¦~//~¦#//?!¦%_?!%¦__%__¦w3ll//¦03—99—¦
 Mature algorithms in your area.¦b0ot…?
 ░▒▓█ */
-// report.mjs: Studio 56's science reports (D-20261128-60: "an actual science report for every experiment on the site ... question, method,
-// results with figures and graphs, how we checked it against the answer key, trial and error, and limits"). Each report is a markdown file
-// (lab/reports/<id>.md, written by the crews from the runs' own files); its figures are the notebook's own charts and stills, pulled by id:
-//   {{fig <entry-id> <n> | caption}}   the n-th media item (chart, still or video) of that notebook entry (0-based)
-//   {{figs <entry-id>}}                every media item of that entry
-// No figure is drawn here that isn't in the notebook (and so in a run file). ?r=<id> picks the report; no ?r lists them.
 import { media, esc, setMediaBase } from '../render.mjs';
 setMediaBase('../');
 const Q = new URLSearchParams(location.search), id = Q.get('r'), main = document.getElementById('main');

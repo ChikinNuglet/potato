@@ -25,34 +25,9 @@ EFAULT//¦ERR:418¦EBUSY_?¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦__%__¦::?!::¦[HTTP_404]¦#//?!¦^^::#¦^^::#¦[HTTP_404]¦__%__¦
 #//?!¦#:#?!¦__%__¦0xBABE~¦g0t_it?¦EAGAIN//kzzt¦[E_REALITY_DESYNC]¦cl@im_PR1ZE//l0ading…l0ading
 ░▒▓█ */
-// modes/ghost-runner.mjs — Level 6 as a TRUE RUNNER (?ghost=runner; pass 3, team Left On, Nov 5). Not the default Ghost until
-// Chikin says so. The rules + numbers: levels/ghost-runner/DESIGN-v4.md (over DESIGN-v3) · the chat (the level AND the movie): SCRIPT.md
-// (draft 3) · the course: course-v3.json (made by course-gen-v3.mjs from SCRIPT.md; never hand-edited) · jokes: JOKES-v2.md.
-// Earlier passes are kept in levels/ghost-runner/round1-build, round2-build, round3-build.
-//
-// THE RULES (pure, 120 Hz; the bot and fair.mjs run this same code). World units W (Potato is 1.25 W tall).
-//  · He RUNS RIGHT BY HIMSELF with the song (5.77 W/s: one beat = 3.53 W). He never walks. ↑ jump (again in the air: a second hop) ·
-//    ↓ duck · Space = glitch · ← → = one full spin (a dance turn, it's how you get past a stuck text).
-//  · His MARK is where the song is (course knots). Anything that stops him leaves him behind (lag); while behind he runs 1.35× until
-//    he's back on it. Lag is the only clock: the camera stays on the mark, so being late shows as him drifting left.
-//  · HUGE phones, docked edge to edge at different heights, one chat on screen: the phone he's in shows the live thread, the one ahead is
-//    asleep (its owner's lock screen + ONE banner: the newest text), the one behind gets put down. Texts are one-way platforms; the
-//    stack rises like a real chat. The input bar is a floor (it kicks him).
-//  · THE ONE PICTURE: other people's texts go ahead and punch a hole in the glass; he goes where the hole is. High hole = ↑, higher = ↑↑,
-//    low (a banner wedged) = ↓, a spinner stuck in it = ← →, at his feet = nothing to press. James's text waits for him: no hole, his
-//    crawl on the glass = Space, and he tears through.
-//  · SPACE (one rule): he goes purple for 0.45 s. While purple the glass (crawling or cracked), BLOCKED and falling texts pass through
-//    him, and a blue text with his crawl on it that he's standing on becomes his (the rewrite). One charge: it comes back when he lands
-//    from the air, when a rewrite lands, or after 1.5 beats on the ground. Against a hole's case it fizzes and costs nothing.
-//  · Only two ways to die (both squished): stuck too long, so the owner puts the phone down on him · a falling text / BLOCKED lands on him.
-//    What only costs time: a wall (held), typing dots not jumped (a stumble), a sag / banner / thrown text not ducked (knocked back).
-//    GRACE to 24.4: a wall holds him 1 beat, he bonks, it pops him; James's words go Read, her ALT lands; nothing squishes.
-//  · Set pieces: the tip (James drops his phone: he's carried, the screen auto-rotates and shoves him), two tippers (Space on the word =
-//    GOOD; early or never = it falls by itself, 3 W lower, cracked), the bus (down four phones), BLOCKED ×2, the dog phone that
-//    becomes Petunia, the porch light (★ DESIGN-v4 §15: the only time he stops), the ending on ghost Potato.
 import * as G0 from './ghost-in-the-group-chat.mjs';
 import { drawShimmer } from './ghost-water.mjs';
-const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();   // NO WHITE LINES (Nov 5, D-20261105-09): the white sticker borders are off; ?border=1 shows the old ones to compare
+const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();
 const { SC } = G0;
 const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 const ease5 = x => { x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (x * 6 - 15) + 10); };
@@ -319,7 +294,6 @@ function startRunner(s, t, api) {
   if (t > 92.3) s.dogAt = s.dogAt ?? 0;
 }
 
-// ======== fair.mjs's look (def.fair): the things you meet, and the level's own timed checks on the demo's run ========
 export function fairThings(C) { const RP = prepR(C); return RP.hz.filter(h => h.kind !== 'stepup').map(h => ({ x0: RP.X0 + h.x - 0.5, t: h.t, what: `${h.kind}${h.what ? ' ' + h.what : ''}`, seenAt: h.appear }))
   .concat(RP.ph.slice(1).map(p => ({ x0: p.wx0, t: RP.ph[p.id - 1].tWall, what: `wall into #${p.id}`, seenAt: p.tDock ?? p.tArrive }))); }
 export function fairRunner(C, base) {
@@ -334,13 +308,6 @@ export function fairRunner(C, base) {
   return out;
 }
 
-// ======================================================================================================================================
-// THE LOOK (ART v2, lifted): HUGE sticker phones (ink, no white border since D-20261105-09, a flat case colour, a glint, side-button nubs) docked edge to edge in
-// the dark; inside the one he's in, the real iMessage thread (James blue on the right = his to glitch, everyone else grey on the left),
-// the owner's faint wallpaper, the group header (the OTHER people's avatars: + his purple one from 26.36), the input bar. The phone ahead
-// is asleep: its owner's lock screen and one banner. The phone behind gets its lock screen slid down. The seam where two phones meet is
-// his doorway (lilac). The dark between holds the lyrics. No labels on anything (Chikin, 9:08). Purple is only his.
-// ======================================================================================================================================
 const INK = '#120a05', WHITE = '#ffffff', PURP = ['#7b3cf2', '#9a52ff', '#e03ccf', '#c9a7ff'], RED = '#ff3b30', LILAC = '#c9a7ff';
 const OWN = { J: { c: '#3b7ee6', d: '#2a5fb4', ic: 'paw' }, S: { c: '#f0675a', d: '#c94a40', ic: 'heart' }, C: { c: '#e8b22c', d: '#b98a17', ic: 'bot' },
   M: { c: '#5fbf9f', d: '#3f977a', ic: 'daisy' }, E: { c: '#cfd3da', d: '#9aa0ab', ic: 'star' }, B: { c: '#6b7385', d: '#4c5363', ic: null }, T: { c: '#8a6bd6', d: '#6a4fb0', ic: null } };
@@ -443,7 +410,6 @@ export const modeView = ({ T, world: W3, C, cam }) => {
     g.save(); g.globalAlpha = R.DARK_UI ? 0.035 : 0.08; g.fillStyle = WHITE; g.beginPath(); g.moveTo(gx0, gy0 + h * 0.4); g.lineTo(gx0 + w * 0.4, gy0); g.lineTo(gx0 + w * 0.55, gy0); g.lineTo(gx0, gy0 + h * 0.55); g.fill(); g.restore();
     const ic = petOn(p, s, t) ? null : Ow.ic; if (ic) { g.save(); g.translate(x1 - 0.42, yT + 0.42); g.rotate(0.22); icon(g, ic, 0, 0, 0.8); g.restore(); }
   }
-  // the top half of the phone is the canvas (DESIGN-v4 §5, Chikin: "the BACKGROUND is the canvas"): each owner's wallpaper is a scene in lights and shapes, dim behind the chat. Whose phone, how late. No words, no Kevin.
   function wallpaper(o, f, G2) { const { t, s } = f, p = o.p, x0 = G2.gx0, x1 = G2.gx1, y0 = G2.gy0 + 0.95, W = x1 - x0, Ho = G2.gy1 - G2.gy0, H = Ho * 0.55, ground = y0 + H, cover = (im, a) => { const sc = Math.max(W / im.naturalWidth, Ho / im.naturalHeight); g.save(); g.globalAlpha = a; g.drawImage(im, x0 + (W - im.naturalWidth * sc) / 2, G2.gy0 + (Ho - im.naturalHeight * sc) / 2, im.naturalWidth * sc, im.naturalHeight * sc); g.restore(); };
     if (petOn(p, s, t) && okImg(PET[4])) { cover(PET[4], 0.42); return; }
     const glow = (x, y, r, c, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.save(); g.globalAlpha = a; g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); };
@@ -522,7 +488,6 @@ export const modeView = ({ T, world: W3, C, cam }) => {
   function porchLight(o, f) { const { t } = f, P0 = co.porch, a = clamp((t - P0.t0 + 0.2) / 0.3) * (1 - clamp((t - P0.t1) / 0.4)); if (a <= 0) return; const q = o.p.plats.find(q => q.photo && q.k), b = q && platBox(RP, q, o, t); if (!b) return;
     const cx0 = W2(o, (b.x0 + b.x1) / 2), cy0 = H2(o, (b.y0 + b.y1) / 2), r = 6; g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createRadialGradient(cx0, cy0, 0, cx0, cy0, r); gr.addColorStop(0, 'rgba(255,207,122,0.42)'); gr.addColorStop(1, 'rgba(255,207,122,0)'); g.globalAlpha = a; g.fillStyle = gr; g.fillRect(cx0 - r, cy0 - r, 2 * r, 2 * r); g.restore();
     if (t >= P0.heart) { const k = ease((t - P0.heart) / 0.18); g.save(); g.translate(W2(o, b.x1 - 0.35), H2(o, b.y1) + 0.1); g.scale(k, k); icon(g, 'heart', 0, 0, 0.5); g.restore(); } }
-  // the Petunia photos overlap as floors (the next one starts 0.8 W back); each is drawn short of the next, so three texts read as three (Chikin: "different texts")
   const petGap = (q, o) => q.pet && q.t >= 0 && o.p.plats.some(r => r.pet === q.pet + 1 && r.t >= 0) ? 1.02 : 0;
   function bubble(q, b, o, f) {
     const { t, s } = f, x0 = W2(o, b.x0), x1 = W2(o, b.x1), yT = H2(o, b.y1), yB = H2(o, b.y0), w = x1 - x0 - petGap(q, o), h = yB - yT, rad = Math.min(h / 2, 0.36);
@@ -551,7 +516,7 @@ export const modeView = ({ T, world: W3, C, cam }) => {
       if (mine && t - (s.rew[q.group] ?? -9) < 0.3) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.6 * (1 - (t - s.rew[q.group]) / 0.3); g.fillStyle = PURP[1]; rr(g, x0, yT, w, h, rad); g.fill(); g.restore(); }
       // the text fits the bubble: as many lines as the bubble is tall, the type a little smaller if it must be (never under 70 %)
       const nL = Math.max(1, Math.round((h - 2 * co.PADY) / co.LH)); let fs = co.FS, L;
-      const fontB = (z) => { if (glitch) g.font = `400 ${Math.round(z * TS * 0.86)}px "Major Mono Display", ui-monospace, monospace`; else font(z, 400); };   // (his glitch language is always his own font, D-20261105-11; ordinary rewrites stay a text)
+      const fontB = (z) => { if (glitch) g.font = `400 ${Math.round(z * TS * 0.86)}px "Major Mono Display", ui-monospace, monospace`; else font(z, 400); };
       for (let k = 0; k < 4; k++) { fontB(fs); L = wrapPx(txt, w - 2 * co.PADX); if (L.length <= nL && L.every(l => measure(l) <= w - 2 * co.PADX + 0.01)) break; fs *= 0.9; if (fs < co.FS * 0.7) { fs = co.FS * 0.7; fontB(fs); L = wrapPx(txt, w - 2 * co.PADX); break; } }
       L = L.slice(0, nL + 1); g.fillStyle = fg; g.textBaseline = 'middle'; const lh = co.LH * fs / co.FS, ty = (yT + yB) / 2 - (L.length - 1) * lh / 2;
       g.textAlign = J ? 'right' : 'left'; L.forEach((l, i) => fillT(l, J ? x1 - co.PADX : x0 + co.PADX, ty + i * lh));
@@ -690,7 +655,7 @@ export const modeView = ({ T, world: W3, C, cam }) => {
       const fc = val(th.face); if (fc) s.react = { name: fc.split('>')[0], dur: 0.9, at: t }; }
     if (!TQ) return; const a = t - TQ.t0; if (a > TQ.life + 0.35) { TQ = null; return; }
     const pt = f.project(s.x, s.y + 1.85), sz = Math.max(13, ctx.canvas.height * 0.024); ctx.save(); ctx.font = `700 ${Math.round(sz)}px "Major Mono Display", "JetBrains Mono", ui-monospace, monospace`; ctx.textAlign = 'center';
-    if (a < TQ.life) { const tw = ctx.measureText(TQ.text).width, W = ctx.canvas.width, x = Math.min(Math.max(pt.x, tw / 2 + 8), W - tw / 2 - 8), y = pt.y;   // (small glitch text, never a box: handbook §3)
+    if (a < TQ.life) { const tw = ctx.measureText(TQ.text).width, W = ctx.canvas.width, x = Math.min(Math.max(pt.x, tw / 2 + 8), W - tw / 2 - 8), y = pt.y;
       ctx.globalAlpha = Math.min(1, a / 0.08) * 0.92; if (a < 0.06) { ctx.fillStyle = PURP[2]; ctx.fillText(TQ.text, x - 2, y); } ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(8,4,24,.92)'; ctx.strokeText(TQ.text, x, y); ctx.fillStyle = '#ece0ff'; ctx.fillText(TQ.text, x, y); }
     else { const k = (a - TQ.life) / 0.35; ctx.globalAlpha = 0.8 * (1 - k); ctx.fillStyle = LILAC; ctx.fillText(TQ.burst || 'krrzzt', pt.x + k * 30, pt.y - k * 20); }
     ctx.restore(); }

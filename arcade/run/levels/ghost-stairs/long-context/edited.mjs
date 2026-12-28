@@ -25,8 +25,6 @@ h0ld—¦ERR:418¦[HTTP_404]¦[ETIMEDOUT]¦EHOSTUNREACH?¦ERR:418¦[HTTP_404]¦:
 %_?!%¦::?!::¦::?!::¦@_@?!¦[HTTP_404]¦0xBABE~¦%_?!%¦@_@?!¦::?!::¦^^::#¦0x0B__¦
 AUR@_driver_c0nflict?!_upgr@de¦0xBEEF?!¦w@1t//
 ░▒▓█ */
-// edited (agent costume, The Long Context): a copy editor's green eyeshade and waistcoat, a red pencil behind the band, unused.
-// No arms, no words. Comedian, team Downstairs Neighbours, Nov 6. Builder format of potato3d/outfits. Goes in potato3d/agent-costumes/.
 import { painter } from '../outfits3d.mjs';
 
 export default function build(H) {

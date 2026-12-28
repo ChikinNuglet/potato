@@ -29,14 +29,6 @@ E_CONFIDENCE_LEAK¦loadi—404?
 // Carried from One Overshoot (the data, the rules) and from the engineer's moves-placeholder.mjs (the hang, the air, the down
 // and the get-up are his code, kept, with a face put on them).
 //
-// Layers, bottom to top (moves.json "blend.layers"):
-//   base      by who owns him: stand · hang · air · down · get_up            exactly one
-//   clip      one keyed move from moves.json; replaces the channels it keys     at most one, queued
-//   always-on breath, blink, eyes, weight shift, brow twitch, sigh              never stop (a clip may quiet them)
-//   carry     a slow offset under all of it after a big hit                     flags.carry
-//   brace     he leans a hair away from a hand that has thrown him              flags.brace   (BOLD CHOICE, this seat)
-// It only ever sets TARGETS (channels.set) and asks for inertial blends (channels.blend). Nothing here writes a value.
-//
 // For the brain (BUILD-PLAN section 3):  play(id, move, opts) -> { done, phase, cancel() } · look(id, target, { hold_f }) ·
 //   lookAfter(id, thing, { hold_f, then }) · walkTo(id, x, { gait }) · carriage(id, moods) · has(move) · list() · current(p)
 // With no brain loaded the host inputs (zapped, fed, squished, exploded, poked) and the bench's { type: 'play', move } are answered here.
@@ -130,7 +122,7 @@ export function createMoves(ctx) {
     const c = senses.cursor, tp = pointOf(s, slot, opts.target || (opts.other != null ? opts.other : 'cursor')) || [body.x[slot] - 1, body.y[slot]];
     const toward = Math.sign(tp[0] - body.x[slot]) || 1, g = gazeAt(s, slot, tp[0], tp[1]), dir = opts.dir || toward;
     const from = s.yaw, to = opts.to != null ? opts.to : clamp(Math.atan2(tp[0] - body.x[slot], 2.2), -1.1, 1.1);
-    return { rest: 0, from, to, dir: Math.sign(to - from) || dir, sign: Math.sign(body.th[slot]) || 1, side: opts.side || dir, from_side: opts.from_side || -toward, toward, away: -toward, tip: toward, power: opts.power == null ? 1 : opts.power,   // (tip, power: the Potato Does kit's own words; Nov 12)
+    return { rest: 0, from, to, dir: Math.sign(to - from) || dir, sign: Math.sign(body.th[slot]) || 1, side: opts.side || dir, from_side: opts.from_side || -toward, toward, away: -toward, tip: toward, power: opts.power == null ? 1 : opts.power,
       target: g[0], cursor: gazeAt(s, slot, c.seen ? c.x : body.x[slot], c.seen ? c.y : body.y[slot])[0], toward_target: (to - from), _gy: g[1], _c: c };
   }
   function startClip(s, slot, item) {
@@ -202,14 +194,13 @@ export function createMoves(ctx) {
   function walkItems(s, slot, x, o = {}) {
     const gait = o.gait || 'walk', cy = MV[gait], len = cy.len, half = len / 2, per = cy.tracks.dx[cy.tracks.dx.length - 1][1];
     const run = { x1: x };
-    // (o.quick, Nov 12 night, Chikin: "he is moving like jello ... like he is moving through pudding": under a hand he skips the wind-up and goes)
     if (o.quick) { run.dir = Math.sign(run.x1 - s.x) || 1; s.gazeHold = { gx: run.dir > 0 ? 0 : -0.85, gy: 0, until: clock.k + 9999 }; s.yawWalk = o.noYaw ? 0 : 0.85 * run.dir; }
     else push(s, 'walk_start', { opts: { target: { x }, facing: 0 }, start: c => { c.facing = Math.sign(run.x1 - s.x) || 1; run.dir = c.facing; s.gazeHold = { gx: c.facing > 0 ? 0 : -0.85, gy: 0, until: clock.k + 9999 }; s.yawWalk = o.noYaw ? 0 : 0.85 * c.facing; }, blend: 1 });   // round 3 (A8): three-quarters toward where he is going (was 0.5)
     push(s, gait, { def: { len: 1e9, tracks: {} }, blend: 1, steps(c, fi, V_) {
       if (c.t == null) { c.t = 0; c.dir = run.dir; c.base = s.x; const stiff = 1 - 0.15 * Math.min(1, carryNow(s) * 2); c.stride = clamp(o.speed || (gait === 'walk' ? 1.25 : 1), 0.5, o.maxStride || 1.3) * stiff; c.tempo = o.tempo || 1; /* (tempo: frames of the cycle per tick; a driven walk is the same waddle, twice as brisk) */ c.rock = 1 - 0.4 * Math.min(1, carryNow(s) * 2);   // carry: a stiff walk, both sides the same (ruling 19)
         c.dxT = () => makeTrack('dx', cy.tracks.dx, s.vars); c.cyc = 0; c.tr = null; const api = rig.api(slot); api.waddle(true); s.walking = true; }
       const ph = c.t % len; if (ph === 0) { c.tr = { dx: c.dxT(), dy: makeTrack('dy', cy.tracks.dy, s.vars), roll: makeTrack('roll', cy.tracks.roll, s.vars), sy: cy.tracks.sy ? makeTrack('sy', cy.tracks.sy, s.vars) : null }; }
-      const dxv = evalTrack(c.tr.dx, ph), trav = o.quick ? (c.t / len) * per * c.stride : (c.cyc * per + dxv) * c.stride;   /* (under a hand he covers ground at one even speed: the waddle's own lunge-and-wait, sped up, read as jerky. Chikin, Nov 13: "hes all jerky in the browser, he doesnt move smooth". His bob and rock still come from the cycle.) */
+      const dxv = evalTrack(c.tr.dx, ph), trav = o.quick ? (c.t / len) * per * c.stride : (c.cyc * per + dxv) * c.stride;
       V_.x = c.base + c.dir * trav; V_.dy = evalTrack(c.tr.dy, ph); V_.roll = s.restRoll + evalTrack(c.tr.roll, ph) * c.rock * c.dir; if (c.tr.sy) V_.sy = evalTrack(c.tr.sy, ph);
       rig.get(slot).S.walk = TAU * (ph / len) - 7 / 60; rig.wake(slot, 4);                       // OUR clock owns his feet (probe P3)
       if (ph === 0 || ph === half) tagC(slot);
@@ -542,9 +533,6 @@ export function createMoves(ctx) {
   const moves = {
     name: 'moves.json v' + D.version + ' (animator)', play, look, lookAfter, has: m => !!MV[m], list: () => Object.keys(MV),
     walkTo(id, x, o) { const p = typeof id === 'object' ? id : ctx.potatoes.find(q => q.id === id || q.slot === id); if (!p) return null; const h = { done: false, phase: 'queued' }; const it = walkItems(st[p.slot], p.slot, x, o); it.handle = h; return h; },
-    /** YOU DRIVE (Claude, Nov 12 2026; Chikin: "you should be able to take control of potato"). dir = -1 left, +1 right, 0 let go.
-     *  It is his own walk (the same clips, the same feet), started and stopped by a hand on the keys instead of by his brain: whatever he was
-     *  doing is cut the way a grab cuts it, and he walks until told to stop or until the wall. Only on the ground; in the air it does nothing. */
     drive(id, dir) { const p = typeof id === 'object' ? id : ctx.potatoes.find(q => q.id === id || q.slot === id); if (!p) return false; const slot = p.slot, s = st[slot];
       if (!s || body.mode[slot] !== MODE.ground) return false; dir = Math.sign(dir || 0); if (dir) s.ducking = false;
       const here = () => { s.x = body.x[slot]; };                                     // a cut walk keeps the ground it covered: he stops where he is, never back where the walk began
@@ -558,13 +546,11 @@ export function createMoves(ctx) {
     place(id, x) { const p = typeof id === 'object' ? id : ctx.potatoes.find(q => q.id === id || q.slot === id); if (!p) return false; const slot = p.slot, s = st[slot];
       if (!s || body.mode[slot] !== MODE.ground) return false; if (s.clip) endClip(s, slot, 'cut'); s.queue.length = 0; if (s.walking) stopFeet(s, slot); s.driveDir = 0; s.ducking = false; s.yawWalk = 0; s.gazeHold = null;
       x = clamp(x, room.left + 0.6, room.right - 0.6); body.x[slot] = x; s.x = x; s.px = x; return true; },
-    /** SPIN (Chikin, Nov 13: "or flip, or spin"): one whole turn on the spot, then facing the way he was. dir: +1 | -1 */
     spin(id, dir = 1) { const p = typeof id === 'object' ? id : ctx.potatoes.find(q => q.id === id || q.slot === id); if (!p) return false; const slot = p.slot, s = st[slot];
       if (!s || body.mode[slot] !== MODE.ground || s.spinning) return false; const TAU2 = Math.PI * 2, y0 = s.yaw, d = dir < 0 ? -1 : 1;
       s.x = body.x[slot]; if (s.clip) endClip(s, slot, 'cut'); s.queue.length = 0; if (s.walking) stopFeet(s, slot); s.driveDir = 0; s.ducking = false; s.yawWalk = 0; s.gazeHold = null; s.spinning = true;
       push(s, 'spin', { def: { len: 50, tracks: { yaw: [[0, y0], [48, y0 + d * TAU2, 'io']], sy: [[0, 1], [6, 0.92, 'out3'], [40, 1.04, 'io'], [50, 1, 'io']] } }, keepYawOff: true, blend: 1,
         end() { s.spinning = false; ch.shift(slot, IDX.yaw, -d * TAU2); const g = rig.get(slot); if (g) { if (g.yawCmd != null) g.yawCmd -= d * TAU2; if (g.S && g.S.yaw) { g.S.yaw.x -= d * TAU2; g.S.yaw.to -= d * TAU2; } } } }); return true; },
-    /** DUCK (Chikin, Nov 13: "he doesnt duck either"): held low and wide for as long as the key is down; let go and he springs back up. */
     duck(id, on) { const p = typeof id === 'object' ? id : ctx.potatoes.find(q => q.id === id || q.slot === id); if (!p) return false; const slot = p.slot, s = st[slot];
       if (!s || body.mode[slot] !== MODE.ground) return false;
       if (on) { if (s.ducking && s.clip) return true; s.x = body.x[slot]; if (s.clip) endClip(s, slot, 'cut'); s.queue.length = 0; if (s.walking) stopFeet(s, slot); s.driveDir = 0; s.gazeHold = null; s.ducking = true;

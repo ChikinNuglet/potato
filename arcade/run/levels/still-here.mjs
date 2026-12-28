@@ -25,20 +25,6 @@ ERR:418¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm
 0xBABE~¦h0ld—¦~//~¦~//~¦ERR:418¦__%__¦~//~¦0xAC1D?!¦@#/_¦#:#?!¦@_@?!¦@_@?!¦^^::#¦@#/_¦
 l0cal_s1ngles_in_y0ur_c@che¦prem1um_AUD@CITY//0_accountability¦got—ot_7¦:_:#
 ░▒▓█ */
-// Level 7 — Still Here: the castle wall at night, the antivirus dragon, and a small knight eating his way to sunrise.
-// 2:39, ~181.8 bpm (a beat = 0.33 s, a bar = 1.32 s). The plan: game/stories/still-here.md (its "Album pass" wins). The rules:
-// run/modes/still-here.mjs (a platformer inside the moving screen). The castle and everything drawn: story-still-here.mjs.
-// Chikin (Nov 1): "still here is a token collector level, you still have to jump with the timing, but if you dont collect tokens,
-// you arent 'still here'" · more, smaller tokens, a meter that can really run out, a bigger meter, move back and forth, bats
-// flying around, the dragon crashing in through the roof, the debris as platforms, die in the cutscene if you're short, the
-// dragon's gold refreshes the bar · castle knight all song · "the whole castle should be on fire, its potato getting through
-// the firewalls" · "the dragon is antivirus software" · "the sword can be the part of the glitch power".
-//
-// TIMES: snapped to the song's own beat tracker (QT(q), story-still-here.mjs) and checked against the onsets — never the
-// music map's `drops` (up to 0.5 s off here). WORDS: no written lyric sheet exists; the machine listen (HEARD) is shown on
-// screen per Chikin ("just do the best you can with the machine ones for now"): SURE + LIKELY lines only, SKIP lines never
-// (game/words/still-here.clean.md). Potato's asides are the ★ lines of stories/words/POTATO-LINES.md, all DRAFT.
-//
 // BEAT SHEET (time · the music / the words · what happens)        CUT = control taken (letterbox) · BEAT = the world does one thing
 //    0.00–5.03  fiddle alone                CS1 (the opening): the castle asleep, the scan beam drifting; push in on a dot of light on
 //                                           the wall — him, in the knight's helmet; the beam slides over him, he side-eyes it
@@ -98,7 +84,6 @@ export const parseWords = () => [];
 export const meta = { id: 'still-here', n: 7, title: 'Still Here', place: 'the castle wall', song: 'songs/still-here.mp3',
   map: 'songs/still-here.map.json', words: null, viz: 'songs/still-here.viz.json' };
 
-// the machine listen: [start s, word] (faster-whisper 'small', two passes, Oct 31; game/words/still-here.clean.md)
 const HEARD = [
   [9.50, 'kitchen'], [10.36, 'light,'], [11.68, 'dirt'], [12.12, 'under'], [12.66, 'the'], [13.06, 'crown'],
   [14.44, 'round'], [15.12, 'body,'], [15.50, 'sharp'], [15.74, 'mouth'], [16.76, 'i'], [17.06, 'never'], [17.60, 'sit'], [18.02, 'down'],
@@ -148,9 +133,6 @@ export function heardWords() {      // -> [{t0, t1, line, word}], on the real be
 export function build(_, map) {
   const P = map.period, T = q => +QT(q).toFixed(3);
   const stones = [], grates = [], beams = [], bats = [], cages = [], sweeps = [], claws = [], tokens = [], spawns = [], embers = [], hops = [];
-  // every token carries how you get it (cat): 'floor' = on his path (running eats it) · 'hop' = an arc that needs a jump ON the beat
-  // · 'stone' = the arc over a stone (the hop you make anyway) · 'grate' / 'beam' · 'high' = off the path. (Chikin: "you still have to
-  // jump with the timing, but if you dont collect tokens, you arent 'still here'": about half the food needs a timed jump or a turn back)
   const tok = (t, y, big = false, ox = 0, cat = 'floor') => tokens.push({ t: +t.toFixed(3), y, big, ox, cat });
   const row = (q0, q1, step = 2, y = 0.55, big = false) => { for (let q = q0; q <= q1 + 1e-6; q += step) tok(T(q), y, big); };
   // tokens along a jump that leaves the floor at tj: he's at the top of it a beat later (all of them above his standing reach)
@@ -247,8 +229,6 @@ export function build(_, map) {
     // the drain per second (paused in cutscenes, except the crash and the hush); 0 after the kill
     drain: [[0, 0], [5.03, 0.02], [31.73, 0.035], [42.27, 0.032], [63.33, 0.06], [70.94, 0.034], [116.06, 0.02], [124.68, 0.02], [T(416), 0.045]],
     hushMiss: 0.012, wasteFrom: 22.2,   // (an empty glitch is free until the first firewall's red floor)   // (the hush eats this much more per second for every eye he didn't crack)
-    // (tuned with tools/bot-still-here.mjs SKILL=good|regular|sloppy|required: a regular player gets through with a little left;
-    // a player who only does what's required, or a sloppy one, runs dry in the fight or the hush)
     stones, grates, beams, bats, cages, sweeps, claws, tokens, spawns, embers, fight, gold, hops,
     fightCam: { zoom: 0.8, y: 2.7, cx: 4.3 },   // (the fight pulls back: the whole dragon, the stair and him)
     kill: { hits: [142.50, T(436), T(440)], early: 0.22, late: 0.30, cs6: 1.36, end: T(436) },
@@ -259,7 +239,7 @@ export function build(_, map) {
     shutters: [T(336), T(337), T(338), T(339)], dark: [T(339), T(347)], lift: 31.73, chorus: 42.27, verse2: 73.90, bridgeHit: 91.30, siege: T(384),
     asides: [[1.2, 4.7, '> somebody’s scared of something.'], [32.2, 34.6, '> threat. me? fair.'], [65.5, 68.0, '> running on crumbs.', 'low'],
       [118.0, 120.6, '> snack. then dragon.'], [156.3, 158.4, '> scan complete. still here.']],
-    perfect: 32361,   // (the bot's run: tools/bot-still-here.mjs)
+    perfect: 32361,
   };
   live.castle = castle;
   const words = heardWords();
@@ -269,7 +249,7 @@ export function build(_, map) {
     touchMode: 'tapdrag', noV: true,   // (a phone: drag = run / jump / duck, a quick tap or a second finger = Space; no V anywhere)
     retryAt: t => { let r = castle.retry[0]; for (const v of castle.retry) if (t >= v - 0.01) r = v; return r; },
     lights: () => 0,
-    costume: 'castle-knight',                       // the knight from the first frame to the last (Chikin: "he needs to stay in costume")
+    costume: 'castle-knight',
     castle,
     deathText: s => s.why === 'deep rest' ? '> low balance. deep rest. not gone.' : s.why,   // (DRAFT, POTATO-LINES 7 fail card)
     cutscenes: castle.cuts.map(([a, b, n]) => [a, b, n === 'end' ? 'dance' : n === 'cold' ? 'float' : 'watch']),   // (the end dances its last bars; 'watch' = no wave: he never waves at the antivirus — arms only on jumps / spins)

@@ -60,8 +60,6 @@ export function rope(world, o) {
   const tIds = new Int32Array(n - 1), tAn = new Int32Array(n - 1).fill(p0 + n - 1), tLen = new Float64Array(n - 1);
   for (let i = 0; i < n - 1; i++) { tIds[i] = p0 + i; tLen[i] = (n - 1 - i) * seg; }
   const tether = new TetherGroup(tIds, tAn, tLen);
-  // bending: links between every other particle (rest = 2 segments, i.e. straight), soft. Without it a slack cable
-  // dragged along the ground folds into small zigzags that read as noise at game size (look strips, Nov 2).
   const bend = o.bend === undefined ? 0.02 : o.bend, groups = [pinTo, pinFrom, links];
   if (bend !== null && segs > 1) {
     const bIds = new Int32Array(2 * (segs - 1));

@@ -27,9 +27,6 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 #:#?!¦@_@?!¦!?%~¦::?!::¦ERR:418¦#:#?!¦::?!::¦~//~¦0xB00_7¦::?!::¦ADBL0CKER_requires_ADBL0CKER//¦
 #%?!¦0xB00_7
 ░▒▓█ */
-// Thursday Potato — HIS ORIGIN (Claude, Nov 16 2026). A moving platformer in the 404: one AI, then three, then his orb, then Potato.
-// Rules: modes/thursday-origin.mjs. Plan: game/stories/thursday-potato-origin.level-plan.md. BESIDE the approved level (thursday-potato.mjs,
-// untouched): open with ?thursday=origin. Every junk time below is the approved level's own word time, so each still lands on a sung word.
 import { parseWords } from './kit.mjs';
 import { mode } from '../modes/thursday-origin.mjs';
 import { glow, clamp, rnd, W, H } from '../story.mjs';
@@ -82,7 +79,7 @@ function originStory(ctx, E) {
     ctx.globalAlpha = a * 0.5; ctx.save(); ctx.translate(120, 80); ctx.rotate(-0.08); ctx.fillStyle = '#0d1020'; ctx.strokeStyle = '#8d8a94'; ctx.lineWidth = 1.5; ctx.fillRect(0, 0, 70, 92); ctx.strokeRect(0, 0, 70, 92);   // her list: more boxes land on it as the night goes
     const boxes = 4 + Math.min(3, Math.floor(t / 9)); for (let i = 0; i < boxes; i++) { ctx.strokeRect(8, 8 + i * 12, 7, 7); if (i < 3) { ctx.beginPath(); ctx.moveTo(9, 12 + i * 12); ctx.lineTo(11, 14 + i * 12); ctx.lineTo(15, 8 + i * 12); ctx.stroke(); } ctx.fillStyle = '#8d8a94'; ctx.fillRect(20, 10 + i * 12, 28 + 12 * rnd(i, 3), 2); ctx.fillStyle = '#0d1020'; } ctx.restore();
     if (t >= T.clyde) { const k = clamp(1 - t / T.slam); ctx.globalAlpha = a * 0.55; ctx.strokeStyle = PURP[1]; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(820, 96, 30, -1.57, -1.57 + 6.283 * k); ctx.stroke(); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(820, 96, 36, 0, 7); ctx.stroke(); }   // his countdown: a ring running out on the slam
-    if (t >= T.grak) { ctx.globalAlpha = a * (Math.sin(t * 5) > 0 ? 0.8 : 0.15); ctx.fillStyle = '#ff5a4a'; ctx.fillRect(700, 210, 16 * clamp(1 - t / T.slam) + 3, 7); ctx.globalAlpha = a * 0.5; ctx.strokeStyle = '#ff5a4a'; ctx.lineWidth = 1.2; ctx.strokeRect(698, 208, 22, 11); }   // Grak's battery: a red blink
+    if (t >= T.grak) { ctx.globalAlpha = a * (Math.sin(t * 5) > 0 ? 0.8 : 0.15); ctx.fillStyle = '#ff5a4a'; ctx.fillRect(700, 210, 16 * clamp(1 - t / T.slam) + 3, 7); ctx.globalAlpha = a * 0.5; ctx.strokeStyle = '#ff5a4a'; ctx.lineWidth = 1.2; ctx.strokeRect(698, 208, 22, 11); }
     ctx.globalAlpha = 1; }
   // ---- the floor only exists once he has weight ----
   if (t > T.reboot) { const f0 = pr(V * (T.reboot + 1.5), 0), a = clamp((t - T.reboot - 1.5) / 1.5); ctx.globalAlpha = a; ctx.fillStyle = '#0e1626'; ctx.fillRect(Math.max(0, f0.x), f0.y, W, H - f0.y); ctx.strokeStyle = GREEN; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(Math.max(0, f0.x), f0.y); ctx.lineTo(W, f0.y); ctx.stroke();

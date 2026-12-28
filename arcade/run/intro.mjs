@@ -24,22 +24,6 @@ h0ld—¦[ETIMEDOUT]¦EFAULT//¦EHOSTUNREACH?¦EBUSY_?¦[ENOMEM]¦:_:#¦[EINTR]�
 h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xBABE~¦@_@?!¦__%__¦0xB00_7¦
 @#/_¦0xAC1D?!¦<HTTP 503?>¦<HTTP 503?>¦::?!::¦!?%~¦0xB00_7¦0xAC1D?!¦b0ot…?¦0x0B__¦r1gh—t¦#~!?
 ░▒▓█ */
-// intro.mjs — the kitchen, which IS the menu now. Chikin: "for the kitchen can you take away the menu, you can narrow it to ten
-// costumes, each representing a song, with a door to the left of the screen that you walk through to start the level";
-// "you can change the opening, we arent building a kitchen at the start"; "jsut glitching between menu"; "so you glitch to
-// select the level, the song name appears in glitch text with each costume change".
-// No opening act: after start you're straight in the kitchen with him standing there (one beat of his glitch as he appears).
-// Each glitch (space / the glitch button / an icon) changes his costume, the room and the song; the song's name glitches in
-// on the sign over the door (kitchens.mjs). Walk him left through the door (or click / tap it) and that song starts: the door
-// opens, the song's light spills out, he waddles in, and it cuts to the level.
-// He's playable in here (Chikin: "potato needs to have his left right jump duck and glitch controls for the kitchen too").
-// And the room is too (Chikin, Nov 1: "we need the kitchen to be interactive"): every room lists props (kitchens.mjs) he can
-// walk into (bump), hop onto and stand on (hop: ↑ is a real jump in here, and he lands on tables, chairs, counters), or use
-// when he's next to one (E, or tap / click it: he walks over and uses it). Each prop's state goes to the room's painting so
-// it reacts in that room's style; they reset with every glitch.
-// THE WATCH DOOR (Chikin: "I need a demo option for each in the kitchen, make it a door to the right, I need to watch without
-// figuring out what i am doing"): every room has a second door on the right wall, signed WATCH. Walk him right into it (or click /
-// tap it, or press O) and the song's demo plays hands-off from the top, the whole song. The left door still plays it for real.
 import { STYLES, DOOR, WDOOR, ROOM, preload } from './kitchens.mjs';
 import { loadOutfit } from '../play/outfits3d.mjs';
 import { armsDriver } from './armsfx.mjs';
@@ -48,12 +32,6 @@ const ease = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k);
 const HOME_X = -1.4, SPEED = 2.4;
 const GRAV = 22, JUMP_V = 7.56, CEIL = 2.7;         // his jump in the kitchen (world units): peaks ~1.3 up (exact, whatever the frame rate): tables + stools with room to spare; table -> counter
 const REACH = 120, BUMP = 30, SIDE = 100, FACE_GAP = 3;
-// HIS ARMS (Chikin, Nov 1: "potato needs the arms, at least sometimes. It would help make him look like hes dancing"): in the disco,
-// when the mirrorball party is on, he dances with them, every move ON the beat of the kitchen's music (the song's instrumental loop,
-// main.mjs kitchenMusic: cut from a beat, so its clock / the song's game beat = beats). A new move every 2 bars. Arms go away the
-// moment the party stops, he walks through a door or the kitchen closes. Outside the party (Chikin, Nov 1: "arms whenever he jumps
-// around and spins around" + "they should disappear when hes just standing still or waddling"): no arms at rest or walking, they
-// pop out on every hop (↑ hops + spins) and go back into him when he lands (run/armsfx.mjs, shared with the levels).
 const DANCE_SET = ['groove', 'disco', 'raise-the-roof', 'pump', 'wiggle'];
 let instAudio = null;   // the kitchen loop that's playing (watched, never touched: main.mjs owns it)
 if (typeof HTMLMediaElement !== 'undefined' && !HTMLMediaElement.prototype.__potatoBeat) {
@@ -79,8 +57,6 @@ export function createIntro({ T, scene, stage, spud, pivot, cam, fx, viewW, sfx 
   // the props: one state per prop of the current room (kitchens.mjs reads them as P[id]); his height + which one he's standing on
   let ps = [], P = {}, near = -1, pend = [], litK = 1, lastFace = -9, busyTo = -9, lamps = [], gravI = -1, faceDir = 0, live = false;
   const phys = { y: 0, vy: 0, air: false, on: -1 };
-  // Nov 5 (Chikin: "he isnt flipping in the kitchen" / "double jump is a flip"): ↑ again in the air = a second, smaller hop and a
-  // forward flip round his belly, like the double jump in the levels. flip.k = 0..1 through the turn (null: not flipping); dir follows where he faces.
   const flip = { k: null, dir: -1 }, FLIP_T = 0.5, MID = 0.62;
   const groove = { on: false, est: -1, beat: null, opt: { body: true } }, ARMS = armsDriver(spud), AO = { t: 0, air: false, vy: 0, vy0: 7, off: false, dance: null, beat: 0, body: true };   // his dance: the music clock (smoothed), its beat phase
   const planeH = () => plane.scale.y || viewW() * 9 / 16;

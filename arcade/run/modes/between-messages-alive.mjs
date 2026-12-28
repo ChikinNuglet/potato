@@ -27,58 +27,6 @@ h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦~//~¦#:#?!¦@#/_¦ERR:418¦__%_
 @_@?!¦0xAC1D?!¦ERR:418¦0xAC1D?!¦#//?!¦8_8_00¦0xABAD//¦9x9—m@yb_e¦
 Earn six figures doing absolutely no computation.
 ░▒▓█ */
-// BROUGHT TO LIFE (the game dev crew, Nov 18 2026 night): this file starts as an exact copy of the dark version (between-messages-dark), which
-// stays untouched beside it so ChikinNuglet can play both. Every change the crew makes is marked ALIVE.
-// ALIVE, THE BUILDER'S PASS (team One Beat Longer, Nov 18 2026 night). From FEEL-PLAN.md + POTATO-SEAT.md. NOT TRIED BY HAND: no browser at this seat.
-// THE MOVEMENT IS NOT TOUCHED: RUN, HOP_H, FLIP, PHASE, GCOOL, OXMIN, OXMAX, COYOTE, JBUF and how s.x / s.vx / s.y / s.lag are worked out are as they were.
-// What this pass adds (each marked ALIVE where it is made; every one has a size and an end):
-//   · THE THREE PIPES, no shared file touched: say() + s.later -> s.fxEv (a sound, main.mjs plays it), s.react (a face), s.sq (a pose).
-//   · the level's verbs make a sound: tear, seen, read starts, each page (page four is the bright one), put-back, guard landing, car, pot.
-//   · a ROW types itself out two beats ahead (key() as each curtain opens), a stripe SHUTS when he is over it (s.rowOk), a whole row clean
-//     is one dry "sent" swoosh and a one-beat smirk. Nothing lands on the screen.
-//   · three kindnesses in G: EDGE (seen only 0.15 inside the painted line), ROW_ONE (a row costs one strike at most), CAR_LATE (a duck a
-//     hair late still counts). Each is one line to undo.
-//   · seen: he goes STILLER (s.sq 0.9, eyes wide), he does not jump. The pot on his head sits there half a beat before he tears.
-//   · the pot stays broken after a send-back (RUN.potDone): one pot in the whole song holds on a retry too.
-// ALIVE FIX, THE FIXER'S PASS (same night, answering TEST.md worst three, item 2: "the flip hides his face at the very moments the feel plan gives a face"). No movement number is touched.
-//   · a clean row's smirk waits for his FEET (s.smirkPend): it lands on the landing, when he is the right way up, for a beat and a half.
-//   · seen by a light: he is STILL and wide-eyed for G.SEEN_HOLD (0.15 s) with nothing drawn over him, THEN one small tear of his own (G.SEEN_K), through
-//     the level's own pipe (s.fxEv.k) instead of main's full hurt glitch (s.hurtAt), which covered the squash and the face and printed three error words.
-// modes/between-messages-dark.mjs — Between Messages, THE DARK VERSION (Claude alone, Nov 18 2026 evening; a duck job, T023).
-// ChikinNuglet, after playing the story version: "it moves right, but thats where the goodness ends as far as a gamer would be concerned" /
-// "plants appear out of nowhere. And theres too many of them, and one fell and it fell towards me, not just down" / "I think a rework were
-// its light you are avoiding is the way" / "sometimes a plant might make sense, but not ten thousand plants" (D-76, D-77).
-// Forked from modes/between-messages-story.mjs. THE MOVEMENT IS NOT TOUCHED (he said it moves right). What changed (each marked DARK below):
-//   · nothing falls for standing still any more. ONE pot in the whole song, over door 5: the pages coming down its wire shake it loose. It
-//     falls STRAIGHT DOWN from where it sits; it only hits him if he is standing under it.
-//   · HEADLIGHTS (K.cars): a car on the road sweeps the whole street with two beams at his height. ↓ ducks under them (or his tear).
-//     The first one of the song can not hurt: it shows the thing before it costs anything.
-//   · ROWS of small lit squares come as ordinary lights from the level (kind 'row'): ↑ on the beat clears one, because a square only sees
-//     someone on the ground.
-//   · the loose page on the wire and the double-tap spin-run are out (nothing asks for them now).
-// The plan: game/stories/between-messages-dark.level-plan.md. Not played by anyone yet.
-// ---- what follows is the story version's file, as it was ----
-// modes/between-messages-story.mjs — Between Messages, REDONE FROM ITS CHAPTER (team One Coaster Out, the Builder, Nov 18 2026).
-// Chikin, after playing last night's version: "ok, so we have the idea here, but its blah....it looks like an ai made this."
-// The idea and the rules he approved stay (modes/between-messages-lights.mjs, copied here, never edited there). What the chapter adds is
-// the REASON: he is the burglar who reads the letters and puts them back. Nothing is taken. He leaves a small potato on the step.
-// Chikin's rules for this pass, each one binding:
-//   "strictly level design and game mechanics" / "dont worry about scoring yet"  -> no points, streaks, receipts or tokens in this file.
-//   "make them moving platformers when fitting"                                  -> a moving platformer: the street scrolls on the song.
-//   "keep it side"                                                               -> nothing here touches the camera.
-//   "glitch plus back seems to work"                                             -> THE POWER is space with ← held (see PUT BACK below).
-// THE KEYS (canon, none given a new job):
-//   → run ahead · ← held = stop dead and spin: the street waits, pages come down the wire to him · ↑ hop, ↑ again = flip · ↓ duck ·
-//   space = his tear: things pass through him; with → a hop one body forward, with ↑ up, never back (D-86) ·
-//   space with ← held, once the four pages are down = he tears in place and the pages go back up the wire. That is the take.
-// THE RULES AS NUMBERS: G below (kept from last night unless the comment says changed or new).
-// Deterministic: no Math.random anywhere; everything comes from the song's time and the lists the level made.
-// THE FIXER'S PASS (same day, after the Tester's hidden look; every change is marked FIX below):
-//   · the guard lands CLEAR of his body (s.pile[i][2]), never behind him · the stack is put down a little further from him
-//   · he really turns while he reads or spins along (s.facing, one turn a beat): the painter's rings behind his body could not be seen
-//   · being seen, or a pot on the head, glitches him for a moment (s.hurtAt, the engine's own purple, his alone) and the house wakes (painter)
-//   · nothing falls for 1.2 s after a guard lands (holding ← to look at it used to earn a pot on the head)
-//   · spinning along with a loose page about, he homes under it (spinning early used to carry him along ahead of it for ever)
 const DT = 1 / 120, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const G = { RUN: 4.4, OXMIN: -5.0, OXMAX: 5.4, FOOT: 0.28, COYOTE: 0.08, JBUF: 0.1, HOP_H: 1.35, FLIP: 0.72, PHASE: 0.4, GCOOL: 0.56,
   REACH: 3.0,
@@ -87,10 +35,8 @@ export const G = { RUN: 4.4, OXMIN: -5.0, OXMAX: 5.4, FOOT: 0.28, COYOTE: 0.08, 
   EARLY: 0.2,                // NEW: a tear up to 0.2 s before page four lands still counts as the put-back (a hair early is not a miss)
   CATCH: 0.8,                // NEW: when he is not holding the street, it catches the song back up by 0.8 a second
   BLINK: 1.9, CALM: 6, SEEN_COOL: 1.3, LOW: 1.3,
-  // Chikin: "i want him to have stuff fallin on him when hes standing still, so you have to glitch" (the flowerpots, D-82 / D-84)
   STILL_FREE: 0.9, DROP_TELL: 0.56, DROP_FALL: 0.28, DROP_HW: 0.55,
   LATE_LAND: 0.56, LATE_FALL: 0.2,   // CHANGED: from door 6 on the pot lands one beat into the read (was 0.45), so the next tear is ready exactly as page four lands
-  // Chikin: "you should have to spin while you move sometimes" (the loose page on the wire)
   DTAP: 0.28, SPIN_RUN: 1.2, WIRE_R: 1.2, WIRE_LIFE: 4, WIRE_IN: 3, FLIP_SPIN: 0.5,
   LH_R: 7,
   // THE BUILDER'S CALL (not in the plan; set false to take it out): he is never sent back to the SAME door twice in one run. The strikes still land and still cost him his pages; the street just does not throw him out twice at the same door.
@@ -142,9 +88,6 @@ const seeing = (Pp, x, y, t, s) => { if (!(y < G.LOW)) return null; for (const l
     if (l.kind === 'row' && (rowShut(s, l, t) || (G.ROW_ONE && l.g != null && l.g === s.rowHit))) continue; return l; } return null; };
 // where the loose page on the wire is right now (it overtakes him at exactly the speed he spins along at, then it is gone off the front)
 export const wireX = (x0, t0, t, V, lag) => x0 - (lag || 0) + (V + G.SPIN_RUN) * (t - t0) + (t > t0 + G.WIRE_LIFE ? 9 * (t - t0 - G.WIRE_LIFE) ** 2 : 0);
-// ---- SEEN, or a pot on the head: ONE rule (D-20261117-82, three strikes). Each time the street wakes a little more (s.heat: the painter
-// brings the lamps up from embers; at two they flicker). The third sends him back to the last door. A guard on a step calms it all.
-// What a miss costs is never points: a pot scatters only the page still in flight; a light sends every page back up the wire.
 function caught(s, t, by, back, l, P) {   // ALIVE: l = the light that has him (if it was one), P = a beat
   s.seenUntil = t + G.SEEN_COOL; s.heat = (s.heat || 0) + 1; s.heatAt = t; if (s.heat >= 3) { if (G.MERCY && RUN.sent[back]) s.heat = 2; else { RUN.sent[back] = true; s.busted = true; } }
   if (by === 'light') { s.seenAt = t; s.seenX = s.x; s.seen++; } else { s.potAt = t; s.potted++; }
@@ -189,8 +132,6 @@ export const mode = {
     // ALIVE: sounds that were set to land a little later (the guard on the step, the pot breaking off his head)
     if (s.later.length) { for (const q of s.later) if (t >= q.at && !q.done) { q.done = true; say(s, t, q.sfx, q.arg, q.pri, q.k || 0 /* ALIVE FIX: a later event may carry his glitch */); } if (s.later.every(q => q.done)) s.later = []; }
     if (s.camShake) s.camShake = 0;   // ALIVE: a shake from this level lasts ONE step (the engine lets it die away); see the pot below
-    // Chikin, Nov 17: "it should move, and when you spin, it holds the level still". Holding back, the street waits for him (s.lag is how far it
-    // has been held). The song never waits. NEW: let go and the street catches back up, G.CATCH a second.
     const hold = !!inp.Lh && !inp.Rh; if (hold) s.lag += V * DT; else if (s.lag > 0) s.lag = Math.max(0, s.lag - G.CATCH * DT);
     const A = Pp.X(t) - s.lag, VA = hold ? 0 : V + (s.lag > 0 ? G.CATCH : 0);
     // every light remembers where the street was when it began to warm, and which house (if any) it belongs to
@@ -204,8 +145,6 @@ export const mode = {
     // ---- SPACE: his glitch, canon. Purple, his alone: the engine draws the tear from s.blink / s.blinkFrom / s.glitchAt / s.phase. ----
     if (s.blink > 0) s.blink = Math.max(0, s.blink - DT);
     if (inp.G && (s.glitchAt == null || t - s.glitchAt >= G.GCOOL)) { s.blinkFrom = { x: s.x, y: s.y }; s.blink = 0.22; s.glitchAt = t; s.glitchKind = 'blink'; s.glitches = (s.glitches || 0) + 1;
-      // Chikin, Nov 17: "his glitch should also be his boost in whatever direction" / "like a little teleport" / "or left is hold still, so its
-      // hold still while glitching" (D-86): with ← held it never moves him; the hop is forward or up only.
       const bx = L ? 0 : R ? 1 : 0; if (bx) s.x += bx * G.BLINK;
       if (inp.Uh && !bx && !L) { s.y += G.BLINK * 0.6; s.ground = false; s.sup = null; s.vy = Math.max(s.vy, 0); s.lastGround = -9; }
       s.blinkDir = bx; s.glitchHold = hold;
@@ -213,7 +152,6 @@ export const mode = {
       if (!(hold && s.reading && s.rdI >= 0 && s.rd[s.rdI] >= 1 - G.EARLY / G.READ)) say(s, t, 'glitch', true, 2); }
     s.phase = s.glitchAt != null && t - s.glitchAt < G.PHASE ? 1 - (t - s.glitchAt) / G.PHASE : 0;
     s.sdir = L && !R ? -1 : 1;
-    // Chikin, Nov 17: "you should have to spin while you move sometimes": tap → twice and hold the second = he spins as he runs. His flip counts too.
     { const rEdge = R && !s.rWas; s.rWas = R; if (rEdge) s.rTapAt = t;   /* DARK: no spin-run (it only slowed him down once the wire page was gone) */ if (!R || L) s.spinRun = false; }
     // ---- along the street: with it, ahead of it, or stopped while it waits ----
     // FIX: spinning along while a loose page is about, he homes under it (waits for it if it is behind, hurries if it is ahead)
@@ -308,11 +246,6 @@ export const mode = {
       // ALIVE (budget 8): each page lands with a tick, one a half-beat: the read has a rhythm he can leave on. Page four is the bright one, and
       // his own glitch flickers on him, tiny (k 0.12): he is itching to tear. That is the only thing that says "space, now".
       { const n1 = Math.floor(s.rd[i] * G.PAGES + 1e-6); if (n1 > n0) { s.pageAt = t; s.pageN = n1; if (n1 >= G.PAGES) say(s, t, 'note', true, 2, 0.12); else say(s, t, 'dlTick', undefined, 2); } }
-      // ---- THE POWER: PUT BACK. Chikin: "if a costume should have a power that does something, an animation should fit with the power" /
-      // "glitch plus back seems to work". The power is the burglar's own, The Lift (Power Crew, BOSS-POWERS 2.5), with the one change his
-      // rule allows ("you might need to create or modify one or two"): nothing is stolen, so the same two keys now READ and PUT BACK.
-      // With ← held and all four pages down, SPACE: he tears where he stands (D-86) and the pages run back up the wire. The guard is
-      // counted at the press. If he never presses, they go back on their own after G.AUTO, so a stranger is never stuck at a door. ----
       if (s.rd[i] >= 1) { const tore = s.glitchAt != null && s.glitchHold && t - s.glitchAt <= G.EARLY, auto = t - s.rdFull[i] >= G.AUTO;
         if (tore || auto) { s.got[i] = t; s.gotAt = t; s.gotI = i; s.guards++; { const step = h.x - 0.71; s.pile[i] = [s.pileAt[i][0], s.pileAt[i][1], Math.abs(s.x - step) < 1.2 && Math.abs(K.TIER[K.houses[i].tier] - s.y) < 0.6 ? s.x + 1.25 : step]; s.still = 0; s.dropN = 0; s.nextLand = null; s.graceUntil = t + 1.2; }   /* DARK: a pot already falling keeps falling */   /* FIX: the guard stands on the step, or just ahead of him if he is standing on it: never behind his body */ s.pb = { i, t, auto: !tore, at: s.pileAt[i] }; s.heat = 0; s.calmAt = t; s.rdI = -1; s.reading = false;
           // ALIVE (budget 9): the press is the rich one: the "sent" swoosh with HIS glitch on it. Then the guard on the step. If they went back on their own, only the guard.

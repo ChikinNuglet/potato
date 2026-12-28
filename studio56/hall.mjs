@@ -25,12 +25,6 @@ hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦%_?!%¦<HTTP 503?>¦
 #//?!¦#:#?!¦[HTTP_404]¦<HTTP 503?>¦@#/_¦#:#?!¦prem1um_AUD@CITY//0_accountability¦0xBEEF//bzz¦
 b0ot…?¦Free trial: unlimited bad decisions.
 ░▒▓█ */
-// hall.mjs: STUDIO 56's hall: the lab notebook as a room (Claude Opus, Nov 28 2026; D-20261128-59; game/experiments/studio56-room/).
-// The shell (lib/room.mjs) is lit by its baked light (light/: the garage's bake, direct + 3 bounces). Each experiment is a REAL OBJECT built
-// in the studio by its own crew (objects/<id>.mjs); hover it to read its stats (material, weight, size: from the shelf's densities x its own
-// volume); press it to open its notebook entries (the lab notebook's own data, charts and stills); a book beside it holds the long data.
-// A spot with no object built yet stays EMPTY: nothing stands in for it.
-//
 // OBJECT CONTRACT (objects/<id>.mjs):  export async function build(ctx) -> {
 //   group:   a THREE.Group, built round its own base at the origin, facing +z (the hall places it at its spot and turns it);
 //   stats:   { name, made: [[part, material, kg], ...], mass_kg, size_m: [w, h, d], more: [[label, value], ...] } (numbers from the shelf);
@@ -39,8 +33,6 @@ b0ot…?¦Free trial: unlimited bad decisions.
 //   ctx = { T, scene, spot, thing(albedo|F0, { metal, roughness, map }), glass(n), MATERIALS, optics, renderer, camera, hall }.
 import * as T from '../potato3d/vendor/three.module.js';
 import { BOXES, LAMPS, FACE_AXES, layout, SPOTS, START, PANELS, PANEL, ROOM, ROPES } from './lib/room.mjs';
-// PHYSICS (Nov 28, D-20261128-63: "all of the items should obey the physics too, of the studio"): lib/physics-hall.mjs + lib/stanchions.mjs.
-// The hall before it: hall-before-physics.mjs.
 import { makeHallPhysics, HANDS, VISITOR } from './lib/physics-hall.mjs';
 import { createSpeaker } from './lib/engine/sound.mjs';
 import { unpack, atlas, uvOf } from './lib/lightpack.mjs';
@@ -69,10 +61,6 @@ const lampTex = []; { let sum = null;
   const t = new T.DataTexture(H16, LAY.W, LAY.H, T.RGBAFormat, T.HalfFloatType); t.magFilter = t.minFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; lampTex.push(t); }
 const GAIN = { value: lampTex.map(() => 1) };
 const NL = lampTex.length;
-// TEXTURE (Chikin: "can we have some color and texture?"): each surface's albedo varies the way the stuff is built, at the scale of its own grain
-// (seeded value noise; OURS: the patterns are made from how each material is made, not photos): concrete = cement with sand and pale/dark
-// stones; red oxide paint = a roller's stipple and faint drips; slate = its fine cleavage layers; wool carpet = tufted loops in rows; brass =
-// brushed lines; painted steel = a faint orange-peel. The light itself is still the bake's (unchanged).
 const TEX = { 'concrete': 1, 'red oxide paint': 2, 'slate': 3, 'wool carpet': 4, 'brass': 5, 'steel painted': 6 };
 function boardMaterial(mat) { const alb = META.albedo[mat] || [0.5, 0.5, 0.5], U = { gain: GAIN, alb: { value: new T.Vector3(...alb) } }; lampTex.forEach((t, i) => U['L' + i] = { value: t });
   return new T.ShaderMaterial({ uniforms: U, vertexShader: 'varying vec2 vUv; varying vec3 vP; void main(){ vUv = uv; vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
@@ -106,17 +94,11 @@ for (const [m, list] of Object.entries(byMat)) scene.add(new T.Mesh(boardMesh(li
 for (const l of LAMPS) if (l.shape === 'rect' && !l.normal) { const band = META.lamps.find(x => x.id === l.id).bands, a = l.size[0] * l.size[1];
   const m = new T.Mesh(new T.PlaneGeometry(l.size[0] * 0.9, l.size[1]), new T.MeshBasicMaterial({ color: new T.Color(...band.map(b => b / (Math.PI * a))) })); m.rotation.x = Math.PI / 2; m.position.set(l.at[0], l.at[1] - 0.001, l.at[2]); scene.add(m); }
 
-// ---------------- the wall panels: each exhibit's real chart, backlit (panels.py made them from the notebook; 300 cd/m2 for white: OURS) ----------------
 { const PJ = await fetch('panels/panels.json').then(r => r.json()), tl = new T.TextureLoader();
   for (const p of PANELS || []) { const tex = await tl.loadAsync('panels/' + p.k + '.webp'); tex.colorSpace = T.SRGBColorSpace;
     const m = new T.Mesh(new T.PlaneGeometry(PANEL.w, PANEL.h), new T.MeshBasicMaterial({ map: tex, color: new T.Color(PJ.white_nits, PJ.white_nits, PJ.white_nits) }));
     m.position.set(p.side === 'L' ? 0.053 : ROOM.w - 0.053, PANEL.y, p.z); m.rotation.y = p.side === 'L' ? Math.PI / 2 : -Math.PI / 2; scene.add(m); } }
 
-// ---------------- light for the objects (things that aren't baked): the same lamps as three.js area lights, plus the bounce as an ambient ----
-// Each 4 ft tube as 6 points spread along it. A flat panel is Lambertian: straight below it gives lm / pi candela (an isotropic point would
-// give lm / 4 pi and light things 4x too dim: the coil crew measured objects ~3x darker than the baked bench). OURS: points stand in for the panel.
-// The ambient = the bake's bounce, as one number (OURS, said).
-// their COLOUR is each lamp's own baked bands (light.json), normalised to its brightest band (the tank crew saw white lights greying objects next to the warm bake)
 const lampRGB = id => { const b = META.lamps.find(x => x.id === id).bands, m = Math.max(...b); return new T.Color(b[0] / m, b[1] / m, b[2] / m); };
 // a SPOT lamp (the showcase's track heads) is a three.js SpotLight: on its axis it gives lm (lobe + 1) / (2 pi) candela (the bake's cos^lobe beam),
 // its cone where the beam falls to a tenth (cos^lobe = 0.1), a soft edge (penumbra 0.5: OURS)
@@ -127,8 +109,6 @@ for (const l of LAMPS) if (l.shape !== 'spot') { const n = l.shape === 'rect' ? 
   p.position.set(l.at[0], l.at[1] - 0.02, l.at[2] + (n > 1 ? (k / (n - 1) - 0.5) * l.size[1] : 0)); scene.add(p); } }
 scene.add(new T.AmbientLight(0xffffff, 0.35 * 2 * 4000 / (Math.PI * 6 * 8)));
 const thing = (c, o = {}) => new T.MeshStandardMaterial({ color: new T.Color(...c), metalness: o.metal ? 1 : 0, roughness: o.roughness ?? (o.metal ? 0.45 : 0.8), map: o.map || null, transparent: !!o.transparent, opacity: o.opacity ?? 1 });
-// glass: what its surface reflects at normal incidence (F0 = ((n-1)/(n+1))^2: 4.3 % for n 1.52), the rest passes; no screen-space transmission
-// (it copied things in front of the glass into it: the tank crew's loupe showed twice in the water). Refraction isn't drawn (a GAP, logged by them).
 const glass = (n = 1.52) => { const F0 = ((n - 1) / (n + 1)) ** 2; return new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.03, transparent: true, opacity: Math.max(0.06, 2 * F0), depthWrite: false, reflectivity: F0, side: T.DoubleSide }); };
 
 // ---------------- the objects ----------------
@@ -146,8 +126,7 @@ for (const [id, spot] of Object.entries(SPOTS)) {
 // ---------------- the physics: every loose thing a rigid body, the stanchions and ropes, your body (lib/physics-hall.mjs) ----------------
 const { createHallAudio } = await import('./lib/audio.mjs');
 H.audio = createHallAudio({ listener: () => [camera.position.x, camera.position.y, camera.position.z] });   // the hall's own acoustics (Sabine T60 + image sources from its own surfaces): every sound plays from where it happened, in this room
-H.speaker = H.speaker || createSpeaker();   // one speaker for the hall (it unlocks on your first press or key: nothing sounds before)
-// where you arrive (the moor crew's ask): back from the moor (?from=moor) inside its doorway; after the worm (?wormback) by its hole. The body starts there.
+H.speaker = H.speaker || createSpeaker();
 const ARRIVE = { ...START };
 if (Q.get('from') === 'moor' && SPOTS['moor-door']) Object.assign(ARRIVE, { x: SPOTS['moor-door'].at[0] - 1.2, z: SPOTS['moor-door'].at[2], yaw: Math.PI / 2, pitch: -0.12 });
 else if (Q.has('wormback') && SPOTS['worm-hole']) Object.assign(ARRIVE, { x: SPOTS['worm-hole'].at[0] + 1.3, z: SPOTS['worm-hole'].at[2], yaw: Math.PI / 2, pitch: -0.45 });

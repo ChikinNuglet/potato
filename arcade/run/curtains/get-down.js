@@ -25,20 +25,6 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 ~//~¦0xB00_7¦#//?!¦@_@?!¦!?%~¦0xBABE~¦0xAC1D?!¦0xAC1D?!¦#:#?!¦::?!::¦0xAC1D?!¦wh@t—EIO::¦
 0xFADE_?¦[HTTP_404]¦Claim thirty bonus lives. Emotional damage not included.
 ░▒▓█ */
-// GET DOWN's curtain. ARTIST-A, the curtain crew (The Seam Crew), Nov 15 2026. Revised by REVISER-A the same day (Potato seat +
-// comedian: real tinsel instead of falling text, spike tape torn short, a heavier mirror ball, the tile under him stays dark, the vacuum).
-// The world: a dim, empty house party that turns into a dance floor (levels/get-down.mjs: "the room starts DIM ... only the party
-// brings it up"). So the curtain is the room before the party:
-//  · the cloth is a tinsel curtain: foil strands, dull and dead while it loads. Two or three strands are made of 404s (his home, hung up
-//    as party tinsel). When the level has loaded it catches the light: gold, teal, hot orange, shimmering;
-//  · an unlit mirror ball hangs into frame; on "it's on" its facets catch and throw spots of light across the tinsel;
-//  · the party crashers are parked in the wings, asleep: the robot vacuum, the alarm clock, the little rain cloud (the level's
-//    enemies, before they're enemies). When the room wakes, the vacuum drives over, bumps his foot once and backs off. He doesn't move;
-//  · the stage floor is a dance floor whose tiles light one by one when it's ready, EXCEPT the ones under him: they stay dark till he
-//    steps off them (he's not at the party yet);
-//  · the controls are dancers' spike tape: one short torn strip per move, teal for keys, orange for the phone.
-// He's not dancing yet: bare, side-eye, the skeptic who's about to. No purple here: his glitch is the party's charge, in the level.
-// His line (the comedian's): "i don't dance. watch me."   Nothing downloaded. Reduced motion: no shimmer, no drift, no bump.
 (function () {
   var C = window.PotatoCurtains = window.PotatoCurtains || {};
   function strandRow(r) { var s = ''; for (var c = 0; c < 72; c++) s += (c === 11 || c === 34 || c === 58) ? '404'.charAt((r + c) % 3) : ' '; return s; }
@@ -71,7 +57,7 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
              '<path d="M45 7 A37 37 0 0 1 45 81 A25 37 0 0 0 45 7 Z" fill="#2a2a33"/>' +
              '<path d="M11 30 H79 M8 44 H82 M11 58 H79 M45 7 V81 M45 7 Q21 44 45 81 M45 7 Q69 44 45 81" stroke="#120a05" stroke-width="2.6" fill="none"/>' +
              GL + '<circle cx="45" cy="44" r="38" fill="none" stroke="#120a05" stroke-width="7"/></g></svg>',
-    say: "i don't dance. watch me.",   // the comedian's line (Nov 15)
+    say: "i don't dance. watch me.",
     dress: function (root) {
       var f = root.querySelector('.pws-floor'), g = document.createElement('div'), t = '', ord = [5, 12, 2, 9, 15, 0, 7, 13, 3, 10, 1, 14, 6, 11, 4, 8];
       for (var r = 0; r < 3; r++) for (var c = 0; c < 16; c++) t += '<i style="transition-delay:' + ((ord[(c + r * 5) % 16] * 0.05) + r * 0.08).toFixed(2) + 's;--t:' + SC[(c + r) % 3] + '"></i>';

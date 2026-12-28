@@ -26,12 +26,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦^^::
 !?%~¦#//?!¦#//?!¦__%__¦0xAC1D?!¦%_?!%¦^^::#¦0xF00D//¦w3ll//¦p@rsing%¦
 This ad blocker needs an ad blocker.
 ░▒▓█ */
-// studio-edits.mjs — Chikin's LEVEL STUDIO edits, laid on top of a level (Nov 7, crew Ground Truth).
-// Chikin: "somethign where i can easily make stairs and ramps and add and take away assets" / "and drops" / "so that way i can
-// continue working while you sleep". His edits live in their own file, run/levels/edits/<level>.json; the level's .mjs is never
-// rewritten. With no edits file the level is built EXACTLY as before (applyEdits returns the very same object).
-// Pure (no DOM): the browser (main.mjs, studio.mjs) and Node (tools) run the same file.
-//
 // THE FILE (version 1):
 //   { "level": "thursday-potato", "v": 1, "items": [ ITEM… ], "hide": [ SIG… ] }
 //   ITEM (all times in song seconds, heights in world units, y = the floor it stands on):

@@ -24,10 +24,6 @@ h0ld—¦0xB00_7¦[ENOMEM]¦[HTTP_404]¦ATTITUDE_CHECKSUM?!¦:_:#¦[EINTR]¦ECON
 h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xB00_7¦0xAC1D?!¦^^::#¦@_@?!¦
 0xAC1D?!¦@_@?!¦%_?!%¦ERR:418¦!?%~¦[HTTP_404]¦::?!::¦ERR:418¦0—1—0—?¦101_?!¦fzzt…¦73%??
 ░▒▓█ */
-// body.mjs — his body in the world: one rigid body per Potato, six numbers each (x, y, roll and their speeds).
-// A sack of wet sand: heavy fall, low bounce, does not roll far, and does NOT right himself. He lies where he stops (the
-// flop); getting up is acting, not physics. Numbers: data/physics.json. Equations first run in tools/throw_numbers.mjs.
-//
 // modes   ground  moves own him (he is a still collider)        held   a holder owns him + the pendulum
 //         free    physics owns him                              clip   one clip owns him (kinematic)
 //         down    nobody: he lies where physics left him        gone   he is in the 404
@@ -58,8 +54,8 @@ export function createBody({ physics: J, room, clock, emit, max = 5 }) {
   const touch = new Uint8Array(N);    // pushed by another Potato this step (a contact for the judge, too soft to be an event)
   const lastHit = new Float64Array(N);                                                             // speed of the hardest contact since he left the ground
   const firstDone = new Uint8Array(N), thrownBy = new Array(N).fill(null);
-  const flipL = new Float32Array(N);                                                               // FLIP (Nov 13): radians of a flip still to turn, inside a jump of his own
-  const hop = new Uint8Array(N);                                                                   // YOU DRIVE (Nov 12): 1 while he is in a jump of his own; he holds himself upright, so he lands on his feet
+  const flipL = new Float32Array(N);
+  const hop = new Uint8Array(N);
   const hold = Array.from({ length: N }, () => ({ holder: null, gx: 0, gy: 0, hx: 0, hy: 0, hvx: 0, hvy: 0, om: 0, root: 0, px: 0, py: 0 }));
   const ev = [];   // contacts of this step, flushed after the solve
   let crackSpeed = E.crack_speed, holeSpeed = E.hole_speed; const throwLog = [];
@@ -217,7 +213,7 @@ export function createBody({ physics: J, room, clock, emit, max = 5 }) {
     /** his own jump (living.drive): the same flight and the same landing as anything else in the air, but he stays upright through it. */
     /** a flip, only inside a jump of his own: one whole turn, then upright again. dir: +1 | -1 */
     flip(slot, dir) { if (!hop[slot] || mode[slot] !== MODE.free || flipL[slot]) return false; flipL[slot] = (dir < 0 ? 1 : -1) * 2 * Math.PI; return true; },
-    hop(slot, ivx, ivy) { setMode(slot, MODE.free, 'hop'); hop[slot] = 1; vx[slot] = ivx; vy[slot] = ivy; if (!(th[slot] === th[slot])) th[slot] = 0;   /* (= not +=: a walk's leftover speed is not his to keep; a bad lean never goes into flight. Nov 12 night) */ w[slot] = 0; firstDone[slot] = 1; },
+    hop(slot, ivx, ivy) { setMode(slot, MODE.free, 'hop'); hop[slot] = 1; vx[slot] = ivx; vy[slot] = ivy; if (!(th[slot] === th[slot])) th[slot] = 0;    w[slot] = 0; firstDone[slot] = 1; },
     /** a clip takes him (splat, crack_hit, get_up): kinematic until give(). */
     claim(slot) { setMode(slot, MODE.clip, 'claim'); },
     give(slot, v) { setMode(slot, MODE.free, 'give'); if (v) { vx[slot] = v.vx || 0; vy[slot] = v.vy || 0; w[slot] = v.spin || 0; } firstDone[slot] = 1; },
@@ -255,8 +251,6 @@ export function createBody({ physics: J, room, clock, emit, max = 5 }) {
         if (mode[i] === MODE.free) { airFrames[i]++;
           const quiet = grounded[i] && Math.hypot(vx[i], vy[i]) < C.stick_speed && Math.abs(w[i]) < C.stick_spin;
           still[i] = quiet ? still[i] + 1 : 0;
-          // (assembly round) he may only settle ON THE FLOOR. Come to rest on another Potato's head and he rolls off the side he is nearer:
-          // before this he "settled" a body height up and the lying pose put him on the floor in one frame (a 1.03 bh jump, draft1/CHECKS.md).
           if (quiet && y[i] - sup(i, 0, 1) - room.floor > 0.03) { still[i] = 0; let j = -1, bd = 1e9; for (let q = 0; q < N; q++) { if (q === i || !alive[q] || mode[q] === MODE.gone || y[q] >= y[i]) continue; const d = Math.hypot(x[q] - x[i], y[q] - y[i]); if (d < bd) { bd = d; j = q; } }
             const dir = j >= 0 && Math.abs(x[i] - x[j]) > 1e-3 ? Math.sign(x[i] - x[j]) : (i % 2 ? 1 : -1); vx[i] += dir * 0.35; w[i] -= dir * 0.25; }
           if (still[i] > C.stick_frames) { const lean = wrapPi(th[i]), up = Math.abs(lean) < (B.upright_tolerance_rad || 0.35), sp = lastHit[i];

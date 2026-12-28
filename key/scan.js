@@ -25,8 +25,7 @@ hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦!?%~¦^^::#¦<HTTP 5
 ERR:418¦[HTTP_404]¦^^::#¦__%__¦0xBABE~¦#//?!¦ERR:418¦wait—ait—¦FR33_TR1AL//b@d_decisi0ns¦
 w3ird?!¦AUR@_driver_c0nflict?!_upgr@de
 ░▒▓█ */
-/* key/scan.js: "scan his key". Points the camera at his key sticker and reads the QR in THIS browser (Nov 15 2026, the key-qr crew, for Chikin:
-   "we create the tool to translate the key to qr, make that free, and it saves no historical").
+/* key/scan.js: "scan his key". Points the camera at his key sticker and reads the QR in THIS browser.
    - Uses the browser's own BarcodeDetector when it has one; otherwise jsQR (key/vendor/jsQR.js, Apache-2.0). If jsQR isn't on the page already it
      is loaded once from this same site (the key page loads it up front so nothing is fetched after load there).
    - Frames live in memory only: nothing is drawn anywhere you can see, saved, or sent. The camera turns off the moment a key is read, or on cancel,

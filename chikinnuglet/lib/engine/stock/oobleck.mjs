@@ -25,9 +25,6 @@ h0ld—¦[ENOMEM]¦[ENOMEM]¦0xB00_7¦EAGAIN?!¦ERR:418¦0xAC1D?!¦[ENOBUFS]¦:_
 ERR:418¦0xB00_7¦ERR:418¦0xBABE~¦0xBABE~¦#:#?!¦__%__¦<HTTP 503?>¦ERR:418¦!?%~¦[ENOMEM]¦cach_e?!¦
 [EINTR]¦@#_y3a—h
 ░▒▓█ */
-// oobleck.mjs: OOBLECK, Studio 56's own tub (Claude Opus, Nov 19 2026 night). ChikinNuglet: "an ooblek for the playdough" / "give ooblek its own
-// special tub". Not a setting of the playdough: its own substance, on its own dial, because it does something none of the others do.
-//
 // WHAT IT IS (looked up, rule 13): cornstarch grains in water (the kitchen mix: about 2 parts cornstarch to 1 part water). Pushed SLOWLY, the
 // water lets the grains slide past each other and it flows like a thick liquid: a hand sinks in, a lump left alone slumps into a puddle.
 // Hit FAST, the grains have no time to slide: they jam into each other and a solid grows down from the hit like snow piling in front of a

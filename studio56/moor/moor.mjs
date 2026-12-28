@@ -24,13 +24,6 @@ h0ld—¦[EINTR]¦[ENOMEM]¦[ENOMEM]¦EBUSY_?¦:_:#¦[EINTR]¦ECONNRESET…¦[EO
 hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦^^::#¦0xBABE~¦0xBABE~¦#:#?!¦[HTTP_404]¦0xBABE~¦
 ::?!::¦~//~¦@#/_¦~//~¦#//?!¦%_?!%¦wh@t?!¦0007?!¦::?!::¦n0p%
 ░▒▓█ */
-// moor.mjs: STUDIO 56's moor room (Studio 56, Nov 28 2026; game/experiments/studio56-room/moor-room/: STUDIO-CHECK.md, build.mjs, DONE.md).
-// Chikin: "A moor room: a grassy field with a granite tor. Pressing the tor opens the moor work." A real-time drawing of the moor's OWN pieces
-// (photoreal-landscape): its tor (aged set tor d, grown by the time dial, meshed), its fallen rock where the rigid fall left it, its hill,
-// blades of grass by the shelf's blade physics bent by the shelf's wind, its sun and sky from sky.mjs, the far sward from the turf process's
-// measured reflectance. Not photoreal (the moor's own work failed its blind looks); not a photo, not painted. Data: data/ (build.mjs).
-// The sound of the wind: the grass blades' own Aeolian tones (sound.mjs aeolian(): f = St U / d, Curle's dipole level), driven by the same
-// gusts that bend the grass; it starts on your first press. ?worm: your worm comes out of the far mouth (the hall's hidden worm hole).
 import * as T from '../../potato3d/vendor/three.module.js';
 import { windOn, profile } from '../../chikinnuglet/lib/engine/stock/wind.mjs';
 import { MATERIALS } from '../../chikinnuglet/lib/engine/stock/materials.mjs';
@@ -49,7 +42,6 @@ const [M, SKY, NB, LENS, WORM] = await Promise.all(['data/moor.json', 'data/sky.
 async function bin(u) { const b = await (await fetch(u)).arrayBuffer(), hl = new DataView(b).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, hl)));
   let o = 4 + hl; const take = (C, n) => { const a = new C(b, o, n); o += n * C.BYTES_PER_ELEMENT; return a; }; return { head, take }; }
 
-// ---------------- the sky (sky.mjs radiance table, units: a white card lying flat here = 1) ----------------
 const NE = 101, AZN = SKY.azN, skyData = new Float32Array(AZN * NE * 4);
 for (let e = 0; e < NE; e++) { const el = -10 + e; let k = 0; while (k < SKY.els.length - 2 && SKY.els[k + 1] < el) k++; const f = Math.max(0, Math.min(1, (el - SKY.els[k]) / (SKY.els[k + 1] - SKY.els[k])));
   for (let a = 0; a < AZN; a++) for (let c = 0; c < 3; c++) skyData[(e * AZN + a) * 4 + c] = SKY.sky[k][a][c] * (1 - f) + SKY.sky[k + 1][a][c] * f; }
@@ -69,8 +61,6 @@ const sun = new T.DirectionalLight(new T.Color(...SKY.sun.rgb), SKY.sun.E); sun.
 Object.assign(sun.shadow.camera, { left: -28, right: 28, top: 28, bottom: -28, near: 1, far: 160 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
 const VIEW = new T.Vector3(M.view.x, M.view.y, M.view.z), EYE = VIEW.clone(), focus = new T.Vector3(VIEW.x * 0.55, 0, VIEW.z * 0.55);
 sun.target.position.copy(focus); sun.position.copy(focus).addScaledVector(sunDir, 80); scene.add(sun, sun.target);
-// the haze: three's exp2 fog standing in for sky.mjs's aerial perspective (OURS: the 5 km headland keeps 59 % of its light, as exp(-beta 5 km) with the
-// moor's Koschmieder visibility of 36.8 km says), its colour the sky at the horizon looking away from the sun
 { const h = new T.Vector3(); const k = Math.round(((Math.atan2(-sunDir.x, -sunDir.z) / (2 * Math.PI)) % 1 + 1) % 1 * AZN) % AZN, e = SKY.els.indexOf(1); h.set(...SKY.sky[e][k]); scene.fog = new T.FogExp2(new T.Color(h.x, h.y, h.z), 1.46e-4); }
 
 // ---------------- the ground (the hill), the sea ----------------
@@ -170,12 +160,6 @@ function tickWorm(dt) { if (!show) return; show.t += dt;
     if (k >= SEG && !show.went) { show.went = true; scene.remove(worm); setTimeout(() => { if (!Q.has('stay')) location.href = '../?wormback'; }, 400); } } }
 const groundAt = (x, z) => { const r = new T.Raycaster(new T.Vector3(x, 50, z), new T.Vector3(0, -1, 0)); const h = r.intersectObject(fieldMesh, false)[0]; return h ? h.point.y : 0; };
 
-// ---------------- the sound: the wind in the grass, from the blades' own vortex shedding ----------------
-// 160 blades round you (within 7 m) each stand for an equal share of the real sward there (2 blades per cm2: grass.mjs perCm2), as tones whose
-// pitch follows the wind each one feels: f = St U / d (sound.mjs aeolian(); St 0.2 above Re 300; below Re 47 a cylinder sheds NO vortex street
-// (RECALLED textbook: Williamson 1996) so a blade there is silent; between, Roshko's St = 0.212 (1 - 21.2 / Re) (RECALLED)). Level by Curle's
-// dipole (aeolian()); the shedding wanders in phase (a band ~10 % of f wide: GUESS) and the blades add up incoherently (sqrt of their number).
-// The tor's turbulence (flowNoise(): Lighthill U^8) peaks far below hearing (0.2 U / D with D ~ 5 m): computed, shown, not played.
 const AIR = S.air({ T: 10, RH: 80 }), ear = VIEW.clone(), speaker = S.createSpeaker(), GAIN_DB = 20;   // played 20 dB over the true level so a laptop carries it (OURS, said in the stats)
 const voices = []; { const rr = (() => { let s = 99; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; })(), pool = [];
   for (const im of grassMeshes) { const tp = im.userData.tp, ia = im.instanceMatrix.array; for (let i = 0; i < tp.clumps; i++) { const x = ia[16 * i + 12], z = ia[16 * i + 14]; if (Math.hypot(x - ear.x, z - ear.z) < 7) pool.push([im, i]); } }

@@ -25,12 +25,6 @@ EBUSY_?¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm
 0xBABE~¦h0ld—¦0xBABE~¦@#/_¦<HTTP 503?>¦0xBABE~¦!?%~¦ERR:418¦%_?!%¦^^::#¦~//~¦ERR:418¦#:#?!¦
 0xB00_7¦r1gh—t¦l0cal_s1ngles_in_y0ur_c@che¦03—99—¦flus—h//
 ░▒▓█ */
-// neon-hacker (3D) — ported from draw/outfits/neon-hacker.js.
-// A short black tech vest round his lower half: two chunky chest panels piped in neon (cyan on his right, magenta on
-// his left) with a little three-dash vent low on each, neon piping round the back of the neck, and a dark strap round
-// his middle with a grey buckle (a cyan slot). A black peaked cap sitting ON his head: a real 3D crown (a lathe: a
-// dark band, then flaring out to a wide flat top) traced with circuit lines and nodes (cyan his right, magenta his
-// left), a neon line round the band, a coloured stud each side, and a short glossy visor at his front with a cyan edge.
 import { painter, fu, W, INKU, INK, RM, ARC, clamp, lerp } from '../outfits3d.mjs';
 
 const BLACK = '#1b1c22', PANEL = '#26282f', TOP = '#2c2e36', CYAN = '#2fe6f0', MAG = '#ef3fd8', BANDC = '#121317';

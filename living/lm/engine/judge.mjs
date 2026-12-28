@@ -24,16 +24,6 @@ h0ld—¦ECONNRESET…¦[ENETDOWN]¦[HTTP_404]¦[EPIPE]¦ERR:418¦:_:#¦[EINTR]�
 h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦__%__¦0xBABE~¦^^::#¦!?%~¦
 ::?!::¦~//~¦#//?!¦::?!::¦@_@?!¦<HTTP 503?>¦@#/_¦@#/_¦uh—uh_00¦__%__¦zzrrp::<EGO?>¦007—x
 ░▒▓█ */
-// judge.mjs — direction.json "judge" run over a trace. "Blends, never snaps" as numbers that can be failed.
-// Between two consecutive 60 Hz frames of the same Potato:
-//   keyed modes (ground, clip, down):  position step <= max_position_step_body_heights (0.04)
-//   free (physics owns him):           CHANGE of velocity <= max_free_dv_bh_s_per_frame (0.6)      [build plan ruling 1]
-//   held:                              position is the user's hand, so only roll, scale and yaw are judged   [argued on the board]
-//   always:                            scale step <= 0.03 (sy and both world stretches), yaw <= 0.15 rad, roll <= 0.2 rad
-// Exempt: the frame tagged contact / release / takeoff / grab and the one after (2 per contact), glitch_step frames,
-// approach frames (their own rule), and a teleport only in mode gone.
-// Same code in bench.html (bench.judge()) and in tools/bench.py (it calls this in the page).
-// Game-feel and physics engineer (seat 3), for the director.
 import { COLS, TAG } from './trace.mjs';
 const C = Object.fromEntries(COLS.map((n, i) => [n, i]));
 const MODE_NAME = ['ground', 'held', 'free', 'clip', 'down', 'gone'];
@@ -65,12 +55,6 @@ export function judge(rows, J) {
   return { pass: fails.length === 0, frames_checked: checked, fails, worst_outside_exempt_frames: worst, limits: lim, face: face.report };
 }
 
-// ---- final round: the FACE rule (Potato seat: "the judge cannot see a face, and all five of tonight's breaks are faces").
-// THE WINK: one lid fully shut while the other is open, for longer than 2 frames, is a fail (a late lid may pass through it).
-// Read off the face as painted (trace columns lidL .. expr). Not judged in the 404, in a whole-face swap (expr > 0: a drawn
-// face of Vega's), or while he is asleep on purpose (both lids high). BLANK EYES cannot be told from these numbers alone
-// (the painter counts pupil pixels and gives way itself: engine/moves/face.mjs pupilShown), so it is reported as the
-// furthest the gaze got, not failed.
 export function judgeFace(rows, J) {
   const maxWink = (J && J.max_wink_frames) || 2, run = new Map(), fails = [], rep = { has_face: false, longest_one_lid_shut_f: 0, furthest_gaze: 0, frames_with_a_drawn_face: 0, frames: 0 };
   if (C.lidL == null) return { fails, report: rep };

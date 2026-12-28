@@ -26,21 +26,9 @@ EFAULT//¦EFAULT//¦ERR:418¦EBUSY_?¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]�
 hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦%_?!%¦~//~¦#//?!¦@_@?!¦0xAC1D?!¦#:#?!¦0xBABE~¦
 #:#?!¦__%__¦#//?!¦0xAC1D?!¦#//?!¦//_?!¦^^::#¦~//~¦[HTTP_404]
 ░▒▓█ */
-// story-no-answer-runner.mjs — the city and the dark behind him (No Answer, the runner; Night Shift Detectives, Nov 4).
-// The movie chapter is the template (LIGHTING.md §0): a black plate, a thin cold-teal line-art city, ONE soft warm-white cone
-// from the torch in his hatband, the moon (the box, drawn by the mode's overlay), and at the very end warm doors. Layer order
-// (LIGHTING §7): 1 plate · 2 the world's line art + the finds at full brightness · 3 ONE dark sheet (half res) with holes cut
-// for the beam, its ground pool, the moon's halo, his small glow, the lamps, the doors · 4 light on top (the beam's haze, the
-// street line, rims, glints) · then the 3D hazards (ink + cold moon rim) and Potato (always fully lit) · then the overlay.
-// Perf (LIGHTING §6): the facades and the cone are pre-rendered once; no gradients built per frame for the beam; no blur.
-// Purple: none here (his only). Warm amber: none before 161.66 (the lamps are cold, the beam is a desaturated white).
 import { W, H, clamp, ease, rnd } from '../story.mjs';
 import { NA, FIND, lensOf, lightAt, inBlack, SHARED } from '../modes/no-answer-runner.mjs';
 import { BLANK_Q } from '../blank.mjs';
-// SET STRIP (Chikin, Nov 5: "the assets are supposed to go away" / "It's a setting, they have to fill the space",
-// D-20261105-12/28): in the movie set (?blank) the previous-story props, signs, cards, gags and characters are not drawn;
-// only the look stays (the dark, the line-art city, the flashlight, the lamps, the doors' light). ?oldprops shows them again
-// in a blank run, to compare.
 const SET = BLANK_Q && !(() => { try { return new URLSearchParams(location.search).has('oldprops'); } catch (e) { return false; } })();
 
 const TEAL = '#4f8e94', TEAL2 = '#2f6a70', RIM = '#bff8ff', BEAM = '244,236,216', LAMP = '216,236,255';
@@ -111,8 +99,6 @@ export function story(ctx, e) {
   // the street lamps (cold), dead from 22.33
   const lamps = [7.0, 14.0, 21.0];
   for (const lt of lamps) { const A = pr(Cx(e, lt), 0); if (A.x < -60 || A.x > W + 60) continue; ctx.strokeStyle = TEAL; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(A.x, gy); ctx.lineTo(A.x, gy - 3.6 * u); ctx.lineTo(A.x + 0.5 * u, gy - 3.6 * u); ctx.stroke(); }
-  // the finds, in the world (pictures, no words but THU)
-  // (SET: the finds and the biggest door are out, the old case's plot props. Chikin: "the assets are supposed to go away")
   if (!SET) drawFinds(ctx, e, pr, u, na, t);
   // the biggest door (twice: the stop, the end)
   if (!SET) bigDoor(ctx, e, pr, u, gy, t, na);
@@ -141,7 +127,6 @@ export function story(ctx, e) {
   const doors = warm ? openDoors(e, t) : [];
   for (const d of doors) { const P0 = pr(d.x, 1.4); if (P0.x < -200 || P0.x > W + 200) continue; sx.globalAlpha = 0.8 * d.k; sx.drawImage(POOL, (P0.x - 1.5 * u) / 2, (P0.y - 1.5 * u) / 2, 1.5 * u, 1.5 * u); }
   sx.globalCompositeOperation = 'source-over'; sx.globalAlpha = 1;
-  // (SET: the room of screens with his side-eye is out, the old ending + a drawn Potato face. Chikin: "the assets are supposed to go away")
   if (!SET && t >= 172.85) { const k = ease((t - 172.85) / 1.2); ctx.save(); ctx.globalAlpha = k; ctx.drawImage(ROOM, 0, 0); ctx.restore(); }   // the inside: lit only by its screens (drawn above the sheet below)
   ctx.drawImage(SHEET, 0, 0, W, H);
   if (!SET && t >= 172.85) { const k = ease((t - 172.85) / 1.2); ctx.save(); ctx.globalAlpha = 0.85 * k; ctx.drawImage(ROOM, 0, 0); ctx.restore(); }

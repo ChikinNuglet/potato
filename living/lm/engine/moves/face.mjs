@@ -175,9 +175,6 @@ export function createFace(ctx) {
       F[p.slot] = { orig, cv, g, tex, patch: g.createImageData(RW, RH), key: '0', shown: 'orig', expr: 0, P: { lidL: 0, lidR: 0, gx: 0, gy: 0, browL: 0, browR: 0, jaw: 0, flat: 0 } };
       for (const n of EXPRS) if (n !== 'canon') loadExpr(n, orig);
     },
-    /** A PICKED POTATO'S OWN RESTING FACE (Nov 13 2026, for pick a potato: the one who steps out wears the face on his card). The live eyes (blinks, glances)
-     *  are painted from measurements of the canon face, so they would paint Potato's eyes onto another face; with his own face on, they stand down and the
-     *  drawn face is held. Whole drawn expressions from moves still swap in and come back to it. Pass null to give him the canon face back. */
     rest(slot, tex) { const f = F[slot]; if (!f) return false; if (!tex) { if (f.canon) f.orig = f.canon; f.fixed = false; f.shown = ''; f.key = ''; return true; }
       if (!f.canon) f.canon = f.orig; copyProps(tex, f.canon); tex.needsUpdate = true; f.orig = tex; f.fixed = true; f.shown = ''; f.key = ''; return true; },
     remove(p) { const f = F[p.slot]; if (f) { rig.setFace(p.slot, f.orig); f.tex.dispose(); } F[p.slot] = null; },

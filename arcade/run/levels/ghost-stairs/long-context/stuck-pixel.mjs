@@ -25,8 +25,6 @@ h0ld—¦[EOVERFLOW]¦EHOSTUNREACH?¦[ENETDOWN]¦0xAC1D?!¦[ENOBUFS]¦%%/?!¦EIN
 hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦__%__¦#:#?!¦[HTTP_404]¦0xBABE~¦ERR:418¦@#/_¦
 0xB00_7¦#//?!¦<HTTP 503?>¦!?%~¦0xAC1D?!¦0xB00_7¦dec0d—¦^^::#¦0xBEEF?!¦D0CT0RS_H@TE_TH1S_P0TAT0?!
 ░▒▓█ */
-// stuck pixel (agent costume, The Long Context): a poncho of flat night wrapped round him, one lit roof edge along the hem, and one purple pixel in the dark where a star would go. No arms, no words, no hands.
-// Artist, team Downstairs Neighbours, Nov 6. Builder format of potato3d/outfits. Goes in potato3d/agent-costumes/ (import path below is for there).
 import { painter } from '../outfits3d.mjs';
 
 export default function build(H) {

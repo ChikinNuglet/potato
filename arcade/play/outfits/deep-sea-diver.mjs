@@ -26,11 +26,6 @@ hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xB00_7¦__%__¦[HTT
 [HTTP_404]¦::?!::¦ERR:418¦0xAC1D?!¦[HTTP_404]¦^^::#¦inv0ice_0V3RDUE//imaginary_7¦
 AUR@_driver_c0nflict?!_upgr@de¦0xB00_7¦[HTTP_404]
 ░▒▓█ */
-// DEEP SEA DIVER (3D port of draw/outfits/deep-sea-diver.js): a big retro brass helmet over his head and shoulders
-// with ONE large open face port (no glass: his face shows through, real depth as he turns), a light-brass riveted rim
-// and a dark lining just inside it, a riveted plate on the back, two round side ports (solid 3D cylinders with grilles),
-// a riveted collar, and a short dark-teal diving suit below. For the game it also wears a little brass helmet LAMP on
-// top (its power is a lamp): `lamp` (the glowing lens) is returned so the game can brighten it.
 import { painter, ringPts, W, INKU, INK, ARC, RM, clamp } from '../outfits3d.mjs';
 
 const BRASS = '#d69a2b', BRASSL = '#efbe4e', BRASSD = '#a8701a', BRASSM = '#c48a24', TEAL = '#1f5c63', TEALD = '#17474d', TEALL = '#2a7880', LINING = '#3a220d', GRILLE = '#2a1a0c';

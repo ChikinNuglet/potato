@@ -26,15 +26,6 @@ h0ld—¦[EOVERFLOW]¦EAGAIN?!¦[ETIMEDOUT]¦EINVAL…¦[EOVERFLOW]¦EHOSTUNREAC
 ERR:418¦0xB00_7¦#:#?!¦^^::#¦[ENETDOWN]¦EARN_6_FIGUR3S__compute_NOT_F0UND¦wh@t—EIO::¦
 BUY_1_CR1SIS_GET_1_FR33?!
 ░▒▓█ */
-// slipstream.mjs — BOLD CHOICE (engineer, assembly round): YOUR CURSOR HAS AIR.
-// Swipe the pointer fast and close past a Potato who is standing and he catches the wind of it: his flesh rocks once the way
-// the pointer was going and settles (the model's own lean and wobble springs, so it overshoots once and dies by itself).
-// No face, no sound, no step, no decision: it is physics, like a wall. A slow pointer does nothing. A pointer that is
-// holding someone does nothing. He never does it twice inside `cooldown_f`. A sleeping one rocks and stays asleep.
-//   data/physics.json  "slipstream": { "on": true, "min_speed": 9, "reach": 1.05, "lean": 7, "wob": 4, "max_gust": 0.6, "cooldown_f": 50 }
-//   OFF:  "slipstream": { "on": false }   (bench / pet: ?slipstream=0)
-// Speeds in body heights a second; at the pet's size (100 px a body height) 9 is a 900 px/s flick.
-// Game-feel and physics engineer (seat 3), team Not A Screensaver.
 export function createSlipstream(ctx) {
   const { body, MODE, rig, senses, clock, data, potatoes, emit } = ctx;
   const J = (data.physics && data.physics.slipstream) || {}, on = J.on !== false;

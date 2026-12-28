@@ -25,11 +25,6 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 0xAC1D?!¦::?!::¦@_@?!¦~//~¦__%__¦0xAC1D?!¦0xB00_7¦[HTTP_404]¦#//?!¦[HTTP_404]¦%_?!%¦
 sarc@sm_SUBSCR1PTI0N_overdue_7¦#~!?¦THOUGHT_PACKET_LOST¦[E_AUDACITY_OVERFLOW]
 ░▒▓█ */
-// electric.mjs: THE STREET'S ELECTRICS AND OUTDOOR LIGHTS (Studio 56; made Nov 20 2026 by the street builder of team The Service Drop,
-// for the Between Messages neighbourhood). GENERIC: stock parts any building or street buys, each on ONE dial, with real numbers, and the
-// light maths that says where a lamp's light falls (so a level knows where the dark is). The shelf had none of these
-// (studio56.py find: fuse, meter, doorbell, transformer, street, gutter: nothing). A light is a THING with a lamp on a circuit, never a glow.
-//
 //   breaker(dial)       a plug-in circuit breaker: 15 .. 200 A (the 80 % rule for a continuous load: use())
 //   cable(dial)         copper branch-circuit cable (NM): '14AWG' | '12AWG' | '10AWG': ampacity, ohm/km, its breaker
 //   triplex(dial)       aluminium triplex service drop (two insulated legs + a bare neutral messenger): '6AWG' .. '1/0AWG'
@@ -101,11 +96,6 @@ export const reach = (I, E) => Math.sqrt(I / E);
  * anyone looking. Residential walkways are lit to about 5-10 lx (IES, from memory). So: seen at 1 lx, a dial for the level. */
 export const SEEN = 1, MOON = 0.2;
 
-/** wireLoad: something hung at mid-span of a wire that already sags under its own weight (seat 2, The Service Drop, Nov 20 2026; GENERIC).
- * The dial is the MASS on it (kg). The wire keeps its hung length plus the extra stretch (T - T0)/EA; the shape is blended between a parabola (its own
- * weight) and a V (the point load) by their shares; solved by bisection, then iterated for the stretch. SI units.
- *   wireLoad({ span: 38.1, sag: 1.2, kgPerM: 0.9, EA: 4.5e6, breaking: 29.6e3 }, 9.1) -> { dip, extra, T, share }
- *   dip = the sag at mid-span with it on (m), extra = dip - sag, T = the pull (N), share = T / breaking. */
 export function wireLoad({ span: L, sag: s0, kgPerM = 0.3, EA = 2e6, breaking = Infinity }, kg, g = 9.81) {
   const W = kg * g, w = kgPerM * g, len0 = L + 8 * s0 * s0 / (3 * L), T0 = Math.hypot(w * L * L / (8 * s0), w * L / 2); let T = T0, s = s0;   // len0 is its length already stretched by its own weight (T0)
   for (let it = 0; it < 40; it++) { const target = len0 * (1 + T / EA) / (1 + T0 / EA); let lo = 1e-4, hi = L / 2;

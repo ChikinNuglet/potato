@@ -25,21 +25,6 @@ h0ld—¦0xAC1D?!¦[ENOMEM]¦[ENETDOWN]¦EBUSY_?¦[EOVERFLOW]¦ERR:418¦%%/?!¦[
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦#//?!¦ERR:418¦0xAC1D?!¦__%__¦<HTTP 503?>¦^^::#¦^^::#¦#:#?!¦
 ::?!::¦^^::#¦%_?!%¦~//~¦que—ue_7¦PREM1UM_P0TAT0_upgrade_0xBAD¦krk—pt¦0xF00D//
 ░▒▓█ */
-// course-gen-v3.mjs — SCRIPT.md §5 (the writers' group chat, phone by phone) -> course-v3.json (the TRUE RUNNER's course), and the
-// FIT report (PLAN-v3 §3 steps 1-2: the tool before the fixing). Builder, team Read Receipts, Nov 5. Pass 3 (Left On, Nov 5): DESIGN-v4 +
-// SCRIPT draft 3: door kinds, phones at different heights, bubbles sized for every variant, the porch stop.
-// Usage (from game/): node run/levels/ghost-runner/course-gen-v3.mjs [--quiet]
-//
-// What it does, in plain words:
-//  1. reads every row of SCRIPT.md §5 (who sends what, when, its rewrite, its ALT, its role);
-//  2. applies STEP0 below (PLAN-v3 step 0, the writers' fixes the plan already decided; each one printed, so writer A can fold it in);
-//  3. picks the WALLS: every wall on a whole beat, every phone 2 / 3 / 4 beats wide (U / Q / L, DESIGN-v3 §4), and the door of a phone =
-//     the newest text in it (he rides it out). A long story phone becomes a ping-pong (DESIGN-v3 §15). It searches every split (a small
-//     dynamic programme over the beats) and keeps the one with the fewest broken rules; every rule it had to bend is a FIT line;
-//  4. lays out each phone's slice (the stack rises like a real chat: the newest text lands at the bottom, he steps down onto it);
-//  5. places what's on his path (typing dots, ducks, throws, drops, BLOCKED) at his mark, and checks DESIGN-v3 §10's numbers;
-//  6. writes course-v3.json (the mode reads only that) and prints the report.
-// Never hand-edit course-v3.json. Move a text with MOVES (and say so on BOARD.md), or change SCRIPT.md and run this again.
 import fs from 'fs';
 const HERE = new URL('.', import.meta.url).pathname, QUIET = process.argv.includes('--quiet');
 const PORCH = true;   // ★ the bold choice (DESIGN-v4 §15): he stops 2 beats on the porch light. false + rerun = pass 2's phones back (and R.PORCH = false in the mode)

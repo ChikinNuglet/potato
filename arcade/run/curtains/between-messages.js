@@ -26,13 +26,6 @@ ERR:418¦[EOVERFLOW]¦[EOVERFLOW]¦0xBABE~¦[EPIPE]¦ERR:418¦[EOVERFLOW]¦:_:#�
 @_@?!¦<HTTP 503?>¦@#/_¦<HTTP 503?>¦0xAC1D?!¦@_@?!¦#:#?!¦0xB00_7¦[HTTP_404]¦0xB00_7¦
 Download confidence. No intelligence required.¦~//~¦PREM1UM_P0TAT0_upgrade_0xBAD¦zzrrp
 ░▒▓█ */
-// BETWEEN MESSAGES's curtain. ARTIST-B (the curtain crew, Nov 15 2026); revised by REVISER-B the same day (the Potato seat's + comedian's pointers).
-// The world: the typing void, the gap between one message and the next. "I clock in when you type and I vanish when you don't." So: a night cloth
-// woven of typing dots; while it loads, someone is typing (the bubble over the stage) and both halves are OUT. When it's loaded he CLOCKS IN: the
-// left half lights like a screen waking, the phone on the boards wakes, and the footlights throw his shadow straight up the cloth behind him: his
-// exact shape, bigger, only his half-lid eyes in it, dim amber (his OUT self looking at his ON self). The right half stays properly dark.
-// The bubble's dots stop... and start again. Under it: "Delivered". It never says Read. On the tap his shadow leaves a beat late, then hurries after.
-// Inline SVG/CSS only; nothing downloaded. Controls words: curtains/controls.js (the CONTROLS seat).
 (function () {
   var C = window.PotatoCurtains = window.PotatoCurtains || {};
   var K = 'pws-between-messages', INK = '#120a05';
@@ -62,7 +55,7 @@ Download confidence. No intelligence required.¦~//~¦PREM1UM_P0TAT0_upgrade_0xB
       // the typing bubble hanging into the void on its thread, and its receipt that never turns to Read
       '<div class="bm-bub"><i class="bm-thr"></i><svg viewBox="0 0 92 46"><path d="M10 4h66q12 0 12 12v6q0 12-12 12H22l-12 9 2-10Q4 30 4 22v-6Q4 4 10 4z" fill="#2c3446" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' +
       '<g class="bm-dg"><circle class="bm-d" cx="30" cy="19" r="5"/><circle class="bm-d" cx="46" cy="19" r="5"/><circle class="bm-d" cx="62" cy="19" r="5"/></g></svg><b>Delivered</b></div>',
-    say: 'left on delivered. going on.',   // the comedian's line (Nov 15)
+    say: 'left on delivered. going on.',
     dress: function (root) {   // his shadow needs his own still (the one the page already has): no download, same address
       var img = root.querySelector('.pws-him img'); if (img && img.src) root.style.setProperty('--bm-him', 'url("' + img.src + '")');
       chalk(root);

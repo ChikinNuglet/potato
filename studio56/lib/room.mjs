@@ -24,12 +24,6 @@ h0ld—¦EBUSY_?¦[ENOMEM]¦[ENOMEM]¦[EINTR]¦:_:#¦[EINTR]¦ECONNRESET…¦[EO
 hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦@_@?!¦@#/_¦!?%~¦#:#?!¦~//~¦<HTTP 503?>¦~//~¦
 #//?!¦0xAC1D?!¦::?!::¦#//?!¦0xBABE~¦THOUGHT_PACKET_LOST¦4_04_4¦[ECONNABORTED]¦flus—h//
 ░▒▓█ */
-// room.mjs v2: STUDIO 56, A SCIENCE SHOWCASE (Claude Opus, Nov 28 2026; D-20261128-62: "this should be more of a science showcase of what you
-// can do, not a workshop"). The workshop version is room-v1-workshop.mjs. An exhibition space: slate-dark walls, a polished concrete floor,
-// every experiment on its own plinth under its own spotlight, the two da Vinci-style drawings framed on the back wall, velvet ropes on brass
-// stanchions in front of the big pieces. Every board is a named material from the shelf (the bake and the page both read this file).
-// The ropes, posts and every exhibit are PHYSICAL in the page (D-20261128-63: pick things up, bump a rope and it falls over): not baked here.
-// x across (0 = left wall, 10), z along (0 = the back wall with the drawings, 12 = the way in from Chikin's room), y up.
 export const ROOM = { w: 10.0, l: 12.0, h: 4.2, wall: 0.12 };
 export const FACE_AXES = [[0, 1, 2, 1], [0, -1, 2, 1], [1, 1, 0, 2], [1, -1, 0, 2], [2, 1, 0, 1], [2, -1, 0, 1]];
 const F = { px: 0, nx: 1, py: 2, ny: 3, pz: 4, nz: 5 };
@@ -43,7 +37,7 @@ function wall(name, mat, axis, c0, c1, u0, u1, v0, v1, holes, o) {
     const put = (va, vb) => { if (vb - va < 1e-6) return; const min = [0, 0, 0], max = [0, 0, 0], uAx = axis === 0 ? 2 : 0; min[axis] = c0; max[axis] = c1; min[uAx] = a; max[uAx] = b; min[1] = va; max[1] = vb; B(name, mat, min, max, o); };
     for (const h of cut) { put(v, h[1]); v = h[3]; } put(v, v1); } }
 const { w: W, l: L, h: H, wall: T } = ROOM;
-export const ENTRY = [4.5, 0, 5.5, 2.3];         // the way in from Chikin's room (front wall)
+export const ENTRY = [4.5, 0, 5.5, 2.3];
 export const MOOR_DOOR = [9.0, 0, 10.2, 2.4];    // the doorway out to the moor (right wall, z0, y0, z1, y1)
 export const START = { x: 5.0, eye: 1.55, z: 11.2, yaw: 0, pitch: -0.1 };   // Potato's eye height; the lava lamp ('start here') straight ahead
 // ---- the shell: slate walls (the shelf's 'slate', albedo 0.10), a polished concrete floor, a dark slate ceiling, three lighting tracks ----
@@ -52,16 +46,12 @@ wall('wall left', 'red oxide paint', 0, -T, 0, 0, L, 0, H, [], { only: ['px'] })
 wall('wall right', 'red oxide paint', 0, W, W + T, 0, L, 0, H, [MOOR_DOOR], { only: ['nx'] });
 wall('wall front', 'red oxide paint', 2, L, L + T, 0, W, 0, H, [ENTRY], { only: ['nz'] });
 wall('wall back', 'red oxide paint', 2, -T, 0, 0, W, 0, H, [], { only: ['pz'] });
-// (Nov 28, 'can we have some color and texture?' / 'and carpet': the walls painted red iron oxide by the paint physics (paintwalls.mjs ->
-// redpaint.json), a runner of undyed dark wool carpet down the hall; the ceiling stays dark slate)
 B('ceiling', 'slate', [-T, H, -T], [W + T, H + 0.05, L + T], { only: ['ny'], texel: 0.15 });
 for (const x of [2.5, 5.0, 7.5]) B('lighting track', 'steel painted', [x - 0.02, H - 0.05, 0.4], [x + 0.02, H, L - 0.4], { only: ['ny', 'px', 'nx'], texel: 0.05 });
 // THE CARPET: a runner of undyed dark wool (natural brown-black fleece: no dye on the shelf) down the middle and across the front, 10 mm pile,
 // 2690 g/m2 (materials.mjs 'wool carpet'); its colour RECALLED (a GAP: no measured wool reflectance on the shelf)
 B('carpet runner', 'wool carpet', [3.4, 0, 1.0], [6.6, 0.010, 11.6], { only: ['py', 'px', 'nx', 'pz', 'nz'], texel: 0.08 });
 B('carpet cross', 'wool carpet', [0.9, 0, 9.9], [9.1, 0.010, 11.1], { only: ['py', 'pz', 'nz', 'px', 'nx'], texel: 0.08 });
-// ---- plinths: painted boxes (the shelf's 'steel painted', a dark grey enamel); each exhibit gets its own ----
-// (D-20261128-62, 'plain, not bland': dark slate plinths with a polished brass top plate, the light catching the brass edge)
 function plinth(name, cx, cz, w, d, h) { B(name, 'slate', [cx - w / 2, 0, cz - d / 2], [cx + w / 2, h - 0.006, cz + d / 2], { only: ['px', 'nx', 'pz', 'nz'], texel: 0.04 });
   B(name + ' top', 'brass', [cx - w / 2 - 0.01, h - 0.006, cz - d / 2 - 0.01], [cx + w / 2 + 0.01, h, cz + d / 2 + 0.01], { only: ['py', 'px', 'nx', 'pz', 'nz'], texel: 0.03 }); return h; }
 export const P = {
@@ -89,8 +79,6 @@ for (const [i, d] of DIAGRAMS.entries()) { const fw = 0.03, fd = 0.03;
   B('frame left ' + (i + 1), 'brass', [d.x0 - fw, d.y0, 0], [d.x0, d.y1, fd], { only: ['pz', 'px', 'nx'], texel: 0.02 });
   B('frame right ' + (i + 1), 'brass', [d.x1, d.y0, 0], [d.x1 + fw, d.y1, fd], { only: ['pz', 'px', 'nx'], texel: 0.02 }); }
 B('high ledge', 'slate', [W - 0.3, 2.9, 0.6], [W, 2.93, 1.4], { only: ['py', 'ny', 'nx', 'pz', 'nz'], texel: 0.03 });   // where a book could hide
-// ---- WALL PANELS: each exhibit's real chart (studio56/panels/<id>.webp, panels.py, from the lab notebook) on a backlit panel on the wall
-// behind it (an LED panel at 150 cd/m2 for white: OURS; its light = its own chart's mean luminance x 300 x pi x area, a lamp in the bake) ----
 export const PANEL = { w: 1.6, h: 1.0, y: 2.35 };
 export const PANELS = [['lava', null], ['coil', 'L'], ['swatch', 'L'], ['bell', 'L'], ['tank', 'R'], ['lamp', 'R'], ['cyclo', 'R']].filter(([, s]) => s).map(([k, side]) => ({ k, side, z: P[k].z }));
 for (const p of PANELS) { const x0 = p.side === 'L' ? 0 : W - 0.05, x1 = p.side === 'L' ? 0.05 : W;
@@ -118,7 +106,7 @@ export const SPOTS = {
   'wormhole':   { at: [WORMHOLE.x, WORMHOLE.y, WORMHOLE.z], facing: 0, opens: ['wormhole', 'wormhole-shapes', 'wormhole-poke', 'wormhole-throw', 'wormhole-two-studios', 'site-door'] },
   'diagram-1':  { at: [(DIAGRAMS[0].x0 + DIAGRAMS[0].x1) / 2, (DIAGRAMS[0].y0 + DIAGRAMS[0].y1) / 2, 0.009], facing: 0, opens: [], frame: DIAGRAMS[0] },
   'diagram-2':  { at: [(DIAGRAMS[1].x0 + DIAGRAMS[1].x1) / 2, (DIAGRAMS[1].y0 + DIAGRAMS[1].y1) / 2, 0.009], facing: 0, opens: [], frame: DIAGRAMS[1] },
-  'cave-jar':   { at: [1.6, 0, 1.6], facing: Math.PI / 2, opens: ['little-universe', 'little-universe-part-two'] },   // held EMPTY until its paper is out (D-20261128-60)
+  'cave-jar':   { at: [1.6, 0, 1.6], facing: Math.PI / 2, opens: ['little-universe', 'little-universe-part-two'] },
   'worm-hole':  { at: [0.15, 0.0, 6.6], facing: Math.PI / 2, opens: [], hidden: true },
   'moor-door':  { at: [W - 0.06, 0, (MOOR_DOOR[0] + MOOR_DOOR[2]) / 2], facing: -Math.PI / 2, opens: [] },
   'hidden-book':{ at: [W - 0.15, 2.93, 1.0], facing: -Math.PI / 2, opens: [], hidden: true },
@@ -126,7 +114,7 @@ export const SPOTS = {
 // ---- lamps: a warm spotlight over every exhibit (track heads, 2700 K, 800 lm: tungsten2700's numbers) and a dim wash for the walls ----
 const spot = (id, x, z, ty, aimX, aimZ, lm = 800) => ({ id, name: 'spot over ' + id, shape: 'spot', at: [x, H - 0.12, z], dir: [aimX - x, ty - (H - 0.12), aimZ - z], lobe: 18, lm, K: 2700, spectrum: 'tungsten2700', watts: 12,
   note: "a museum track spot: 800 lm, Planck 2700 K (optics lamp('tungsten2700')); the beam as a cos^18 lobe (~16 deg to half: OURS)" });
-export const PANEL_LM = {"lava": 10.8, "coil": 8.3, "swatch": 79.0, "bell": 339.2, "tank": 14.0, "lamp": 14.0, "cyclo": 6.2};   // lumens per panel, from panels.py's measured mean luminance of each chart
+export const PANEL_LM = {"lava": 10.8, "coil": 8.3, "swatch": 79.0, "bell": 339.2, "tank": 14.0, "lamp": 14.0, "cyclo": 6.2};
 export const LAMPS = [
   spot('lava', 5.0, 9.6, P.lava.h, P.lava.x, P.lava.z), spot('coil', 2.5, 9.2, P.coil.h, P.coil.x, P.coil.z), spot('swatch', 2.5, 7.8, P.swatch.h, P.swatch.x, P.swatch.z),
   spot('bell', 2.5, 5.6, P.bell.h, P.bell.x, P.bell.z), spot('print', 2.5, 3.8, P.print.h, P.print.x, P.print.z), spot('tank', 7.5, 8.4, P.tank.h, P.tank.x, P.tank.z),
@@ -144,5 +132,5 @@ export function layout(boxes = BOXES, ATW = 1024) {   // (the garage's atlas lay
   for (const i of order) { const it = items[i], W2 = it.w + 2, H2 = it.h + 2; if (x + W2 > ATW) { x = 0; y += rowH; rowH = 0; } rects[i] = { ...it, x: x + 1, y: y + 1 }; x += W2; rowH = Math.max(rowH, H2); }
   return { W: ATW, H: y + rowH, rects };
 }
-export const BAKE = { G0: [-0.3, -0.2, -0.3], G1: [10.3, 4.6, 12.3], probes: { o: [0.4, 0.3, 0.4], step: 0.8, n: [13, 5, 15] }, out: 'pushwork/potato-site/studio56/light/' };
-export const TEMP_ALBEDO = { 'red oxide paint': [0.1875, 0.0637, 0.05], 'wool carpet': [0.12, 0.09, 0.07] };   // the paint: K-M (paintwalls.mjs); the wool: RECALLED (undyed dark fleece)
+export const BAKE = { G0: [-0.3, -0.2, -0.3], G1: [10.3, 4.6, 12.3], probes: { o: [0.4, 0.3, 0.4], step: 0.8, n: [13, 5, 15] }, out: 'light/' };
+export const TEMP_ALBEDO = { 'red oxide paint': [0.1875, 0.0637, 0.05], 'wool carpet': [0.12, 0.09, 0.07] };

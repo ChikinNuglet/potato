@@ -25,12 +25,6 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 <HTTP 503?>¦__%__¦__%__¦0xAC1D?!¦::?!::¦0xBABE~¦%_?!%¦[HTTP_404]¦0xB00_7¦::?!::¦@_@?!¦!?%~¦
 <404:CHILL_NOT_FOUND>¦Limited-time offer: a brain cell with free shipping.¦loadi—zz¦chk//[EPIPE]
 ░▒▓█ */
-// NO ANSWER's curtain. ARTIST-B (the curtain crew, Nov 15 2026); revised by REVISER-B the same day (Potato seat + comedian pointers). The world: the black sea, surreal and cold; silence as an event, not a punchline.
-// So the cloth is black water hung on end: a few ripples, and one faint band of reflected light sliding slowly down it. The stage floor is the sea's surface. Out on it the level's old
-// desk phones float, ringing (the rings shimmer off them), no answer. One street lamp stands in the water, dark, as the song opens: when the level has
-// loaded it flickers on and its light pools on the water, and the phone at its foot is found (lit warm) and stops ringing; the others keep on.
-// On the tap every phone stops at once. The middle of the sea stays empty: that's the point.
-// The lamp's number plate is his home's number. No other words: the world's own only. Inline SVG/CSS; nothing downloaded. Controls: curtains/controls.js.
 (function () {
   var C = window.PotatoCurtains = window.PotatoCurtains || {};
   var K = 'pws-no-answer', INK = '#120a05';
@@ -66,7 +60,7 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
       '',
     // the phones float ON the water (in front of the boards' edge, so they sit on the surface)
     front: phone('na-a', 0) + phone('na-b', 0) + phone('na-c', 1),
-    say: 'somebody has to pick up.',   // the comedian's line (Nov 15): not a joke, on purpose
+    say: 'somebody has to pick up.',
     dress: function (root) { chalk(root); },
     onGo: function (root) { root.classList.add('na-go'); },
     css: [

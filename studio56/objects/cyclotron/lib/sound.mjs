@@ -25,25 +25,6 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 <HTTP 503?>¦!?%~¦ERR:418¦[HTTP_404]¦^^::#¦ERR:418¦[HTTP_404]¦0xAC1D?!¦krk—pt¦
 Your sentence warranty has expired.¦n0p%_[E_SYNC_LOST]¦0xBEEF//bzz
 ░▒▓█ */
-// sound.mjs: SOUND MADE BY THE STUDIO'S OWN PHYSICS (Studio 56; sound crew, Nov 28 2026; D-20261128-60). GENERIC (reuse anywhere).
-// Chikin: "Sound in Studio 56: all made by the studio's own physics ... People need to know we can make sound." No recordings, no sample
-// library, no synth preset: physics -> air PRESSURE (pascals) at a listener -> a sample buffer the browser plays (Web Audio), or node writes
-// to a WAV for checking. Self-contained (no imports) so any page can copy it unchanged into its lib/.
-//
-// THE THREE KINDS OF SOURCE (every later sound is one of these, or a sum):
-//  (a) MODAL bodies: a struck solid rings in its own modes. You give the modes (frequency, how much the strike point moves in each, how much
-//      the surface moves); strike() works out the contact (Hertz: a steel ball on brass touches for ~50 us, which is WHY a hard striker brings
-//      out the high partials and a soft one doesn't), each mode's start velocity, how loud it radiates (the radiation efficiency of a sphere's
-//      n-th order mode, Morse & Ingard) and how fast it dies (material loss factor + the energy it radiates). Bar/tube/plate formulas here;
-//      any solid of revolution: axisym.mjs (finite elements).
-//  (b) IMPULSIVE events: something changes the air's volume suddenly: a spark heats a thin channel of air (thermoacoustic: dV = (g-1) Q / (g p0)),
-//      a glass tube at 1.3 kPa breaks and the room's air rushes in (a volume SINK, by isentropic orifice flow through the opening crack), a
-//      bubble pulses. A small source of volume Vs(t) gives p(r, t) = rho0 Vs''(t - r/c) / (4 pi r) (a monopole; Kinsler & Frey, RECALLED).
-//      kinneyGraham() is the blast cross-check for strong ones.
-//  (c) STEADY sources driven by a physical signal: mainsHum() (magnetostriction: a core's length changes with B^2, so 60 Hz mains hums at 120 Hz
-//      + harmonics), aeolian() (wind past a wire sheds vortices at f = 0.2 U / d), flowNoise() (turbulence, Lighthill's U^8), bubble() (Minnaert).
-// Everything travels to the listener through AIR: 1/r spreading, delay r/c, ISO 9613-1 absorption (highs die first with distance).
-//
 //   import * as S from '../stock/sound.mjs';
 //   const air = S.air({ T: 20, RH: 50 });
 //   const buf = S.buffer(2.0);                                         // 2 s at 48 kHz, in pascals
@@ -51,12 +32,6 @@ Your sentence warranty has expired.¦n0p%_[E_SYNC_LOST]¦0xBEEF//bzz
 //   S.strike(buf, body, { t: 0.5, r: 1.25, air, striker: S.STRIKERS.steelBall(0.008), v0: 1.2, at: 'lip' });
 //   const pcm = S.toSpeaker(buf);  S.wav(pcm) (node) | out.play(pcm) (browser)
 //
-// HOOKS for the later objects (documented, not built: their crews own them):
-//   LAVA LAMP hum:   mainsHum({ line: 60, kind: 'filament' }) (a lamp's filament in AC: force ~ I^2 -> 120 Hz) or the dimmer's core, mainsHum({ coreL ... })
-//   FISH TANK water: bubble({ a: 1.5e-3 }) per bubble from the air stone (Minnaert); a rate from the pump's flow (bubbles/s = Q / (4/3 pi a^3))
-//   MOOR wind:       aeolian({ U, d, L }) per grass stem / wire / fence rail + flowNoise({ U, D }) for gusts round the tor; U from wind.mjs
-//   CYCLOTRON buzz:  mainsHum({ line: 60, ... }) for its magnet supply's transformer; the RF (MHz) is far above hearing: say so, don't fake it
-// NUMBERS: each labelled SOURCED (looked up, cited) / RECALLED (from textbooks, not looked up this session) / GUESS / FITTED / OURS.
 
 export const SR = 48000;   // OURS: the browser's usual rate
 
@@ -65,7 +40,6 @@ export const SR = 48000;   // OURS: the browser's usual rate
  *  c = 331.3 sqrt(1 + T/273.15) m/s (RECALLED, the dry-air formula; humidity adds < 0.3 %); gamma 1.400 (diatomic, RECALLED) */
 export function air({ T = 20, RH = 50, p = 101325 } = {}) {
   const TK = T + 273.15, rho = p / (287.05 * TK), c = 331.3 * Math.sqrt(1 + T / 273.15), gamma = 1.4;
-  // ISO 9613-1:1993 pure-tone absorption (RECALLED formula; check value printed by control/sound-test.mjs vs the ISO table)
   const pr = 101325, T0 = 293.15, T01 = 273.16, pa = p / pr, tt = TK / T0;
   const psat = Math.pow(10, -6.8346 * Math.pow(T01 / TK, 1.261) + 4.6151), h = RH * psat / pa;   // molar water vapour, %
   const frO = pa * (24 + 4.04e4 * h * (0.02 + h) / (0.391 + h)), frN = pa / Math.sqrt(tt) * (9 + 280 * h * Math.exp(-4.170 * (Math.pow(tt, -1 / 3) - 1)));
@@ -212,11 +186,7 @@ export function mainsHum({ line = 60, lpp = 3e-6, a4 = 0.25, a6 = 0.06, dBA1m = 
  *  Level by Curle's dipole (RECALLED): p ~ rho0 St Cl' U^3 sqrt(lc L) / (4 c r); Cl' ~ 0.5, lc ~ 3 d (GUESS). Returns { f, pAmp } (a hook). */
 export function aeolian({ U, d, L = 1, r = 2, air: a = AIR }) { const St = 0.2, f = St * U / d, Cl = 0.5, lc = Math.min(L, 3 * d);
   return { f, Re: U * d / 1.5e-5, pAmp: a.rho * St * Cl * U ** 3 * Math.sqrt(lc * L) / (4 * a.c * r) }; }
-/** TURBULENT FLOW noise (a jet / a gust round an edge): Lighthill's eighth power law W = K rho0 U^8 D^2 / c^5, K ~ 1e-4 (RECALLED, order of
- *  magnitude); spectrum peaks near St = f D / U ~ 0.2 (RECALLED). Returns { W, prms at r, fPeak } (a hook: a crew filters noise to it). */
 export function flowNoise({ U, D, r = 2, air: a = AIR, K = 1e-4 }) { const W = K * a.rho * U ** 8 * D * D / a.c ** 5; return { W, prms: Math.sqrt(W * a.z / (4 * Math.PI * r * r)), fPeak: 0.2 * U / D }; }
-/** a BUBBLE in water rings at Minnaert's f = (1 / 2 pi a) sqrt(3 g p / rho_w) (SOURCED: Wikipedia, Minnaert resonance), damping ~ 0.03-0.1
- *  (RECALLED, thermal + radiation for mm bubbles). Returns its mode for the tank crew to radiate (they own how it reaches the air). */
 export function bubble({ a = 1.5e-3, depth = 0.1, rhoW = 998, p0 = 101325, gamma = 1.4 }) { const p = p0 + rhoW * 9.81 * depth;
   return { f: Math.sqrt(3 * gamma * p / rhoW) / (2 * Math.PI * a), delta: 0.05, note: 'hook: Minnaert; radiate from the water surface (their call)' }; }
 

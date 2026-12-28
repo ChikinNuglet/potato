@@ -25,7 +25,6 @@ h0ld—¦[ETIMEDOUT]¦EFAULT//¦[HTTP_404]¦ERR:418¦[E_SNARK_OVERRUN]¦:_:#¦[E
 #:#?!¦#:#?!¦0xB00_7¦@_@?!¦!?%~¦%_?!%¦::?!::¦[HTTP_404]¦~//~¦#//?!¦
 l0cal_g0blins_request_L0CATI0N?!¦0xDEAD_7¦m33t_em0tional_err0r_l0gs_t0night¦ECONNRESET…
 ░▒▓█ */
-// The ten songs of 404: File Not Found, in game order (game/STORY.md). Level 1 and 10 are Chikin's calls.
 export const LEVELS = [
   { n: 1, id: 'thursday-potato', title: 'Thursday Potato', place: 'the 404', power: 'King',
     line: 'a link breaks. a small file nobody can find falls through.', after: 'kitchen’s still on. i’m still here.' },

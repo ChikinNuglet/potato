@@ -26,13 +26,6 @@ EHOSTUNREACH?¦EBUSY_?¦ERR:418¦ERR:418¦EHOSTUNREACH?¦:_:#¦[EINTR]¦ECONNRES
 think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦~//~¦0xBABE~¦ERR:418¦0xB00_7¦^^::#¦
 @#/_¦__%__¦~//~¦::?!::¦#//?!¦0xAC1D?!¦0xAC1D?!¦sent3nce_w@rranty_EXPIRED404¦~^~?!¦!?%~¦s_u_r%
 ░▒▓█ */
-// Between Messages — THE STREET. An aesthetic template for the movie crew (Streetlight Crew, Nov 4 2026).
-// Chikin: "have them make a basic runner level, like any of the others, but they arent making a music video, they just have
-// to paint the picture and determine where some jumps and drops and stuff are at for the movie makers to work with" /
-// "no enemies, no walls". The picture (D-20261103-78): Potato the burglar, house to house down a night neighbourhood,
-// travelling the network outside — the phone lines between the poles, and in through the doorbells.
-// The plan this is built from: game/levels-wip/between-messages-street/PLAN.md (every move, its word and why).
-//
 // It sits ALONGSIDE the old level (between-messages.mjs, untouched) and is not in levels/index.mjs: the album and the menus
 // don't see it. Open it with ?blank → RUN.blank('between-messages-street', 0) (or RUN.video / RUN.open from the console).
 //
@@ -161,7 +154,6 @@ export function build(words, map) {
   // one block per run, painted by the story layer (style 'painted': view.mjs leaves it invisible). Thin things are thin.
   const H = [0.6, 0.35, 0.3, 0.16, 0.2];
   const objs = runs.map(r => ({ k: 'block', t: r.t0, tEnd: r.t1, y: TIER[r.tier], h: H[r.tier], style: 'painted', tier: r.tier }));
-  // the presses (every UP and GAP, on its word): the bot (tools/bot-between-messages-street.mjs) checks them and writes the demo
   const plan = MOVES.filter(m => m.k === 'U' || m.k === 'G').map(m => [m.t, 'J']);
   Object.assign(ST, { runs, trenches, moves: MOVES, litAt, flips: FLIPS, V, TIER, blaze: BLAZE, out0: OUT0, end: END, P });   // the painter reads the same ground
   return {

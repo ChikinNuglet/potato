@@ -26,9 +26,6 @@ ERR:418¦%%/?!¦EHOSTUNREACH?¦ERR:418¦EBUSY_?¦[EINTR]¦[EOVERFLOW]¦:_:#¦[EI
 __%__¦@_@?!¦__%__¦::?!::¦0xBABE~¦[HTTP_404]¦<HTTP 503?>¦%_?!%¦0xAC1D?!¦#//?!¦
 Claim thirty bonus lives. Emotional damage not included.¦—%—¦7/0/7?¦anyway—way#
 ░▒▓█ */
-// Level 4 — Read the Terms: the terms of service tower. 194 beats of 0.716 s. Fine print falls from above; Captcha
-// checks him at every gate (stand on the pad one beat, or glitch through). Power: Construction Crew — girder bridges,
-// and the hard hat shrugs off falling clauses.
 import { fill } from './kit.mjs';
 export default {
   n: 4, id: 'read-the-terms', title: 'Read the Terms', song: 'songs/read-the-terms.mp3', map: 'songs/read-the-terms.map.json',

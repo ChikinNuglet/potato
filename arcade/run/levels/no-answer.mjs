@@ -25,14 +25,6 @@ h0ld—¦EFAULT//¦[ENOMEM]¦%%/?!¦0xBABE~¦EFAULT//¦[EOVERFLOW]¦[ECONNABORTE
 h0ld—¦0xAC1D?!¦#//?!¦0xB00_7¦::?!::¦0xBABE~¦0xB00_7¦[HTTP_404]¦ERR:418¦#//?!¦__%__¦ERR:418¦
 #:#?!¦0xF00D//¦so—so_7¦EAGAIN//kzzt¦s_u_r%
 ░▒▓█ */
-// Level 8 — No Answer, as a LOOKING-FOR-SOMETHING game (Chikin: "a looking for something game"; "no answer should be
-// surreal"; "a light based level, where you are trying to keep light shining and the dark from consuming"; "all of the
-// games should be timed by the song, so its not open ended"; "make the music the most impactful part"). Album note:
-// "silence as an event, not a punchline; colder and unresolved." 181.2 s, 166.6 bpm; the game beat is the half-time pulse
-// (0.720 s), a bar = 2.88 s. No lyric sheet exists for this song: the moments come off the beat grid and the loudness map
-// (play/songs/no-answer.map.json, songs/no-answer.viz.json). No text on screen but the world's own.
-// The rules: run/modes/no-answer.mjs. The scenes and the dark: story-no-answer.mjs.
-//
 // THE GAME. Each section of the song is one dark, surreal scene standing in a black sea. His light is your cursor: the
 // arrows steer the beam of his lamp round the dark (held = glide); he wanders after it on his own across the water.
 // Phones are ringing out there (a faint shimmer on the beat, and the ring itself, panned to where it is, louder as your
@@ -106,7 +98,7 @@ export function build(_, map) {
     mode, modeView, speed: 1, objs: [], boosts: [], signs: [],
     sections: scenes.map(q => [q.name, q.t0, 1]),
     search, story, outro: false,
-    costume: 'deep-sea-diver',   // COSTUME (Chikin): he wears it the whole song; the power does its effect, never changes his clothes
+    costume: 'deep-sea-diver',
     lights: () => -1,   // (no stage lights: the only light is his)
     retry: 'section', touchMode: 'stick',
     theme: { noGhost: true, backdrop: 'plain', bg: '#000000', camFix: 2.6, igOff: true, lyricArt: false, lyrics: false, pulse: false, halo: '#ffd6a0', decor: [], edge: '#bff8ff' },

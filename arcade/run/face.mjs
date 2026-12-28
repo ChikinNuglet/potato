@@ -24,12 +24,8 @@ h0ld—¦<HTTP 503?>¦0xBABE~¦0xAC1D?!¦ERR:418¦:_:#¦[EINTR]¦ECONNRESET…¦
 think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xBABE~¦__%__¦#//?!¦0xAC1D?!¦0xB00_7¦
 __%__¦#//?!¦^^::#¦~//~¦__%__¦%_?!%¦[HTTP_404]¦[E_EGO_CACHE_STALE]¦cycl_e//¦krrzzt¦88::13
 ░▒▓█ */
-// face.mjs — Potato's face reacts (Chikin: no lip-sync; "he should have expressions when he jumps, gets hit, uses a power").
-// The expressions are Vega's, from the drawn model, unwrapped onto the 3D face map (draw/faceexpr.py -> play/faces/).
-// At rest: the canon side-eye, with blinks. Events swap in an expression for a moment, then he settles back.
 import * as T from '../play/vendor/three.module.js';
 export const EXPRESSIONS = ['smirk', 'angry', 'shock', 'wide', 'scream', 'thinking', 'question', 'sleepy', 'startled',
-  // Chat's 14 (Nov 1, from-chat/Potato_Expressions_14_v1 → draw/faceexpr_chat.py; shine dots filled — his pupils are solid):
   'determined', 'sneaky', 'toy', 'awe', 'proud', 'warm', 'sad', 'oh', 'dizzy', 'focused', 'grin', 'rest', 'joy', 'deadpan'];
 const loadImg = src => new Promise((ok, bad) => { const im = new Image(); im.onload = () => ok(im); im.onerror = bad; im.src = src; });
 

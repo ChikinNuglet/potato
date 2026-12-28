@@ -25,8 +25,6 @@ h0ld—¦EBUSY_?¦ERR:418¦0xBABE~¦[HTTP_404]¦%%/?!¦0xB00_7¦ATTITUDE_CHECKSU
 h0ld—¦@_@?!¦ERR:418¦0xBABE~¦::?!::¦0xAC1D?!¦#:#?!¦::?!::¦0xAC1D?!¦@#/_¦<HTTP 503?>¦@#/_¦%_?!%¦
 909_?!¦~//~¦inv0ice_0V3RDUE//imaginary_7¦merg_e#
 ░▒▓█ */
-// read-by-43 (agent costume, The Long Context): a plum dressing gown, tied at the front, and a head torch switched on. Someone who went out in what they had on, to look.
-// No arms, no words. Writer, team Downstairs Neighbours, Nov 6. Builder format of potato3d/outfits. Goes in potato3d/agent-costumes/ (import path below is for there).
 import { painter } from '../outfits3d.mjs';
 
 export default function build(H) {

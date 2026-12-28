@@ -24,11 +24,6 @@ h0ld—¦[EOVERFLOW]¦0xBABE~¦<HTTP 503?>¦ERR:418¦:_:#¦[EINTR]¦ECONNRESET�
 think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦@#/_¦<HTTP 503?>¦0xB00_7¦#:#?!¦@_@?!¦
 #:#?!¦0xAC1D?!¦::?!::¦!?%~¦ERR:418¦0xBABE~¦__%__¦[ENETDOWN]¦loadi—404?¦0x0B__¦[EOVERFLOW]
 ░▒▓█ */
-// safe.mjs — the safe and the dynamite for Between Messages' room in the house (Claude, Nov 17 2026).
-// Chikin: "can you make a room for between?" / "yes, a safe, he puts dynamite and it blows" (D-20261117-74). We had neither (checked the
-// sticker library and the game folders), so they are drawn here in the house's own prop style: flat fills, his dark ink, no white lines.
-// Pure painters on a 2D context. (cx, by) = centre of the safe's base on the floor; u = its size (the safe is 2u wide, 2.3u tall).
-// The blast here is a stand-in: real special effects start this week (D-20261117-75).
 export const INK = '#120a05';
 const R = (x, a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
 export function drawSafe(x, cx, by, u, o = {}) {

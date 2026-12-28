@@ -25,9 +25,6 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 [HTTP_404]¦~//~¦<HTTP 503?>¦@_@?!¦#:#?!¦#:#?!¦0xAC1D?!¦0xAC1D?!¦^^::#¦<HTTP 503?>¦[HTTP_404]¦
 __%__¦E_CONFIDENCE_LEAK¦[E_EGO_CACHE_STALE]¦cl0ud_st0rage_m1sses_y0u_503¦prrkz
 ░▒▓█ */
-// stranger.mjs: the playtester's bots for the stairs. Playtester, Downstairs Neighbours, Nov 6. Usage (from game/): node run/levels/ghost-stairs/playtest/stranger.mjs
-// Same pure rules as the page. Not a solver: it plays like people who don't know the level, and prints what each kind of stranger actually saw.
-//  windows: how long each glow is pressable · reading: how long each text stays the newest thing · masher/hopper/walker: the lazy players · first-timers: 200 seeds of a human with real reaction times
 import fs from 'fs';
 const G0 = new URL('../../../../', import.meta.url).pathname, id = 'ghost-stairs';
 const { makeCourse, makeSim, DT } = await import(G0 + 'run/core.mjs');

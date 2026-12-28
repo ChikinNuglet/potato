@@ -25,25 +25,7 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 ERR:418¦@_@?!¦@_@?!¦%_?!%¦0xB00_7¦~//~¦::?!::¦::?!::¦!?%~¦@_@?!¦D0CT0RS_H@TE_TH1S_P0TAT0?!¦
 0xA11CE?¦Free trial: unlimited bad decisions.
 ░▒▓█ */
-// spudphys — RIGID BODIES THAT TOUCH (team Face to Face, Nov 21 2026, for Studio 56: "a stack of books, a plank on slats, two gears:
-// they're supposed to just work"). Copyright (c) 2026 ChikinNuglet. MIT licence, see LICENSE.
-//
-// Why: a prop/pile box is 14 particles held by a shape match, so it only feels contact at its corners and face centres (a plank falls
-// between thin slats) and stacked shape matches fight each other (a pile of 10 books blows apart). Games and simulators use real rigid
-// bodies (position, rotation, velocity, spin, inertia) and a contact MANIFOLD (a whole face on a whole face). This file is that, in the
-// engine's own method:
-//   - XPBD rigid bodies, written from Müller, Macklin, Chentanez, Jeschke, Kim, "Detailed Rigid Body Simulation with Extended Position
-//     Based Dynamics" (SCA 2020): many substeps, one pass; positional corrections with generalised inverse masses; static friction in
-//     the position pass, kinetic friction and restitution in the velocity pass.
-//   - Contact manifolds as in Erin Catto, "Contact Manifolds" (GDC 2007): separating axes (3 + 3 face axes, 9 edge axes) for the least
-//     penetration; a face axis clips the incident face by the reference face's side planes (Sutherland-Hodgman), points kept below the
-//     reference face, cut to 4; an edge axis gives the closest points of the two edges. Face axes are preferred over edge axes (Gregorius).
-//   - Contacts are found once a frame (with a margin grown by the bodies' speeds) and solved every substep from their local points.
-//   - Joints: an axle (a point and an axis held to the world), a gear mesh (no slip at the pitch circles, the ratio exact), a motor
-//     (a speed with a torque limit), a cable (pulls, never pushes; stretch from E A / L).
-// Deterministic: only + - * / and Math.sqrt/abs/min/max (tests/lint.test.mjs). It rides in a World as a body with no particles; its
-// state (13 numbers a body + one angle per axle) lives in world.state, so checkpoints, simulateTo, scrubbing and hash() cover it.
-//
+// Copyright (c) 2026 ChikinNuglet. MIT licence, see LICENSE.
 //   const R = new Rigid(world, { substeps: 20 });
 //   const floor = R.plane({ n: [0, 1, 0], d: 0, friction: 0.5 });
 //   const book  = R.box({ size: [0.25, 0.035, 0.16], mass: 0.98, at: [0, 0.02, 0], friction: 0.45, kinetic: 0.3, bounce: 0.1 });
@@ -141,7 +123,7 @@ export class Rigid {
     this.world = world; this.substeps = o.substeps ?? 20; this.margin = o.margin ?? 0.002;
     this.mix = o.mix || null; this.name = o.name || 'rigid'; this.iters = o.iters ?? 1; this.weldContacts = !!o.weldContacts; this.jointIters = o.jointIters ?? 8; this.npair = 0;
     this.bodies = []; this.planes = []; this.axles = []; this.gears = []; this.motors = []; this.cables = [];
-    this.welds = []; this.presses = []; this.bonded = new Map(); this.apart = new Set(); this.breaks = [];   // breaking (team The Weak Joint, Nov 21): rigid.weld / rigid.press below
+    this.welds = []; this.presses = []; this.bonded = new Map(); this.apart = new Set(); this.breaks = [];
     this.pool = []; this.pairs = []; this.contacts = []; this.nc = 0; this.finished = false;
     this.stats = { contacts: 0, pairs: 0 };
   }
@@ -221,8 +203,6 @@ export class Rigid {
         const o = b.off; b.xp[0] = S[o]; b.xp[1] = S[o + 1]; b.xp[2] = S[o + 2]; b.qp[0] = S[o + 3]; b.qp[1] = S[o + 4]; b.qp[2] = S[o + 5]; b.qp[3] = S[o + 6];
         if (b.fixed) continue;
         S[o + 7] += h * g[0]; S[o + 8] += h * g[1]; S[o + 9] += h * g[2];
-        // an outside force on the body (N, world axes; set between frames, e.g. the wind's drag from stock/wind.mjs), spread over every
-        // substep like gravity so the floor's grip can answer it substep by substep (added Nov 21, team The Windsock; null = nothing)
         if (b.ext) { S[o + 7] += h * b.ext[0] * b.invM; S[o + 8] += h * b.ext[1] * b.invM; S[o + 9] += h * b.ext[2] * b.invM; }
         S[o] += h * S[o + 7]; S[o + 1] += h * S[o + 8]; S[o + 2] += h * S[o + 9];
         // gyroscopic term in the body frame: w += h I^-1 (-(w x I w))
@@ -233,19 +213,10 @@ export class Rigid {
         S[o + 10] += m[0] * tx + m[3] * ty + m[6] * tz; S[o + 11] += m[1] * tx + m[4] * ty + m[7] * tz; S[o + 12] += m[2] * tx + m[5] * ty + m[8] * tz;
         qturn(S, o + 3, h * S[o + 10], h * S[o + 11], h * S[o + 12]); b.sync();
       }
-      // ---- positions: contacts (normal + static friction), then joints
-      // all the pushes first, then all the static friction (found Nov 21: friction solved right after each corner's push let the
-      // other corners' pushes tip the box, and a lone book crept 2-4 mm/s; split, it stays within microns)
       for (let r = 0; r < this.iters; r++) for (let i = 0; i < nc; i++) this._solveContact(cs[i]);
-      // friction is worked per touching PAIR at the middle of its patch (all its corners' pushes summed), not corner by corner: by
-      // corners, Gauss-Seidel's order made a lone book creep 2-4 mm/s, a top book 0.11 mm/s, and a sliding block spin and slide 26 %
-      // too far (Nov 21). Static: the patch's middle is held where it first touched while the sideways hold spent since then stays
-      // under mu_s x the push since then (Coulomb on the frame's impulses).
       for (let i = 0; i < this.npair; i++) { this.pairs[i].ln = 0; this.pairs[i].lv = 0; }
       for (let i = 0; i < nc; i++) this.pairs[cs[i].pid].ln += cs[i].ln;
       for (let i = 0; i < this.npair; i++) this._pairStatic(this.pairs[i]);
-      // joints, a few passes (Gauss-Seidel: a light gear between a motor and a heavy load needs them; Nov 21: one pass, the big gear
-      // barely turned). Read-outs (torque, force, tension) are summed over the passes.
       for (const m of this.motors) m.lam = 0; for (const gr of this.gears) gr.lam = 0; for (const c of this.cables) c.lam = 0;
       this._weldsBegin(h, (k + (j + 1) / n) / w.rate);
       for (let r = 0; r < this.jointIters; r++) {
@@ -258,9 +229,6 @@ export class Rigid {
         for (let q = this.gears.length - 1; q >= 0; q--) this._solveGear(this.gears[q], h, tt);
         for (let q = this.motors.length - 1; q >= 0; q--) this._solveMotor(this.motors[q], h, tt);
         if (this.welds.length || this.presses.length) { this._solveWelds(h, tt); for (let i = nc - 1; i >= 0; i--) { const c = cs[i]; if (this.weldContacts || (c.b && !c.a.welded !== !c.b.welded)) this._solveContact(c); } }
-        // a STRIKE (a body with no welds against a welded one: a ball on a pane, a stick on its supports) is settled together with the welds,
-        // so the blow goes into the pieces the way a real one does (Nov 21: solved only before them, a 4 kg ball rebounded off glass at 0.9 of its
-        // speed and needed 3x the energy). Pieces against pieces are NOT (with them, a cracked wall came apart in 50 ms: weldContacts, off).
       }
       if (this.welds.length || this.presses.length) this._weldsEnd(h, (k + (j + 1) / n) / w.rate);
       const ih2 = 1 / (h * h);
@@ -446,9 +414,6 @@ export class Rigid {
     return (dw >= 0 ? 2 : -2) * (dx * ax[0] + dy * ax[1] + dz * ax[2]);
   }
   _solveGear(G, h, t) {
-    // A gear on a running motor is held by the motor (it does not give) until the motor's torque limit: then it gives. Solving it that
-    // way (instead of a light gear between a motor and a heavy load, all by turns) makes the train settle at once (Nov 21: by turns,
-    // 64 passes still let the big gear sag 3 degrees and read the torque 6 % low).
     const a = G.a, b = G.b, ax = a.axleOf ? a.axleOf.wa : [0, 0, 1], bx = b.axleOf ? b.axleOf.wa : ax;
     const C = G.ra * this._dtheta(a, ax) + G.s * G.rb * this._dtheta(b, bx);
     a.iI(ax[0], ax[1], ax[2], V1); b.iI(bx[0], bx[1], bx[2], V2);
@@ -691,24 +656,6 @@ function reduce4(k) {
   return pick.length;
 }
 
-// ================================================================================================ WELDS THAT BREAK, AND A PRESS
-// Team The Weak Joint (seat 1, the builder), Nov 21 2026, for Studio 56's BREAKING job (ChikinNuglet: "lets have them work on that, on
-// breaking..."). Additive: nothing above changes unless a weld or a press is made.
-//
-// A WELD holds two bodies (or a body and the world) as if they were one piece, with the stiffness of the material between them, and reads
-// the force and moment it carries every substep. It is a bond in the sense of the bonded-particle model (Potyondy & Cundall, "A bonded-
-// particle model for rock", Int. J. Rock Mech. 2004): each bond is a short beam with a cross-section; it carries an axial force, two shears,
-// a twist and two bending moments, and it BREAKS when the stress on that cross-section passes the material's real strength:
-//     tension:  sigma = F_n / A + |M_1| / Z_1 + |M_2| / Z_2  >  ft            (beam theory; F_n > 0 pulls the faces apart)
-//     crush:    -F_n / A                                      >  fc            (if fc given; bending is judged on the stretched face, as MOR is)
-//     shear:    tau = 1.5 |F_t| / A + |T| r / J               >  fs + mu max(0, -F_n / A)   (Mohr-Coulomb: a squeezed joint grips more)
-// Stiffness (XPBD compliance = 1 / stiffness, Macklin et al. 2016; Mueller et al. 2020): axial L / (E A), shear L / (kappa G A),
-// bending L / (E I), twist L / (G J), L = the distance between the two bodies' centres. Pieces cut along a section and welded back
-// reproduce beam theory exactly (two halves side by side carry the couple + their own bending = E I_full / L; worked in RECIPE.md).
-// A broken weld is never solved again; its two pieces TOUCH again (while unbroken, they do not collide with each other). The broken flag and
-// the time live in world.state, so checkpoints, scrubbing and hash() carry them; the decision uses only the state (deterministic).
-// No energy is made at a break: nothing is added; the stored stretch is let go as it was (energy ledger in stock/control/break-test.mjs).
-//
 //   const wd = R.weld(a, b, { at: [x, y, z], normal: [1, 0, 0] (from a to b), e1: [0, 1, 0], face: [w1 along e1, w2 along e1 x... ],
 //                            E, G, ft, fs, fc, mu, name, tag });      b null = welded to the world at its start pose
 //   wd.force [n, e1, e2] N, wd.moment [twist, about e1, about e2] N m, wd.sigma, wd.tau (Pa, the substep's worst), wd.use (worst stress / limit
@@ -801,9 +748,6 @@ Object.assign(Rigid.prototype, {
       const wd = this.welds[ii < nw ? ii : 2 * nw - 1 - ii];
       if (wd.broken) continue;
       const a = wd.a, b = wd.b, S = a.S, oa = a.off, m = a.R, lu = wd.lu;
-      // ---- all six at once (Nov 21: axis by axis, a stick of 6 welded pieces sagged 20x too much; Gauss-Seidel between a weld's own
-      // linear and angular rows converges slowly). Rows: 3 linear (the weld points meet along the weld frame n, e1, e2), 3 angular
-      // (qB = qA q0 about n, e1, e2). K = J M^-1 J^T + alpha~ (6 x 6), solved exactly; dl = K^-1 (-C - alpha~ lam).
       a.toWorld(wd.pa, PA); if (b) b.toWorld(wd.pb, PB); else { PB[0] = wd.pb[0]; PB[1] = wd.pb[1]; PB[2] = wd.pb[2]; }
       const rAx = PA[0] - S[oa], rAy = PA[1] - S[oa + 1], rAz = PA[2] - S[oa + 2];
       let rBx = 0, rBy = 0, rBz = 0; if (b) { const ob = b.off; rBx = PB[0] - S[ob]; rBy = PB[1] - S[ob + 1]; rBz = PB[2] - S[ob + 2]; }

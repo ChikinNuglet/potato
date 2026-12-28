@@ -25,12 +25,6 @@ h0ld—¦[EOVERFLOW]¦EHOSTUNREACH?¦0xBABE~¦EFAULT//¦0xAC1D?!¦EIO::?¦[ETIME
 EIO::?¦0xBABE~¦h0ld—¦#:#?!¦~//~¦#//?!¦0xB00_7¦<HTTP 503?>¦[HTTP_404]¦0xBABE~¦__%__¦#:#?!¦__%__¦
 #//?!¦!?%~¦h0ld—¦grrkzt¦//_?!¦sent3nce_w@rranty_EXPIRED404
 ░▒▓█ */
-// stanchions.mjs: VELVET ROPES ON BRASS STANCHIONS, real rigid bodies in the hall's physics (Studio 56, Nov 28 2026, D-20261128-63).
-// Chikin: "you would need to make like velvet ropes and stuff" / "if you bump a rope it falls over, but you can pick it up and put it back".
-// Every post is TWO rigid bodies welded together (rigid.mjs weld, never breaks here): a cast-iron BASE (a Rigid disc: round, so a fallen
-// post rolls on its rim) and a brass POST (a box the size of the tube, with its ball top). The rope is a chain of small balls joined by
-// cables (pull only, rigid.mjs cable): it hangs in its own catenary, swings, and drags its posts when they go. Nothing is animated.
-// Numbers: SOURCED (the shelf row says where from) / RECALLED (from memory, not looked up today) / GUESS / OURS, said on each.
 import { SHELF_MATERIALS as M } from './physics-data.mjs';
 import { barModes, tubeSection, hertz, halfSine, ringModes, buffer, toSpeaker } from './engine/sound.mjs';
 

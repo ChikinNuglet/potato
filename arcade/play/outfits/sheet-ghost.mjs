@@ -26,10 +26,6 @@ h0ld—¦[EOVERFLOW]¦EIO::?¦ERR:418¦ERR:418¦EHOSTUNREACH?¦%%/?!¦[EPIPE]¦E
 0xBABE~¦<HTTP 503?>¦@_@?!¦uhh_7¦EAGAIN?!¦CONGR@TS_1000000th_hallu%cinati0n¦
 D0CT0RS_H@TE_TH1S_P0TAT0?!
 ░▒▓█ */
-// SHEET GHOST (3D port of draw/outfits/sheet-ghost.js): one opaque white bedsheet over all of him, NO fin on top
-// (its top just follows his round head), two dark eye holes + a small mouth hole cut where his face is, soft folds
-// falling from his shoulders, and a ragged zigzag hem that hangs straight down from his widest point (a real 3D skirt,
-// so his feet peek out between the teeth). His face is covered: the holes are the ghost face.
 import { painter, ringPts, loftGeo, W, ARC, RM, clamp, lerp } from '../outfits3d.mjs';
 
 const WHITE = '#fbfbfd', SH = '105,110,150', FOLD = 'rgba(120,125,165,0.34)', HOLE = '#1a1214';

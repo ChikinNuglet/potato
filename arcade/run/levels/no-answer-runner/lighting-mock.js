@@ -26,9 +26,6 @@ h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦#:#?!¦!?%~¦0xAC1D?!¦0xBABE~¦
 [HTTP_404]¦__%__¦@#/_¦!?%~¦ERR:418¦CL0SE_popup//0PEN_popup_418¦[404:THOUGHT_MISSING]¦[ENOBUFS]¦
 <HTTP 503?>
 ░▒▓█ */
-// No Answer runner: lighting mock-ups (code-drawn, lighting artist, Nov 4). A reference, not the build.
-// Two scenes: 'hunt' (~64 s, beam at 100%) and 'unlocked' (~170 s). The recipe is the one LIGHTING.md asks for:
-// world at full brightness -> ONE dark sheet (half res) with holes -> light on top (additive) -> silhouettes + him + HUD.
 const W = 1280, H = 720, U = 96;                  // U = px per world unit in this mock
 const GROUND = 600;                                // street line (screen y)
 const COL = { ink: '#05080a', line: '#4f8e94', line2: '#2f6a70', rim: '#bff8ff', beam: '#f4ecd8', moon: '#e8f4ff',

@@ -26,49 +26,6 @@ ATTITUDE_CHECKSUM?!¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think�
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦%_?!%¦ERR:418¦@_@?!¦::?!::¦::?!::¦0xBABE~¦ERR:418¦ERR:418¦
 ERR:418¦%_?!%¦~//~¦#//?!¦PREM1UM_P0TAT0_upgrade_0xBAD¦uhh_7¦krk—pt¦03—99—
 ░▒▓█ */
-// levels/read-the-terms-story.mjs — READ THE TERMS, REDONE FROM ITS CHAPTER (team Both Rooms, Nov 18 2026). ?play=read-the-terms-story
-// Chikin, Nov 18: "do the interviews first, then build the levels" / "redo all of them right, not just the new ones".
-// The plan this is built from: game/proposals/2026-11-18-levels-b/read-the-terms-story/LEVEL-PLAN.md (the Designer) and
-// game/proposals/2026-11-18-levels-b/POTATO-SEAT.md (the six pictures). The chapter is draft 3, not canon until Chikin says so.
-//
-// THIS IS THE LIGHTEST REDO. Chikin: "i think read is done tbh" (D-20261108-26) / "i like read the terms levels current
-// asthetic". So the course, the physics, the page, the paper columns and every obstacle are the BUILT level's
-// (levels/read-the-terms.mjs, imported, never edited): this file calls its build() and patches what comes back.
-//
-// THE FORM: A RUNNER. Chikin: "make them moving platformers when fitting, and runners when fitting". Why: the chapter calls
-// it "a little running game, a potato jumping on paper", and the approved level is one, laid word by word on his taps.
-// Side-on the whole way, the built camera untouched (Chikin: "keep it side" / "dont get crazy like that").
-//
-// HOW IT IS PLAYED
-//   ↑        jump (again in the air: double)
-//   ↓        duck under hanging pages and the fine print
-//   Space    his glitch: purple, on him only; through the dashed things; a red-pen strike lands on a clause
-//   ←        he turns on the spot (0.4 s), side-eye kept
-//   ← then Space (Space inside the turn, the same instant, or a hair before): THE POWER, READ IT BACK
-//            the page rewinds one line at his eye; a clause is struck and ticked. Once every two beats.
-//            between 97.64 (the hard hat) and 110.05, best on "soul" 109.05: it brings the girder over the skipped pages.
-//            Not done by 109.90: the girder comes by itself, late.
-//   Nothing ends the run and the song never goes back. A miss: a startled face, the page jolts, the cursor lunges and
-//   clicks thin air, and the page puts him back on his line.
-//   No points, no streak count, no receipt (Chikin: "strictly level design and game mechanics" / "dont worry about scoring yet").
-//
-// WHAT HAPPENS BEHIND HIM (Chikin: "TELL THE STORY IN THE BACKGROUND"): modes/read-the-terms-story.mjs, story(). New = +
-//   3.4    the cursor ticks the big box. + four small boxes tick THEMSELVES: phone, lamp, string of lights, a gadget on wheels
-//   12.50  + a diary lies open ("everything you ever wrote"); 14.36 + a yellow note beside it
-//   22.69  + five book spines as a stair; a small printed potato walks in on "buffet", "million", "walking"
-//   34.1   chorus 1 as built (the blue button, the cursor, the whip on "skipped")
-//   54.2   the lens: + it is full of small potatoes; 55.64 + nine more climb the red margin
-//   63.04  + two sheets: one struck out line by line and signed; the other untouched, tabs opening, a potato on each tab (seven)
-//   90.89  page nine: the clause ringed; + five boxes tick themselves on the five stamps; "relax": the ring rubs out, the ticks stay
-//   97.23  + the hard hat on him; tape down both edges
-//   110.39 the hole, daylight, the girder (no VOID stamp)
-//   113.24 + "it cooks": the cursor's button finally gets its click: the box that was empty all song is ticked
-//   114.23 + the five things come back and slide across into his line
-//   125.91 + the thumb reaches the bottom; the fine print stops. His box, ticked. + a tablet with a bow, a plain van, same day.
-//
-// OUT (old story, or against the chapter / today's rules): the floating power packet and the V key (below); the red VOID
-// stamp, the BUTTON draft line and the dead eye() (mode file); dying and restarting the song (invincible); the engine's
-// last-bars dance (outro: false. Chikin: "no dance arms").
 import * as BUILT from './read-the-terms.mjs';
 import { mode, story, wrapView, SONG, RULES, END } from '../modes/read-the-terms-story.mjs';
 export const parseWords = BUILT.parseWords, TURNS = BUILT.TURNS, SKIP = BUILT.SKIP;

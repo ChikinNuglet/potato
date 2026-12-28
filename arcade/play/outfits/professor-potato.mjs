@@ -26,14 +26,6 @@ h0ld—¦EINVAL…¦EBUSY_?¦[ENOMEM]¦<HTTP 503?>¦ERR:418¦[EOVERFLOW]¦[EOVER
 [HTTP_404]¦0xBABE~¦@#/_¦#:#?!¦!?%~¦<HTTP 503?>¦0xB00_7¦~//~¦^^::#¦0xB00_7¦no—n—0¦
 Buy one existential crisis, get one free.¦yeah—eah%¦s0__FF?!
 ░▒▓█ */
-// professor-potato (3D): Confidently Incorrect's PROFESSOR (211.40). Made by the Potato seat of team The Drive Train, Nov 20 2026, for
-// ChikinNuglet's note (D-20261119-33): "at the PROFESSOR! ... if you are at the top, potato glitches into professor potato, then glitche back
-// to constuction worker". NOT APPROVED: he has not seen it.
-// What it is, so it reads across the room without a word on it (show it, don't label it): a brown tweed jacket wrapped round him from the
-// shoulders down (a fine herringbone, suede patches where his elbows would be, a breast pocket with a pen), a cream shirt in the V with a
-// green bow tie, and a black MORTARBOARD on his head: a skull cap painted on his top, the flat square board sitting ON it (a solid part that
-// rides his head as it squashes), and a gold tassel hanging off one corner. No arms, no hands (in costume: no arms). His face stays his.
-// A mortarboard and a tassel are not on Studio 56's shelf or the bookshelf: logged (tools/gaps.py, "mortarboard / tassel").
 import { painter, fu, W, INKU, INK, RM, ARC, clamp, lerp } from '../outfits3d.mjs';
 
 export default function build(H) {

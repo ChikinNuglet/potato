@@ -25,17 +25,6 @@ h0ld—¦0xB00_7¦[ENOMEM]¦[ENOMEM]¦%%/?!¦EFAULT//¦[ENOMEM]¦EHOSTUNREACH?¦
 hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦[HTTP_404]¦%_?!%¦@#/_¦%_?!%¦__%__¦__%__¦%_?!%¦
 @_@?!¦0xAC1D?!¦@_@?!¦__%__¦@_@?!¦::?!::¦[E_DIGNITY_UNALLOCATED]¦[ENOENT]¦007—x
 ░▒▓█ */
-// 404 BOO NOT FOUND — the secret level (Halloween). Plan: game/stories/boo-not-found.md (story §1–7, BUILD PLAN A–K).
-// THE ONE PLACE: one town on one night, running a program called Halloween. Doorstep → the crash (everything frozen white,
-// only he moves) → the street of costumes → the town looks at him → the chorus push (his DELETE wipe fries the power) →
-// moonlit porches + the alley → the MONSTERS ONLY mansion (candlelit) → the basement door. Every scare that fails on him
-// leaves itself in his lane: that's the course. The cast is the playdough figure pressed into monsters (assets3d/boo/).
-// Potato: the sheet-ghost outfit until GOOD. (26.12), then bare (the sheet drifts at the edge of the frame all night).
-// Purple = his glitch only. Orange, black, sick green and moon blue belong to the world.
-//
-// ALL TIMES ARE ESTIMATES (machine listen of the vocal stem, game/words/boo-not-found.json): nobody has tapped this song.
-// Every press below sits ON a sung word: when Chikin taps it, rerun the word file and move these with it.
-//
 // BEAT SHEET (press time · word · move · what's in the lane)  — ↑ hop · ↓ duck · ␣ glitch · (soft) = breaks round him, can't kill
 //   0–20.2   doorstep, x0.6, all soft   3.40 Trick ↑ pumpkin · 5.40 Who ↓ the bowl held out · 9.52 POTATO ␣ the scanner beam ·
 //                                       11.96 UNNECESSARY ↑ plain pumpkin · 15.80 GROWN ↓ the bat cape · 17.82 PROBLEMS ↑ the bowl set down

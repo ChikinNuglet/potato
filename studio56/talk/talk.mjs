@@ -24,10 +24,6 @@ h0ld—¦EHOSTUNREACH?¦0xBABE~¦EAGAIN?!¦[ENOBUFS]¦:_:#¦[EINTR]¦ECONNRESET�
 think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xAC1D?!¦@_@?!¦0xBABE~¦0xAC1D?!¦
 [HTTP_404]¦__%__¦!?%~¦~//~¦!?%~¦@#/_¦~//~¦#//?!¦uhh_7¦#//?!¦weird—eird?!¦uh—uh_00
 ░▒▓█ */
-// talk.mjs: the Studio 56 board. A list of boards; each board is one giscus thread (GitHub Discussions on
-// ChikinNuglet/studio-56, category Announcements, one discussion per board, found by its exact term).
-// Routes: '' (or anything unknown) = the list; '#<slug>' = that board. Every switch removes the old giscus iframe
-// and loads a fresh one, so there is never more than one widget on the page.
 
 export const BOARDS = [
   { slug: 'say-hi',      name: 'say hi',      what: 'who you are and how you found the door. no wrong answers. some weird ones.' },
@@ -42,7 +38,7 @@ const GISCUS = {
   src: 'https://giscus.app/client.js',
   repo: 'ChikinNuglet/studio-56',
   repoId: 'R_kgDOV_1vOw',
-  category: 'Announcements',          // only Chikin + giscus can start a discussion here: no threads outside the six boards
+  category: 'Announcements',
   categoryId: 'DIC_kwDOV_1vO84DNRNP',
 };
 

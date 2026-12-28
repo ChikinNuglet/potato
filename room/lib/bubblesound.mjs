@@ -25,18 +25,6 @@ EFAULT//¦[HTTP_404]¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think�
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦__%__¦::?!::¦[HTTP_404]¦!?%~¦0xBABE~¦@#/_¦#:#?!¦@#/_¦0xBABE~¦
 ~//~¦0xAC1D?!¦0xBABE~¦[E_COMEBACK_DROPPED]¦grrkzt¦anyway—way#¦yep—ep—
 ░▒▓█ */
-// bubblesound.mjs: THE BUBBLING, computed (team of one, Nov 28 2026, for the pot in Chikin's room). No recording, no sample: every sound is
-// a sum of bubbles ringing, each at its own MINNAERT frequency (Minnaert 1933: a gas bubble in a liquid rings like a spring on the gas's
-// stiffness): f = (1 / (2 pi r)) sqrt(3 gamma p / rho), r its radius, gamma the gas's heat-capacity ratio (steam ~1.33, RECALLED), p the
-// pressure round it (101325 Pa + the water above it), rho the water's density (958.4 kg/m3 at 100 C, temperature.mjs waterDensity).
-// A 2.3 mm bubble (the pot's Fritz size) rings at ~2.8 kHz. Each ring dies away with damping delta = 0.1 (RECALLED: the total of thermal,
-// viscous and radiation damping for mm bubbles, Devin 1959 / Leighton's book, ~0.07-0.15): decay time 1 / (pi f delta), about a millisecond.
-// A bubble rings when it pinches off the floor and when it bursts at the top (OURS: the burst taken as the same ring, weaker; a real burst is
-// a film breaking + a cavity collapsing, not modelled: said).
-// THE PEOPLE-SIZED PROBLEM: a rolling boil makes ~100,000 bubbles a second. We play up to MAXPLAY rings a second, drawn from the same sizes,
-// each louder by sqrt(real / played) (rings that don't line up add as power, not amplitude): same loudness, fewer voices. Said.
-// Written HERE because the studio's sound engine (game/assets3d/stock/sound.mjs) doesn't exist yet: it is made to move into it (one function,
-// minnaert(), and one voice, ring()). Starts only after the visitor's first press (browsers block sound before that).
 export const GAMMA_STEAM = 1.33, DELTA = 0.1, P0 = 101325;
 export function minnaert(r, { rho = 958.4, p = P0, gamma = GAMMA_STEAM } = {}) { return Math.sqrt(3 * gamma * p / rho) / (2 * Math.PI * r); }
 export function createBubbleSound({ maxPlay = 900, gain = 0.03 } = {}) {

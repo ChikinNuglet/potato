@@ -26,34 +26,11 @@ h0ld—¦[EPIPE]¦ERR:418¦EHOSTUNREACH?¦%%/?!¦[HTTP_404]¦[ENOMEM]¦[ECONNABO
 ERR:418¦0xBABE~¦^^::#¦__%__¦[HTTP_404]¦#:#?!¦%_?!%¦^^::#¦@#/_¦%_?!%¦yeah—eah%¦
 Meet emotionally available error logs tonight.¦yep—ep—¦[EINTR]
 ░▒▓█ */
-// modes/get-down-story.mjs — GET DOWN, REDONE FROM ITS CHAPTER (team One Coaster Out, Nov 18 2026).
-// Chikin, Nov 18: "do the interviews first, then build the levels" / "redo all of them right, not just the new ones".
-// This file is the level's RULES (mode.init + mode.step, run by the runner after every step through def.onStep) and its
-// PICTURES (story: the house behind him, on the song; danceView: the floor, the power's ring, the call).
-// The level file (levels/get-down-story.mjs) lays the course on the beat and hands these to the runner.
-//
-// WHAT THE CHAPTER ASKS (draft 3, not canon until Chikin says so): the house party with the unit out. The stereo plays her
-// station, then his. Two potato friends. The devices dance and each keeps a copy of him: a standby light turning purple,
-// no words. At the end he switches the light off himself and everything is put back.
-//
-// CHIKIN'S RULES FOR THIS PASS, AND WHERE EACH ONE LIVES HERE:
-//   "strictly level design and game mechanics" / "dont worry about scoring yet": nothing here counts points. The only numbers
-//       kept are what the pictures need (which step the house is on, what was caught) and what the bot reads back.
-//   "keep it side" / "no switcing perspectives to 3d": the runner's own side camera, never touched.
-//   "TELL THE STORY IN THE BACKGROUND": story() below. Every picture has a time from the song's words or his taps.
-//   "glitch plus back seems to work" / "an animation should fit with the power": power() and danceView.over().
-//   "remember you can be obscure a bit in video games": the copies are six small lights changing colour. Nobody says so.
-// DUCKED, NOT INVENTED: the house's sets, rig and floor are the built level's painter (levels/story-get-down.mjs, team
-// Loud Dark's lighting plot), copied here because that file does not export its sets one by one. What came OUT of it is
-// listed in the level file. The two friends are Last Lights' baked copies of the real model (drawSpud).
-// DETERMINISTIC: no Math.random anywhere; everything is a function of song time, the beat and indices.
-// FIXED AFTER THE FIRST LOOK (the Fixer, Nov 18; the Tester's list is game/proposals/2026-11-18-levels/get-down-story/TEST.md):
-// every change below is marked FIXER with the line of the test it answers.
 import { W, H, clamp, ease, rnd, span, fade, glow } from '../story.mjs';
 import { GLITCH } from '../levels/glitchwords.mjs';
 import { LIGHTS, lookAt } from '../levels/get-down.mjs';          // the built level's lighting plot (read only)
 import { makeTapDance } from '../tapdance.mjs';
-import * as TAPCUES from '../levels/get-down.cues.mjs';          // Chikin's own 138 taps, baked (read only)
+import * as TAPCUES from '../levels/get-down.cues.mjs';
 import { drawSpud, SH, CELL } from './last-lights-on.mjs';       // the real model as a small baked copy (the two friends); SH.sprites is where the copies live
 
 // ---------- the song's moments (from words/get-down.tsv, the map's beat, and his taps) ----------
@@ -80,15 +57,11 @@ export const COPIES = [125.41, 125.72, 126.62, 126.90, 127.81, 128.11];
 const SCENES = [[0, 'room'], [30.3, 'kitchen'], [HUSH[0], 'hush'], [HUSH[1], 'party'], [74.0, 'yard'], [94.4, 'dial'], [97.2, 'ball'], [DOWN, 'stage'], [121.73, 'home']];
 export const sceneAt = t => { let s = SCENES[0][1]; for (const [a, n] of SCENES) if (t >= a) s = n; return s; };
 
-// ---------- THE RULES (Chikin: "strictly level design and game mechanics") ----------
 const env = (a, pts) => { if (a <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (a <= pts[i][0]) { const [a0, v0] = pts[i - 1], [a1, v1] = pts[i]; return v0 + (v1 - v0) * (a - a0) / (a1 - a0); } return pts[pts.length - 1][1]; };
 function stepUp(D, t, ring) {                       // the house comes on one more step (never more than 3 before the dial)
   if (D.step >= RULES.steps || (t < RULES.capBefore[0] && D.step >= RULES.capBefore[1])) return false;
   D.step++; D.stepAt = [...D.stepAt, t]; D.rings = [...D.rings, !!ring]; return true;
 }
-// THE POWER: MIRRORBALL (Power Crew 2.1; the built level's dance blast). Chikin: "glitch plus back seems to work".
-// On a sung "get down" the house steps up. On the dial, the needle stops where there was no station. On "for now" it runs
-// backwards and the lights go. Every time, wherever it is used, the nearest device ahead falls in time and gets out of his way.
 function power(s, t, C, D) {
   D.powAt = t; D.nPow++; s.blastAt = t;
   const k = WIN.findIndex((w, i) => D.used[i] == null && t >= w.t0 && t <= w.t1), w = k >= 0 ? WIN[k] : null;
@@ -139,8 +112,6 @@ export const mode = {
       if (riser) { s.y = riser.y1; s.vy = 0; }
       if (t >= D.knockUntil && s.bumpWhy !== 'fell') { D.knockAt = t; D.knockUntil = t + RULES.knockBeats * P; D.dipUntil = t + RULES.dipBeats * P; D.knocks++;
         let near = null; for (const h of C.hazards) if (h.kind === 'word' && h.x0 < s.x + 1 && h.x1 > s.x - 1 && (!near || Math.abs(h.x0 - s.x) < Math.abs(near.x0 - s.x))) near = h; D.knockH = near && !riser ? near.i : -1; } }
-    // ---- the devices dance (Chikin's chapter: "the devices dance"). Only how high each one is DRAWN: its box stays where
-    //      the course put it, unless the power caught it, in which case it is up in the air, in time, and he goes under. ----
     const beat = C.beatOf(t), bob = Math.abs(Math.sin(Math.PI * beat)), on = t >= HUSH[1] && t < 121.73 && D.step >= 1;
     for (const h of C.hazards) { if (!h.dev || h.x1 < s.x - 14 || h.x0 > s.x + 18) continue;
       const ca = D.caught[h.i], ka = h.i === D.knockH ? t - D.knockAt : -1;
@@ -180,8 +151,6 @@ export function track(s, t) {
   Object.assign(GV, { level: D.step, steps, rings: D.rings, stepAt: steps.length ? steps[steps.length - 1] : -9, look: LK, off: D.offAt != null && t >= D.offAt });
   const lastP = D.pows.length ? D.pows[D.pows.length - 1] : null, ansA = lastP ? t - lastP.t : 9; GV.ans = ansA < 0 ? 0 : ansA < 0.06 ? ansA / 0.06 : Math.max(0, 1 - (ansA - 0.06) / 0.56);
   const eStep = steps.length && t - GV.stepAt < 1.5 && t >= GV.stepAt ? LIGHTS.stepLift * (1 - (t - GV.stepAt) / 1.5) : 0;
-  // the plot's brightness + a little for every step. The rooms are plainly lit before the hush (D-90: "no big dark empty
-  // space"); the only dark is the hush and after he puts the light out. A knock dips the room to 0.6 for a bar.
   let tgt = clamp((D.step >= RULES.steps && LK.m > 0.5 ? 1 : LK.m + 0.025 * steps.length) + eStep + 0.05 * GV.ans);
   if (t < 97.2 || t >= 103.3) tgt = Math.max(0.3, tgt);
   if ((t >= HUSH[0] && t < HUSH[1]) || (D.offAt != null && t >= D.offAt)) tgt = 0;
@@ -615,7 +584,6 @@ function houseCrowd(ctx, e, fy, h, lights, down) {
   ctx.restore();
 }
 
-// ---------- the story: which picture, when (Chikin: "TELL THE STORY IN THE BACKGROUND") ----------
 export function story(ctx, e) {
   // FIXER (the test: "when he hops or stands on a riser, the room moves up but the floor doesn't follow"): the room stands on
   // the real floor (the course's y = 0 through the real camera), not on wherever his feet are.
@@ -762,8 +730,6 @@ export const danceView = ({ T, world, C, base }) => {
       const { s, t, b, calm } = f, G = GV, D = s.gd || NOSTATE; NEON = RIG; if (video) return;
       const A = f.project(s.x, s.y + 0.1), U = Math.abs(f.project(s.x + 1, s.y).x - A.x), C2 = f.project(s.x, s.y + 0.62);
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
-      // ---- THE POWER round him: the swirl, the strokes off him, the gold ring (Chikin: "an animation should fit with the power").
-      //      Mirrorball: light thrown off a turning thing. On "for now" it all runs the other way: in. ----
       for (const m of G.moves) { const a = t - m.t, Dd = m.big ? 1.0 : 0.36; if (a < 0 || a > Dd) continue; const k0 = a / Dd, kk = 1 - (1 - k0) ** 3, k = m.back ? 1 - kk : kk;
         const Z = m.big ? 2.2 : 1, n = m.big ? 5 : 3, al = (k0 < 0.15 ? 1 : ((1 - k0) / 0.85) ** 2) * (calm ? 0.6 : 0.95);
         if (a < 0.05 && !m.back) { ctx.globalAlpha = 1; glow(ctx, C2.x, C2.y, (m.big ? 1.7 : 0.85) * U, '#fff3c4', (calm ? 0.25 : 0.5) * (1 - a / 0.05)); }

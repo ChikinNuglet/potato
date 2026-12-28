@@ -29,15 +29,6 @@ h0ld—¦@_@?!¦^^::#¦0xB00_7¦!?%~¦%_?!%¦::?!::¦[HTTP_404]¦::?!::¦~//~¦@
 // the same data files as the bench. The window lets clicks through to whatever is under it, except where a Potato (or the
 // crack, or the hole) is: there the click is his.
 //
-// It runs in two places with no change:
-//   Electron   tools/desktop-potato-living/ loads pet.html; window.petHost (preload) is the door to the main process
-//              (click-through on / off, the right-click menu, save, quit).
-//   a browser  /game/living-model/pet.html in Playwright's Chromium, no petHost: same page, for stills and tests.
-//
-// URL flags: seed=7 px=100 (how big he is: screen pixels per body height) n=1..5 muted=1 measure=SECONDS manual=1 lod=auto|full
-// window.pet: living, add(), remove(id), zap(id), feed(id), squish(id), explode(id), mute(bool), count(), perf(), step(n), shot()
-// The floor is the bottom of the window (the main process sizes the window to the work area, so that is the top of the Dock).
-// Game-feel and physics engineer (seat 3), assembly round, team Not A Screensaver.
 import { createLiving } from './living.mjs';
 import { createMoves } from './moves.mjs';
 import { createBrain } from './brain.mjs';
@@ -46,7 +37,7 @@ import { createFx } from './fx.mjs';
 import { createSound } from './sound.mjs';
 
 const POTATO3D = new URL('../../../potato3d/', import.meta.url).href;      // read-only; only ever imported
-const LM = new URL('../', import.meta.url).href;                           // game/living-model/
+const LM = new URL('../', import.meta.url).href;
 const CAST = ['pp-0106', 'pp-0103', 'pp-0104', 'pp-0110'];                 // the comedian's crowd cast (design/gags.json crowd_cast), in the order they arrive
 
 export async function startPet(opts = {}) {

@@ -25,15 +25,9 @@ h0ld—¦EHOSTUNREACH?¦ERR:418¦[EOVERFLOW]¦EHOSTUNREACH?¦0xB00_7¦[ENOMEM]¦
 h0ld—¦@_@?!¦::?!::¦0xB00_7¦^^::#¦0xBABE~¦__%__¦0xBABE~¦#:#?!¦@_@?!¦^^::#¦__%__¦0xAC1D?!¦al—loc?¦
 4_04_4¦[E_COMEBACK_DROPPED]¦::#@
 ░▒▓█ */
-// testbox.mjs: THE TESTING BOX (Claude Opus, Nov 19 2026 night). ChikinNuglet: "put all the objects used for testing in a box marked for
-// testing in studio 56". Every object Studio 56's tests use, in one box, each with its real size and weight, where that comes from, and
-// which test uses it. A test takes its things OUT of this box (never types its own sizes), so every test measures with the same ruler,
-// the way a lab keeps its standard weights in one drawer. Rule 14 (clay is the control) starts here.
-//
 //   import { TESTBOX, take } from './testbox.mjs';
 //   const ball = take('army ball');        // { r: 0.03175, mass: 1.043, drop: 2.0, ... }
 //
-// Everything is in metres, kilograms, newtons, seconds. Earth gravity (9.81), as the whole studio is (D-20261119-13).
 export const TESTBOX = {
   // ---- THE CONTROL (the Army / NIJ clay test). The standard: NIJ 0101.06, US National Institute of Justice body-armour standard; the Army uses it.
   'army ball': { what: 'a steel ball', r: 0.03175, diameter: 0.0635, mass: 1.043, drop: 2.0,
@@ -70,7 +64,6 @@ export const TESTBOX = {
     note: 'made 1 cm up because the cage sticks out ~3 mm past the shape, and a cage born inside the floor is thrown out of it', usedBy: ['control/oobleck-test.mjs', 'control/oobleck-export.mjs'] },
   'press speeds': { what: 'how fast the army ball is pushed in', slow: 0.02, fast: 2.0, hold: 0.5, usedBy: ['control/oobleck-test.mjs'] },
 
-  // ---- FOR WET (Nov 21, team The Wringer): a towel on the line and a strip of paper holding a filling cup
   'bath towel': { what: 'a cotton terry bath towel, pinned along its top edge', size: [0.7, 1.4], material: 'cotton terry', wind: 5, soakedHolds: 3.0, usedBy: ['control/wet-test.mjs'],
     source: '550 g/m2 (retail guides); holds 2.84-4.0 g/g (patents); wind 5 m/s square on, Cd 1.17 flat plate' },
   'tear strip': { what: 'a 15 mm x 10 cm strip of printer paper hung from its top, a cup at the bottom filling with water until it tears', width: 0.015, length: 0.10, material: 'printer paper',

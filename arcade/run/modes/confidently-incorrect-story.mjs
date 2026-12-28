@@ -27,32 +27,6 @@ ATTITUDE_CHECKSUM?!¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think�
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦#:#?!¦::?!::¦__%__¦0xB00_7¦0xB00_7¦@#/_¦#:#?!¦%_?!%¦0xAC1D?!¦
 %_?!%¦@#/_¦^^::#¦wh@t?!¦wait—ait—¦skrzz¦0xCAFE?!
 ░▒▓█ */
-// modes/confidently-incorrect-story.mjs — CONFIDENTLY INCORRECT, REDONE FROM ITS CHAPTER (team Both Rooms, the Builder, Nov 18 2026).
-// The rules of the level (what the keys do, what knocks him off, how he gets back up). The pictures are in the level file.
-// The plan it is built from: game/proposals/2026-11-18-levels-b/confidently-incorrect-story/LEVEL-PLAN.md (the Designer).
-//
-// Chikin's rules for this pass, and where each one lands in this file:
-//   "strictly level design and game mechanics" / "dont worry about scoring yet"   -> nothing here counts points, streaks, lives or tokens.
-//                                                                                   (s.knocks / s.falls / s.backs are plain tallies for the bot, shown nowhere.)
-//   "make them moving platformers when fitting" (his ruling, D-20261118-69)        -> a MOVING PLATFORMER: the line scrolls on the song, he moves inside it,
-//                                                                                   and a fall is not an ending: the mode never sets s.dead.
-//   "keep it side" / "no switcing perspectives to 3d" / "dont get crazy like that" -> nothing here touches the camera except the two shakes the built level had.
-//   "if a costume should have a power that does something, an animation should fit with the power" / "glitch plus back seems to work"
-//                                                                                -> THE LADDER GLITCH below: space with ← held.
-//   D-20261118-69: "when he falls to the bottom he tries a couple of jumps that do not make it, shakes in frustration, glitches into the
-//   hard hat, a ladder appears and he climbs it, box by box, back up."            -> the states sit, hop, shake, hat, box1 ... up, in that order.
-//
-// THE KEYS
-//   → / ←      walks ahead / back along the line inside his window (G.OXMIN .. G.OXMAX round the song's place). At an edge he stops.
-//   ↑          hop (one beat long, 1.35 high); ↑ again in the air: one more. AT THE BOTTOM: the hop that does not make it.
-//   ↓          duck (0.72 s a press, or for as long as it is held)
-//   Space      his tear (0.55 s): a jam gate passes through him; at 96.09 the invented source turns solid under him.
-//   Space + ←  THE LADDER GLITCH. Any time after he is knocked off (even mid-fall): he skips the failed hops and the shake, tears into
-//              the hard hat and builds. On the line it is a plain tear where he stands (never a hop back, D-86).
-//   ↑ held on a ladder: he climbs faster.
-// The ladder glitch is carried over from the site's front door page (pushwork/potato-site/index.html, stuck(): jumpFail x2, shake 0.7 s,
-// the zap 0.22 s, the hard hat, climbTo flipping left and right, stepOnto 0.38 s). Its numbers are G below.
-// Deterministic: no Math.random anywhere; everything comes from the song's time and the lists the level made (def.fac).
 const DT = 1 / 120, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const G = {
   LINE: 3.6,                                   // the line's top, in units over the bottom belt (the plan's strip map: 390 px and 660 px on the real screen)
@@ -74,7 +48,7 @@ export const G = {
 };
 // song times the mode acts on (the level's lists come through def.fac)
 export const FOLD = 241.3, STOP = 234.9;       // the factory folds / the line stops for good behind the blank crate
-const TAPS = [[1.134, 0.45, 0.65], [2.73, 0.45, 0.65], [5.63, 0.80, 1.0]];   // Chikin's three tapped glitches in the intro: [song time, how long, how hard]
+const TAPS = [[1.134, 0.45, 0.65], [2.73, 0.45, 0.65], [5.63, 0.80, 1.0]];
 const SHAKES = [62.65, 62.82, 63.03, 242.47];  // PO-TA-TO, and the slam (the built level's own two camera shakes)
 export const LIVE = { hat: false };            // is the hard hat on right now? (the level's theme reads it: no arms in costume)
 
@@ -140,13 +114,11 @@ export const mode = {
     const A = Pp.X(t), VA = (A - Pp.X(tp)) / DT;
     const upEdge = !!inp.J || (!!inp.Uh && !s.upWas); s.upWas = !!inp.Uh;
     const L = !!inp.Lh, R = !!inp.Rh;
-    // ---- Chikin's three tapped glitches in the intro (1.134, 2.73, 5.63): they happen to him, no key ----
     for (const [lt, bl, k] of TAPS) if (cross(lt)) { s.blink = Math.max(s.blink, bl); s.blinkFrom = { x: s.x, y: s.y }; glitchFx(s, t, k, 'glitch'); }
     { let sh = 0; for (const a of SHAKES) if (t >= a && t < a + 0.4) sh = Math.max(sh, (a > 200 ? 0.6 : 0.32) * Math.exp(-(t - a) / 0.09)); s.camShake = sh; }
     // ---- SPACE: his tear. Purple, on him only (the engine draws it from s.blink / s.glitchAt / s.phase). ----
     if (s.blink > 0) s.blink = Math.max(0, s.blink - DT);
     if (inp.G) {
-      // THE POWER, THE LADDER GLITCH (Chikin: "glitch plus back seems to work"): space with ← after he has been knocked off, even mid-fall.
       if (L && (s.cs === 'down' || s.cs === 'sit' || s.cs === 'hop' || s.cs === 'shake')) s.pwr = true;
       else if (s.cs !== 'hat' && (s.glitchAt == null || t - s.glitchAt >= G.GCOOL)) { s.glitchAt = t; s.glitchKind = 'blink'; s.glitches = (s.glitches || 0) + 1; tear(s, t);
         // "NOW WATCH ME INVENT A SOURCE" (96.09, as built): his tear at the pit turns the invented source solid under him
@@ -243,7 +215,6 @@ export const mode = {
       const u = clamp((t - s.csT) / G.UP, 0, 1), up = under(Pp, s, A + s.ox, G.LINE + 2.2, t), ty = up ? up.top : G.LINE;   // (onto the line, or onto the pallet that is there by now)
       s.y = G.BOX2_H + (ty - G.BOX2_H) * u + Math.sin(Math.PI * u) * G.STEP_ARC; s.ground = true;
       if (u >= 1) { s.y = ty; s.vy = 0; s.ground = true; s.landedAt = t; s.lastGround = t; s.cs = 'line'; s.csT = t; s.rvx = 0; s.airJumped = false;
-        // back on the line he tears back into himself (D-20261108-22: in costume he does what the costume does, then glitches back)
         s.hatOff = t; tear(s, t, 0.6); s.safeUntil = t + G.SAFE; s.build.gone = t; s.backAt = t; s.backs.push(+t.toFixed(2)); }
     } else if (s.cs === 'top') { s.facing = 0.9; s.walking = false; }
 

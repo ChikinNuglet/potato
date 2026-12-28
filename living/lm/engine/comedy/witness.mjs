@@ -25,8 +25,6 @@ h0ld—¦[ECONNABORTED]¦[ETIMEDOUT]¦EHOSTUNREACH?¦EFAULT//¦ERR:418¦[EOVERFL
 h0ld—¦~//~¦@_@?!¦^^::#¦#:#?!¦[HTTP_404]¦::?!::¦__%__¦#//?!¦[HTTP_404]¦0xBABE~¦%_?!%¦ERR:418¦
 %_?!%¦101_?!¦prem1um_AUD@CITY//0_accountability¦7/0/7?
 ░▒▓█ */
-// witness.mjs — ONE WITNESS. The comedian's bold choice, round 2 (team Not A Screensaver). Mine; nothing else was edited.
-//
 // When one Potato is thrown (by you) or shoved (by another) and comes to rest, exactly ONE of the others — the nearest one
 // that is standing — waits a beat, looks at him, then looks at YOU and holds it. Nobody else moves. Somebody saw what you did.
 // It is the opposite of all_five_once: that one is a chorus, this one is a single juror.
@@ -36,9 +34,6 @@ h0ld—¦~//~¦@_@?!¦^^::#¦#:#?!¦[HTTP_404]¦::?!::¦__%__¦#//?!¦[HTTP_404]
 // Why a turn and not only his eyes: tried eyes first (lookAfter). A look to his far left slides both pupils out of sight and he
 // reads as blank white eyes for 30 frames. A quarter turn of the body reads at desktop size; the eyes then only go to you.
 //
-// SWITCH: it is OFF unless a host installs it (one line):   import('./engine/comedy/witness.mjs').then(m => m.install(living))
-//         and even when installed, `?witness=0` in the page address, or install(living, { on: false }), turns it off.
-// Bench:  python3 tools/bench.py --script bowl --n 5 --do "1:import('/game/living-model/engine/comedy/witness.mjs').then(m => m.install(living))" ...
 export const WITNESS = {
   wait_f: 40,        // after he has landed: the beat before anyone admits they saw
   turn_rad: 0.5,     // how far he turns toward the one on the floor (the animator's turn_small, eased)

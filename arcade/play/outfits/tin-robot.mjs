@@ -26,13 +26,6 @@ h0ld—¦[HTTP_404]¦ERR:418¦~//~¦0xBABE~¦[HTTP_404]¦0xB00_7¦0xAC1D?!¦@#/_
 Claim thirty bonus lives. Emotional damage not included.¦p1ng—?¦#~!?¦
 v3rify_HUM@NITY_403_continue
 ░▒▓█ */
-// TIN ROBOT (3D port of draw/outfits/tin-robot.js, Chat's 013): a grey steel dome over his head with a riveted rim band
-// sitting ON it, a thin antenna with a red ball on top; a riveted tin body round his lower half with a rolled top rim, a
-// plate seam and a blue chest panel (a little lit screen); his face shows between the dome's rim and the tin body.
-// NEW (Chikin: "put the key on him, make sure the key turns"): a wind-up key on his back — a short steel shaft out of a
-// little collar and a flat two-lobed brass bow — a real 3D part riding his body, ticking round the shaft in quick quarter
-// turns like a tin toy (~3 a second, faster while he waddles or is in the air). Turn Me Off is a toy room at bedtime and
-// the key is his on/off switch. Front-on it's hidden behind him; side-on it sticks out his back.
 import { painter, ringPts, fu, W, INKU, INK, RM, ARC, TH, clamp } from '../outfits3d.mjs';
 
 const SILVER = '#c3c8ce', LIGHT = '#cfd4d9', DEEP = '#8f969e', RED = '#e3242b', BLUE = '#1d4fa8', CYAN = '#56d6ff';
@@ -146,9 +139,6 @@ export default function build(H) {
       const ddt = Math.min(dt, 1 / 20), s = H.S || {}; let mv = s.walking || s.airborne ? 1 : 0;
       if (key.parent) { key.parent.getWorldPosition(wp); if (hasW && dt > 0) { const v = wp.distanceTo(lastW) / dt; mv = Math.max(mv, clamp((v - 0.3) / 1.5)); } lastW.copy(wp); hasW = true; }
       boost += ddt * 2.5 * mv;
-      // (Turn Me Off, Nov 1: the level holds the key dead while he's frozen as a plain toy, and gives it a fast spin when an
-      // infect lands — globalThis.TIN_KEY = { stop, spinN, at }, written every frame by run/modes/turn-me-off.mjs; stale or
-      // absent everywhere else, so nothing changes there)
       const KH = globalThis.TIN_KEY, now = typeof performance !== 'undefined' ? performance.now() : 0, live = KH && now - KH.at < 400;
       if (live && KH.spinN !== lastSpin) { lastSpin = KH.spinN; burst = 1; }
       if (live && KH.stop) held += 0; else held += ddt * (3 + 9 * burst);

@@ -25,14 +25,6 @@ h0ld—¦0xB00_7¦EAGAIN?!¦[ENETDOWN]¦ERR:418¦EINVAL…¦EBUSY_?¦[ETIMEDOUT]
 h0ld—¦::?!::¦[HTTP_404]¦::?!::¦::?!::¦@_@?!¦%_?!%¦!?%~¦%_?!%¦0xBABE~¦^^::#¦@#/_¦::?!::¦13?37!¦
 cach_e?!¦[404:THOUGHT_MISSING]¦0xBABE~
 ░▒▓█ */
-// blueprint.mjs: THE ROLLED-UP BLUEPRINT for Studio 56's hall (team The Lorentz Spiral, Nov 28 2026; game/experiments/studio56-room/blueprint/
-// STUDIO-CHECK.md + DONE.md). Chikin: "Rolled-up blueprint: use it yourself (the plugin, and loading a first blueprint)."
-// A 24 in sheet of cyanotype paper (the shelf's 80 g/m2 printer paper + optics 'blueprint paper', RECALLED colour, GAP logged), rolled loose,
-// tied with two cotton cords, lying on the bench. On it: the REAL blueprint the plugin's starter drew (blueprint/wall-shelf.svg, from an actual
-// run by make.mjs), contact-printed onto the sheet here on the page by the cyanotype rule (where the tracing lets light through the coat turns
-// Prussian blue; under the ink the paper stays itself). Press it: the ties come off and it UNROLLS by scrollroll.mjs (copied unchanged):
-// rolling without slip, R = sqrt(r0^2 + t L / pi), pushed at a hand speed (GUESS 0.3 m/s); then "use it yourself" opens.
-// Not in it (said): paper's set curl (a real sheet wants to roll back up); the ties sliding off are not simulated (they are just gone).
 import { scrollRoll } from './blueprint/lib/scrollroll.mjs';
 
 const here = p => new URL('./blueprint/' + p, import.meta.url);

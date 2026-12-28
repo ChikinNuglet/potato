@@ -26,43 +26,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦^^::
 __%__¦@_@?!¦%_?!%¦0xAC1D?!¦!?%~¦#:#?!¦0xBABE~¦CONGR@TS_1000000th_hallu%cinati0n¦
 h0t_GPUs//n3ar_y0u?!¦ret_r_y¦hmm_0x
 ░▒▓█ */
-// modes/last-lights-on.mjs — Level 10, Last Lights On, v4 (Nov 1): back on the street, the music video you play.
-// Chikin: "has the right energy but I think it does need more interaction. I love the models in the windows, I think that
-// should rack up a score. He should go back to waddling and jumping, but no pits to fall in … when you jump and spin in
-// this one he glitches like crazy and occasionally, a big big glitch and a bunch of models fill windows" · "i want it more
-// like the last lights you tube video version 2" · "no more v key, just space bar".
-// The plan is game/stories/last-lights-on.md (its "Album pass" wins). The beat sheet and every time live in the level file
-// (run/levels/last-lights-on.mjs, def.ll); this file is the RULES (pure, deterministic, 120 Hz: the bot and the replay run
-// the same code) plus the browser-only pieces that need three.js (the real model baked into little copies, the eyes hook).
-//
-//   · He WADDLES right on his own down one long street. Solid ground, no pits. He can't die (the finale).
-//   · ↑ JUMP (his forward flip): every jump throws ONE copy of him (in whatever he's wearing) into a free window on the
-//     skyline. No double jump.
-//   · ← / → IN THE AIR = SPIN (a sideways twirl in a purple storm), one per jump: 1 more copy off the beat, 3 on it.
-//     THE SPIN LIFTS HIM INTO A GLITCH-FLIGHT (Chikin, Nov 1: "he walks and jumps and flies and stuff right, like when he spins
-//     around"): he rises up along the buildings, wrapped in purple (nothing can hit him on the way up), throwing his copies into
-//     the HIGHER windows as he goes, then floats back down to waddle. On the beat he goes higher (3.0 up, its top lands on the
-//     next beat and throws one more copy up there, and he touches down ON the beat two beats later); off the beat it's a short
-//     lift (2.1 up). Coming down he floats over bins / cars / barriers in his way (a drone can still clip him), and ↑ while he
-//     floats down drops him quick to the street and hops him straight off again (so the hop-spin rhythm keeps going).
-//   · SPACE = BREAK, on the ring: the album's cue (a purple ring closes on him in three ticks, press on the 4th beat).
-//     It breaks his costume into the sky (the next one forms at once) or smashes the thing with the purple crack.
-//     Space with no ring (or more than 0.05 s before a ring's good window): a small glitch and Space locks for 0.35 s; pressing
-//     while it's locked keeps it locked, so mashing never lands a ring or a network bar (Nov 1 fix: the mash bot grades C).
-//   · BIG GLITCH: on five hits he fizzes for two bars; in the air on the hit = a whole block fills with him.
-//   · A BUMP (a bin, a car, a drone): he stumbles, angry, -200, the combo drops to x1, three of his windows on screen go dark.
-//   · THE GRADE (finalScore): score share + breaks + staying on your feet, so mashing can't buy it (bots: perfect S · good A ·
-//     casual-clean B · mash C).
-//   · THE WINDOWS ARE THE SCORE AND THE STORY: amber (people) · dark · cyan (machines) · grey (his, doubted) · HIS (a copy
-//     stands in it). Copies only go into windows on screen: dark first, then grey, then cyan; never amber; next to his own first
-//     (a window, then its floor, then the block). Each big hit's block is kept out of his hops so the big glitch has one to fill.
-// Purple is his: his glitch on the model, the copies' zap-in flash, the cracks on the things he breaks. Never a window.
-// v5 (Nov 2, THE POTATO ARMY, D-20261102-31): he stays bare; the rings split off COPIES of him in the album's costumes (the
-// squad: up to four live 3D copies behind him to the left, hopping where he hopped); GREEN DOORS on his street (a hop while
-// passing = a copy dives in, the building flips), LIT HIGH WINDOWS from 142 (an on-beat spin's flight), RUNNERS (a person
-// bursts out of a door and runs at him, a copy chasing: hop them early; bump = -200 + the rearmost copy leaves). The schedule
-// is def.ll.{doors, runners, highWins, splits, ten, heat} in the level file; the look is the story file; Chat's art slots are
-// run/levels/art-last-lights-on.mjs.
 
 export const VH = 6.4, VW = VH * 16 / 9, LEFT = 0.24, CAMY = 1.9;   // theme.viewH, theme.camFix (the street sits low; the sky is the story)
 // the glitch-flight (seconds; on: the rise / hover / fall in beats, so the top lands on the next beat)
@@ -143,8 +106,6 @@ export const RUN = { v: 2.5, JOG: 0.6, HW: 0.24, H: 0.92, HWY: 2.85, ESC: ['phon
 function runnerOf(C, tm, i) { const v = C.speedAt(tm), vr = i === 0 ? RUN.JOG : RUN.v, lead = Math.min(i === 0 ? 1.6 : 0.75, (8.0 - v * C.P) / (vr + v)), xm = C.X(tm);
   return { i, tm, vr, xm, lead, doorX: xm + vr * lead, tLeave: tm - lead, tBurst: tm - lead - C.P, esc: RUN.ESC[i % 3], escX: xm - 0.5 }; }
 export const runnerX = (r, t) => t < r.tLeave ? r.doorX : r.xm - r.vr * (t - r.tm);
-// for tools/fair.mjs (def.fair.things): everything he can bump into, the moving ones with when they first show on screen
-// (a runner: the door bursting a beat before they run, or when the door comes into view; a drone: its light at the edge)
 export function fairThings(C, see) { const P = prep(C), out = [], step = 1 / 120;
   for (const o of P.obs) out.push({ x0: o.x, t: o.t, what: o.kind });
   for (const r of P.runners) { let ts = r.tBurst; while (r.doorX - C.X(ts) > see && ts < r.tm) ts += step; out.push({ x0: r.xm, t: r.tm, seenAt: ts, what: 'runner' }); }
@@ -374,9 +335,6 @@ export const mode = {
         if (Math.abs(rx - s.x) < RUN.HW + PH_.HW && s.y < RUN.H) { if (t >= s.inv) { s.runQ[r.i] = { t, bump: 1 }; bump(C, s, t, 'runner'); } else s.runQ[r.i] = { t, safe: 1 }; }
         else if (rx < s.x - 0.6) { const pts = 50 * s.mult; s.runQ[r.i] = { t, ok: 1 }; s.score += pts; s.runs++; beatAct(s); s.pop.push({ t, pts }); if (s.pop.length > 12) s.pop.shift(); } }
     }
-    // ---- SPACE: the ring, the network bars, or a small glitch ----
-    // (the lock: a press that isn't on a ring or a bar line is a small glitch and Space is dead for 0.35 s; pressing again while
-    //  it's dead keeps it dead. Mashing never lands a ring: Chikin: "I can see if you are beating it by cheesing")
     if (inp.G) {
       if (t < s.lock) s.lock = t + PH_.LOCK;
       else {
@@ -427,10 +385,6 @@ export function finalScore(C, s) {
   return { city, clean, total, grade, share, G, rings: s.rings, perfects: s.perfects, bigs: s.bigs, copies: s.copies, bestMult: s.bestMult, bumps: s.bumps, doors: s.doors || 0, highs: s.hws || 0, runs: s.runs || 0, squad: (s.squad || []).length };
 }
 
-// ---------- browser only: the real model baked into little copies ----------
-// Chikin: "the one model builds two, two models build ten, that needs to be actual potato models … preset animations".
-// One small offscreen copy of the 3D model is dressed in each look and played through four short moves (a waddle, a spin,
-// a hop, a glance); every frame goes into a strip. Every copy in the level (windows, the network, the ending) is one of these.
 export const CELL = { w: 120, h: 150, feet: 137, body: 95 };
 export const ANIMS = { waddle: [0, 8], spin: [8, 8], hop: [16, 8], glance: [24, 6] };
 const NF = 30;
@@ -486,11 +440,6 @@ function eyes(t) {
   globalThis.POTATO_EYES = { open, snap, blink: t >= 155.0 && t < 155.16, stamp: typeof performance !== 'undefined' ? performance.now() : 0 };
 }
 
-// ---------- browser only (v5): THE LIVE COPIES — the real 3D model, dressed, standing in the level's scene ----------
-// (army.mjs staging, made the game's own) One model per look, made in idle time from the level's start, in the order the
-// song needs them; at most 4 on screen (the squad) except the ten (185.0 → 189.2). No arms on a copy (in costume: no arms),
-// purple only as his own glitch (spud3d's tint). Positions are in world units from the hero's feet: behind him (z < 0), to his
-// left, never in the lane ahead (except the cleared lane at 60.9 and 185).
 export const LIVE = { pool: {}, ready: 0, want: 0, group: null, pos: {}, lastT: null, making: false };
 export const COPY_LOOKS = ['disco-legend', 'orbital-astronaut', 'castle-knight', 'deep-sea-diver', 'construction-crew', 'noir-detective', 'suit-tie', 'circuit-cyborg', 'tin-robot', 'royal-king', 'kitchen-chef', 'many-eyed'];
 // the copy chasing a runner wears a look the squad ISN'T wearing (D-31 review fix 10: no two of one look on screen): not one of

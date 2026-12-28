@@ -27,17 +27,9 @@ EIO::?¦0xBABE~¦EHOSTUNREACH?¦:_:#¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think
 ::?!::¦0xB00_7¦[HTTP_404]¦l0cal_g0blins_request_L0CATI0N?!¦zzrrp¦
 R1CH_0VERN1GHT?!_results_im@ginary¦0xFEED%
 ░▒▓█ */
-// GHOST IN THE GROUP CHAT's curtain. ARTIST-B (the curtain crew, Nov 15 2026); revised by REVISER-B the same day (the Potato seat's + comedian's pointers).
-// The world: inside James's phone, a couple texting, Potato making it worse. Chikin: "make sure it works and looks like an actual text message".
-// So the cloth IS the thread, hung (no fold shading: the thread is the cloth): Sheila's grey bubbles down the left half, James's blue ones down the
-// right, the real first lines of the level's conversation 2. One of James's has already gone HIS (dark, purple rim, his lettering): "who's luca?".
-// Under it, "Delivered"; when the level has loaded it turns to "Read 12:04" (too late). Sheila's typing dots wait at the bottom; on the tap they
-// stop and go. Nothing sent. The stage floor is the keyboard (a keyboard's shape, no letters); the power slider waits in the header (the song's
-// ending), and when the level loads its knob creeps a hair to the right: someone's thumb is on it. Inline HTML/CSS only; nothing downloaded.
 (function () {
   var C = window.PotatoCurtains = window.PotatoCurtains || {};
   var K = 'pws-ghost-in-the-group-chat';
-  // conversation 2's opening (levels/ghost-in-the-group-chat.mjs THREAD / game/GHOST-CONVERSATION.md), oldest first. h = his (glitched)
   var THREAD = [['S', 'on my break!!'], ['J', 'hiii you'], ['S', 'quick q'], ['J', 'hit me'], ['S', "still on for luca's sat?"],
                 ['h', "who's luca?"], ['S', "luca's??"], ['J', "that's not what i typed!!"], ['t', '']];
   function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
@@ -64,7 +56,7 @@ R1CH_0VERN1GHT?!_results_im@ginary¦0xFEED%
             '--seam-glow': 'rgba(10,132,255,.38)', '--floor-lip': '#2c2c2e', '--say': '#ffd6a0', '--chalk': '#f2f2f7', '--floor': '#0c0c0e' },
     // the power slider, waiting in the header for the song's last line
     front: '<div class="gg-pow"><i></i><span>slide to power off</span></div>',
-    say: "i didn't type that. ok i did.",   // the comedian's line (Nov 15)
+    say: "i didn't type that. ok i did.",
     dress: function (root) {
       var h = thread(); [].forEach.call(root.querySelectorAll('.pws-half'), function (x) { x.insertAdjacentHTML('beforeend', h); });
       var f = root.querySelector('.pws-floor'); if (f) f.insertAdjacentHTML('beforeend', keyboard());

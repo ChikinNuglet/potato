@@ -34,11 +34,6 @@ prem1um_AUD@CITY//0_accountability¦anyw@y%¦ret_r_y#418
 //     host        { scene, pxPerBh, yScale?, spudOpts?, now?() }      seed   a number
 //     plugins     { moves, brain, face, fx, sound }: each a function (ctx) -> object. See engine/README.md.
 //
-// One tick, in this order (the same every step, so a strip replays exactly):
-//   clock -> senses (pointer -> grab / release / poke) -> brain -> body (physics) -> events out -> physics pose into channels
-//   -> moves (set targets) -> face -> channels (inertial blend) -> kinematic bodies follow -> rig (the model) -> fx -> trace
-// No file in this folder imports anything outside it. No Math.random, no timers, no wall clock in a tick.
-// Game-feel and physics engineer (seat 3), team Not A Screensaver.
 import { createClock, HZ, DT } from './clock.mjs';
 import { createRng } from './rng.mjs';
 import { createChannels, IDX, NAMES } from './channels.mjs';
@@ -133,7 +128,6 @@ export function createLiving({ T, createSpud, phys, data, host, seed = 1, plugin
 
   const living = {
     guards: { sy: 0 }, VERSION, MAX, clock, rng, channels, room, body, rig, senses, physpose, trace, potatoes, moves, brain, face, fx, sound, crowd, ctx, MODE, IDX, TAG,
-    /** add a Potato. personalityId = an id from first-batch.json, or null for him. Returns a promise of his id. */
     async add(personalityId = null, opts = {}) {
       let slot = -1; for (let i = 0; i < MAX; i++) if (!bySlot[i]) { slot = i; break; }
       if (slot < 0) throw new Error('five is the most');
@@ -155,10 +149,6 @@ export function createLiving({ T, createSpud, phys, data, host, seed = 1, plugin
     /** play one of his moves now, by name (a key on a page, a level's cue). His brain stands down for the length of it. Returns the move's handle, or null. */
     play(id, move, opts = {}) { const p = living.find(id == null ? 0 : id) || potatoes[0]; if (!p || !moves.has || !moves.has(move) || body.mode[p.slot] !== MODE.ground) return null;
       if (moves.drive) moves.drive(p, 0); const len = (data.moves.moves[move] && data.moves.moves[move].len) || 60; if (brain && brain.hold) brain.hold(p, len + 40); return moves.play(p, move, { now: true, ...opts }); },
-    /** YOU DRIVE (Claude, Nov 12 2026). The switch host-game.mjs said did not exist. { x: -1 | 0 | 1, jump?: true } for one Potato.
-     *  While a hand is on him his brain stands down (brain.hold) and his own walk carries him; let go and, half a second later, he is his own again.
-     *  jump is a real jump: an impulse into the same physics a throw uses, so the landing, the squash and the look after are all his.
-     *  Call it every frame a key is held, or once on press and once (x: 0) on release. Returns false if he cannot take it (held, mid-air walk, gone). */
     drive(id, o = {}) { const p = living.find(id == null ? 0 : id) || potatoes[0]; if (!p) return false; const s = p.slot, x = Math.sign(o.x || 0);
       if (body.mode[s] === MODE.held || body.mode[s] === MODE.gone || body.mode[s] === MODE.clip) return false;
       if (brain && brain.hold) brain.hold(p, 36);
@@ -170,7 +160,6 @@ export function createLiving({ T, createSpud, phys, data, host, seed = 1, plugin
 
     /** move him along the floor at once (see moves.place). */
     place(id, x) { const p = living.find(id == null ? 0 : id) || potatoes[0]; return !!(p && moves.place && moves.place(p, x)); },
-    /** dress him: build = an outfit builder (outfits3d.mjs loadOutfit), or null for bare. (Nov 12 night: the page's costume key.) */
     wear(id, build) { const p = living.find(id == null ? 0 : id) || potatoes[0]; if (!p) return false; rig.wear(p.slot, build || null); rig.wake(p.slot, 60); return true; },
     tick,
     /** real time in, 0 to 4 ticks out. Returns how many ran (0 = nothing changed, the host may skip the draw). */

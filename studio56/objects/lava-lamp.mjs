@@ -25,13 +25,6 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 0xBABE~¦[HTTP_404]¦0xBABE~¦0xAC1D?!¦!?%~¦#:#?!¦@_@?!¦~//~¦@_@?!¦@_@?!¦^^::#¦@#/_¦w@1t//¦
 krzz—404_?!¦7/0/7?¦l0cal_g0blins_request_L0CATI0N?!
 ░▒▓█ */
-// lava-lamp.mjs: THE LAVA LAMP, "start here" (Studio 56 hall; team of one, Nov 28 2026; game/experiments/studio56-room/lava-lamp/).
-// Chikin: "Lava lamp, as Start here: wax in water over a bulb, moving on real heat and buoyancy. Opens Elements (the periodic table) and
-// Light (full spectrum)."
-// The wax moves by lib/lava.mjs (buoyancy vs drag, heat from the bulb, heat lost through the glass: a reduced model, said there), live, in
-// REAL TIME (x1). A cold lamp takes ~an hour to start: its first hours were run by the same physics before you came in (warm.json, made by
-// build.mjs); ?lava=cold starts it cold, ?lavaspeed=N runs it N times faster. Parts, weights and colours come from spec.json (build.mjs, from
-// the shelf: materials.mjs densities, the bulb's 36 wavelengths through the dyes). The book beside it is books.mjs's hardback, closed.
 import { createLamp, LAYOUT, GLOBE, LAMP, H_IN, rOut, rIn } from './lava-lamp/lib/lava.mjs';
 import { waterDensity, waterViscosity, WATER_HEAT } from './lava-lamp/lib/temperature.mjs';
 
@@ -101,7 +94,6 @@ export async function build({ T, thing, optics, hall, renderer, camera }) {
   const glow = new T.PointLight(new T.Color(esc[0] / Math.max(...esc), esc[1] / Math.max(...esc), esc[2] / Math.max(...esc)), 0.5 * spec.bulb.lm * ey / (4 * Math.PI) / (0.2126 * esc[0] / Math.max(...esc) + 0.7152 * esc[1] / Math.max(...esc) + 0.0722 * esc[2] / Math.max(...esc)), 0, 2);
   glow.position.set(0, y0 + 0.12, 0); g.add(glow);
 
-  // ---- the book beside it: books.mjs SPECS.hardback (6 x 9 in, 256 pages), closed, lying on the bench, spine to the room ----
   const bk = spec.book, cloth = thing(optics('cotton blue').albedo, { roughness: 0.95 }), paper = thing(optics('printer paper lamplit').albedo, { roughness: 0.9 });
   const book = new T.Group(); book.position.set(-0.25, 0, 0.02); book.rotation.y = 0.12;
   const tb = new T.Mesh(new T.BoxGeometry(bk.h - 0.004, bk.block, bk.w - 0.004), paper); tb.position.set(0, bk.board + bk.block / 2, -0.002); book.add(tb);

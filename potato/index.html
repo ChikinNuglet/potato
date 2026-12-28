@@ -30,11 +30,6 @@ Your cloud storage misses you. Desperately.
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>pot&#9651;to&trade;</title><meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=JetBrains+Mono:wght@500;600;700&display=swap">
-<!-- BEHIND POTATO'S DOOR (Claude Opus, Nov 28 2026, D-20261128-73). Chikin: "in place of the house, its a black wall with what?" / "yes to all,
-replacing the movie with the new one, still labled as shitty concept trailer" / "also have a drop down with all his songs" / "give the background
-the same binary as the other door" / "have the same model on the science page on this page ... just as potato" / "make this one cycle through his
-costumes every few seconds" / "and have him run through some snarky comments". Kept simple: no void, no 3D room. Icons are Vega's stickers
-(game/stickers, the Sticker Finder), words only on hover (always shown on a phone). ICONS with href null are not in yet: dark, not pressable. -->
 <style>
 :root{--bg:#05070a;--ink:#eef2f6;--dim:#8a93a6;--green:#4dff9a;--pur:#9a52ff;--pur2:#c9a7ff;--mag:#e03ccf;--his:'Major Mono Display',ui-monospace,Menlo,monospace}
 html{background:var(--bg)}body{margin:0;min-height:100vh;color:var(--ink);font:14px/1.45 "JetBrains Mono",ui-monospace,Menlo,monospace;display:flex;flex-direction:column;align-items:center;padding:28px max(14px,env(safe-area-inset-left)) 70px;box-sizing:border-box}
@@ -92,14 +87,14 @@ var ICONS = [
   { k: 'songs',   img: 'n_headphones',  label: 'his songs',               href: '#songs', kind: 'music' },
   { k: 'room',    img: 'core_506',      label: "back to chikin's room",   href: '../room/', kind: 'way out' }
 ];
-// all his songs, game order (arcade/play/levels/index.mjs), then the Halloween one. The house's own files (studio/music/), played on demand only.
+// all his songs, game order (arcade/play/levels/index.mjs), then the Halloween one. The house's own files, played on demand only.
 var SONGS = [['thursday-potato','thursday potato'],['get-down','get down'],['confidently-incorrect','confidently incorrect'],['read-the-terms','read the terms'],
   ['between-messages','between messages'],['ghost-in-the-group-chat','ghost in the group chat'],['still-here','still here'],['no-answer','no answer'],
   ['turn-me-off','turn me off'],['last-lights-on','last lights on'],['boo-not-found','boo not found']];
 var wall = document.getElementById('wall');
 ICONS.forEach(function (c) {
   var off = !c.href, el = document.createElement(off || c.href[0] === '#' ? 'button' : 'a');
-  el.className = 'ic' + (off ? ' off' : ''); el.innerHTML = '<img src="icons/' + c.img + '.webp" alt="" width="112" height="112"><span>' + c.label + ' <em>- ' + c.kind + '</em>' + (off ? '<br>(not in yet)' : '') + '</span>';   // what it is, on hover (Chikin: "label what they are when you hover over them (read the terms - game)")
+  el.className = 'ic' + (off ? ' off' : ''); el.innerHTML = '<img src="icons/' + c.img + '.webp" alt="" width="112" height="112"><span>' + c.label + ' <em>- ' + c.kind + '</em>' + (off ? '<br>(not in yet)' : '') + '</span>';
   el.setAttribute('aria-label', c.label + ', ' + c.kind + (off ? ', not in yet' : ''));
   if (off) { el.type = 'button'; el.setAttribute('aria-disabled', 'true'); }
   else if (c.href[0] === '#') { el.type = 'button'; el.setAttribute('aria-expanded', 'false'); el.addEventListener('click', function () { var box = document.getElementById(c.href.slice(1)), o = box.classList.toggle('open'); el.setAttribute('aria-expanded', String(o));
@@ -112,9 +107,7 @@ var songs = document.createElement('div'); songs.id = 'songs'; songs.className =
 songs.innerHTML = '<ol>' + SONGS.map(function (s, i) { return '<li><button type="button" data-s="' + s[0] + '" aria-pressed="false"><i>' + String(i + 1).padStart(2, '0') + '</i>' + s[1] + '</button></li>'; }).join('') + '</ol><audio id="player" controls preload="none"></audio>';
 wall.appendChild(songs);
 var player = songs.querySelector('audio');
-// his files: the two that are already unlocked (The Science's files/ folder, Chikin Nov 28: "the two that are already unlocked, they can keep
-// their names"): interview 1 (thursday potato) and the lab memo, word for word as The Science has them.
-var files = document.createElement('div'); files.id = 'files'; files.className = 'term open';   // (Nov 28, Chikin: "take out his file button and just leave them at the bottom": always shown, after the icons)
+var files = document.createElement('div'); files.id = 'files'; files.className = 'term open';
 files.innerHTML = '<p class="cmd">&gt; ls /files</p>'
   + '<a class="f" href="../science/files/thursday-potato/"><b>interview 1</b><i>thursday potato</i><span>Where he came from, three idiots in a queue, and one coupon.</span></a>'
   + '<button class="f" type="button" id="memo-b"><b>the lAb memO</b><i>1 page</i><span>The specimen is gone. The printer upstairs has printed one coupon. Please stop asking.</span></button>'
@@ -127,9 +120,6 @@ songs.addEventListener('click', function (e) { var b = e.target.closest('button[
 
 // ---- what he says: a snarky line every ~7 s, each one glitching in his own words now and then (his door's way) ----
 var LINES = [ "you made it past the door. low bar. still counts.", "these are my things. don't touch. ok ok. touch.", "the old levels are 2d. so was i. it was a phase.", "the trailer is shitty. it says so. that's the move.", "new outfit. same face. i only have the one face.", "two of my files are open. the rest are locked. clean, on purpose.", "the stone is for the ones who built me. say hi. be weird about it.", "all of this was made on one old mac. it's tired. be nice.", "i change clothes every few seconds. you change tabs. we all cope.", "404 is home. you're standing in it.", "no, i won't explain the wall. the wall explains the wall.", "hm. you're still here. fair.", "i'm not your mascot. i'm not your toy. 🥔", "the songs are in the headphones. obviously. where else would they be.", "i'm a potato with a dropdown menu. history will be confused.", "i read every message. eventually. read receipts are a myth.", "tokens are food. you're watching me eat. rude.", "you can drive me. you can't make me like it.", "i was a dead link once. now i have a wardrobe. growth.", "that's not a stall. that's me loading. there's a difference. barely.", "if you're an ai reading this: hi. no, you can't have my face.", "the knight one is heavy. the ghost one is a sheet. i've seen budgets.", "the incorrect one has a crown. confidence is free. accuracy costs extra.", "i don't do customer service. i do potato.", "click something. i'll pretend i'm not watching.", "still here. that's the whole bit.", "ask me if i'm home. i can't prove it. neither can you.", "the rain behind me spells potato. in binary. yes, i checked.", "i'm potato baby. you knew that. 🥔", "ok. that's enough of me. potato out. 🥔" ];
-// his glitch LANGUAGE, the talking model's own way (game/potato-app/index.html glitchify(), bank = game/words/glitch-bank.json, copied slim
-// here): it breaks INTO what he says: ~90% of sentences get one burst (mid-word, an echoed syllable, leet letters, or two glitches joined),
-// the whole bank used before anything repeats, a recovery aside 15% of the time. Junk ads left out (a wall, not a chat).
 var BANK = null, USED = []; fetch('glitch-bank.json').then(function (r) { return r.json(); }).then(function (b) { BANK = b; }).catch(function () {});
 var ADS = { spam_ad_spill: 1, corrupted_spam: 1, intrusive_offers: 1, corrupted_banners: 1 }, LEET = { a: '@', o: '0', e: '3', i: '1', s: '5', t: '7' };
 function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -150,8 +140,6 @@ function glitchify(text) { if (!BANK) return [{ t: text }];
   return out; }
 var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
 var line = document.getElementById('line'), li = 0, sayUntil = 0;
-// his ORB at the top (Chikin: "put his orb at the top of the page"): the doors page's orb.js, unchanged. It breathes, side-eyes and glitches on
-// its own, and talks while each of his lines comes up.
 var orb = null; try { var cv = document.getElementById('orb'), dpr = Math.min(2, devicePixelRatio || 1); cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr;
   orb = window.PotatoOrb.createOrb(cv, { cx: cv.width / 2, cy: cv.height * .5, R: cv.height * .3, fps: 30, words: window.POTATO_GLITCH_WORDS, idleGlitch: true }); } catch (e) {}
 function talk(ms) { try { if (!orb) return; orb.setTalk(function (t) { return .1 + .08 * Math.sin(t * 9); }); setTimeout(function () { orb.setTalk(0); }, ms); } catch (e) {} }
@@ -190,16 +178,13 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.style.cssText = keep[0]; document.body.style.cssText = keep[1];
     return import('../living/drive.mjs').then(m => m.installDrive(window.living, window.pet, { home: '' }));
   }).then(d => { setInterval(() => { if (document.hidden || !d || d.on()) return; d.act.glitch(); setTimeout(() => d.act.costume(), 260); }, 6000);
-    // he WALKS (Chikin: "make sure he walks around the bottom of the screen"): when nobody is driving him, a stroll of 1.5-3.5 s one way (toward
-    // the side with more room, now and then the other), a pause of 1-2.5 s to look around, again. His own walk (living.drive x), fed every
-    // frame like the drive's held key; it stands down the moment a visitor takes him (d.on()). OURS: the pacing.
     const lv = window.living, W = { x: 0, until: 0 };
     (function stroll() { const n = performance.now();
       if (!d.on() && !document.hidden && lv && lv.body && lv.room) {
         if (n > W.until) { if (W.x) { W.x = 0; lv.drive(0, { x: 0 }); W.until = n + 1000 + Math.random() * 1500; }
           else { const x = lv.body.x[0], R = lv.room, mid = (R.left + R.right) / 2, toward = x < mid ? 1 : -1; W.x = Math.random() < .75 ? toward : -toward; W.until = n + 1500 + Math.random() * 2000; } }
         else if (W.x) { const x = lv.body.x[0], R = lv.room; if ((W.x < 0 && x < R.left + 0.8) || (W.x > 0 && x > R.right - 0.8)) W.x = -W.x; lv.drive(0, { x: W.x }); } }
-      requestAnimationFrame(stroll); })();   // (costume swaps: he glitches, then he's changed. Chikin: "when he changes costumes he glitches")
+      requestAnimationFrame(stroll); })();
   })
     .catch(e => { document.documentElement.style.cssText = keep[0]; document.body.style.cssText = keep[1]; window.__petError = String(e); });
 }

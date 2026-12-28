@@ -25,14 +25,6 @@ EFAULT//¦ERR:418¦EBUSY_?¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xAC1D?!¦<HTTP 503?>¦::?!::¦ERR:418¦@#/_¦~//~¦ERR:418¦
 <HTTP 503?>¦~//~¦[HTTP_404]¦0xB00_7¦::?!::¦vrrzt¦EIO::?¦vrkkt¦ret_r_y#418
 ░▒▓█ */
-// Level 6, THE TRUE RUNNER (?ghost=runner; pass 3, team Left On, Nov 5; not the default until Chikin approves it).
-// Chikin played pass 1: "its supposed to be a runner" · "not quite clear what you are supposed to do or why you do it" · "hes a little hard
-// to move around" · "the script is the movie". So: he runs right on his own with the song; you jump (↑), duck (↓), glitch (Space) and spin (← →).
-// The chat is the level: the writers' SCRIPT.md, phone by phone, turned into the course by levels/ghost-runner/course-gen-v3.mjs (course-v3.json;
-// never hand-edit it). Other people's texts go ahead and punch a hole in the glass, and he goes where the hole is; James's text waits for him.
-// The crew's docs: levels/ghost-runner/ (DESIGN-v4.md rules + numbers · SCRIPT.md the chat · JOKES-v2.md · BOARD.md). Rules + look:
-// run/modes/ghost-runner.mjs. The saved Ghost (run/saved/) and the default Ghost (levels/ghost-in-the-group-chat.mjs + its mode) are NOT edited:
-// the opening (0–7.88, the table) is the current Ghost's own, imported. Earlier passes: levels/ghost-runner/round1-build, round2-build, round3-build.
 import { parseWords } from './kit.mjs';
 import { story } from './story-ghost-in-the-group-chat.mjs';
 import { THREAD, ALT, FAIL_LINES, BLOCK, JOLTS } from './ghost-in-the-group-chat.mjs';
@@ -46,9 +38,6 @@ const COURSE_URL = new URL('./ghost-runner/course-v3.json', import.meta.url);
 export const COURSE = typeof window !== 'undefined' && typeof process === 'undefined'
   ? await fetch(COURSE_URL).then(r => r.json())
   : JSON.parse((await import('node:fs')).readFileSync(COURSE_URL, 'utf8'));
-// his thoughts (JOKES-v2 §2, the comedian's six, DRAFTS for Chikin: keep / cut / not me / rewrite; off with thoughts: false). WHEN each one
-// plays is the generator's (course-v3.json thoughtAt: it slides a thought up to a beat clear of every press, or skips it). A string `at` =
-// an event the mode logs; it must have happened.
 export const THOUGHTS = [
   { n: 1, at: 'door1', text: 'delivered. so am i.', burst: 'h@ndsh—', face: 'smirk' },
   { n: 2, at: 18.03, cond: s => (s.rewN || 0) > 0 || Object.keys(s.rew || {}).length > 0, text: 'you typed. i sang.', burst: 'y3a—h', face: 'smirk' },
@@ -65,7 +54,7 @@ export function build(words, map) {
   const E = 121.4;
   // retries start at a section's line (DESIGN-v3 §11), snapped by the generator to the first phone he enters at or after it
   const sections = COURSE.sections.map(q => [q.name, q.t, 0]);
-  const NOFLASH = 'rgba(0,0,0,0)', looks = [[7.88, 999, 'sheet-ghost', NOFLASH]];   // (DESIGN-v4 §4: ghost Potato all level: he glitches into the sheet at the cut to the runner and stays. Chikin: "make sure they use ghost potato for the finish". One line if he meant otherwise)
+  const NOFLASH = 'rgba(0,0,0,0)', looks = [[7.88, 999, 'sheet-ghost', NOFLASH]];
   let lastLine = null;
   const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
   return {
@@ -80,7 +69,7 @@ export function build(words, map) {
       grid: { P: 0.61227, OFF: 0.21 }, grace: 21.03, lead: 1.3, block: BLOCK, depEnd: 108.0, jolts: [],
       end: { lock: 115.62, slider: 115.62, steps: [118.08, 118.69, 119.31, 119.92], see: 118.08, leap: 119.92, out: 999, black: 120.2 } },
     runner: { course: COURSE, thoughts: THOUGHTS },
-    thoughts: true,   // (Chikin can switch the comedian's thoughts off here)
+    thoughts: true,
     looks, glows: looks.map(l => l[0]),
     // faces on song moments (JOKES-v2 §3; the quiet lines go soft, the defines held thinking). The mode adds the moment faces.
     faces: [[5.85, 'smirk', 1.1], [18.05, 'wide', 0.6], [26.36, 'smirk', 0.8], [37.96, 'smirk', 1.0], [48.52, 'skeptical', 0.9], [54.25, 'skeptical', 0.35], [61.40, 'thinking', 3.2],

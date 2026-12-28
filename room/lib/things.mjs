@@ -25,13 +25,6 @@ h0ld—¦EHOSTUNREACH?¦EIO::?¦[ETIMEDOUT]¦EFAULT//¦[EPIPE]¦[EOVERFLOW]¦:_:
 !?%~¦%_?!%¦<HTTP 503?>¦!?%~¦0xB00_7¦ERR:418¦::?!::¦[HTTP_404]¦<HTTP 503?>¦@#/_¦w3ird?!¦
 Claim your free personality upgrade today.¦krzz—404_?!¦zzrrp::<EGO?>
 ░▒▓█ */
-// things.mjs: everything in Chikin's room that isn't a box (team of one, Nov 28 2026; game/experiments/chikins-room/STUDIO-CHECK.md).
-// Pipes, bulbs, his CN in neon, the riff wall's notes and pins, the cluttered bench, the kitchen, and the pot on the boil.
-// Colours and roughness: the shelf's optics (mats.json, copied unchanged by mats.mjs). Sizes: real (metres); where a size is a pick, OURS or RECALLED.
-// LIGHT: these meshes aren't in the bake. Each baked lamp is also a three.js light here, at the same place with the same lumens and colour
-// (a point of F lm is F / 4 pi candela; a tube = several points along it), and the bake's bounce comes in as one ambient (the bake's own
-// 'amb:' samples, averaged: OURS, said). No shadows from these lights (said). Notes flat on the wall take the bake's own light at their spot.
-// Placement of the clutter is by hand, seeded (OURS): not settled by touch.mjs (a GAP, said).
 import { makeBoil, POT, COIL } from './boil.mjs';
 import { createBubbleSound } from './bubblesound.mjs';
 import { glow, planck } from './glow.mjs';
@@ -96,7 +89,6 @@ export async function buildThings(T, scene, { R, META, GAIN, ENV = null, base = 
     g.add(mesh(new T.SphereGeometry(0.0125, 10, 8), new T.MeshBasicMaterial({ color: new T.Color(...band.map(v => v * lum * 0.004)), transparent: true, opacity: 0.6, blending: T.AdditiveBlending, depthWrite: false })));   // its glow in the glass (camera bloom, OURS)
   }
 
-  // ================= BRASS + COPPER PIPES (real sizes: 28 mm and 15 mm, sections.mjs 'pipe clamp' marks); where they run: OURS =================
   const brass = mat('brass', { roughness: 0.42 }), copper = mat('copper', { roughness: 0.5 }), steel = mat('steel');
   function pipe(pts, d, m, name) { let len = 0; const r = d / 2;
     for (let i = 0; i < pts.length - 1; i++) { const a = new T.Vector3(...pts[i]), b = new T.Vector3(...pts[i + 1]), L = a.distanceTo(b); len += L;

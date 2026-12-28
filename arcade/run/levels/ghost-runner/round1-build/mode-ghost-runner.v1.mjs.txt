@@ -1,39 +1,3 @@
-// modes/ghost-runner.mjs — Level 6 as a RUNNER (?ghost=runner, Nov 4, the Tip-Over Crew's build). The plan: levels/ghost-runner/PLAN.md;
-// the rules + numbers: levels/ghost-runner/DESIGN.md; the look: ART.md; the jokes: JOKES.md; the course: course.json.
-// Chikin: "potato to go accross multiple phones instead of falling down one phone" · "i love that the glitching makes the platforms fall
-// and he just moves randomly sometimes" · "moving phones … up and down, and maybe spaced out … they can fall on their sides" · "the walls
-// of the phones he has to glitch through" · "they dont hurt him, but he can get squished and die" · "controls should stay the same as ghost".
-//
-// THE RULES (pure, 120 Hz; the bot and fair.mjs run the same code). Everything is in h = Potato's height (the world draws h at HW units).
-//   · The camera SCROLLS right at V = 3.0 h/s from 8.9 (it stops for the tower 70.62–80.42 and at the end, 115.62). He walks freely but
-//     can't be more than 3 h ahead of home (35 % of the view); the view's left edge pushes him like a wall.
-//   · Phones hang on their cables in the dark (course.json): upright phones are rooms (walls you glitch through, the bubbles inside are the
-//     platforms, the top frame is a floor), sideways ones are long floors, the +41's are tops only. Phones rise and sink on the beat (a
-//     piston: hold, move half a beat, hold; the cable goes taut / wavy half a beat early) and five of them FALL ON THEIR SIDES (a wobble
-//     1.5 beats early, a 90° swing over a beat), one stands back up.
-//   · EVERY LIT PHONE SHOWS THE SAME LIVE THREAD (a group chat): the current Ghost's conversation, laid out once, in every phone. New texts
-//     land at the bottom and push it up; his rewrites change every copy; the receipts are the same everywhere.
-//   · ← → walk · ↑ hop · ↓ drop through the bubble he's on · SPACE = his glitch (Ghost's keys, nothing remapped). In order: standing on one
-//     of James's texts that's still Sent/Delivered he REWRITES it (every copy) · touching a phone's wall he GLITCHES THROUGH it (to the
-//     nearest bubble on the far side within 4 h, or he just phases through) · anywhere else he glitch-teleports to the nearest text he can
-//     still glitch below/ahead, else the nearest bubble (4 h ahead, 3.5 down, 1 up). One glitch, back when he lands or after 2 beats.
-//   · He moves randomly sometimes (kept, never tamed): the input bar KICKS him up inside a phone (1.2 / 1.7 / 2.2 h in a row; the 4th throws
-//     him into the header), falling into the dark the network kicks him back up ("Not Delivered": 3.4 / 4.2 h; the 3rd in a row = lost),
-//     a phone that starts to tip SPITS him out of its top, the glitch picks where he lands, the tapback badges bounce him, her falling
-//     bubbles knock him.
-//   · The ONLY deaths are SQUISHES (Chikin): the rising thread pins him under the header (the old history) · the scroll's edge pins him
-//     against a wall he didn't glitch through · one of her falling bubbles comes down on him while he's standing · the sandwich (a phone
-//     rising under a parked one) · a phone falling on its side lands on him (its dotted footprint) · BLOCKED comes down the whole view (glitch
-//     as it reaches him) · the 4th bar kick. (+ "not delivered", the 3rd fall in a row: an open question for Chikin, PLAN Q2.) A glitch
-//     (PHASE s) lets the falling bubbles, the sandwich, the tip and BLOCKED pass through him. Grace to 21.0 and 2.6 s after a retry: a squish
-//     just pops him out ahead.
-//   · THE PHONE'S JOLTS (kept, the same words): the phone he's in (or the next one ahead) sparks, one of Sheila's bubbles shakes loose and
-//     falls out through the phone's bottom into the gap: a lower phone's top catches it (a ledge for 2 beats) or it breaks in the dark.
-//   · THE TOWER (70.62–80.42, Chikin: "a part where he has to go down multiple phones"): the scroll stops, three phones stacked; the bar is a
-//     floor; SPACE on the bar = down through the floor into the next phone; the camera goes down on 73.89 / 77.15 (be in the next phone by
-//     then); out through the last phone's right wall (from 77.15) before the camera comes back up at 80.42.
-//   · The end: phones power off behind him (110.71), then ahead (113.17, on the beat) except James's; at 115.62 his glitch pulls him into
-//     James's phone, slide to power off on the beats, 119.92 he leaps out, 120.48 the far skyline of phones goes purple, 121.0 Petunia 4.
 import * as G0 from './ghost-in-the-group-chat.mjs';
 import { drawWater, drawShimmer, drawSpark, drawCrackle } from './ghost-water.mjs';
 const { prep, glitchEv, visible, isP, textW, wrap } = G0;
@@ -235,7 +199,6 @@ export function bannerY(RP, s, t) {
   return null;
 }
 
-// ======== the rules ========
 const keyOf = r => r.t.toFixed(3);
 export const mode = {
   init(s, api) {
@@ -413,15 +376,11 @@ function wallTarget(P, s, W, wc, t) {
   for (const pl of pool) { const dx = dir > 0 ? pl.x0 - face : face - pl.x1; if (dx > F.TPX || dx < -0.05) continue; const dy = pl.y - s.ly; if (dy > 1.5 || dy < -4) continue;
     const c = Math.abs(dy) * 0.6 + 0.3 * Math.max(0, dx) - (glitchEv(P, s, pl.q, t) ? 6 : 0); if (c < bc) { bc = c; best = pl; } }
   if (best) return best;
-  // no bubble over there: the top of a phone he can't go in (a sideways one, the +41's, a dark one) — the glitch picks where he lands
-  // (builder, Nov 4: the +41 crowd is "tops only", and out of Mum's wall its tops are 1–2 h above him: without this nothing reaches them)
   for (const b of W.boxes) { if (b.enter || b.id === wc.pid) continue; const dx = dir > 0 ? b.x0 - face : face - b.x1; if (dx > F.TPX || dx < -0.05) continue; const dy = b.y1 - s.ly; if (dy > 2.6 || dy < -4) continue;
     if (W.boxes.some(o => o !== b && o.y0 < b.y1 + F.CLEAR && o.y1 > b.y1 + 0.05 && o.x1 > b.x0 + 0.3 && o.x0 < b.x0 + 1.2)) continue;   // (room to stand there)
     const c = Math.abs(dy) * 0.6 + 0.3 * Math.max(0, dx); if (c < bc) { bc = c; best = { key: 'top' + b.id, pid: null, top: true, x0: dir > 0 ? b.x0 : b.x1 - 1.0, x1: dir > 0 ? b.x0 + 1.0 : b.x1, y: b.y1, q: null }; } }
   return best;
 }
-// where a glitch would take him: the nearest text he can still glitch below / ahead (Chikin: "he can glitch to them"), else the nearest
-// bubble below or ahead (held ← / → / ↓ picks the way) — 4 h ahead, 1 behind, 3.5 down, 1 up; never somewhere he'd be squished
 export function pickTarget(P, s, W, t, dir, down) {
   let best = null, bc = 1e9; const lx = s.lx, ly = s.ly, me = s.inPh != null ? s.inPh : null;
   for (const pl of W.plats) { if (pl.key === s.onK || pl.pid == null) continue; const g = pl.g; if (g.p.tower != null && g.p.tower > 0 && g.id !== me) continue;
@@ -496,10 +455,6 @@ function rescue(s, W, t, log) {   // grace: a squish just pops him out ahead (on
   for (const g of cand) { const tg = W.plats.filter(pl => pl.pid === g.id && pl.y < g.ht - F.CLEAR - 0.3).sort((a, b) => a.y - b.y)[0]; if (tg) { landOn(s, tg, t, log, 'rescue'); s.safeUntil = Math.max(s.safeUntil, t + 1.0); return; } }
 }
 
-// ======== fair.mjs's look (def.fair.jolts — the level's own timed hazards on the demo's run) ========
-// tips: the wobble ≥ 1.5 beats before the swing; BLOCKED: ≥ 1.5 s from her line to the run line; jolts: the warning (a drop: lead + SHAKE)
-// and, standing still where he was at the warning, how long till it could first touch him — under J.MINWARN is a flag; a sandwich: its
-// hold down is at least a beat. Each flag { t, kind, v, what }.
 export function fairRunner(C, base) {
   const RP = prepR(C), P = RP.P, out = [], beat = RP.beat;
   for (const p of RP.ph) if (p.wob != null && p.sw0 - p.wob < 1.5 * beat - 1e-6) out.push({ t: p.sw0, kind: 'jolt', v: +(p.sw0 - p.wob).toFixed(2), what: `tip #${p.id} wobble` });
@@ -515,13 +470,6 @@ export function fairRunner(C, base) {
   return out;
 }
 
-// ======================================================================================================================================
-// THE LOOK (ART.md): sticker phones (white border, ink, a flat case colour + one cel band, a glint) hanging on their charger cables in the
-// dark between the messages; real iMessage bubbles inside (blue = James = his to glitch; grey = Sheila); the far group chat as a skyline;
-// typing-dot stars; wifi rings from the router on the horizon; no floor (fog, then the dark: "Not Delivered"). Purple is only his: his
-// glitch, the walls he can phase, his texts, the jolts (the phone glitches because he's in it). The opening (0–7.88) is the current
-// Ghost's own view, as it is; then the camera pulls back off James's phone and it's one of many.
-// ======================================================================================================================================
 const INK = '#120a05', WHITE = '#ffffff', PURP = ['#7b3cf2', '#9a52ff', '#e03ccf', '#c9a7ff'], GREEN = '#4dff9a', RED = '#ff3b30';
 const OWN = { J: { name: 'james', c: '#3b7ee6', d: '#2a5fb4', ic: 'paw' }, S: { name: 'sheila', c: '#f0675a', d: '#c94a40', ic: 'heart' }, Carol: { name: 'carol', c: '#e8b22c', d: '#b98a17', ic: 'bot' },
   Mum: { name: 'mum', c: '#5fbf9f', d: '#3f977a', ic: 'daisy' }, '+41': { name: '+41', c: '#6b7385', d: '#4c5363', ic: null }, Jess: { name: 'jess', c: '#cdb38b', d: '#a88f68', ic: 'cam' } };

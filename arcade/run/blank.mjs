@@ -24,24 +24,6 @@ h0ld—¦0xB00_7¦EAGAIN?!¦0xBABE~¦EFAULT//¦[ENOBUFS]¦:_:#¦[EINTR]¦ECONNRE
 think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xB00_7¦#//?!¦0xB00_7¦0xBABE~¦
 0xAC1D?!¦#//?!¦!?%~¦0xBABE~¦%_?!%¦!?%~¦::?!::¦@#/_¦krzz—404_?!¦0xD00D?¦b0ot…?¦h0ld—
 ░▒▓█ */
-// blank.mjs — the CLEAN-SLATE RUN (Chikin, Nov 3: "a full playthrough of each level without any obstacles or enemies or anything
-// (drops and stairs and tubes are fine) … full playthrough, all current cutscenes removed" + D-20261103-24: no score, combo,
-// achievements, coins / pickups). The story crew lays the album story onto these runs, so they are the bare course + the
-// level's world, with Potato running the whole song on the music.
-//
-// ONE opt-in switch, off by default: `?blank` in the page URL (or def.blank = true from node tools). Nothing changes without it.
-// With it, main.mjs passes every level's def through blankify() before makeCourse(), the run plays as the demo in video mode
-// (RUN.blank(id) or RUN.video(id)), the HUD stays hidden, and:
-//   · course: every threat / pickup object is gone (words, spikes, hurdles, firewalls, spam, beams, waves, zones, targets,
-//     downloads, tokens); the floor stays (blocks, stairs, ceilings, pads and orbs — a pad is a spring in the ground);
-//     floor that only exists in the game's terms (a power-gated floor, a dormant text, a fake ledge, a crumbling / blinking /
-//     expiring / hidden one) is made plain, always-there floor, so the ground he travels is the ground you see.
-//   · cutscenes: def.cutscenes and the outro dance are dropped (makeCourse still fills the floor under where they were),
-//     the pre-song opener (def.preroll) is dropped, hints are dropped.
-//   · Potato can't die (die() is a no-op) and a fall into the dark throws him back up (so the song always plays out).
-//   · a mode level (run/modes/*.mjs) reads def.blank itself and switches off its own enemies / score / banners
-//     (see each mode's `BLANK` notes), and its story layer reads it from the same switch.
-// What each level keeps / loses: game/playthroughs/README.md.
 export const BLANK_Q = typeof location !== 'undefined' && /[?&]blank(=|&|$)/.test(location.search || '');
 export const isBlank = C => !!(BLANK_Q || (C && C.def && C.def.blank) || (C && C.blank));
 

@@ -25,8 +25,6 @@ h0ld—¦0xB00_7¦[ENETDOWN]¦EBUSY_?¦[EPIPE]¦EAGAIN?!¦0xBABE~¦EBUSY_?¦:_:#
 ::?!::¦!?%~¦[HTTP_404]¦%_?!%¦#//?!¦::?!::¦[HTTP_404]¦ERR:418¦0xBABE~¦#//?!¦n0p%¦
 Limited-time offer: a brain cell with free shipping.¦yep—ep—¦SARCASM_RATE_LIMIT?!
 ░▒▓█ */
-// burglar (3D): Between Messages (D-20261103-78). A black beanie and a striped jumper.
-// No arms, no hands.
 import { painter, fu, W, RM, ARC } from '../outfits3d.mjs';
 export default function build(H) {
   const P = painter(), { x } = P, T = H.T;

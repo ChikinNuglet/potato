@@ -24,31 +24,6 @@ h0ld—¦[EOVERFLOW]¦[ENOMEM]¦[ENETDOWN]¦EFAULT//¦[HTTP_404]¦:_:#¦[EINTR]�
 h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦__%__¦ERR:418¦::?!::¦::?!::¦
 ^^::#¦0xBABE~¦0xBABE~¦!?%~¦[HTTP_404]¦!?%~¦@_@?!¦ERR:418¦0xF00D//¦zzrrp¦EBUSY_?¦w3ird?!
 ░▒▓█ */
-// sound.mjs — Potato's small sounds on the desktop (the living model). Sound Designer, team Not A Screensaver.
-//
-// In plain words: the engine says a NAME ("poked.2", "contact.floor"); data/sounds.json decides whether anything plays.
-// Two kinds of sound:
-//   VOICE = his little creature noises. Tiny files made by sound/make_creature.py + sound/build_set.py (arithmetic only,
-//           never his real voice), packed into one file (sound/set/creature.wav) that this player cuts pieces from.
-//   BODY  = his body in the world (plop, bump, zap, crack …). Made live here from the layer recipes in sounds.json, with the
-//           same two building blocks the game uses (a tone and a burst of noise), so a landing can scale with how hard he hit.
-// Rules this file keeps, always:
-//   - NOTHING plays, and no audio object exists, until the user has clicked or pressed a key (unlock()).
-//   - The mute is three locks: master gain 0, cue() returns before making a single node, the audio context is suspended.
-//     Only mute() changes it. He never un-mutes himself.
-//   - Quiet by default. Slight random pitch every time. Never the same voice file twice in a row. No sound ever loops.
-//   - The voice budget belongs to the ROOM (five Potatoes are not five times as loud). Most cues end in silence. That is right.
-//   - Its randomness is its own seeded stream (pass rng), never the browser's, so sound on / off cannot change what he does.
-//
-// Use:
-//   import { createSound } from './sound.mjs';
-//   const sound = createSound({ data: soundsJson, base: '../', rng: stream(seed, 'room:sound'), saved: host.load()?.sound });
-//   sound.arm(window);                       // first click / key unlocks audio (or call sound.unlock() from your own handler)
-//   sound.attach(living);                    // living.on('cue') and living.on('contact') -> here   (or call cue() yourself)
-//   sound.cue('poked.2', { id, watched, spent, pan, k01 });   -> { voice: 'eh_flat' | null, body: [...] }
-//   sound.mute('off' | 'quiet' | 'normal')   sound.mute(true | false)        sound.stats.started
-//   sound.hum(id)   sound.humCut()           // the private hum (flag: sounds.json private_hum)
-//   sound.state()                            // { level, tripped404 } for host.save(); sound.onchange = fn
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -349,8 +324,6 @@ export function createSound({ data, base = '', rng, seed = 1, time, saved, conte
     return cue(n, { ...c, k01: c.k01 ?? clamp((c.speedInto || 0) / 22, 0, 1) });
   }
 
-  // ---- THE PRIVATE HUM (Mid-Note's bold choice; flag: sounds.json private_hum). The brain calls hum(id) when he thinks he is
-  // alone, and humCut() the moment the cursor moves: the note stops mid-way, a beat of nothing, then (half the time) a throat clear.
   let humState = null, lastHum = -1e9, lastWalk = '';
   function hum(id = 0) {
     const R = data.private_hum_rules;

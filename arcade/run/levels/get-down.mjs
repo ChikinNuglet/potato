@@ -25,102 +25,6 @@ h0ld—¦[EPIPE]¦ERR:418¦EHOSTUNREACH?¦%%/?!¦[HTTP_404]¦[ENOMEM]¦[ECONNABO
 h0ld—¦@_@?!¦<HTTP 503?>¦#:#?!¦[HTTP_404]¦#:#?!¦<HTTP 503?>¦[HTTP_404]¦0xBABE~¦0xB00_7¦::?!::¦
 ^^::#¦0xBABE~¦03—99—¦>?!<¦[E_COMEBACK_DROPPED]¦[ETIMEDOUT]
 ░▒▓█ */
-// Level 2 — Get Down: a RHYTHM DANCER on the Impossible Game (Chikin, Oct 31: "get down should be a rythm based dancer, but
-// also kind of like the impossible game"; "he should change to the funky dancer and stay that way, and he gets a couple of
-// dance moments, there should be lights flashing in the background strobe like, make it exciting"; "all of the games
-// should be timed by the song"; "make the music the most impactful part").
-//
-// THE PARTY (Chikin, Nov 1: "In get down his glitching always needs to do that dance blast, it should be a charge bar. With
-// that one, the lights just dim, and he collects energy by defeating enemies by jumping over them and spinning. When his bar
-// is charged, he can use his glitch on the GET DOWN during the chorus, which makes the atmosphere more of a party,
-// escalating throughout the video, ending with huge party lighting effects"). So, on top of the course below:
-//   · the room starts DIM — his spot and the dead sets. Nothing he does on the beat lights it any more; only the party does.
-//   · PARTY CRASHERS on the floor, one kind per set (a robot vacuum in the living room, an alarm clock in the kitchen, a
-//     little rain cloud in the club and on the stage, a lawn sprinkler in the backyard): every floor hop is one. He beats one
-//     by clearing it (a jump) or by spinning (←/→) as he passes it; spin in the air over it and it's worth double. Each one
-//     pops in a little burst of light and fills his CHARGE BAR (a glowing bar, bottom centre, no words). Run into one and
-//     it's like any obstacle.
-//   · Space is ALWAYS the dance blast (the swirl round him, the ring of lit tiles out from his feet, the strokes off him).
-//   · Bar FULL + Space ON a sung "GET DOWN" in a chorus (a window from just before "get" to just after "down") = the big
-//     one: a huge dance blast, the bar empties, and the room steps UP a party level. Six steps are there to earn
-//     (on 53.2 · 60.0 · 64.8 · 98.3 · 109.5 · 114.4 if you spin-jump everything): 1 the tubes + washes, 2 the moving
-//     heads + the first of the crowd, 3 more crowd, 4 lasers + the mirrorball, 5 the strobes, 6 HUGE — the whole rig,
-//     every light, to the end. Miss one and the party just doesn't step up (no death). Max the party and it never stops:
-//     the camcorder catches the party at full; don't, and it ends the old way — alone, his spot, the switch off on "for now."
-//   · The call: from 1 s before a GET DOWN window, with the bar full, a ring of light pulses on the beat on the floor round
-//     him (in front of him, wider than he is) and a soft pulse round him; the bar flares. No words.
-// THE GAME. Underneath it's the Impossible Game: one dark dance floor, things in the way, risers you hop up on. On top
-// it's a dance game: every obstacle is laid so its move lands ON a beat of the song — hop a crasher (or spin it, ←/→),
-// drop under a laser (↓), dance-blast through a curtain of light (Space). The course IS the groove. His moves don't light
-// the room any more: it starts dim and only his charged GET DOWNs bring the party up. He's the Disco Legend the whole
-// song (costumes stay on); the disco power comes on "name myself potato" and V in the hush before the first chorus
-// switches it on (the mirrorball comes down). The gold DOWN at the drop is what the disco blows apart. Two dance breaks
-// (the first "get down", the drop) + the last bars.
-// No arrows, no prompts, no words but the lyrics and the world's own (the neon 404 PARTY, the scoreboard, the radio dial,
-// the camcorder's REC); the charge bar has no words. Story + party: story-get-down.mjs, which follows Chikin's Get Down
-// video set by set: the camcorder living room -> the kitchen 404 party -> the disco -> the backyard at night -> the radio
-// -> the drained disco under the mirrorball -> the stage -> back to the living room, where on "for now." he switches the
-// light off himself (the video's ending) — unless the party's maxed.
-// WHO HE IS HERE (POTATO-VOICE): "they keep asking if a potato can rap — wrong question. can you keep up?" He doesn't
-// join a party; he sets the beat and the room has to catch up with HIM. Swagger, side-eye, alone at the start and end.
-//
-// BEAT SHEET (song 132.4 s · a beat P = 0.31 s, beat 0 at 0.206 s · a bar = 8 beats; b = the beat the move is pressed ON)
-// "crasher" = a party crasher on the floor (hop it or spin it: it fills the bar). "GET DOWN cue" = a window where a full
-// bar + Space is the big blast and the party steps up one level.
-//   time    lyric / music                              what happens
-//   0–6     "yeah. they keep asking." dead club         the house lights are off; one work light on him; nothing to press
-//   6.1     "if a potato can rap?"                      a neon "?" buzzes on over the floor. crasher b24 "potato" (robot vacuums)
-//   8.7     "wrong question." (held)                    the "?" shorts out and drops. crashers b28, b34, b40
-//   13.4    silence                                     the floor waits, dim
-//   16.9    "can you keep up?"                          crashers b54, b58, b62
-//   20.0    the beat drops in (4 bars, no words)        THE TEACH — can you keep up: crashers on the snare ×4 (the bar
-//                                                       fills), drop under a laser ×2, a crasher, the first curtain (b94)
-//   30.3    verse 1 "round face, shotgun…"  (kitchen)   crashers (alarm clocks) "face", "kitchen", "talk", drop "truth",
-//                                                       curtain "ain't here", drop "run it low", crasher "call"
-//   43.1    "play that carries weight"                  the first riser (an Impossible-Game block), off on "at all"
-//   45.4    "name myself potato"                        THE DOWNLOAD (the disco power) — nothing in the way around it
-//   48.6    "small round trickster"                     curtain "trickster"; then the band stops (49.2–50.4)
-//   49.5    the hush before the chorus                  V: the disco power on, the mirrorball comes down
-//   50.4    "GET DOWN. don't wait for thursday."        DANCE BREAK 1 (50.4–53.0): his dance, nothing to press
-//   53.2    chorus 1 (the club, rain clouds)            GET DOWN cues 53.2–54.1, 55.0–55.9, 60.0–60.8, 63.4–64.6,
-//                                                       64.8–65.8 (a full run steps on 53.2, 60.0, 64.8; a crasher sits
-//                                                       on the last "down." b208 — hop it and blast)
-//   56.8    "if I vanish, that's the joke"              curtain "vanish" — the crowd blinks out when he does
-//   61.6    "I keep score when they laugh me off"       a riser on "score"; the club's scoreboard lights up and counts
-//                                                       his on-beat moves (the only words on screen that aren't lyrics)
-//   66.4    "then the laugh stops being funny. funny."  the band dips; curtain "funny", crasher "funny"
-//   70.3    verse 2 "I write beats…as a thought"         crashers "beats" "living", curtain "thought", crashers "here" "thursday"
-//   74.0    "that's the plot. nobody, no street" (yard) the music drops out: drop "nobody", crasher "street" (sprinklers)
-//   76.3    "just a voice in the room"                  a fan of light pours out of him across the yard
-//   78.0    "I can go cold and warm"                    drop "cold" (cyan), crasher "warm" (orange)
-//   80.3    "if the joke ain't down"                    drop on "down"; crashers "kindness" "fault", curtain "punchline"
-//   83.9    "in the joke up"                            UP onto a riser on "up"; curtain "mash?"
-//   88.5    "you wanna pit?"                            a PIT in the floor on "pit" — hop it
-//   94.5    "potato, no girl, no pop, no country"       the radio: the needle runs off each "no"; curtain "pop"
-//   97.2    "just a potato asking you to get down"      the drained disco, his spot under the ball: crashers "potato",
-//   98.3    "get down. right? get down. don't wait"      GET DOWN cues 98.3–99.2, 99.6–100.4 (a full run steps on 98.3);
-//                                                       crashers "right?" "wait"
-//   102.9   "get DOWN." (held) — THE DROP               the gold DOWN; the disco blows it apart; the room goes off
-//   103.3                                               DANCE BREAK 2 (103.3–106.3): the stage, nothing to press
-//   108.4   chorus 2, the hottest stretch               crasher "want it", GET DOWN cue 109.5–110.3, riser on "score",
-//                                                       cues 112.7–114.1 and 114.4–115.3 (a full run steps on 109.5 and
-//                                                       114.4 = level 6, HUGE), crashers "down." "get" "laugh" "stops
-//                                                       being", curtain "funny."
-//   119.9   "funny. potato."                            crashers on both
-//   123.6   "still here."                               up onto the stage riser on "still" — he stays up there
-//   125.2   the last bars (engine outro dance)          he dances on the stage; on "for now." (128.4) the lights go out
-//                                                       but his spot — or, with the party maxed, it stays on to the end
-// (Nov 11: NO STROBING, ever. "strobe like" above is superseded: big moves, colour, sweeps, chases, the floor.)
-//
-// THE GOOD PASS (Nov 12, built from team Loud Dark's plan; the account is get-down/REBUILD-REPORT.md). With the switches on:
-//   · the room starts as the kitchen with the lights on. Every spin throws light; the song lifts the room three times
-//     (50.4, 103.3, 106.84) and his charged GET DOWNs lift it the rest. Three earned steps reach the top.
-//   · Space or ←/→ is the spin, anywhere (one verb). Crashers still go in a burst of their own colour.
-//   · the disco power switches on by itself in the hush (49.5); the drop can't end the run.
-//   · both dance breaks are live: his dance, every spin lands.
-//   · step 5 is the floor climbing the walls (a wall-to-wall chase), not strobes. Miss a GET DOWN and that step waits.
-// Every change sits behind a switch in REBUILD below. One word off: set it to false, or add &gd_off=name,name to the page
-// address (&gd_off=all is the level exactly as it was; in Node: GD_OFF=all).
 import { parseWords } from './kit.mjs';
 import { story, danceView } from './story-get-down.mjs';
 import { makeTapDance } from '../tapdance.mjs';
@@ -153,10 +57,10 @@ export const REBUILD = {
   recNoWords: true,    // the camcorder: a red light and a battery, no letters
   curtainRoom: true,   // NOT in the plan: a curtain sits half a beat after its press (was 0.35) and the spin lasts 0.4 s (was 0.3), so a late press still makes it
   retry: true,         // NOT in the plan: a miss goes back to the start of the section, not to 0:00
-  tapDance: true,      // Nov 16 (Open Drawer's finding): Chikin's own Tapper marks play his body between the player's spins (get-down.cues.mjs)
-  score: true,         // Nov 16 (The Pantry's plan): the hidden score. Nothing on screen while he plays; s.receipt at the end
-  noHud: true,         // Nov 16 (Chikin, Nov 13: "we need to get rid of the ui"): no progress line, no labels, no charge bar; the charge is gold light under him
-  tightFx: true,       // Nov 16: the dance glitch effects, tighter and with show on the earned ones (story-get-down.mjs TIGHT)
+  tapDance: true,
+  score: true,
+  noHud: true,
+  tightFx: true,
 };
 for (const k of Object.keys(REBUILD)) if (OFF_LIST.includes('all') || OFF_LIST.includes(k)) REBUILD[k] = false;
 export const DOWN = 102.9, END = 131.2, GATE = 49.4, PACKET = 45.98, FORNOW_T = 128.44;
@@ -312,11 +216,7 @@ function scoreStep(s, inp, t, C, D) {
   if (s.party >= PA.max && !D.scTop) { D.scTop = true; sc.bonus(t, 'big', 1000); } if (s.party < PA.max) D.scTop = false;
   s.scMult = sc.mult(); if (t >= END - 0.2 || s.won) s.receipt = sc.receipt();
 }
-// THE SCORE (score.mjs). What is judged here: every move on its beat (a cleared thing 100, a curtain 250), a spin on the pulse
-// in the two dance breaks (100, missing one costs nothing), an earned GET DOWN (500 on the word, 300 near it), a spin in the air
-// over a crasher (+100), and the party reaching the top (the level's one big beat, 1000). Open-floor mashing is worth nothing.
-// PERFECT = what the bot's normal path makes under these rules (game/tools: see get-down/SCORE-NOTES.md). Re-measure after any change.
-export const SCORE = { perfect: 110110, targets: [] };   // perfect = the bot's show path, Nov 16
+export const SCORE = { perfect: 110110, targets: [] };
 export function build(words, map) {
   const P = map.period, O = map.offset, T = b => O + b * P;
   const objs = [], cuts = [];
@@ -340,7 +240,7 @@ export function build(words, map) {
     if (!/^get$/i.test(g.word) || !/^down/i.test(d.word)) continue;
     const chorus = (g.t0 > 53 && g.t0 < 66.5) || (g.t0 > 97 && g.t0 < 116), inBreak = DANCE.some(([a, z]) => d.t0 > a - 0.3 && g.t0 < z), drop = Math.abs(d.t0 - DOWN) < 0.4;
     if (chorus && !inBreak && !drop) PARTY.cues.push({ t: d.t0, t0: g.t0 - 0.2, t1: d.t0 + 0.45 }); }
-  PARTY.seed = [53.4, 60.2, 65.0, 98.5, 109.7, 114.6].map(x => PARTY.cues.findIndex(c => Math.abs(c.t0 + 0.2 - x) < 0.1)).filter(k => k >= 0);   // = what tools/bot-get-down.mjs earns
+  PARTY.seed = [53.4, 60.2, 65.0, 98.5, 109.7, 114.6].map(x => PARTY.cues.findIndex(c => Math.abs(c.t0 + 0.2 - x) < 0.1)).filter(k => k >= 0);
   SCORE.targets = [...movesNow().filter(m => m[1] !== 'g').map(([b, k]) => ({ t: T(b), id: k, pts: k === 'G' ? 250 : 100 })),
     ...PARTY.cues.map(c => ({ t: c.t, id: 'cue', kind: 'cue', pts: 0, soft: true })),
     ...DANCE.flatMap(([a, z]) => { const o = []; for (let b = Math.ceil((a - O) / P / 2) * 2; T(b) < z; b += 2) o.push({ t: T(b), id: 'break', pts: 100, soft: true }); return o; })].sort((x, y) => x.t - y.t);
@@ -350,13 +250,9 @@ export function build(words, map) {
     ...(REBUILD.grinLock ? { grinLock: true } : {}), ...(REBUILD.curtainRoom ? { glitchFor: 0.4 } : {}),
     ...(REBUILD.barRules || REBUILD.autoV || REBUILD.dropAuto || REBUILD.dance || REBUILD.gags || REBUILD.grinLock || REBUILD.throwLight || REBUILD.tapDance || REBUILD.score ? { onStep } : {}),
     chargeBeats: 1,   // THE PARTY (engine: core.mjs, gated on def.party): crashers, the bar, the GET DOWN steps; the glitch is back a beat later
-    costume: 'disco-legend',   // COSTUME (Chikin): he wears it the whole song; the power does its effect, never changes his clothes
+    costume: 'disco-legend',
     story, modeView: danceView,                                       // (modeView without a mode: the floor's lights + his dance moves, drawn over the course)
     cutscenes: DANCE.map(([a, z]) => [a, z, 'dance']),
-    // his attitude on the song's moments (Vega's expressions). NEEDS AN ENGINE HOOK: main.mjs should call
-    // react(name, dur) when the song passes each t (C.def.faces); until then this list is inert.
-    // (the rebuild: the plan's faces. Its new drawings don't exist yet, so: caught = 'startled', cracked = 'laugh'. The list
-    // is NOT inert: main.mjs has called it since before the plan was written.)
     faces: REBUILD.faces ? [[8.74, 'smirk', 1.6], [16.86, 'smirk', 1.4], [45.98, 'smirk', 1.2], [56.8, 'smirk', 1.0], [61.6, 'thinking', 0.9],
       [66.9, 'startled', 0.62], [74.61, 'startled', 0.31], [82.0, 'angry', 0.8], [83.9, 'smirk', 1.0], [94.5, 'smirk', 2.7], [99.55, 'question', 0.7],
       [DOWN, 'laugh', 3.33], [106.23, 'smirk', 0.62], [116.77, 'startled', 0.31], [121.73, 'thinking', 1.2], [130.10, 'startled', 1.1]]

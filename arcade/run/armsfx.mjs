@@ -25,21 +25,6 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 ERR:418¦__%__¦<HTTP 503?>¦#:#?!¦0xB00_7¦#:#?!¦^^::#¦0xBABE~¦0xB00_7¦!?%~¦@_@?!¦@_@?!¦
 0xBEEF//bzz¦3_b0ts_VIEWED_y0u//t0aster?!¦[EINTR]¦Claim your free personality upgrade today.
 ░▒▓█ */
-// armsfx.mjs — when his arms come out, in every level and in the kitchen (Nov 1).
-// Chikin: "he should have arms whenever he jumps around and spins around, and you can use them when it makes sense for the
-// story. Give him some dance moves" + "they should disappear when hes just standing still or waddling".
-//   · standing / waddling / ducking: NO arms (not even folded). They retract into him (len -> 0 inside his body).
-//   · every jump: they pop out and swing up, then follow the arc (up on the way up, out wide at the top, trailing up as he
-//     falls); they go back into him when he lands.
-//   · every spin (his yaw racing round, whatever started it): straight out, whipping round with it (the tips lag the turn).
-//   · a flight (Last Lights' glitch-flight): up on the rise, out wide at the top, floating on the way down.
-//   · a dance (a dance cutscene, the end of a song, the kitchen's disco): spud.dance on the beat.
-//   · a gesture (sparingly, for the story): 'wave' | 'point' | 'shrug' | 'up' for a moment.
-// Tapered, no hands, no joint line: all of that is spud3d.mjs (spud.arms / spud.dance). This file only says WHEN.
-// One driver per spud (the kitchen and the levels share him). Per frame: a few compares; spud.arms() is only called on a
-// change; while he's in the air the pose object is edited in place (spud reads it every frame, no new objects). Callers pass
-// one reused options object (no garbage per frame).
-// MOVE_ARMS: arms on jumps / spins / the glitch-flight. Off (Chikin, Nov 2 eve): arms only when he needs them — a story gesture or a dance.
 const MOVE_ARMS = false;
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x, sstep = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
 
@@ -59,14 +44,11 @@ export function armsDriver(spud) {
     update(o) {
       const t = o.t ?? 0; last = t;
       if (o.off) return D.reset(false);
-      // (motion pass, Nov 1: spud3d.mjs springs every arm number and feeds his body into them — drag, fling, flop, trailing tips;
-      // this file only gives the intent + the timing: anticipation on take-off, the flop as he lands, then back in)
-      // (a take-off = leaving the real ground: a flight ending while he's still up, or a freeze, isn't one)
       const oAir = !!o.air, air = oAir && o.fly == null, k = clamp((o.vy || 0) / (o.vy0 || 7), -1.5, 1.5);
       if (oAir && !wasAir) airAt = t; wasAir = oAir;
       if (spud.armsMotion) spud.armsMotion(air ? k : 0);
       if (o.dance) { if (on !== 'dance') on = 'dance'; spud.dance(o.dance, o.beat || 0, o.body === false ? NOBODY : BODY); return; }
-      if (MOVE_ARMS) {   // (OFF since Nov 2 eve — Chikin: "No more arms when he jumps and spins in any level, potato can have arms when he needs arms")
+      if (MOVE_ARMS) {
       const Y = spud.state && spud.state.yaw, rem = Y ? Math.abs(Y.to - Y.x) : 0, yv = Y ? Y.v : 0, ta = t - airAt;
       // the first blink of every jump (a jump spin too, which is nearly every jump in the levels): out low and wound back
       // (anticipation; his own jump isn't held up — he's already rising), then flung into the arc / the spin
@@ -111,6 +93,4 @@ export function armsDriver(spud) {
   };
   spud.__armsDrv = D; return D;
 }
-// Chikin, Nov 8: "get rid of his arms when he spins and dances" / "he should still spin and stuff there, just no arms":
-// the dance still moves his body on the beat; the arms stay hidden.
 const BODY = { body: true, noArms: true }, NOBODY = { body: false, noArms: true };

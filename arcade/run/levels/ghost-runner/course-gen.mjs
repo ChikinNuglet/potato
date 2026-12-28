@@ -25,12 +25,6 @@ h0ld—¦0xAC1D?!¦[ENOMEM]¦[ENETDOWN]¦EBUSY_?¦[EOVERFLOW]¦ERR:418¦%%/?!¦[
 h0ld—¦%_?!%¦0xB00_7¦0xAC1D?!¦!?%~¦#//?!¦@#/_¦#//?!¦::?!::¦[HTTP_404]¦0xBABE~¦%_?!%¦#//?!¦
 THOUGHT_PACKET_LOST¦Claim your free personality upgrade today.¦0x10_??¦al—loc?
 ░▒▓█ */
-// Ghost runner course, SECOND CRACK (designer2, Nov 4). Run: node course-gen.mjs  -> writes course.json + prints the checks.
-// Chikin's sketch: HUGE phones (~86% of the screen height), docked edge to edge, moving up/down (bob) and side to side
-// (breathe), some fall on their side. Potato lives INSIDE the screens and never enters the dark between them (the X space,
-// where the lyrics go). He crosses where two phones meet by glitching through the shared wall. Everything below is in WORLD
-// units (W) of the current Ghost mode (his height HS = 1.25 W); inside a phone the current screen-local units (sl, x Z=0.8)
-// and the current F / J constants apply unchanged. Times: song seconds; beats on Ghost's grid (P, OFF).
 import fs from 'fs';
 const P = 0.61227, OFF = 0.21, tb = b => +(OFF + P * b).toFixed(3), bOf = t => (t - OFF) / P;
 const U = { w: 7.06, h: 11.74, band: [-4.82, 4.34], xb: 2.88 }, S = { w: 11.74, h: 7.06, band: [-2.48, 2.32], xb: 5.2 };
@@ -44,9 +38,6 @@ const tipSU = (cx, cy) => [+(cx + S.w / 2 + U.w / 2).toFixed(2), +(cy - S.h / 2 
 const wave = (m, b) => { if (!m) return 0; const [A, per, ph] = m, c = 2 * per, x = (((b - ph) % c) + c) % c, h = per - 0.5;
   const k = x < h ? 0 : x < per ? ease((x - h) / 0.5) : x < per + h ? 1 : 1 - ease((x - per - h) / 0.5); return A * k; };
 const ease = u => u * u * (3 - 2 * u);
-// owners (ART.md colours): J James blue · S Sheila coral · E Jess · C Carol mustard · M Mum mint · B a +41 bus phone, slate
-// Th = the beat this phone becomes the CURRENT one (the one before it starts to fall asleep 1 beat later).
-// y = rest centre y (W, camera rest is y 0). join: 'R' docks to the previous phone's right wall, 'D' docks under it (the tower).
 const PH = [
  { o:'J', Th:14.2, y:0,    sec:'verse 1 (teach)', start:true, note:'the opening phone. GRACE to 21.0' },
  { o:'S', Th:26,   y:-2.0, sec:'verse 1 (teach)', note:'first crossing: lower, static. Hint "SPACE at the wall"' },

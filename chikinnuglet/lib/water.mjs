@@ -25,38 +25,15 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 <HTTP 503?>¦~//~¦@_@?!¦0xB00_7¦#//?!¦^^::#¦<HTTP 503?>¦<HTTP 503?>¦wait—ait—¦ERR:418¦@_@?!¦
 th1nk…k
 ░▒▓█ */
-// water.mjs: WATER, Studio 56's liquid (team The Drip Line, the builder, Nov 20 2026 night; GENERIC, reuse anywhere).
-// ChikinNuglet, Nov 20: "we can practice rain" / "we need water, like we need water" / "and boom, we have liquid" / "we dont need large".
-//
-// THE FOURTH FORM. A liquid flows: it keeps its volume but has no shape of its own (no shear strength), so gravity always wins and it
-// finds the lowest place. Studio 56 had it as a rule on one table (game/experiments/faucet/). This is the substance.
-//
-// HOW IT WORKS (two layers, the way the camera needs it; "water only has to be real where the camera looks"):
-//  1. BULK WATER (where it pours, piles, splashes): fluid2d(), the same MLS-MPM method as the clay (stock/mpm.mjs; Hu et al. SIGGRAPH 2018),
-//     in the side camera's plane (2D, a slab `depth` thick for mass). ONE change from the clay: the law. Clay springs until a yield stress and
-//     then keeps its shape; water has NO yield stress and pushes back only against being squashed (a pressure from how much a bit of it is
-//     compressed, J), plus a little drag between neighbours (viscosity). The clay law lives in the same function (law: 'clay'), so the
-//     control runs in the same code, one switch away (rule 14).
-//  2. SMALL WATER (rain, beads, drips, splash crowns): drops as points with real sizes and real rules, no grid at all:
-//     rain() from the measured size spread (Marshall et al. 1948, J. Meteorol. 5:165) falling at the measured speed (Gunn & Kinzer 1949, Atlas et al. 1973 fit);
-//     bead() a drop stuck to glass that slides only when its weight beats the pinning of its edge (Furmidge 1962);
-//     drip() how much hangs from an edge before it lets go (Tate's law, 1864); splashes() when a hit throws a crown (Mundo et al. 1995).
-//
-// HIS RULE, kept and shown beside the maths (he said it Nov 18; game/experiments/faucet/README.md):
-//   "if it is moving it is fabric, if it hits something, it is playdough until it has freedom, then it is fabric"
-//   ruleOf(sim, p) labels every bit of bulk water by his rule from what the MPM actually did: falling free = 'fabric', piled on something
-//   = 'playdough', just leaving an edge = 'fabric' again. The stills draw both: the maths' water, coloured by his rule.
-//
 //   import { WATER, water, fluid2d, rain, terminal, bead, drip, splashes } from '../stock/water.mjs';
 //   const m = water('clean');                         // { density, viscosity, tension, ... } (dial: clean .. muddy .. syrupy, or 0..1)
 //   const sim = fluid2d({ box: [0, 0, 0.6, 0.3], dx: 0.005, mark: 'clean' });  sim.fill([0, 0, 0.1, 0.2]); sim.run(1.0);
 //
-// STEAM IS NOT HERE: water that boils leaves as a gas; stock/temperature.mjs marks where and how much (the gases crew's door).
 
 const g0 = 9.81;
 // ---- THE REAL NUMBERS (rule 13). Where each came from is written beside it. ----
 export const WATER = {
-  density: 998.2,          // kg/m3 at 20 C (CRC Handbook table, from memory; 999.84 at 0 C was confirmed in a search; 958.4 at 100 C)
+  density: 998.2,
   viscosity: 1.002e-3,     // Pa s at 20 C (dynamic; confirmed in a search: 1.002 mPa s, engineersedge/Engineering ToolBox tables). 1.79e-3 at 0 C.
   tension: 0.0728,         // N/m at 20 C against air (CRC; a search found 0.0720 at 25 C and 72.5 dyn/cm at 25 C, which fits the usual fall with heat)
   bulkModulus: 2.2e9,      // Pa (standard table value, from memory): why water is "incompressible"
@@ -96,7 +73,6 @@ export function fluid2d(o = {}) {
   const rho = o.density ?? (mat ? mat.density : 1500);
   const c = o.c ?? 20, K = rho * c * c;                                    // the pressure stiffness (bulk modulus the sim uses)
   const mu = law === 'water' ? (o.viscosity ?? mat.viscosity) : 0;
-  // clay: the same numbers as stock/mpm.mjs (its control matched real clay at the Army drop): shear mu 1e5 Pa, lambda 9 mu, yield 1e4 Pa
   const G = o.mu ?? 1e5, LA = o.lambda ?? 9 * G, TY = o.yieldStress ?? 1e4;
   const g = o.gravity ?? -g0, wall = 2, solids = (o.solids || []).map(s => s.box);
   const gm = new Float64Array(NN), gv = new Float64Array(2 * NN), solidNode = new Uint8Array(NN), sn = new Float32Array(2 * NN);
@@ -138,7 +114,7 @@ export function fluid2d(o = {}) {
         const Jp = J[p], pr = K * (1 / Jp - 1);                   // squashed (J < 1): pushes out; stretched: pulls (a little cohesion)
         const pc = Math.max(pr, -0.1 * K * 0.01);                // but it cannot pull hard: water tears into drops instead of rubber-banding
         t00 = -pc * Jp + mu * Jp * 2 * c[0]; t11 = -pc * Jp + mu * Jp * 2 * c[3]; t01 = t10 = mu * Jp * (c[1] + c[2]);
-      } else {                                                    // clay (the control): the stock/mpm.mjs law, in 2D
+      } else {
         const f = F.subarray(4 * p, 4 * p + 4);
         // polar/SVD of a 2x2: F = U diag(s) V^T
         const E = (f[0] + f[3]) / 2, Fq = (f[0] - f[3]) / 2, Gq = (f[2] + f[1]) / 2, H = (f[2] - f[1]) / 2;

@@ -26,12 +26,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xAC
 [HTTP_404]¦%_?!%¦0xBABE~¦%_?!%¦0xAC1D?!¦0xB00_7¦^^::#¦^^::#¦__%__¦007—x¦[E_EGO_CACHE_STALE]¦
 //_?!¦9x9—m@yb_e
 ░▒▓█ */
-// mad-scientist (3D) — ported from draw/outfits/mad-scientist.js.
-// A pale lab coat round his lower half: purple lapels, a front edge with two buttons, a chest pocket with a purple top
-// and a little green vial (glass tube, purple cap) peeking out of it, a purple hem. Wild swept white hair: a wig shell
-// (his head puffed out white, swept grey strands, down to his brow at the front and lower round the sides and back,
-// with a ragged zigzag edge and a soft shadow under it; his face stays clear) plus a mop of flame-shaped white tufts:
-// real 3D tapered tufts flaring out of the shell all round the sides, back and top, curling as they go.
 import { painter, fu, W, INKU, INK, RM, ARC, clamp, lerp } from '../outfits3d.mjs';
 
 const PALE = '#f3f3f7', PURPLE = '#7e45dc', GREEN = '#43d063', GLASS = '#dfe9ef', WHITE = '#f6f6f8', GREY = 'rgba(95,95,130,0.8)';
@@ -66,7 +60,7 @@ export default function build(H) {
   P.wrap(() => { x.save(); x.filter = `blur(${1024 * 0.008}px)`; P.line(th => low(th) + 0.01); x.lineWidth = 0.02; x.strokeStyle = 'rgba(28,13,6,0.25)'; x.stroke(); x.restore(); });
   P.region(() => P.above(low), WHITE, () => {
     for (let i = 0; i < 14; i++) { const a = -Math.PI + i * 0.45, v0 = 0.02 + 0.05 * hsh(i, 3), v1 = low(a) - 0.03;
-      x.beginPath(); x.moveTo(A(a), v0); x.quadraticCurveTo(A(a + 0.25), (v0 + v1) / 2, A(a + 0.1), v1); x.lineWidth = INKU * 0.45; x.strokeStyle = 'rgba(60,60,80,0.5)'; x.stroke(); }   // (soft fold lines like the monk's: the grey strokes read as stray scribbles, Nov 5)
+      x.beginPath(); x.moveTo(A(a), v0); x.quadraticCurveTo(A(a + 0.25), (v0 + v1) / 2, A(a + 0.1), v1); x.lineWidth = INKU * 0.45; x.strokeStyle = 'rgba(60,60,80,0.5)'; x.stroke(); }
     const g = x.createLinearGradient(0, 0.1, 0, 0.5); g.addColorStop(0, 'rgba(110,110,150,0)'); g.addColorStop(1, 'rgba(110,110,150,0.18)'); x.fillStyle = g; x.fillRect(-ARC, 0, 2 * ARC, 0.6);
   });
   P.wrap(() => { P.line(low); P.ink(0.75); });

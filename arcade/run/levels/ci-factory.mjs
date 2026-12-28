@@ -25,9 +25,6 @@ ATTITUDE_CHECKSUM?!¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think�
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦::?!::¦0xAC1D?!¦!?%~¦::?!::¦0xB00_7¦0xAC1D?!¦%_?!%¦__%__¦~//~¦
 __%__¦[HTTP_404]¦0xAC1D?!¦brzzk¦l0cal_g0blins_request_L0CATI0N?!¦0xBEEF//bzz¦al—loc?
 ░▒▓█ */
-// ci-factory.mjs — the shared tables for Confidently Incorrect, THE FACT FACTORY (plan: game/stories/confidently-incorrect.factory-plan.md v2).
-// The level (confidently-incorrect.mjs), its music video (story-confidently-incorrect.mjs) and the bot all read these, so the
-// story and the course can never drift apart. Everything is in song seconds.
 
 // ---- the switch between the two build stages (plan §5) ----
 // VIDEO = true: stage 1, the music video. He can't die, floors only (no vats, no hazards); the story layer plays every press
@@ -38,18 +35,13 @@ export const VIDEO = false;
 // PLACE[i] = { x0, x1, gy } for COURSE[i]; HOLES = [{ x0, x1, gy, what }] (the vats carved out of the floors)
 export const PLACE = [], HOLES = [];
 
-// ---- THE REBUILD (Nov 12): Quality Control's plan the crew's own notes, built and measured by team Dry Stamp.
-// Chikin, Nov 11: "this is boring...the whole level has nothing to jump over". Every part of the rebuild is ONE SWITCH here:
-// set it false and that part plays as it did before (the old rows are all still in the tables below). To try one off without
-// an edit: the page takes ?ci_off=pallets,vats (or ?ci_off=all), the tools take CI_OFF=pallets,vats. Report + numbers:
-// levels/confidently-incorrect/REBUILD-REPORT.md.
 const RB_Q = (k) => { try { if (typeof process !== 'undefined' && process.env && process.env['CI_' + k.toUpperCase()]) return process.env['CI_' + k.toUpperCase()].split(',');
   if (typeof location !== 'undefined') return (new URLSearchParams(location.search).get('ci_' + k) || '').split(','); } catch (e) {} return []; };
 const RB_OFF = RB_Q('off'), RB_ON = RB_Q('on'), sw = (name, dflt = true) => RB_ON.includes(name) ? true : RB_OFF.includes('all') || RB_OFF.includes(name) ? false : dflt;
 export const REBUILD = {
-  videoStickers: sw('videoStickers'),   // (Chikin, Nov 12 night: "thats what drives this one... just get the stickers" / "the stickers give the background movement") the wall follows the YouTube video: every sticker in it, one at a time, big and solid, each until the next one pushes it off, with the video's rubber stamps and sign plates. Table: ci-video-stickers.mjs (generated from confidently-incorrect/VIDEO-STICKERS.md). false = the sticker rework's short see-through ones.
-  kevinKnock: sw('kevinKnock'),   // (Chikin, Nov 12 night: "kevins crate sticks around for waaaaay tooo long" / "it should just get knocked off the track" / "he sticks around with that speech bubble for the whole video") about six seconds after the lid shuts, the crate is clipped and tumbles off the belt. His screen goes back to its corner and only shows when a message comes. false = it rides to the end as before.
-  crownOut: sw('crownOut'),       // (Chikin, Nov 12, D-20261112-28: "yes", take the crown out) no cardboard crown lowered onto his hard hat at 3:29 and none worn after it: an old-story prop. The crate on that beat is drawn as an ordinary crate. The lyric's own crown sticker on "king" is a sticker and stays.
+  videoStickers: sw('videoStickers'),
+  kevinKnock: sw('kevinKnock'),
+  crownOut: sw('crownOut'),
   bigCrates: sw('bigCrates'),     // the crate you hop: 0.9 wide x 0.72 high and SOLID at that size (was 0.6 x 0.55, killing only in a 0.48 middle); drawn 1.1 x 1.0
   solidCrates: sw('solidCrates'), // …and it ends a go anywhere on that box. false = it looks big but only its 0.48 middle counts, as forgiving as before (late players: see the report)
   pallets: sw('pallets'),         // the belt changes height: five pallets (1.0 high, made of shipped crates) he hops up onto and runs along
@@ -63,11 +55,11 @@ export const REBUILD = {
   dropIn: sw('dropIn'),           // crates, press heads and gates land on the belt on a beat, two beats before their press (the story file)
   stumble: sw('stumble'),         // Kevin's typing stumble at the desk (Nippl, backspace, the word again)
   momTimes: sw('momTimes'),       // "who was caesar" sent as the belt stalls; "kevin, dinner" typed faster; "kevin??" 0.9 s later, after the sticker (ESTIMATED times)
-  proud: sw('proud'),             // his face in the first half-minute is proud, not a smirk (a smirk now means: just got past a checker)
+  proud: sw('proud'),
   kevinAhead: sw('kevinAhead'),   // Kevin's crate rides AHEAD of Potato with his own sign-off as its label (was: FRAGILE, towed behind him)
   stickerTable: sw('stickerTable'),   // the wall stickers read the curated table below (once per name, 0.85 s each, bare wall in the five quiet windows)
-  stickerRework: sw('stickerRework'),   // THE STICKER REWORK (second pass, Chikin Nov 12): every sticker ONCE, on its own sung word, a short hit; Bezos + Einstein back on the wall (D-20261103-57); false = the first pass's table
-  eagleArt: sw('eagleArt'),       // (Chikin, Nov 12: "if you can make a better little eagle asset, thats best, something that looks better than the little hand scribble ones") the rechargeable eagles are the video's own eagle (play/stickers-ci2/eagle.webp, cut from the YouTube video at 2:15, no white border); false = the hand-drawn ones
+  stickerRework: sw('stickerRework'),
+  eagleArt: sw('eagleArt'),
   beltArt: sw('beltArt'),         // seven crates carry their own sticker as the thing he jumps (yak, toaster, gary, walnut, rockets, hurricane, narrator)
 };
 const R = REBUILD;
@@ -102,9 +94,6 @@ export const LEDGES = [
 export const LAUNCHES = [[62.953, 1.6, F2, 1.85, R.poPad ? 0.35 : 0.2], [97.83, F1, F2, 1.185], [129.313, F2, F3, 1.185], [206.931, SUMMIT, ROOF, 1.185]];
 export const CHUTES = [[85.07, F2, F1], [175.09, F3, F2]];
 
-// ---- the course (§3.4): [press time, kind, label, extra] — kind: low ↑ · high ↓ · wall Space · hole ↑ (a vat) · dbl ↑↑ ·
-// step ↑ (a ledge) · pad ↑ (launch) · chute (a fall, no press) · crumble · fake · dormant (Space) · orb · hurdle · pump.
-// Labels are only Chikin's hallucination products or '' (no hazard ever carries the sung line).
 const BASE = [
   [18.42, 'low', '', 'fanny'], [21.69, 'low', ''], [24.03, 'low', 'YAK', 'yak'], [24.78, 'wall', '', 'qc'],
   [26.79, 'low', ''], [30.93, 'high', '', 'cabbage'], [33.58, 'low', ''], [34.86, 'low', ''], [37.43, 'low', '', 'toaster'],
@@ -137,15 +126,8 @@ const BASE = [
   [229.83, 'high', ''], [230.49, 'low', '', 'hats'], [231.30, 'wall', '', 'shutters'],
   [233.56, 'wall', 'FACT', 'fact'], [235.17, 'step', '', 'brim'], [237.70, 'low', ''], [238.30, 'high', '', 'beam'], [239.12, 'low', ''], [239.94, 'high', '', 'beam'], [240.71, 'low', ''],
 ];
-// THE REWORK (Nov 2 night, plan: stories/confidently-incorrect.rework-nov2.md §1). Chikin: "the setting works, but the game is not good" /
-// "this is boring...the whole level has nothing to jump over". The course above stays (its set pieces, vats, jams, launches);
-// these rows fill the dead stretches on sung words so every section has something to do, building to the peak:
-// L = a crate (↑), H = a press head (↓), 'stack' = two crates high (↑ then ↑ again in the air: the new piece, this level only).
-// Spacing rules used: ↑→↑ ≥ 0.66 s (a hop lasts a beat), ↑→↓ ≥ 0.66, ↓→↑ ≥ 0.62, a stack needs ~1 s after it; nothing inside a
-// crawl, a launch, a chute or the stall on "Kevin?"; every retry point keeps ≥ 1.2 s to its next press.
 const L = (t, what = '') => [t, 'low', '', what], Hd = (t, what = '') => [t, 'high', '', what], ST = (t, what = '') => [t, 'stack', '', what];
 const ADD = [
-  // the belt + verse 1a (Chikin's note at 12.8: the belt starts with crates; control from 13.4, the first one on "psychopath")
   L(15.89), L(16.94, 'silicon'), Hd(19.25), L(20.38), L(27.92, 'possum'), Hd(28.92), L(30.00), L(32.70), Hd(36.06), L(38.34),
   // verse 1b: the first STACK on "RadioShack", then ↑↓ alternation
   ST(46.54, 'electronics'), Hd(48.32), Hd(51.16), L(51.83), Hd(53.70), L(56.36),
@@ -205,15 +187,6 @@ const STICKERS_PASS1 = [
   [214.6, 'bots', 'w'], [217.87, 'franklin', 'w'], [219.23, 'calculator', 'w'], [225.2, 'reactor', 'w'], [227.26, 'narrator', 'b'],
   [230.74, 'helmet', 'w'], [231.3, 'browser', 'w'],
 ];
-// THE STICKER REWORK (second pass, Nov 12). Chikin: "man confidently was supposed to have a sticker rework remember / jeff bezos and
-// the rest" · "there were stickers created for each of the keywords" · "they shouldnt be reusing the stickers, one joke and done" ·
-// "the stickers are hanging around too long, and some of them dont make sense". So: every sticker in the song's set
-// (play/stickers-ci2) appears ONCE, on the word it is a picture of (times are the word's own time in words/confidently-incorrect.json;
-// pass 1 kept twelve on a neighbouring word), for STK.life seconds, one on the wall at a time, none while Mom types.
-// BEZOS and EINSTEIN are ON (D-20261103-57, Chikin Nov 3: "google says were good with bezos / its exactly what we have been doing":
-// in-game only, tied to the lyric, never labelled with his name; it revises D-20261102-08, the "never Bezos" note). The gremlin stays
-// out (a look-alike; no original yet). cornelius (never used before) is on his word. The older Potato-pose set (play/stickers-ci) is
-// not used: the only Potato is the one you play.
 const STICKERS_REWORK = [
   [15.57, 'silicon', 'w'], [16.94, 'acrobat', 'w'], [18.21, 'fanny-pack', 'w'], [22.05, 'einstein', 'w'], [22.91, 'fax', 'w'], [24.03, 'yak', 'b'],
   [27.92, 'possum', 'w'], [30.00, 'citations', 'w'], [31.31, 'cabbage', 'w'], [34.86, 'goblin', 'w'], [37.43, 'toaster', 'b'], [39.59, 'caesar', 'w'], [40.36, 'bezos', 'w'],
@@ -255,15 +228,9 @@ export const RETRY = R.retry ? [14.37, 19.10, 27.60, 31.50, 38.77, 58.61, 75.32,
   : [14.37, 38.77, 58.61, 75.32, 86.30, 100.30, 112.50, 130.70, 140.65, 149.03, 159.20, 174.10, 177.71, 192.60, 202.12, 214.69, 232.35];
 export const CUTS = [[-14, 13.4, 'float'], [241.3, 248.41, 'float']];   // (rework: control from 13.4, just after the push-through, so the belt has crates from its start)
 
-// ---- Kevin's and Mom's messages (§4.2): [typing starts, sent, from, text] ----
-// Kevin's question is Chikin's wording exactly (Level Maps note, Nov 2): "Dear Potato, what is the capital of Neipal? thanks, -Kevin"
-// ("Neipal" is Kevin's typo and stays). He hesitates with the cursor blinking before "Neipal", then finishes and sends at −2.2.
 const PRE = 'Dear Potato, what is the capital of ';
 export const MSG_Q = PRE + 'Neipal?', MSG_SIGN = 'thanks, -Kevin';
 export const MSG1 = MSG_Q + ' ' + MSG_SIGN, SENT1 = -2.2;
-// REBUILD (stumble): he types "Nippl", holds, backspaces to "N", then gets the word out. Nobody reacts: it is Kevin's one joke. The
-// plan wrote the stumble for the spelling "Niepal" and asked for Chikin's yes; his words on file are "Neipal", so it lands on that.
-// All of these times are ESTIMATED (the desk is before the song's taps).
 export const KEYS1 = R.stumble ? [[-13.0, ''], [-8.6, PRE], [-8.0, PRE], [-7.3, PRE + 'Nippl'], [-6.7, PRE + 'Nippl'], [-6.25, PRE + 'N'], [-5.9, PRE + 'N'], [-5.0, MSG_Q], [-2.6, MSG1], [SENT1, MSG1]]
   : [[-13.0, ''], [-7.6, PRE], [-6.2, PRE], [-5.0, MSG_Q], [-2.6, MSG1], [SENT1, MSG1]];
 export const MESSAGES = [
@@ -316,8 +283,6 @@ const FACES0 = [
 export const FACES = FACES0.flatMap(([t, f, d]) => { const out = []; for (let a = 0; a < d - 0.01; a += 4.5) out.push([+(t + a).toFixed(3), f, Math.min(4.5, d - a)]); return out; });
 // ---- the glitch ledger (§4.5): scripted glitches that happen without a press: [t, blink, sfx, face?] (sfx '' = silent: Mom's) ----
 export const LEDGER = [
-  // (rework: the question streams into his head as binary from −1.95; each burst landing flickers him — the ticks — and "Neipal?"
-  //  goes in last, on Chikin's big tap 1.134: his first real glitch)
   [-0.75, 0.16, 'tick'], [-0.35, 0.16, 'tick'], [0.0, 0.18, 'tick'], [0.32, 0.22, 'tick'], [0.62, 0.22, 'tick'], [0.93, 0.22, 'tick'], [1.27, 0.22, 'tick'],
   [1.134, 0.45, 'glitch', 'question'], [2.73, 0.45, 'glitch'], [5.63, 0.80, 'big'], [10.79, 0.35, 'small'],
   [121.90, 0.35, 'small', 'oh'], [145.52, 0.40, 'glitch', 'question'], [146.71, 0.45, 'glitch', 'oh'],
@@ -325,7 +290,7 @@ export const LEDGER = [
   [242.5, 0.9, 'big'],
 ];
 export const GRAB = 147.82;                        // HE'S: the Space press that takes Kevin
-export const COSTUME_AT = 10.17;                   // the drop: he glitches into the construction-crew
+export const COSTUME_AT = 10.17;
 
 // ---- the beat sheet as one table (§5 "One table drives it"): [t, zone, world does, player does] ----
 export const ZONES = [[-14, 'desk'], [13.18, 'intake'], [41.6, 'stamp'], [62.95, 'catwalk'], [85.07, 'drop'], [107.39, 'wing'], [129.31, 'upper'],

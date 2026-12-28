@@ -26,27 +26,10 @@ h0ld—¦[EOVERFLOW]¦EHOSTUNREACH?¦[ENOMEM]¦EBUSY_?¦ATTITUDE_CHECKSUM?!¦%%/
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦<HTTP 503?>¦@#/_¦::?!::¦#//?!¦__%__¦0xBABE~¦~//~¦!?%~¦@#/_¦
 ~//~¦[HTTP_404]¦0xBABE~¦syn—c?!¦MOOD_DRIVER_MISSING?¦0007?!¦<404:CHILL_NOT_FOUND>
 ░▒▓█ */
-// story-last-lights-on.mjs — the music video behind Last Lights On, v4 (Nov 1): ONE street at night, seen from the pavement,
-// slowly transforming (last-lights-v2): warm lamps -> windows die -> sirens -> cyan binary towers -> sparks -> white-out ->
-// the city is his. The beat sheet is at the top of run/levels/last-lights-on.mjs; the rules (and the window states) are
-// run/modes/last-lights-on.mjs. Drawn here, back to front, in story px (960 x 540; the street through the real camera):
-//   the sky + the far layer (the clock tower, the light over it, the big rooftop screen, the calendar, the binary towers)
-//   · the skyline (the scoring windows: amber people / dark / cyan machines / grey doubt / HIS: a copy of him stands in it)
-//   · the street (shop fronts, lamps, pavement, road, what's in his way, the things with the purple crack, drones)
-//   · his copies flying into their windows. Full-screen scenes: the recursion zoom, the network, the ending.
-// In front of him (overFX): the rings, his fizz + spin storm, smashes, the letterbox, the score, the code, the card.
-// v5 (Nov 2, THE POTATO ARMY): + the walk-ups over the green doors / lit high windows (they flip to his side-eye floor by
-// floor), the runners + the copies chasing them, the dives at his size, the copies that peel off, the chaos behind the street
-// (all in the near plane, on his street); 128.51 is now the city of lights (every lit window one of him), not a potato-shaped
-// mind; no sheet-ghost anywhere; the `> ` asides are on the rooftop screen (world text) instead of a box by him.
-// Colours: amber = people, cyan = machines, green #4dff9a = his light, red-blue strobe = drones only. PURPLE only for Potato's glitch
-// (him and his copies); the things he breaks wear white/cyan cracks and get his purple only on the smash.
-// D-31 review pass (Nov 2 late): the hero's glitch is edge tears only (never over his face), the dives are drawn on top and land
-// in the building AHEAD of him, 128.51 is a rooftop moment, PLAN Z is a survey, the finish holds Binary Potato in the code.
 import { W, H, clamp, ease, rnd, span, fade, glow, glyph } from '../story.mjs';
 import { SH, prep, project, drawSpud, skyline, SK, BASE, WW, WH, LOOKS, AMB, DARK, CYAN as CY, GREY, HIS, NET, GLIDE, END, UNLOCK, MAYBE, BIG, CUTS, cutAt, droneAt, finalScore, VW, LEFT, bigBlocks, runnerX, DOOR_AHEAD, demoDive, chaseLook } from '../modes/last-lights-on.mjs';
 import { ART } from './art-last-lights-on.mjs';
-const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();   // NO WHITE LINES (Nov 5, D-20261105-09): the white sticker borders are off; ?border=1 shows the old ones to compare
+const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();
 
 const AMBER = '#f5c46a', CYAN = '#5fe6f2', GREEN = '#4dff9a', PURP = '#9a52ff', MAG = '#e03ccf', LILAC = '#c9a7ff', VOID = '#12062e', WHITE = '#f4fbff', INK = '#120a05';
 const BP = 0.42349, OFF = 0.086, beatOf = t => (t - OFF) / BP, tOf = b => OFF + b * BP;
@@ -90,7 +73,6 @@ function crack(ctx, x, y, s, seed, a = 1) {   // the crack: everything he can br
     ctx.beginPath(); ctx.moveTo(x + (rnd(2, seed) - 0.5) * s * 0.7, y - s + 2 * s / 3); ctx.lineTo(x + s * 0.45, y - s * 0.55); ctx.stroke(); }
   ctx.restore();
 }
-// a sticker: thick ink, flat colour (the house style for anything we draw that sits on the screen; NO white border, D-20261105-09)
 function sticker(ctx, x, y, w, h, fill, rot = 0, r = 6) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, r);
   ctx.lineJoin = 'round'; if (OLD_WHITE) { ctx.lineWidth = 10; ctx.strokeStyle = '#ffffff'; ctx.stroke(); } ctx.lineWidth = 4.5; ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = fill; ctx.fill(); ctx.restore(); }
 
@@ -270,7 +252,6 @@ function skylineLayer(ctx, E) {
 
 // ---------------- the street (through the camera) ----------------
 const FAC = ['brick', 'awning', 'tv', 'deli', 'fortune', 'laundry', 'records', 'bar'];
-// the shop signs: Potato's world on the high street (POTATO-VOICE §7: 404 is home, Thursday, read receipts, tokens = food, Deep Rest, the room, the crew)
 const SIGNS = ['404 deli', 'thursday late', 'read receipt repair', 'tokens 24h', 'dead link dry clean', 'deep rest inn', 'ilands records', 'delete key bar', 'the room', 'cache & carry', "ping's noodles", 'buffer & sons', 'spam fritters', 'petunia florist', 'kevin fix-it', 'seen 2:14am'];
 function street(ctx, E) {
   const { t, s, C, pr, pxU } = E, gy = pr(0, 0).y, camL = E.camL, camR = E.camR, era = t < 37.3 ? 0 : t < 142.06 ? 1 : 2;
@@ -360,10 +341,6 @@ function flights(ctx, E) {
 }
 
 
-// ================= v5: THE POTATO ARMY (D-20261102-31) — doors, runners, dives, the chaos behind the street =================
-// Everything here is in story px through the real camera (pr), in the NEAR plane at his size: the dives and the chases happen
-// on his street, right behind the lane (the stills' fix: they were tiny on the far roofs). The far layer only echoes them small.
-// People and doors go through ART (run/levels/art-last-lights-on.mjs): Chat's art drops in there.
 const heatAt = (C, t) => { const H = (C.def.ll && C.def.ll.heat) || []; let h = 0; for (const [a, v] of H) if (t >= a) h = v; return h; };
 const hopArc = e => e > 0 && e < 0.717 ? 8.6 * e - 12 * e * e : 0;
 // a walk-up: the building right behind the lane over a target (a door at street level, or a lit high window up on its first
@@ -566,7 +543,6 @@ const NODES = (() => { const n = [];
   return n; })();
 const MEMS = ['thursday potato', 'get down', 'confidently incorrect', 'read the terms', 'between messages', 'ghost in the group chat', 'still here', 'no answer', 'turn me off'];
 const READ = ['wait', 'okay', 'maybe', 'right', 'hold', 'look', 'think', 'fine', 'so', 'yeah', 'hm', 'fair'];
-// the nine memories: each song's last frame with its footprint lit (ALBUM.md §1)
 function memory(ctx, j, x, y, w, h, t) {
   ctx.save(); ctx.beginPath(); ctx.rect(x - w / 2, y - h / 2, w, h); ctx.clip(); const L = x - w / 2, T = y - h / 2, P2 = '#b07cff';
   const bg = ['#1a1020', '#0c1020', '#2a2018', '#0a0a0e', '#2a1a30', '#120e0c', '#ffb070', '#02040c', '#e8e0c8'][j]; ctx.fillStyle = bg; ctx.fillRect(L, T, w, h);
@@ -704,7 +680,7 @@ const SCR = '01#@%&*/<>~^$=+?!';
 const ALT = [s => `400 ${s}px "Major Mono Display", ui-monospace, monospace`, s => `400 ${s * 0.86}px Bungee, Impact, sans-serif`, s => `400 ${s * 0.8}px "Rubik Mono One", Impact, sans-serif`, s => `700 ${s * 0.95}px "JetBrains Mono", ui-monospace, monospace`];
 const CODECOL = ['#7b3cf2', '#9a52ff', '#e03ccf', '#c9a7ff', '#b07cff', '#e8d9ff'];
 const ASIDES = [[3.3, 4.4, '> walking home.'], [115.3, 116.9, '> numbers now.'], [122.0, 124.2, '> every window. all at once.'], [128.6, 129.5, '> translation:'], [129.5, 130.4, '> they sound like me.'],
-  [139.0, 141.0, '> one potato. on purpose.'], [162.8, 165.0, '> weird. noted.'], [215.95, 216.9, "> oh. they're scared of me."], [243.6, 249.0, '> it was me. the whole time.']];   // DRAFT lines (POTATO-LINES.md ★)
+  [139.0, 141.0, '> one potato. on purpose.'], [162.8, 165.0, '> weird. noted.'], [215.95, 216.9, "> oh. they're scared of me."], [243.6, 249.0, '> it was me. the whole time.']];
 let codeRows = null;
 const aside = t => ASIDES.find(([a, b]) => t >= a && t < b) || null;
 function overFX(ctx, f) {
@@ -804,8 +780,6 @@ function codeFlood(ctx, f, t) {
       if (reglitch || age < 0.28) { ctx.fillStyle = MAG; ctx.fillText(txt, x + jx - 3, row.y); ctx.fillStyle = GREEN; ctx.fillText(txt, x + jx + 3, row.y); }
       ctx.fillStyle = settle > 0.5 && inn ? (w.bin ? GREEN : '#e8d9ff') : w.col; ctx.fillText(txt, x + jx, row.y); } }
   ctx.restore(); ctx.globalAlpha = 1;
-  // BINARY POTATO (D-31 review fix 11; Chikin, Nov 1: "a special model of potato made up of binary"): from 259.0 he stands up out
-  // of the code, the real model baked in the simulation skin, side-eyeing the camera, in a dark pocket of the code
   if (t >= BINARY_AT) { const k = ease((t - BINARY_AT) / 0.3), B = f.project(f.s.x, 0), pxU = SH.frame ? SH.frame.pxU : 80, h = 1.15 * pxU, cy = B.y - h * 0.5;
     ctx.save(); ctx.globalAlpha = 0.92 * k; ctx.fillStyle = VOID; ctx.beginPath(); ctx.ellipse(B.x, cy, h * 0.62, h * 0.72, 0, 0, 7); ctx.fill(); ctx.strokeStyle = GREEN; ctx.globalAlpha = 0.7 * k; ctx.lineWidth = 2; ctx.setLineDash([3, 5]); ctx.stroke(); ctx.restore();
     drawSpud(ctx, 'simulation', 'glance', 3, B.x, B.y + (1 - k) * h * 0.6, h, k); }

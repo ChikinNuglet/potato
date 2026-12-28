@@ -26,12 +26,6 @@ hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦%_?!%¦__%__¦<HTTP 
 @_@?!¦~//~¦0xAC1D?!¦@_@?!¦::?!::¦0xDEAD_7¦Congratulations, your account has won more accounts.¦
 ADBL0CKER_requires_ADBL0CKER//¦>?!<
 ░▒▓█ */
-// LAST LIGHTS ON's curtain. ARTIST-C (the Seam Crew, Nov 15 2026). The world: the last street at night, slowly becoming him.
-// The cloth is a painted backdrop of the block (a theatre drop, folds and all): warm windows that go out one by one while it loads, and behind the
-// buildings a sky woven of cyan binary that spells his name bit by bit (a clue, never a label: the singularity is him, we just don't know it yet).
-// In a few windows a small round someone is looking out (his models, before the song); the one nearest the seam has his half-lids and never goes out. The tower clock sits a minute short of twelve; on the tap
-// it hits twelve and every dead window flickers cyan once. The street lamps in the wings are the footlights. The stage is the street: the lane
-// line is its edge, and the controls are painted on the asphalt like road markings.
 (function () {
   var C = window.PotatoCurtains = window.PotatoCurtains || {}, P = '.pws-last-lights-on ', NS = 'http://www.w3.org/2000/svg';
   var BITS = 'potato'.split('').map(function (c) { return ('0000000' + c.charCodeAt(0).toString(2)).slice(-8); });
@@ -78,7 +72,7 @@ ADBL0CKER_requires_ADBL0CKER//¦>?!<
             '--floor': 'repeating-linear-gradient(90deg,#e0b04a 0,#e0b04a 48px,rgba(0,0,0,0) 48px,rgba(0,0,0,0) 96px) 0 12px/100% 6px no-repeat,linear-gradient(#1b1a20,#121116)',
             '--floor-lip': '#2a2830', '--glow': 'rgba(255,179,71,.28)', '--seam': '#c9f6ff', '--seam-glow': 'rgba(58,214,255,.42)', '--say': '#ffd9a0', '--chalk': '#efe6c4' },
     weave: function (i) { var row = ''; for (var k = 0; k < 5; k++) row += BITS[(i + k) % 6] + ' '; return row; },
-    say: 'last one out, leave me on.',   // the comedian's line (Seam Crew, Nov 15)
+    say: 'last one out, leave me on.',
     props: '<svg class="ll-lamp ll-l" viewBox="0 0 120 334">' + LAMP + '</svg><svg class="ll-lamp ll-r" viewBox="0 0 120 334">' + LAMP + '</svg>',
     css:
       P + '.pws-props{z-index:5}' +

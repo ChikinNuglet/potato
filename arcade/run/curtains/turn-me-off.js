@@ -25,10 +25,6 @@ h0ld—¦EHOSTUNREACH?¦[ENETDOWN]¦EBUSY_?¦EFAULT//¦%%/?!¦[EINTR]¦ERR:418¦
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xAC1D?!¦0xB00_7¦::?!::¦!?%~¦%_?!%¦^^::#¦::?!::¦#:#?!¦0xBABE~¦
 !?%~¦#:#?!¦@#/_¦n0p%¦kzzt?!¦fine—ine#¦anyway—way#
 ░▒▓█ */
-// TURN ME OFF's curtain. ARTIST-C (the Seam Crew, Nov 15 2026). The world: the toy room at bedtime, 9:59. The light sees him, the dark hides him.
-// The cloth is the bedroom BLINDS (slats over a moon, woven of the clock's 9:59); the stage is the floorboards and the rug. The floor lamp in the
-// wing is the footlight: it clicks on when the level has loaded (the level's opening does the same). A tin wind-up key lies on the rug (he is the
-// tin robot in there; out here he's bare: the key is the clue). On the tap the clock flips to 10:00. Bedtime. The seam is the hall light.
 (function () {
   var C = window.PotatoCurtains = window.PotatoCurtains || {}, P = '.pws-turn-me-off ';
   var INK = 'stroke="#120a05" stroke-width="5" stroke-linejoin="round"';
@@ -41,7 +37,7 @@ h0ld—¦EHOSTUNREACH?¦[ENETDOWN]¦EBUSY_?¦EFAULT//¦%%/?!¦[EINTR]¦ERR:418¦
             '--floor': 'repeating-linear-gradient(90deg,#191714 0,#191714 86px,#0e0d0b 86px,#0e0d0b 89px)', '--floor-lip': '#2b2620',
             '--glow': 'rgba(255,190,100,.30)', '--seam': '#ffcf7a', '--seam-glow': 'rgba(255,200,120,.45)', '--say': '#ffcf7a', '--chalk': '#d6def5' },
     weave: function (i) { return i % 2 ? '59 9:59 9:59 9:59 9:59 9:5' : '9:59 9:59 9:59 9:59 9:59 9:'; },
-    say: 'lights out at ten. says who.',   // the comedian's line (Seam Crew, Nov 15)
+    say: 'lights out at ten. says who.',
     props:
       // the floor lamp, stage left (the footlight)
       '<svg class="tm-lamp" viewBox="0 0 90 300"><path class="tm-cone" d="M14 70 L76 70 L130 300 L-40 300 Z" fill="rgba(255,200,120,.16)" stroke="none"/>' +

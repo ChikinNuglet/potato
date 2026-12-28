@@ -27,25 +27,12 @@ ERR:418¦[EOVERFLOW]¦[EOVERFLOW]¦0xBABE~¦[EPIPE]¦ERR:418¦[EOVERFLOW]¦%%/?!
 <HTTP 503?>¦%_?!%¦[HTTP_404]¦@_@?!¦Claim your free personality upgrade today.¦
 n0p%_[E_SYNC_LOST]¦0xD00D?¦Mature algorithms in your area.
 ░▒▓█ */
-// levels/between-messages-hood.mjs: BETWEEN MESSAGES, THE BURGLAR IN THE NEIGHBOURHOOD (step 2 of the neighbourhood; seat 1, the level designer
-// and builder, Nov 20 2026).   ?play=between-messages-hood   AN EXPERIMENT, THIS MAC ONLY, NEVER PUSHED. It plays only from the repo-root server:
-//   http://127.0.0.1:8790/pushwork/potato-site/arcade/run/?play=between-messages-hood        (&demo: it plays itself)
-//
-// ChikinNuglet: "Yes, I think between messages needs to be a street." / "Not a street / A neighborhood / The yea don't need building interiors,
-// but there will be windows" / Potato ~1.55 m / "Treat him like he weighs 20 lbs" / "Go". Before that, for this song: light is what he avoids,
-// nothing falling toward him, start from the lights version and the movement he liked (D-20261118-77); stop and spin = download (D-17-71).
-// WHAT IT IS: a NEW level (the old Between Messages files are untouched). He is THE BURGLAR (no arms in costume). His way runs through step 1's
-// real neighbourhood (game/experiments/between-messages-street: 259 houses, every lamp on a circuit, its light computed): Elm's porches, up the
-// side of the end house, back down the alley on the fences and garages, up a pole and along the phone line, through the passage, across Oak,
-// over the corner shop's parapet. The rules: modes/between-messages-hood.mjs. The data: step2/level.data.mjs (step2/bake.mjs). The view: the
-// neighbourhood drawn round him every frame (step2/hoodworld.mjs, baked once by step2/bakeworld.mjs). The song's length exactly.
-// What the page is doing: window.BMH (state, load time, cost a frame, where he is, an error if any).
 import { parseWords } from './between-messages-street.mjs';
 import { mode, prep, LV, MU, anchorM } from '../modes/between-messages-hood.mjs';
 export { parseWords };
 export const meta = { id: 'between-messages-hood', n: 5, title: 'Between Messages', place: 'the neighbourhood', song: 'songs/between-messages.mp3',
   map: 'songs/between-messages.map.json', words: 'words/between-messages.tsv', viz: 'songs/between-messages.viz.json' };
-const DIR = new URL('../../../../../game/experiments/between-messages-street/step2/', import.meta.url).href;
+const DIR = new URL('../../../../../level-parts/between-messages-street/step2/', import.meta.url).href;
 export function build(words, map) {
   const Pp = prep(null), END = LV.END;
   const secs = Pp.retry.map((t, i) => [i ? 'house ' + i : 'the porch', t, 1]);

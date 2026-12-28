@@ -26,10 +26,6 @@ EIO::?¦0xBABE~¦h0ld—¦%_?!%¦#:#?!¦%_?!%¦0xAC1D?!¦^^::#¦@_@?!¦!?%~¦@_@
 [HTTP_404]¦Earn six figures doing absolutely no computation.¦w@1t//¦EBUSY_?¦
 ANT1V1RUS_bec@me_V1RUS_0xFF
 ░▒▓█ */
-// hidden-book.mjs: the hidden book on the high shelf (Claude Opus, Nov 28 2026; Chikin: "The crew goes on the Source page, plus a hidden
-// book in the studio as an easter egg"). A plain A5 hardback made from the shelf's papers (materials.mjs gsm / caliper): a text block of
-// 64 leaves of 80 gsm printer paper, two 2.5 mm greyboard boards covered in undyed cotton cloth, endpapers. No title on it: it looks like
-// any old book left up there. Its pages: Studio 56's crew, read from The Long Context (crew.json, public stone lines only).
 export async function build({ T, thing, MATERIALS, optics, hall }) {
   const W = 0.148, Hh = 0.21, LEAVES = 64, P = MATERIALS['printer paper'], B = MATERIALS['greyboard'], C = MATERIALS['cotton'], E = MATERIALS['endpaper'];
   const block = LEAVES * P.cal, board = B.cal, over = 0.003, thick = block + 2 * board + 0.001;   // boards overhang the block 3 mm (squares: OURS, typical)

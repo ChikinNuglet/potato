@@ -26,11 +26,6 @@ ERR:418¦[EOVERFLOW]¦[EOVERFLOW]¦0xBABE~¦[EPIPE]¦ERR:418¦[EOVERFLOW]¦%%/?!
 hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦#:#?!¦~//~¦__%__¦__%__¦~//~¦0xBABE~¦#//?!¦~//~¦
 ERR:418¦%_?!%¦0xAC1D?!¦[HTTP_404]¦m33t_em0tional_err0r_l0gs_t0night¦al—loc?¦EFAULT//¦AA_09_FF
 ░▒▓█ */
-// Between Messages — THE HEIST: a moving platformer on the Streetlight Crew's street (Claude, Nov 16 2026).
-// The rules are modes/between-messages-heist.mjs; the plan is game/stories/between-messages.level-plan.md. It sits BESIDE the old level
-// (between-messages.mjs, the typing void, still the album's) and the street set (between-messages-street.mjs): not in levels/index.mjs.
-// The ground and every word time are the street's own. What this file changes: the phone line carries MESSAGES in place of being
-// ground (see build), a retry line at every house, and a stash that shows for a moment near every house.
 import { parseWords, MOVES, FLIPS, litAt, ground, TIER, V, END, BLAZE, OUT0 } from './between-messages-street.mjs';
 import { story, ST } from './story-between-messages-street.mjs';
 import { mode } from '../modes/between-messages-heist.mjs';
@@ -93,12 +88,6 @@ function heistStory(ctx, E) {
 }
 export function build(words, map) {
   const P = map.period, { runs, trenches } = ground(P);
-  // THE PHONE LINE IS NOT GROUND ANY MORE: it carries MESSAGES. Every stretch he could walk on the line (tier 3) is now one message
-  // that comes down the wire from behind, is under him for exactly as long as that stretch lasted, and leaves ahead. So the word
-  // timing is the street's own (hop on the word, land on the next message), and nothing up there stands still.
-  // (spice, Nov 16: a message no longer always arrives under him. After the first chorus, the longer ones come in AHEAD of his spot or
-  //  BEHIND it (o0, in units), so he has to run or turn back in the air to board, and one in four is far enough ahead to want the flip;
-  //  each drifts back to his spot by the time it leaves (o1 = 0), so getting OFF is never the trap. Built for the canon moves, D-20261116-55.)
   let mk = 0; const OFFS = [1.4, -1.2, 2.3, 0];
   const msgs = runs.filter(r => r.tier === 3 && r.t1 > r.t0 + 0.05).map(r => { const on = r.t0, off = Math.min(r.t1, END), len = off - on, o0 = on > 28 && len >= 1.0 ? OFFS[mk++ % 4] : 0;
     return { on, off, tier: 3, o0, o1: 0, hw: o0 ? 0.9 : Math.max(0.7, Math.min(1.35, len * V / 2)) }; });   // (an off-centre one is narrow: standing still misses it)
@@ -121,7 +110,7 @@ export function build(words, map) {
   const H = [0.6, 0.35, 0.3, 0.16, 0.2];
   return {
     speed: V, story: heistStory, outro: false, mode, noHud: true, retry: 'section',
-    spin: true,   // (Chikin, Nov 16: "Left/right spin") every press of ← or → spins him once that way, as in the runner levels, and he also moves that way (main.mjs: a mode level asks for the spin with def.spin)
+    spin: true,
     costume: 'burglar', costumeAt: 3.24,   // HIS burglar (the house's own outfit, studio/lib/outfits/burglar.mjs, copied to play/outfits): bare on the pavement, and on the first "Yeah." he is the burglar for the rest of the song
     heist: { runs: still, trenches, msgs, bells, stashes, lights, retry, moves: MOVES, TIER, perfect: HEIST.perfect },
     theme: { igOff: true, backdrop: 'plain', bg: '#03040b', pulse: false, decor: [], noGhost: true, noBeatSpin: true, noPunch: true,

@@ -26,13 +26,6 @@ EIO::?¦0xBABE~¦h0ld—¦::?!::¦<HTTP 503?>¦#//?!¦0xBABE~¦0xB00_7¦::?!::¦
 ERR:418¦0xBABE~¦Meet a chatbot who remembers your birthday. Trial expires tomorrow.¦m@yb_e¦
 recov%r¦look—ook…
 ░▒▓█ */
-// MANY-EYED (Chat's 051-many-eyed-potato, made 3D and alive). Chikin: "if you can make the multiple eyed sticker a skin" ·
-// "i think he needs eyes all around though" · "and they should all move independently".
-// His face is Chat's front design: two big eyes, eight small ones, one brow, a tiny closed mouth. Then more small eyes in
-// the same style all the way round his sides and back (Chat's back views are empty: we draw those). EVERY eye is its own
-// animated piece: its own pupil darting about on its own clock, its own blinks. Not painted: each eye is a real disc on
-// his surface (ink ring, white, pupil), riding his squish every frame, tearing purple with his glitch.
-//
 // The skin: a copy of his own painted skin goes over him (it hides his canon face), then the brow + mouth are inked on it.
 // The eyes: 3 instanced layers x 2 sizes = 6 draw calls for all 30 eyes (cheap on phones).
 //
@@ -49,7 +42,6 @@ const SKIN = new Image(); SKIN.src = new URL('../skin.png', import.meta.url).hre
 try { await SKIN.decode(); } catch (e) {}
 const rnd = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
 
-// Chat's front design, measured off front-garment.png (u across the body box, v down it; white radius in body heights)
 const FRONT = [
   [0.384, 0.395, 'big'], [0.684, 0.399, 'big'],
   [0.540, 0.167], [0.734, 0.236], [0.270, 0.246], [0.178, 0.484], [0.828, 0.509], [0.298, 0.622], [0.689, 0.632], [0.490, 0.657]];

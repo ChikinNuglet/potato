@@ -25,18 +25,6 @@ h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld
 <HTTP 503?>¦!?%~¦#//?!¦0xB00_7¦[HTTP_404]¦%_?!%¦0xAC1D?!¦#:#?!¦^^::#¦EILSEQ::¦sszzt¦anyway—way#¦
 resu—me
 ░▒▓█ */
-// mouth.mjs: the small wormhole mouth and the clay worm, shared by the hall's hidden worm hole (objects/worm-hole.mjs) and the moor page
-// (moor/moor.mjs) (Studio 56, Nov 28 2026; game/experiments/studio56-room/worm-hole/STUDIO-CHECK.md).
-// THE MOUTH is drawn the way the garage's storeroom drew its two (chikinnuglet/room2.mjs): a sphere where every pixel bends the eye's ray by
-// the lens table lens.json (the Ellis throat b = b0^2 / r traced with stock spacetime.mjs's null geodesics: deflection + which side the ray
-// comes out, per impact parameter). Rays that stay on this side show this room (a live cube capture round the mouth); rays that go THROUGH
-// show the other room, from a still caught once at the other mouth's place (an equirect image made by that room's own page: capture()).
-// The far room is drawn at ITS OWN exposure (as your eye would see it once it adapted to it: CAMERA, OURS): the sunny moor is ~30-50x
-// brighter than the hall, so at the hall's exposure it would be a white blank, and the hall at the moor's a black one. Its true
-// brightness ratio is given in the stats, not drawn.
-// VISUAL ONLY, scaled: the real throat is 3.2e-26 m across (WORM.md, the checker's number); this one is drawn 10 cm across (~3e24 x).
-// THE WORM is the garage's: "a fake, brainless worm rolled from clay", its thickness the pulse's own shape (sin(pi x) along its length, so
-// its clay per length is sin^2 = the pulse's energy per slice: WORM.md), 40 segments = the recorded run's 40 slices.
 export const LW = 0.13, SEG = 40, AR = 8;   // the garage's worm: 13 cm, 40 slices, 8 sides
 export const wormR = x => 0.0015 + 0.0075 * Math.sin(Math.PI * x);   // m: 1.5 mm at the ends, 9 mm at the middle (the garage's)
 /** the worm's clay: volume (m3) by the radius along its length, mass at modelling clay's density (materials.mjs 1500 kg/m3) */
@@ -50,8 +38,6 @@ export function wormGeo(T) { const P = [], I = []; for (let k = 0; k <= SEG; k++
 /** show slices a..b of a worm mesh (front = slice 0) */
 export const showSlices = (mesh, a, b) => mesh.geometry.setDrawRange(a * AR * 6, Math.max(0, b - a) * AR * 6);
 
-/** the bent-light material (room2.mjs's shader; the far side read from an equirect still instead of a second live cube). adapt(mesh, mat):
- *  the far still is shown at its own page's exposure: its pixels / this page's exposure, set each frame (see above) */
 export function adapt(mesh, mat, key = 'kB') { mesh.onBeforeRender = r => { mat.uniforms[key].value = r.toneMappingExposure; }; return mesh; }
 export function lensMaterial(T, { envA, envB, envBScale = 1, C, b0, LENS }) {
   return new T.ShaderMaterial({

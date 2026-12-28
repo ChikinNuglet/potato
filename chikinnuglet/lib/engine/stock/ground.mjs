@@ -25,32 +25,6 @@ h0ld—¦[EPIPE]¦EBUSY_?¦[ENOMEM]¦[ENETDOWN]¦EFAULT//¦[HTTP_404]¦:_:#¦[EI
 0xBABE~¦ERR:418¦@_@?!¦::?!::¦!?%~¦^^::#¦[HTTP_404]¦~//~¦::?!::¦[HTTP_404]¦7x?!—krr¦0xBEEF//bzz¦
 %_?!%¦l0ok…k
 ░▒▓█ */
-// ground.mjs: GROUND, what every house stands on (team The Footing, seat 1 the builder, Nov 21 2026; GENERIC, reuse anywhere).
-// ChikinNuglet, Nov 20-21: "lets have them work on that, on breaking, on wet, on wind, on ground, and on sound".
-// Potato: "every house stands on something. make the something: dirt, sand, grass, snow, mud."
-//
-// HOW IT WORKS: the same MLS-MPM method as the clay (stock/mpm.mjs) and the water (stock/water.mjs fluid2d; Hu et al. SIGGRAPH 2018),
-// in the side camera's plane (2D, a slab `depth` thick for kg). ONE change from the clay per ground: the LAW (how a bit of it gives way).
-//   clay  (the control, rule 14): springs, then flows past a fixed yield and keeps its dent (the numbers of mpm.mjs / water.mjs).
-//   sand  : gives way by FRICTION (Mohr-Coulomb in the plane; the graphics field's Drucker-Prager sand, Klar et al. SIGGRAPH 2016):
-//           the shear it can carry grows with how hard it is pressed, it cannot pull at all. So it piles at its angle of repose.
-//   soil  : sand's law + a little cohesion (garden earth holds a cut bank a while; its wetness dial adds the water's grip).
-//   mud   : soil + water. Past the plastic limit wet soil loses its friction and is held only by its undrained strength, which falls
-//           a hundredfold from the plastic to the liquid limit (Wroth & Wood 1978: 1.7 kPa at the liquid limit). The wetness dial
-//           (wet.mjs's 0 dry .. 1 soaked) sets the water. So it slumps (Pashias et al. 1996) and takes deep prints.
-//   snow  : a COMPACTION cap: it squashes for good when it is pressed past the strength of its density, and gets stronger as it packs
-//           (Abele & Gow 1975, CRREL: settled snow 200-220 kg/m3 reaches 380 at 50 kPa, 410 at 100, 470 at 200, 540 at 500, 620 at 1000).
-//           Weak friction on top. So it packs under him to a real depth and keeps a crisp print.
-// FOOTPRINTS: foot() is his foot nub (spud3d.mjs: an ellipsoid 0.245 m long, 0.144 m tall, 0.216 m across at 1.55 m tall), a rigid
-//   ellipse pressing with his 9.1 kg (D-20261120-40), two-way like mpm.mjs's ball.
-// GRASS: turf() is copies of one blade (rule 5), each with its own small story; bladeShape() bends a blade by its own weight and the wind
-//   (wind.mjs) as a discrete elastica; a print lays blades flat and they get back up.
-//
-//   import { GROUND, ground, ground2d, foot, turf, bladeShape } from '../stock/ground.mjs';
-//   const sim = ground2d({ box: [0, 0, 0.4, 0.15], dx: 0.004, depth: 0.17 });
-//   sim.fill([0, 0, 0.4, 0.08], ground('sand'));  sim.fill([0.3, 0, 0.4, 0.08], ground('clay'));   // the clay beside it
-//   const f = sim.foot({ at: [0.15, 0.08 + 0.072], mass: 9.1 });  sim.run(0.8);  f.sink   // m
-// Units are real: metres, kg, seconds, pascals, 9.81 (Studio 56 is Earth). Sources: game/experiments/ground/RESEARCH.md.
 
 import { darken, wetDial } from './wet.mjs';
 import { beaufortSpeed, gustSeries, drag, RHO_AIR } from './wind.mjs';
@@ -160,9 +134,6 @@ export function ground2d(o = {}) {
       return n ? mats[k].rho * n / J : NaN; },
   };
   function prep(m) { const E = m.E, nu = m.nu, mu = E / (2 * (1 + nu)), la = E * nu / ((1 + nu) * (1 - 2 * nu));
-    // phi is the REAL angle a slope of it stands at (its friction on a plane). The law caps the biggest shear at p sin(phi_law); on a sliding
-    // layer (simple shear) that is the friction on the slope itself, so a heap stops at atan(sin phi_law): we set sin(phi_law) = tan(phi).
-    // (Found the hard way, Nov 21: with sin(phi_law) = sin(34) every heap stopped near 24-25 deg.)
     const law = m.law, sp = Math.min(0.95, Math.tan((m.phi ?? 0) * DEG)), cp = Math.sqrt(1 - sp * sp);
     return { ...m, law, rho: m.density, mu, la, c: Math.sqrt((la + 2 * mu) / m.density), sp, cp, coh: m.cohesion ?? 0, ty: m.yieldStress ?? 1e4, cu: m.cu ?? 0, rho0: m.density }; }
   function inside(P, X, Y) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j];
@@ -202,7 +173,7 @@ export function ground2d(o = {}) {
         f[0] = u00 * S0 * v00 + u01 * S1 * v01; f[1] = u00 * S0 * v10 + u01 * S1 * v11; f[2] = u10 * S0 * v00 + u11 * S1 * v01; f[3] = u10 * S0 * v10 + u11 * S1 * v11; }
       const q0 = 2 * mu * e0 + la * (e0 + e1), q1 = 2 * mu * e1 + la * (e0 + e1);
       let t00 = uc * uc * q0 + us * us * q1, t11 = us * us * q0 + uc * uc * q1, t01 = uc * us * (q0 - q1);
-      if (Jp[p] !== 1) { const jp = Jp[p]; t00 *= jp; t11 *= jp; t01 *= jp; }   // packed snow: its points fill less room now (V = V0 Jp), so they push with V0 Jp sigma (found Nov 21: without it snow held 1/Jp too much)
+      if (Jp[p] !== 1) { const jp = Jp[p]; t00 *= jp; t11 *= jp; t01 *= jp; }
       if (M.eta) { t00 += 2 * M.eta * c[0]; t11 += 2 * M.eta * c[3]; t01 += M.eta * (c[1] + c[2]); }   // mud is thick: Bingham's plastic viscosity on top of its yield (as water.mjs's viscosity)
       const a00 = -dt * vol * k4 * t00 + pm * c[0], a01 = -dt * vol * k4 * t01 + pm * c[1], a10 = -dt * vol * k4 * t01 + pm * c[2], a11 = -dt * vol * k4 * t11 + pm * c[3];
       for (let dd = 0; dd < 2; dd++) { const gx = (x[2 * p + dd] - B[dd]) * inv; base[dd] = Math.floor(gx - 0.5); fx[dd] = gx - base[dd];

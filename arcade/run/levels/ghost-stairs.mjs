@@ -25,12 +25,6 @@ h0ld—¦[EPIPE]¦EIO::?¦[ENOMEM]¦[EOVERFLOW]¦EHOSTUNREACH?¦%%/?!¦[EOVERFLO
 h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦@_@?!¦#:#?!¦@_@?!¦<HTTP 503?>¦@#/_¦#:#?!¦#//?!¦0xAC1D?!¦
 @_@?!¦0xB00_7¦ERR:418¦!?%~¦y3a—h¦fzzt…¦BR@1N_CELL//fr33_sh1pping_503¦0x404_FF
 ░▒▓█ */
-// Level 6, THE STAIRS (?ghost=stairs; team Downstairs Neighbours, Nov 6; not the default until Chikin approves it).
-// Chikin, Nov 6: "I think we're headed the wrong direction with ghost" · "It feels better the old way" · "it needs to be that, but multiple phones, so it can be
-// a side scroller but a falling one" · "Like stairs" · "right now it's too noisy and going straight across you miss all of the conversation".
-// One conversation, many neighbours' phones, stepping down the hill. One phone is live, the rest are dim. He lands, reads, glitches what glows, and drops.
-// The crew's docs: levels/ghost-stairs/ (SCRIPT.md the chat · STEPS.md the staircase · gags.mjs the jokes · chat.mjs the chat as data · BOARD.md).
-// Rules + look: run/modes/ghost-stairs.mjs. The default Ghost and the runner are NOT edited: the opening (0–7.88, the table) is the current Ghost's own, imported.
 import { parseWords } from './kit.mjs';
 import { story } from './story-ghost-in-the-group-chat.mjs';
 import { THREAD, ALT, FAIL_LINES, BLOCK } from './ghost-in-the-group-chat.mjs';
@@ -46,7 +40,7 @@ const firstS = THREAD.findIndex(r => r.w === 'S'), OPENING = THREAD.map((r, i) =
 export function build(words, map) {
   const E = 121.4;
   const sections = STEPS.map(q => [q.name, q.land, 0]);
-  const NOFLASH = 'rgba(0,0,0,0)', looks = [[7.88, 999, 'sheet-ghost', NOFLASH]];   // (ghost Potato from the moment he's in. Chikin: "make sure they use ghost potato for the finish")
+  const NOFLASH = 'rgba(0,0,0,0)', looks = [[7.88, 999, 'sheet-ghost', NOFLASH]];
   return {
     blankDef: d => ({ ...d, storyRun: true }),
     mode, modeView, speed: 1, sections, retry: 'section', spin: s => s.spinAt === s.t, objs: [], boosts: [], outro: false, cutscenes: [], touchMode: 'tapdrag', stickPress: true,

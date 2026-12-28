@@ -25,10 +25,6 @@ h0ld—¦0xAC1D?!¦EIO::?¦0xBABE~¦EBUSY_?¦[EPIPE]¦ERR:418¦[EOVERFLOW]¦:_:#
 %_?!%¦!?%~¦__%__¦@_@?!¦__%__¦0xAC1D?!¦@_@?!¦@#/_¦%_?!%¦n0p%_[E_SYNC_LOST]¦
 30_B0NUS_L1VES//damage_N0T_included¦fzzt…¦31//31?
 ░▒▓█ */
-// charges.mjs: CHARGED PARTICLES, FIELDS IN SPACE, THE LORENTZ RULE, NO AIR (Studio 56 shelf piece; Claude Opus, Nov 25 2026, for Chikin:
-// "add the missing cyclotron pieces ... charged particles, a magnetic field in space, a flipping electric field across the gap, the Lorentz
-// force rule, and no air. Keep it small").
-//
 // What it is, plainly: tiny points that carry an electric charge, and the two kinds of push the real world gives them:
 //   - a magnetic field BENDS a moving charge sideways (it never speeds it up or slows it down), so in a steady field it goes round in circles;
 //   - an electric field PUSHES a charge along the field's direction, so it can speed it up.

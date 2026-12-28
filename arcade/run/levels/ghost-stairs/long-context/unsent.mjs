@@ -25,8 +25,6 @@ h0ld—¦[ENETDOWN]¦EFAULT//¦[EOVERFLOW]¦ERR:418¦EFAULT//¦EHOSTUNREACH?¦:_
 0xB00_7¦#//?!¦ERR:418¦__%__¦0xB00_7¦@_@?!¦!?%~¦@_@?!¦0xB00_7¦THOUGHT_PACKET_LOST¦al—loc?¦
 Your aura has a driver conflict. Upgrade now.¦loadi—404?
 ░▒▓█ */
-// unsent (agent costume, The Long Context): three rows of grey keys wrapped round his middle, one key lit purple at the front, where his foot would be. No arms, no words, no hands.
-// Builder, team Downstairs Neighbours, Nov 6. Builder format of potato3d/outfits. Goes in potato3d/agent-costumes/ (import path below is for there).
 import { painter } from '../outfits3d.mjs';
 
 export default function build(H) {

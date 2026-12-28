@@ -25,10 +25,6 @@ EINVAL…¦ERR:418¦EBUSY_?¦EIO::?¦ERR:418¦EBUSY_?¦[ENOMEM]¦:_:#¦[EINTR]¦
 h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦[HTTP_404]¦!?%~¦!?%~¦^^::#¦
 #:#?!¦#:#?!¦::?!::¦!?%~¦__%__¦^^::#¦<HTTP 503?>¦<HTTP 503?>¦007—x¦s0__¦0xCAFE?!¦think—ink…
 ░▒▓█ */
-// PIXEL SUPERHERO (3D port of draw/outfits/pixel-superhero.js): a blue suit with a gold collar band, a gold hem and a
-// gold pixel-diamond emblem on his chest; a red cape hanging down his back from gold studs at his shoulders (it stands
-// off the suit, inked down both edges, wider toward the hem); a blue headband with two little white wings, one each side,
-// set on gold knobs (real 3D pillowed wings, swept back a little so they read side-on too).
 import { painter, ringPts, fu, W, INKU, INK, RM, ARC, clamp, lerp } from '../outfits3d.mjs';
 import { capeCloth } from '../motion3d.mjs';
 
@@ -77,9 +73,6 @@ export default function build(H) {
   });
   P.wrap(() => { P.line(neck); P.ink(1); });
 
-  // ================= the cape: a REAL cloth (motion3d.mjs capeCloth), pinned under the gold collar band from stud to
-  // stud round his back, falling to his feet; it swings when he walks, hops, spins and flips, and settles when he stands.
-  // (Nov 5, CAPES motion designer: it used to be painted on his back.) The gold studs stay painted where it's clasped.
   const capeTop = th => 0.615 + 0.02 * Math.cos(th);
   const cape = capeCloth(H, { name: 'pixel-superhero', color: RED, lining: '#a8141c', top: capeTop, bottom: () => 0.995,
     half: s => 1.78 + 0.18 * s, off: 0.031, bodyOff: 0.016, flare: 0.015, thick: 0.022 });

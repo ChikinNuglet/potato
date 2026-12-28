@@ -26,15 +26,6 @@ h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦^^::#¦~//~¦0xBABE~¦0xAC1D?!¦
 <HTTP 503?>¦[HTTP_404]¦ERR:418¦0xAC1D?!¦sent3nce_w@rranty_EXPIRED404¦
 CL0SE_popup//0PEN_popup_418¦12::x¦y3a—h
 ░▒▓█ */
-// ghost-water.mjs — Ghost in the Group Chat: the glow on a text bubble Potato can still glitch.
-// Chikin (Nov 1): "the outlines of the boxes glow where potato is standing with little glitch energy" · "only the boxes he can
-// glitch" · "like digital glitching water". So: his glitch energy runs along the bubble's outline like water — liquid ripples
-// of light flowing out from under his feet, both ways round, PIXEL-STEPPED (square pixels, quantised brightness, a stepped
-// wobble), his purples with flecks of binary green; a dark pool of it soaking into the bubble under him, a crest of pixels standing
-// up off the edge (the water's surface), a glitch SPLASH (pixel droplets + 0s and 1s) when he lands. Every other bubble he can
-// still glitch gets a steady purple rim with a pixel crawl round it (the light that says "this one's still his"), and its crawl
-// speeds up as her Read gets close.
-// Pure canvas drawing (no state but a cache of outline shapes): everything is a function of the arguments. Purple is Potato's only.
 const PURP = ['#7b3cf2', '#9a52ff', '#e03ccf', '#c9a7ff'], GREEN = '#4dff9a', WHITE = '#f3ecff';
 const hash = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
 const MONO = {}, mono = px => MONO[px] || (MONO[px] = `700 ${px}px "JetBrains Mono", ui-monospace, monospace`);
@@ -113,10 +104,6 @@ export function drawShimmer(g, R, o) {
       g.fillRect(q(X) - step / 2, q(Y) - step / 2, step, step); } }
   g.restore();
 }
-// ---- the phone's jolts (Nov 3: James's phone glitching because he's in it) — the same purples, the same pixel stepping ----
-// the spark: a pixel-stepped zigzag bolt from `from` to `to` ([x, y] px) — a lilac rim, a #9a52ff glow, a magenta core, white-hot
-// in the middle when k is high (the hit). o: { t, u (px per world unit), k (0..1 how bright), seed, amp (how far it zigzags, units),
-// n (how many kinks) }. It re-kinks 30 times a second, like his glitch steps.
 export function drawSpark(g, from, to, o) {
   const { t, u, k = 1, seed = 0, amp = 0.35, n = 7 } = o; if (k <= 0) return;
   const step = Math.max(3, Math.round(0.1 * u)), q = v => Math.round(v / step) * step, f = Math.floor(t * 30), dx = to[0] - from[0], dy = to[1] - from[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;

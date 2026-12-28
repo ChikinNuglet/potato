@@ -1,5 +1,4 @@
 {
- "made": "game/experiments/chikins-room/bake.mjs (the garage bake, any room; plain Node, 3 bands 610/550/465 nm) on game/experiments/chikins-room/room.mjs, 2026-11-29T01:00",
  "optics": "stock/optics.mjs",
  "packing": "per file: Uint16 half floats (low 4 mantissa bits dropped: 1.6 %; under 0.05 lux = 0), channel-planar [R..., G..., B...], delta-coded, deflate-raw",
  "units": "lux per band (bands weighted 0.2126/0.7152/0.0722 sum to lux); half floats, RGB; page: radiance = albedo x sum(gain x E) / pi",

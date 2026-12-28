@@ -25,11 +25,6 @@ h0ld—¦0xB00_7¦[ENETDOWN]¦0xB00_7¦0xB00_7¦EAGAIN?!¦ERR:418¦[EOVERFLOW]¦
 0xB00_7¦#//?!¦#//?!¦0xBABE~¦[HTTP_404]¦%_?!%¦#//?!¦!?%~¦<HTTP 503?>¦zzk—tk¦
 Mature algorithms in your area.¦CL0SE_popup//0PEN_popup_418¦h@ndsh—
 ░▒▓█ */
-// bubbles.mjs: the tank's air stone, heard (Claude Opus, Nov 28 2026; D-20261128-60: "water in the fish tank", made by the studio's physics).
-// Each bubble pinching off the air stone rings once at its MINNAERT frequency (the shelf's sound.mjs bubble(): f = sqrt(3 gamma p / rho) / (2 pi a),
-// p = the water's pressure at its depth), decaying with the bubble's damping (delta 0.05: thermal + radiation + viscous, the shelf's value).
-// The bubbles come as a Poisson stream at the pump's rate (the tank crew's numbers: 1 mm bubbles GUESS, ~2000 a second from the pump's flow GUESS),
-// each radius spread +-15 % (OURS: an air stone's pores aren't all one size). Loudness: what crosses the water surface into the room (~ -30 dB, see below). Played as a 4 s buffer looped, started on the visitor's press.
 import * as S from './lib/sound.mjs';
 export function bubbles({ radius = 1e-3, rate = 2000, depth = 0.23, seconds = 4, level = 0.06, seed = 5 } = {}) {
   const sr = S.SR || 48000, n = Math.round(seconds * sr), buf = new Float32Array(n), rnd = S.rng(seed);
@@ -37,9 +32,6 @@ export function bubbles({ radius = 1e-3, rate = 2000, depth = 0.23, seconds = 4,
     const a = radius * (0.85 + 0.3 * rnd()), { f, delta } = S.bubble({ a, depth: depth * rnd() }), k = Math.PI * f * delta, w = 2 * Math.PI * f, A = level * (0.5 + rnd()) * (radius / a);
     const i0 = Math.floor(t * sr), len = Math.min(n - i0, Math.ceil(5 / k * sr));
     for (let i = 0; i < len; i++) { const tt = i / sr; buf[(i0 + i) % n] += A * Math.exp(-k * tt) * Math.sin(w * tt); } }
-  // (FIXED Nov 28 after Chikin: "there is a horrible hissing noise when i click on the fishtank": the buffer was normalised up to near full
-  // scale. Wrong physics: the bubbles ring UNDER water, and sound crossing water -> air keeps only ~4 Z_air / Z_water of its intensity
-  // (415 / 1.48e6 Rayl: about -29.5 dB; the glass walls take more). So: no normalising up, and the room hears it ~30 dB down.)
   const WATER_TO_AIR = Math.sqrt(4 * 415 / 1.48e6);   // pressure ratio for that intensity loss
   let mx = 0; for (const v of buf) mx = Math.max(mx, Math.abs(v)); const g = WATER_TO_AIR * (mx > 1 ? 1 / mx : 1); for (let i = 0; i < n; i++) buf[i] *= g;
   const spk = S.createSpeaker({ sr }); let src = null;

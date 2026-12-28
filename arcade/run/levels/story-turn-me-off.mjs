@@ -26,21 +26,10 @@ h0ld—¦[EOVERFLOW]¦EHOSTUNREACH?¦[ENOMEM]¦EBUSY_?¦ATTITUDE_CHECKSUM?!¦%%/
 h0ld—¦0xAC1D?!¦__%__¦^^::#¦!?%~¦ERR:418¦::?!::¦<HTTP 503?>¦::?!::¦::?!::¦#//?!¦ERR:418¦^^::#¦
 look—ook…¦recov%r¦ECONNRESET…¦so—so_7
 ░▒▓█ */
-// The music video for Turn Me Off — the toy room at bedtime (Chikin, Nov 1). One place, seen low like a little stage set: the
-// back wall is the story (the DOOR on the left with its line of hall light, the WINDOW in the middle — the clock of the whole
-// song: moon, cloud, the night racing, the blue hour, the sunrise — the DRESSER on the right with the alarm-clock radio's red
-// digits and the CAMERA with its red dot; shelves, glow stars, the fish tank with the tiny sub where No Answer ended, the
-// crown night-light in the socket), the rug is where he plays (the bed's foot front left, the toy chest front right, dark
-// pools by both; the ten toys and gadgets). Only the light changes. Nobody is ever shown: the door is light and a shadow.
-// House style: thick dark ink, flat fills, one cel band, slightly crooked. Purple only on him and the things he's infected.
-// Music first: the stars twinkle on the hats, the toys' little lights tick on the kicks, the glows breathe with the bass, the
-// under-door line flares on the snares and grows through every build; every drop has its set-up (see the level's beat sheet).
-// The rules: run/modes/turn-me-off.mjs. In front of him (overFX): the light on him, the infect rings, the cue ring, the
-// letterbox, the asides, the score, the card.
 import { W, H, clamp, ease, rnd, span, fade } from '../story.mjs';
 import { SCR, VW, VH, SKIRT, DARK, BOOK, CAMPOS, G, TMO, prep, beamsAt, camState, camAngle, inDark, cutAt, finalScore } from '../modes/turn-me-off.mjs';
 import { SFX } from '../../play/sfx.mjs';
-const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();   // NO WHITE LINES (Nov 5, D-20261105-09): the white sticker borders are off; ?border=1 shows the old ones to compare
+const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();
 
 const U = W / VW, sx = x => (x - SCR.x0) * U, sy = y => (SCR.y1 - y) * U;
 const INK = '#120a05', GOLD = '#ffd27a', AMBER = '#ffb347', CREAM = '#f3ead6', RED = '#ff3b30', PURP = '#9a52ff', MAG = '#e03ccf', DPURP = '#7b3cf2', LILAC = '#c9a7ff', GREEN = '#4dff9a';
@@ -52,7 +41,6 @@ const CAMPX = { x: 905, y: 150 }, RADIO = { x0: 756, x1: 852, y0: 126, y1: 170 }
 let Pp = null, M = null, ORDER = null;
 const BEDX = 156, BEDTOP = 348, HEM = 404;              // the bed (front left, raised on its frame: the dark gap under it is the hiding place)
 
-// ---------------- little drawing kit (Vega's sticker style) ----------------
 function ink(ctx, lw = 3.5) { ctx.lineWidth = lw; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
 function poly(ctx, pts) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); }
 function rr(ctx, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
@@ -145,7 +133,6 @@ function base() {
   box(ctx, RADIO.x0, RADIO.y0, RADIO.x1 - RADIO.x0, RADIO.y1 - RADIO.y0, '#c8322c', 7, 3.5, 0.15); rr(ctx, RADIO.x0 + 8, RADIO.y0 + 8, 58, 22, 3); ctx.fillStyle = '#140808'; ctx.fill(); ink(ctx, 2);
   for (let i = 0; i < 3; i++) dot(ctx, RADIO.x0 + 76 + (i % 2) * 8, RADIO.y0 + 12 + i * 9, 2.4, '#3a1210');   // the speaker grille
   box(ctx, 880, 136, 46, 34, '#e8e6e0', 6, 3, 0.18); dot(ctx, 896, 152, 10, '#2a2a33'); ctx.beginPath(); ctx.arc(896, 152, 10, 0, 7); ink(ctx, 2.5); dot(ctx, 893, 149, 3, '#9ab'); box(ctx, 897, 170, 12, 6, '#bbb', 1, 2, 0);
-  // the cables down the dresser (radio, camera) to the rug — no plugs anywhere (Chikin: "the plug can go away")
   ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(RADIO.x0 + 6, RADIO.y1 - 4); ctx.quadraticCurveTo(724, 230, sx(7.1) + 14, sy(2.42) - 16); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(926, 166); ctx.quadraticCurveTo(958, 240, sx(8.45) + 18, sy(2.32) - 14); ctx.stroke();
   // the bed (front left, raised on its frame; the dark gap under it) and the toy chest (front right)

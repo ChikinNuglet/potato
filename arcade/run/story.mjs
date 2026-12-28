@@ -25,11 +25,6 @@ h0ld—¦[EOVERFLOW]¦EHOSTUNREACH?¦[ENOMEM]¦EBUSY_?¦ATTITUDE_CHECKSUM?!¦:_:
 ERR:418¦%_?!%¦#//?!¦[HTTP_404]¦%_?!%¦@#/_¦__%__¦!?%~¦__%__¦[HTTP_404]¦fine—ine#¦ret_r_y¦0x00__?¦
 rout—e?
 ░▒▓█ */
-// story.mjs — the song's music video, playing behind the course. Chikin: "the unwritten goal of the game would be to see a
-// music video without dying". One screen-sized canvas that rides with the camera (it turns with it on vertical levels);
-// each level hands in story(ctx, env) and draws its scenes in screen pixels (960 x 540), keyed to song time.
-// No Potato stickers in here (Chikin: confusing): the only Potato is the one you play. The story is told in light, the
-// world, and text-as-art (Major Mono, glitching in, never a sing-along).
 import * as T from '../play/vendor/three.module.js';
 import { BLANK_Q } from './blank.mjs';   // (the clean-slate run: no achievement toasts)
 
@@ -161,8 +156,6 @@ export function createOverlay(world, cam, C) {
   lines.forEach((L, i) => { L.next = lines[i + 1] ? lines[i + 1].t0 : Infinity; });
   const GW = (window.POTATO_GLITCH_WORDS || []).filter(w => !/\s/.test(w) && w.length <= 14);
   const font = s => `400 ${s}px "Major Mono Display", ui-monospace, monospace`;
-  // the videos' glitch text (Chikin: "a few different text plus his glitch speech mixed before it lands on the lyrics"):
-  // each word flickers through his glitch language, other faces and binary, then lands in the logo font
   const ALT = [s => `400 ${s * 0.82}px Bungee, Impact, sans-serif`, s => `400 ${s * 0.8}px "Rubik Mono One", Impact, sans-serif`, s => `700 ${s * 0.9}px "JetBrains Mono", ui-monospace, monospace`];
   const GCOL = TH.lyricGcol || ['#eafff1', '#ff2bd6', '#4dff9a', '#00e5ff'], LSPLIT = TH.lyricSplit || SPLIT;   // (theme.lyricGcol / lyricSplit: a level whose purple is only his glitch — Thursday)
   const LAND = 0.26;                                  // seconds from the word's tap to it landing on the lyric

@@ -149,7 +149,6 @@ export const modeView = ({ T, world, C, cam, base }) => {
     x.strokeStyle = 'rgba(120,140,200,.08)'; x.lineWidth = 2; for (let i = -h; i < w + h; i += 14) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + h * 0.5, h); x.stroke(); } });
   shadeTex.wrapS = T.RepeatWrapping;
   const duskTex = cv(128, 8, (x, w, h) => { const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, 'rgba(3,4,10,0)'); g.addColorStop(1, 'rgba(3,4,10,0.9)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
-  // his shadow: the silhouette of him, ink, a cold rim, and his skeptical eyes still in it (Vega's canon face)
   const shTex = [], shCv = [];
   for (const hat of [false, true]) { const c = document.createElement('canvas'); c.width = 256; c.height = 300; shCv.push(c); const tx = new T.CanvasTexture(c); tx.colorSpace = T.NoColorSpace; shTex.push(tx); }
   function drawShadow(x, hat, eyes) {

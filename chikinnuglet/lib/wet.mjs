@@ -25,9 +25,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xB0
 #//?!¦ERR:418¦ERR:418¦#:#?!¦[HTTP_404]¦0xBABE~¦^^::#¦EARN_6_FIGUR3S__compute_NOT_F0UND¦hmm_0x¦
 cycl_e//¦dec0d—
 ░▒▓█ */
-// wet.mjs: THINGS GETTING WET, on Studio 56's shelf (team The Wringer, seat 1 the builder, Nov 21 2026; GENERIC, reuse anywhere).
-// ChikinNuglet, Nov 20 night: "lets have them work on that, on breaking, on wet, on wind, on ground, and on sound".
-//
 // Water was on the shelf (water.mjs) but nothing soaked it up. WETNESS is a property a thing CARRIES: one dial per thing, 0 (dry) .. 1
 // (soaked: as much as that material really holds). From the dial and the material's looked-up numbers (ABSORB below) come:
 //   weight     water held = holds (g water per g dry) x dial x dry weight          a towel at 1 weighs about four times its dry self
@@ -42,9 +39,6 @@ cycl_e//¦dec0d—
 //   soak(world, towel, 1);                          // now it carries its real weight of water (and the air treats it as heavy)
 //   const st = { kgDry: towel.kg, kgWater: towel.kg * 3.0, area: 2 * 0.98 }; dryStep(st, 60, { T: 20, RH: 0.5, v: 0 });   // a minute on the line
 //
-// THE CONTROL (rule 14): modelling clay. Roma Plastilina is oil-and-wax based: it does not take water up (holds 0), so soak() leaves its
-// weight, colour (a surface film only, see 'film') and dent exactly where they were. Every test sets a dry copy and the clay beside the wet one.
-// Every number says where it came from; 'estimate' means NOT looked up to a source (logged with tools/gaps.py).
 
 const G = 9.81, RHO_W = 998.2, MU_W = 1.002e-3;   // water at 20 C (water.mjs WATER)
 
@@ -120,7 +114,6 @@ export function soak(world, thing, w = 1, name = thing.material) {
 /** The body's real mass now, from the engine (pinned points left out: they carry no mass in the engine). */
 export function bodyKg(world, thing) { const b = thing.body; let m = 0; for (let i = 0; i < b.n; i++) { const wi = world.w[b.p0 + i]; if (wi > 0) m += 1 / wi; } return m; }
 
-// ---- WOOD: swelling across the grain (Wood Handbook method: change = DCC x change in MC, only below the fibre saturation point) ----
 export function swell(name, size, mcFrom, mcTo) { const a = ABSORB[name]; const f = Math.min(mcTo, a.fsp), s = Math.min(mcFrom, a.fsp), d = (f - s) * 100;
   return { T: size.T * a.dcc.T * d, R: size.R * a.dcc.R * d }; }
 
@@ -128,7 +121,7 @@ export function swell(name, size, mcFrom, mcTo) { const a = ABSORB[name]; const 
 //   h(x, t) = sqrt(mu x / (rho g t)): x metres below where the water starts running, t seconds since it stopped coming. Minus what has evaporated.
 //   flux off the bottom edge q = rho g h^3 / (3 mu) (m3 per s per m of edge): that is what drips off.
 export function film(x, t, env = {}) { const h0 = Math.sqrt(MU_W * Math.max(1e-6, x) / (RHO_W * G * Math.max(1e-3, t))), gone = evaporation(env) / RHO_W * t; return Math.max(0, h0 - gone); }
-export function filmFlux(x, t, env = {}) { const h = film(x, t, env); return h <= WET_LOOK ? 0 : RHO_W * G * h ** 3 / (3 * MU_W); }   // (Nov 21 round 2: was without evaporation, so a dry-looking Potato still 'dripped' 52 a minute)
+export function filmFlux(x, t, env = {}) { const h = film(x, t, env); return h <= WET_LOOK ? 0 : RHO_W * G * h ** 3 / (3 * MU_W); }
 export const WET_LOOK = 2e-6;   // m: a film thinner than ~2 um no longer reads as wet (ESTIMATE: about where the sheen breaks into patches)
 
 // ---- PAPER: wet fibres let go (strength), grow (cockle) and go limp ----
@@ -161,8 +154,6 @@ export function wetLinks(world, tg, name, wetAt) { const x = world.x, wl = new F
 export const WET_MARKS = { dry: { at: 0 }, damp: { at: 0.18, note: 'spun in a machine (cloth: 53% left of a towel\'s 300% = 0.18)' }, wet: { at: 0.5, note: 'wrung by hand (ESTIMATE)' }, soaked: { at: 1, note: 'pulled out of a bucket and let stop running' } };
 export const wetDial = d => typeof d === 'string' ? WET_MARKS[d].at : Math.max(0, Math.min(1, d));
 
-// ---- A LIMP STRIP held out level by one end: the droop, solved by energy (bending + weight) so it still works when a wet strip hangs nearly straight
-// down (the bindery's elasticaDroop fixed-point stops converging below ~1/10 of dry paper's stiffness: found Nov 21). Same physics, a sturdier solver.
 export function limpDroop(L, wPerM, B, n = 80, iters = 300000, shape = false) { const ds = L / n, th = new Float64Array(n + 1), gr = new Float64Array(n + 1);
   const kb = B / ds, step = 0.4 / (4 * kb + wPerM * L * ds);
   for (let it = 0; it < iters; it++) { let tail = 0;

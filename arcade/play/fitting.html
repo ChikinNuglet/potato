@@ -85,9 +85,6 @@ import { loadOutfit } from './outfits3d.mjs';
 import { createGlitchFX } from './glitchfx.mjs';
 import { initSfx, SFX } from './sfx.mjs';
 
-// THE MASTER LIBRARY (Chikin, Nov 5: "make the one i get a master library that allows me to see all of his costumes we create,
-// including all costumes created for agents"): his game looks (wardrobe.json) + every agent's costume (agent-costumes/library.json,
-// added each night, D-20261105-04). The Star Wars / ARC costumes are NOT here: they live in separate-costumes/, never with the game.
 const getJSON = u => fetch(u, { cache: 'no-store' }).then(r => r.json()).catch(() => ({}));
 const [WR, AG] = await Promise.all([getJSON('./wardrobe.json'), getJSON('./agent-costumes/library.json')]);
 const LOOKS = [{ key: '', label: 'just potato', src: 'game' },

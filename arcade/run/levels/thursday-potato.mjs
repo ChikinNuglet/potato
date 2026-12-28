@@ -26,63 +26,6 @@ ATTITUDE_CHECKSUM?!¦%%/?!¦EINVAL…¦[ENOMEM]¦EHOSTUNREACH?¦0xBABE~¦EHOSTUN
 h0ld—¦!?%~¦[HTTP_404]¦^^::#¦ERR:418¦::?!::¦::?!::¦<HTTP 503?>¦@#/_¦0xAC1D?!¦^^::#¦@#/_¦
 <HTTP 503?>¦Limited offer: premium audacity, zero accountability.¦101_?!¦l0ok…k¦f1n—e
 ░▒▓█ */
-// THURSDAY POTATO — minute one. Song 1 of 10, the tutorial for the whole album. Plan: game/stories/thursday-potato.md (its
-// "Album pass" wins) + stories/ALBUM.md §5/6/8. Chikin: "thursday potato's visualizer has like his thoughts loading, thats what
-// this level is, potato loading in for the first time on thursday, its minute one".
-// THE ONE PLACE: the inside of his head while it boots. Dark digital space, falling binary in three layers of depth, inked
-// wires carrying pulses of thought on the real kicks, his name in bulbs in the sky. The camera stays at his level and never
-// cuts away; the space fills up round him: black → booted → his name → warm → nearly wiped → rebooted → fully loaded → the door.
-// Bare Potato all song. Purple = his glitch only (the wires and rain flash purple when HE glitches: a colour flash, nothing tears).
-// Every big moment sits on the FIRST REAL KICK after a drop (play/songs/thursday-potato.music.json), never on the grid.
-//
-// BEAT SHEET (time · music / lyric · what happens) — presses are ON the word: every obstacle is placed so the ideal press is
-// the sung word itself (LEAD below), so "on the beat" means "on the word".
-//   0.0–4.4   pad                 CUT C1 birth: black, a cursor, the 404's 0; it breaks into his purple glitch words with green
-//                                 flecks that swirl into his outline; 4.4 one violent glitch and he's there, eyes shut → open
-//   4.4–9.9   pad, soft hits      TEACH, nothing can hurt: he waddles along one glowing wire, potato.exe boot bar over him.
-//                                 5.91 a block + a spark (hop) · 7.21 a frozen spinner (duck) · 8.52 a thin binary wall (glitch);
-//                                 the boot log asks as each comes (> legs?) and answers what he really did (> legs... ok / retry);
-//                                 a bumped one asks again before the next of its kind
-//   9.9–10.46 dead silence        the bar hangs at 99%; the last 1% slides at him as a binary wall; the cue ring ticks 3 times
-//  10.46      THE DROP            LOADED: the wall shatters into the first falling binary; the wire widens into the memory-block
-//                                 floor; he runs. Glitched on the kick = the cue PERFECT/GOOD, the burst twice as big (+500)
-//  11.78/13.07 · 14.40/15.71 · 17.01/18.31   TEACH: two of each (block, spinner, wall), the first of each soft
-//  18.8–22.0  the beat cuts out   CALM: "Yeah" (19.48) — every wire pulses out from him at once; camera eases in
-//  22.1–38.1  verse 1             one thing a bar: loud ↑ · star ↓ · crowd ↑ · forget ␣ · bite ↑ · THURSDAY: the floor steps up
-//                                 (THU on its face; > thursday. obviously.) · 30.72 mascot / 32.44 toy: grey dashed outlines try to
-//                                 load on him and stall (> not loading that.) · I ↑ · TRACK: the first hole · joy ↑ · DROP: a
-//                                 thought falls out of the sky a bar early (34.6) and lands as a wall · tight ↑. Every line hangs a
-//                                 thought card in the sky; every clear throws a spark up into it
-//  38.1–42.97 the hush → SLAM 41.77   CUT C2 Compiling (control taken 38.25, after "tight"): the cards swirl, six dim letters on "Potato" (41.02), POTATO in bulbs on
-//                                 the slam, the sign lifts him on "name" (42.34), sets him down on the 42.97 kick (on a raised stage)
-//  43–50.6    chorus 1            jumps light rows of bulbs · GAME: the first gold pad (45.04 — ↑ on the word fires it: double points
-//                                 + bulbs; no press, it still fires) · 46.34 "blink": blackout ·
-//                                 GONE?: glitch on the word and he vanishes until "nah" (47.28) · Thursday ↑ · Potato ↓
-//  50.3       "crystal clear"     the blur goes, everything snaps into focus, the floor drops back
-//  51.1–61.1  verse 2             a tin forms in the sky, sparks stream in, it drops onto the course (54.6): file ledge · tin ↑
-//                                 (a block) · own ↓ · IN: glitch the tin open (56.0) and on the 56.02 kick the whole space turns warm ·
-//                                 THIN: hole · fold ␣ · mic ↓ · bet ↑
-//  60.75–63.74 build → kick 62.65 pulses race to a stage, a spotlight swings in and slams onto it; STAGE: step up
-//  64–69      the hardest so far  CAGE: binary bars ␣ · down · HIGH ledge · NEVER: hole (nothing to duck — he never aims down)
-//  69.18–72   KING pad, the camera rises; 71.6 "crown": a crown of bulbs on his name
-//  72–80.2    bridge              a blue-grey selection greys his name letter by letter, the 404 dots fade up, "> clearing cache…
-//                                 potato.exe? y/n"; the floor goes (75.14); file steps on the bridge's hits 75.07/75.70/76.37/77.01 (press on the hit) and
-//                                 relight P-O-T-A; 78.0 bass: the top step slams; spud ↑; the selection's edge sweeps at him (79.6),
-//                                 purple flecks on him, the cue ring
-//  80.22      "spark"             glitch through the selection's edge: his glitch types "n." (+1000). A miss never kills
-//  80.62–84.71 CUT C3 Reboot (control taken from 80.75)     purple takes the wires and rain for one beat; 80.92 a ring burns the selection away; 82.15/
-//                                 82.25/82.6 the letters relight, crown last; 83.51 slam: everything warm (the near rain held
-//                                 back, still green); 84.06 "name" lifts him; > reboot. louder.
-//  84.71–92.4 chorus 2 (×1.08)    starch ↓ · GAME: hole · 88.06 blackout · GONE? vanish till "nah" · still ↑ · Thursday ↓ · Potato ↑
-//  92.65      outro drop          LOAD COMPLETE stamps across the sky (true: every line sung). Nothing can kill him from here.
-//                                 Gold bonus blocks on the hits (93.95, 96.56, 97.76)
-//  95.75–98.7 the break           rain slows, wires hum, speed 0.6; 98.7 everything black but him
-//  99.16      THE SLAM            the ending: the held-back near rain turns gold, the whole space lit for the first time, he dances;
-//                                 103.09 the rain parts, a seam of light; 104.1 the door swings open and pumps on every kick;
-//                                 104.75 he turns, side-eye, "> minute one. clean, on purpose."; white on the last note.
-// Lines in Potato's voice are DRAFT (stories/words/POTATO-LINES.md): they live in story-thursday-potato.mjs, marked.
-// Decisions Chikin hasn't answered (kept easy to change): retries restart at the section you died in (RETRY below; the first
-// stretch restarts at 8.0 with the boot wall); the boot log's three teaching lines stay (world text).
 import { parseWords } from './kit.mjs';
 import { story, setSong, setCourse, thuView, zoomAt } from './story-thursday-potato.mjs';
 export { parseWords };
@@ -143,7 +86,6 @@ const retryAt = t => { const tt = Math.max(0, t - 1.5); let r = 8.0; for (const 
 // the beams (0..1 of four), his halo
 const LIGHTS = [[0, 0], [10.46, 0.25], [19.48, 0.5], [28.32, 0.75], [41.77, 1], [46.34, 0], [46.8, 1], [50.3, 0.75], [62.65, 1], [72.0, 0.25],
   [75.3, 0], [80.92, 1], [88.06, 0], [88.5, 1], [95.75, 0.5], [98.7, 0], [99.16, 1]];
-// his face on the song's moments (Vega's 12)
 const FACES = [[4.42, 'sleepy', 0.55], [4.97, 'skeptical', 1.4], [10.46, 'wide', 0.6], [19.48, 'smirk', 1.0], [28.6, 'skeptical', 1.4], [30.72, 'question', 0.8],
   [31.5, 'skeptical', 1.0], [32.44, 'angry', 0.6], [41.77, 'laugh', 1.2], [47.28, 'smirk', 0.8], [50.3, 'smirk', 0.8], [56.02, 'wide', 0.9], [62.65, 'smirk', 1.0],
   [69.18, 'laugh', 1.0], [72.4, 'question', 1.2], [75.3, 'shock', 0.6], [76.9, 'angry', 1.0], [80.22, 'angry', 0.6], [80.92, 'scream', 0.7], [83.51, 'laugh', 1.2],
@@ -282,8 +224,7 @@ export function build(words, map, viz) {
   return {
     speed: 8, coyote: 0.09, jumpBuffer: 0.12, streakRefill: 8, landBoost: true, hopBeats: HOPB, glitchFor: GLF, duckFor: DUCKF, glitchReach: 2.6, padPress: 0.35, padH: 2.2, chargeBeats: 2,   // (the glitch comes back on the next 2-beat line, not the next bar: a late glitch on a soft wall can't steal the next real one)
     fxQuiet: (t, s) => VAN.some(([a, b]) => s.glitchAt != null && s.glitchAt > a - 0.32 && s.glitchAt < a + 0.15 && t >= s.glitchAt && t < b),   // (the vanish on "gone?": no glitch-word burst, just absence)
-    story, costume: null, modeView: thuView, zoomAt, codeUntil: 41.15,   // he's code (the binary skin) until "Potato, baby": then his own skin floods in (Chikin: "it starts in binary, because hes just code")
-                             // bare Potato all song (Chikin); thuView draws the foreground (asides, cue ring, holes, the wire)
+    story, costume: null, modeView: thuView, zoomAt, codeUntil: 41.15,
     lights: t => at(LIGHTS, t), faces: FACES, onStep, softCuts: true,
     csLift: t => { for (const [a, b] of [[42.34, 42.97], [84.06, 84.71]]) if (t >= a && t < b) return 1.25 * Math.sin(Math.PI * Math.min(1, (t - a) / (b - a)) ** 0.6); return 0; },   // the sign lifts him on "name"
     hideAt: (t, s) => (t < 4.4 && !(s.sc && s.sc.from >= 1)) || t > END - 0.12 || VAN.some(([a, b]) => s.glitchAt != null && s.glitchAt > a - 0.32 && s.glitchAt < a + 0.15 && t >= s.glitchAt && t < b),

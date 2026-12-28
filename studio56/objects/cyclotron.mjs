@@ -25,16 +25,6 @@ EFAULT//¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hm
 EIO::?¦0xBABE~¦h0ld—¦<HTTP 503?>¦#:#?!¦0xB00_7¦@_@?!¦#:#?!¦0xB00_7¦ERR:418¦^^::#¦[HTTP_404]¦
 ERR:418¦!?%~¦0xBABE~¦h0ld—¦g0t_it?¦42//0¦un1nstall_sh@me_step_3_FAILED
 ░▒▓█ */
-// cyclotron.mjs: THE FIRST CYCLOTRON for Studio 56's hall (team The Lorentz Spiral, Nov 28 2026; game/experiments/studio56-room/cyclotron/
-// STUDIO-CHECK.md + DONE.md). Chikin: "Cyclotron: on a pedestal next to the wormhole." / "Sound in Studio 56: all made by the studio's own
-// physics, like ... the cyclotron's buzz."
-// Lawrence & Livingston's 1931 machine at real size: a 4.5 in brass vacuum chamber, two copper dees inside, between the round poles of a steel
-// C-magnet with two copper coils, a pump line and the oscillator's lead. Sizes and weights: cyclotron/spec.json (make.mjs, from the shelf).
-// THE SPIRAL is the studio's own run RE-RUN here, live, when the hall opens: charges.mjs (copied unchanged into cyclotron/lib/), H2+ in 1.3 T,
-// 1,000 V across a 1 mm gap, 4,000 Boris steps a turn, stopped at the 4.45 cm collector by the ruler (game/experiments/cyclotron/run-3b.mjs).
-// Shown one turn every 0.5 s (~5 million times slower than real). The line's brightness is DRAWN (a real beam is invisible): OURS, said.
-// THE CUTAWAY: a 120 deg wedge of the top half facing you is left out so you can see in. OURS, said; the real magnet is whole.
-// THE BUZZ: sound.mjs (copied unchanged) mainsHum: the oscillator supply's 120 Hz magnetostriction hum, started only by your first press.
 import * as Q from './cyclotron/lib/charges.mjs';
 import * as S from './cyclotron/lib/sound.mjs';
 
@@ -45,7 +35,6 @@ export async function build({ T, thing, hall, renderer, scene, camera, spot }) {
   const G = spec.geom, L = spec.look, g = new T.Group(); g.name = 'cyclotron';
   const M = new T.Group(); M.position.z = 0.03; g.add(M);   // the machine, nudged so it sits in the middle of the pedestal
 
-  // the hall as the metal sees it (the coil crew's way: one cube capture at the spot before the object is in the scene; OURS)
   let env = null;
   try { const at = new T.Vector3(...spot.at); at.y += G.midY;
     const rt = new T.WebGLCubeRenderTarget(128, { type: T.HalfFloatType }), cam = new T.CubeCamera(0.01, 30, rt); cam.position.copy(at); cam.update(renderer, scene);
@@ -110,7 +99,6 @@ export async function build({ T, thing, hall, renderer, scene, camera, spot }) {
   const sp = new T.Mesh(new T.BoxGeometry(BK.h, BK.thick, 0.0015), cloth); sp.position.set(0, BK.thick / 2, BK.w / 2 + 0.00075); book.add(sp);
   g.add(book); const bookMeshes = new Set(); book.traverse(m => { if (m.isMesh) bookMeshes.add(m); });
 
-  // ---- THE RUN, live: charges.mjs unchanged, run-3b.mjs's settings and its collector rule ----
   const R = spec.run, f = Q.cycFreq(R.kind, R.B), Tc = 1 / f, dt = Tc / R.stepsPerTurn, Bf = Q.uniformB(R.B), Ef = Q.gapField({ volts: R.volts, gap: R.gap, hz: f });
   const Rc = R.collector_cm / 100, every = 20, pos = [], keV = [], halfAt = [];
   { const p = Q.particle(R.kind); let tt = 0, inGap = true, exits = [], k = 0, done = false; const t0 = performance.now();

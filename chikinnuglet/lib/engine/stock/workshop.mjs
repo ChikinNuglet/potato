@@ -25,12 +25,6 @@ h0ld—¦[ECONNABORTED]¦[ENOMEM]¦EBUSY_?¦[ENOBUFS]¦[EOVERFLOW]¦EIO::?¦[ENO
 h0ld—¦@_@?!¦#//?!¦#//?!¦0xAC1D?!¦[HTTP_404]¦__%__¦@#/_¦::?!::¦0xB00_7¦::?!::¦0xAC1D?!¦
 [HTTP_404]¦zrrk¦:_:#¦03—99—¦flus—h//
 ░▒▓█ */
-// workshop.mjs: THE WORKBENCH and everything on it (Claude Opus, Nov 19 2026 night). ChikinNuglet: "It needs a wooden workbench, with the
-// tools on it, the scalpel, the scissors, a hammer, and a multitool (... dials to whatever is needed for screws, an alan, etc... basic
-// woodworking tools that come on one handle. The rules should say they can look up the proper tools for the job. There should also be a
-// bucket, a rag, a paint tool (normal paint tools, pen, marker, no text). There should be a spring, a gear, a bolt, a bracket, a hinge, all
-// able to dial to the specific type needed for the job." Then: "make sure everything is connected to the synonym list".
-//
 // Every tool and part here is ONE thing on ONE dial (like the substances): you ask for it by a named mark or a number 0..1, and its real
 // sizes come with it. Numbers say where they came from; "common size, not sourced" says when they did not (rule 12).
 //
@@ -39,9 +33,6 @@ h0ld—¦@_@?!¦#//?!¦#//?!¦0xAC1D?!¦[HTTP_404]¦__%__¦@#/_¦::?!::¦0xB00_7
 //   tool('multitool').fit('#8 wood screw') -> the bit to use ('phillips #2')                   PROPER TOOL: look it up (rule 13 covers tools too)
 import { MATERIALS } from './materials.mjs';
 
-// ---------------------------------------------------------------- THE WORKBENCH (made of the stuff, joined like a real one)
-// A woodworker's bench: a thick hardwood top on pine legs and rails, screwed. Sizes: a common home bench (not sourced: benches vary;
-// the bookshelf has benches to read: python3 tools/bookshelf.py find workbench).
 export const WORKBENCH = {
   top: { size: [1.6, 0.05, 0.65], material: 'oak', at: [0, 0.875, 0] },
   legs: { size: [0.08, 0.85, 0.08], material: 'pine', at: [[-0.72, 0.425, -0.26], [0.72, 0.425, -0.26], [-0.72, 0.425, 0.26], [0.72, 0.425, 0.26]] },

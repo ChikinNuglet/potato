@@ -25,11 +25,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xB0
 ::?!::¦@_@?!¦[HTTP_404]¦::?!::¦%_?!%¦[HTTP_404]¦[HTTP_404]¦%_?!%¦n0p%_[E_SYNC_LOST]¦
 R1CH_0VERN1GHT?!_results_im@ginary¦#~!?¦ANT1V1RUS_bec@me_V1RUS_0xFF
 ░▒▓█ */
-// paper.mjs — a PAPER WORLD for the brain: the real brain.mjs, the real clock, the real random streams, the real crowd.mjs,
-// but no model, no rig, no renderer and a body that is only a position on a line. It is what "simulate(seconds, seed, events)"
-// means on the board: ten minutes of his life in about a second, in Node, so twenty seeds can be counted.
-// It proves the DECIDING, not the moving. The bench (tools/life_bench.py) runs the same brain on the real engine.
-// Behaviour Designer (seat 4), Build round.
 import { createClock } from '../clock.mjs';
 import { createRng } from '../rng.mjs';
 import { createCrowd } from '../crowd.mjs';

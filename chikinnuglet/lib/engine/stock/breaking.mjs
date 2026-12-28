@@ -25,13 +25,6 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 ERR:418¦__%__¦#:#?!¦~//~¦^^::#¦@_@?!¦~//~¦<HTTP 503?>¦__%__¦@#/_¦::?!::¦^^::#¦s0r—t@¦
 Download confidence. No intelligence required.¦buff%ring¦#~!?
 ░▒▓█ */
-// breaking.mjs: SOLIDS THAT BREAK by their real numbers (Studio 56 shelf piece; team The Weak Joint, seat 1 the builder, Nov 21 2026).
-// GENERIC (reuse anywhere). Potato: "glass that shatters, brick that cracks, wood that snaps. only paper tears right now."
-//
-// The engine part is physics/src/rigid.mjs: rigid bodies that touch (team Face to Face) + WELDS that read their force and moment and break
-// when the stress on their cross-section passes the material's strength, + a PRESS (a testing machine's crosshead). This file is the shelf
-// front: real strengths in, things cut into pieces and welded back, a crack drawn where a weld let go.
-//
 //   import { breakWorld, BREAK } from './breaking.mjs';
 //   const B = breakWorld(world, { substeps: 20 });            // a Rigid with welds (jointIters 12) + the touch friction table
 //   B.floor('pine');
@@ -41,9 +34,6 @@ Download confidence. No intelligence required.¦buff%ring¦#~!?
 //   B.finish(); world.finalize(); ...; B.R.breaks (every break in order, why, stress)
 //   B.cracks()  -> what to draw: every broken weld as a line on its face (ink), by kind (glass / wood / mortar / brick)
 //
-// THE DIAL: the material (BREAK[name]: E, G, ft, fs, fc, mu, sourced). Second dial: how fine it is cut (segs, rings x spokes, bricks).
-// Predictions to check against (the real formulas): PREDICT.threePoint, PREDICT.paneLoad, PREDICT.paneEnergy, PREDICT.pierCrack, PREDICT.tip.
-// Explosions rule (D-20261121-02): this is only what happens to a thing when it is hit, loaded or tipped; nothing about making anything go off.
 
 import { Rigid } from '../physics/src/rigid.mjs';
 import { MATERIALS } from './materials.mjs';

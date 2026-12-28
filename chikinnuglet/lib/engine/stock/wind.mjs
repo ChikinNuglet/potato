@@ -25,10 +25,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦__%_
 0xBABE~¦::?!::¦@#/_¦0xB00_7¦@#/_¦__%__¦__%__¦@#/_¦88::13¦maybe—aybe%¦bzzrpt¦
 CL0SE_popup//0PEN_popup_418
 ░▒▓█ */
-// wind.mjs: WIND, Studio 56's dial for moving air (team The Windsock, seat 1 the builder, Nov 21 2026). GENERIC (reuse anywhere).
-// Potato: "air's on the shelf but it doesn't push anything. make cloth flap and trees sway. the weather gets crazier every house."
-// ChikinNuglet's weather idea: the game starts fun and nice and the weather gets crazier house by house (Ghost's hotel sits mid-storm).
-//
 // ONE DIAL: the Beaufort number, 0 calm .. 3 gentle breeze .. 5 fresh breeze .. 8 gale .. 10 storm .. 12 hurricane (fractions allowed).
 // Everything else comes from real air: the speed from the WMO formula, how it slows near the ground from the log law, its gusts from a
 // measured turbulence spectrum, and its PUSH from drag, F = 0.5 rho Cd A U^2. Nothing is pushed by a made-up number.
@@ -43,15 +39,12 @@ CL0SE_popup//0PEN_popup_418
 //   treeSway(tree({...}), 'storm')       // a moulded tree's sway (bend at the top over time) + bend(P, q) for its mesh
 //   rainIn(W, rain({...}))               // drops that catch the wind with their own lag;  crossWind(room, W) feeds a gas.mjs room
 //
-// NOT CHANGED: the engine (physics/src/world.mjs). windOn() replaces wind() on that one World object only (the instance), and sets each
-// cloth's aero number every frame. Sources: game/experiments/wind/RESEARCH.md. Test: stock/control/wind-test.mjs (clay control beside).
 
 import { MATERIALS } from './materials.mjs';
 
 export const RHO_AIR = 1.204;            // kg/m3, dry air at 20 C (the shelf's AIR.rho20 in gas.mjs)
-export const WIND_SOURCE = 'game/experiments/wind/RESEARCH.md';
+export const WIND_SOURCE = 'the studio wind notes';
 
-// ---- THE BEAUFORT SCALE (WMO; m/s bands from the MeteoSwiss WMO-based table, Nov 2023). Land signs paraphrased short. ----
 export const BEAUFORT = [
   { n: 0, name: 'calm', lo: 0.0, hi: 0.2, land: 'smoke rises straight up' },
   { n: 1, name: 'light air', lo: 0.3, hi: 1.5, land: 'smoke drifts; vanes do not turn' },
@@ -104,7 +97,7 @@ export const spectrum = (f, U, L) => { const x = f * L / U; return 6.8 * x / Mat
 export const peakGust = (U, I) => U * Math.sqrt(1 + 7 * I);
 
 // ---- DRAG ----
-/** drag coefficients (reference area = the face the wind sees). Sources in RESEARCH.md. */
+/** drag coefficients (reference area = the face the wind sees). */
 export const CD = {
   'flat plate': 1.17,       // square plate face-on (Hoerner, as quoted by Wikipedia and Engineering ToolBox; NASA's sheet says 1.28)
   cube: 1.05,               // face-on (Wikipedia's table; Engineering ToolBox lists 0.8: the sources disagree)
@@ -196,12 +189,6 @@ function seenArea(b, S, o, D) {
   return dot(ax) * s[1] * s[2] + dot(ay) * s[0] * s[2] + dot(az) * s[0] * s[1];
 }
 
-// ---- A TREE SWAYS ----
-// The moulded tree (tree.mjs) read as cantilevers of green wood (E, density from the shelf): the TRUNK carrying the whole crown, each LIMB
-// carrying its share, each BRANCH carrying its share. Each one's first sway frequency by Rayleigh's method with the static-deflection shape
-// phi = (xi^4 - 4 xi^3 + 6 xi^2) / 3 (within 0.3% of the textbook uniform-beam answer: tested). Its push: the drag on the leaves it carries,
-// 0.5 rho Cd A U^2 up to U_ref, then F ~ U^(2+V) as leaves streamline (Vogel's exponent V, "O(0.1-1)" across species; V = -0.6 and
-// U_ref 5 m/s are ESTIMATES). Damping ratio 8.6% in leaf, 3.9% bare (Jackson et al. 2019, Wytham Woods). Leaf mass from LAI (ESTIMATE 5).
 export const TREE_WIND = { lai: 5, Cd: CD.crown, Uref: 5, vogel: -0.6, zetaLeaf: 0.086, zetaBare: 0.039, leafFill: 0.5, source: WIND_SOURCE };
 const PHI = xi => (xi ** 4 - 4 * xi ** 3 + 6 * xi * xi) / 3;
 /** one tapered green-wood cantilever r0 -> r1 over L, extra mass kgTop spread over its outer `spread` share: { f, K, M } (Rayleigh, tip-normalised) */
@@ -211,10 +198,7 @@ export function cantilever(E, rho, r0, r1, L, kgOn = 0, spread = 0.5, n = 120) {
   return { K, M, f: Math.sqrt(K / M) / (2 * Math.PI) }; }
 /** the tree's mechanics: { H (its real top), D, f0, f0bare, parts: { trunk, limb, branch }, area, hc, leafKg, ... } */
 export function treeModel(t, o = {}) {
-  // the tree's wood as it grows (green): tree.mjs's species -> its green wood (MATERIALS['oak'] is seasoned oak and has no E)
   const woodName = o.wood || ({ oak: 'green oak', beech: 'green beech', ash: 'green ash' }[t.species]) || (MATERIALS[t.species] && MATERIALS[t.species].E ? t.species : 'green oak'), m = MATERIALS[woodName];
-  // o.radius: scale every skeleton radius (1 = as moulded). The Windsock found tree.mjs's trunk rule r = 0.022 H + 0.06 reads like a DIAMETER
-  // rule (a 12 m dial oak gets a 0.65 m trunk on an 8.4 m tree): radius 0.5 = that rule read as a diameter. Logged as a gap for tree.mjs.
   const rs = o.radius ?? 1, E = m.E, rho = m.density, sk = t.skeleton.map(s => ({ ...s, r0: s.r0 * rs, r1: s.r1 * rs })), tr = sk[0], P = t.leaves.P;
   let xmin = Infinity, xmax = -Infinity, zmin = Infinity, zmax = -Infinity, ytop = 0;
   for (const Q of [t.wood.P, P]) for (let i = 0; i < Q.length; i += 3) { ytop = Math.max(ytop, Q[i + 1]); if (Q[i + 1] < tr.L * 0.9) continue; xmin = Math.min(xmin, Q[i]); xmax = Math.max(xmax, Q[i]); zmin = Math.min(zmin, Q[i + 2]); zmax = Math.max(zmax, Q[i + 2]); }

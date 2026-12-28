@@ -27,35 +27,9 @@ __%__¦%_?!%¦#:#?!¦!?%~¦@_@?!¦%_?!%¦0xB00_7¦%_?!%¦%_?!%¦<HTTP 503?>¦<HT
 Earn six figures doing absolutely no computation.¦__%__¦
 Meet emotionally available error logs tonight.¦0k@—y
 ░▒▓█ */
-// modes/ghost-runner.mjs — Level 6 as a TRUE RUNNER (?ghost=runner; pass 2, team Read Receipts, Nov 5). Not the default Ghost until
-// Chikin says so. The plan: levels/ghost-runner/PLAN-v3.md · the rules + numbers: DESIGN-v3.md · the chat (the level AND the movie):
-// SCRIPT.md · the course: course-v3.json (made by course-gen-v3.mjs from SCRIPT.md; never hand-edited) · jokes: JOKES-v2.md.
-// Pass 1's mode (← → walking, Space meaning four things) is kept in levels/ghost-runner/round2-build/.
-//
-// THE RULES (pure, 120 Hz; the bot and fair.mjs run this same code). World units W (Potato is 1.25 W tall).
-//  · He RUNS RIGHT BY HIMSELF with the song (5.77 W/s: one beat = 3.53 W). ← → do nothing. ↑ jump · ↓ duck · Space = glitch.
-//  · His MARK is where the song is (course knots). Anything that stops him leaves him behind (lag); while behind he runs 1.35× until
-//    he's back on it. Lag is the only clock: the camera stays on the mark, so being late shows as him drifting left.
-//  · HUGE phones, docked edge to edge, one chat on screen: the phone he's in shows the live thread, the one ahead is asleep (its owner's
-//    lock screen + ONE banner: the newest text, the one he'll ride in), the one behind gets put down. Texts are one-way platforms; the
-//    stack rises like a real chat (the newest text lands at the bottom and he steps down onto it). The input bar is a floor.
-//  · SPACE (one rule): he goes purple for 0.45 s. While purple the glass between two phones, BLOCKED and falling texts pass through
-//    him, and a blue text with his crawl on it (James's, not Read yet) that he's standing on becomes his (the rewrite). One charge:
-//    it comes back when he lands from the air, when a rewrite lands (he eats James's text), or after 1.5 beats on the ground. A spent
-//    press does nothing (a grey fizz; mashing restarts the 1.5-beat clock). His rim shows it: bright purple charged, dim lilac spent.
-//    Anything shaking loose above him (a falling text, BLOCKED) gives him the charge for it 0.55 s before it falls (his rim lights).
-//  · THE DOOR: every phone's last text is its owner's, going out. Space as he reaches the wall = he rides it out: it's rewritten (if
-//    it's James's) AND he's through, and in the next phone the same text is the floor he lands on.
-//  · Only two ways to die (both squished): stuck too long, so the owner puts the phone down on him (its lock screen slides down 1 beat
-//    after the song has left it, over 1.5 beats) · a falling text / BLOCKED lands on him while he isn't purple.
-//    What only costs time: a wall without a glitch (held at the glass), typing dots not jumped (a stumble), a badge / sag / thrown text
-//    not ducked (knocked back). GRACE to 21.03: a wall pops him through after half a beat, nothing squishes. After a retry: 2.6 s safe.
-//  · Set pieces: the tip (41.84, James drops his phone on the sofa: he's carried, the screen auto-rotates and shoves him), two tippers
-//    (a phone hanging on a charger cable: Space at the wall on the word snaps it = GOOD; too early or never = it falls by itself, cracked,
-//    and he's late), the bus cascade (four phones going down), BLOCKED ×2, the dog phone that becomes Petunia, the ending.
 import * as G0 from './ghost-in-the-group-chat.mjs';
 import { drawShimmer } from './ghost-water.mjs';
-const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();   // NO WHITE LINES (Nov 5, D-20261105-09): the white sticker borders are off; ?border=1 shows the old ones to compare
+const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();
 const { SC } = G0;
 const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 const ease5 = x => { x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (x * 6 - 15) + 10); };
@@ -290,7 +264,6 @@ function startRunner(s, t, api) {
   if (t > 92.3) s.dogAt = s.dogAt ?? 0;
 }
 
-// ======== fair.mjs's look (def.fair): the things you meet, and the level's own timed checks on the demo's run ========
 export function fairThings(C) { const RP = prepR(C); return RP.hz.filter(h => h.kind !== 'stepup').map(h => ({ x0: RP.X0 + h.x - 0.5, t: h.t, what: `${h.kind}${h.what ? ' ' + h.what : ''}`, seenAt: h.appear }))
   .concat(RP.ph.slice(1).map(p => ({ x0: p.wx0, t: RP.ph[p.id - 1].tWall, what: `wall into #${p.id}`, seenAt: p.tDock ?? p.tArrive }))); }
 export function fairRunner(C, base) {
@@ -305,13 +278,6 @@ export function fairRunner(C, base) {
   return out;
 }
 
-// ======================================================================================================================================
-// THE LOOK (ART v2, lifted): HUGE sticker phones (ink, no white border since D-20261105-09, a flat case colour, a glint, side-button nubs) docked edge to edge in
-// the dark; inside the one he's in, the real iMessage thread (James blue on the right = his to glitch, everyone else grey on the left),
-// the owner's faint wallpaper, the group header (the OTHER people's avatars: + his purple one from 26.36), the input bar. The phone ahead
-// is asleep: its owner's lock screen and one banner. The phone behind gets its lock screen slid down. The seam where two phones meet is
-// his doorway (lilac). The dark between holds the lyrics. No labels on anything (Chikin, 9:08). Purple is only his.
-// ======================================================================================================================================
 const INK = '#120a05', WHITE = '#ffffff', PURP = ['#7b3cf2', '#9a52ff', '#e03ccf', '#c9a7ff'], RED = '#ff3b30', LILAC = '#c9a7ff';
 const OWN = { J: { c: '#3b7ee6', d: '#2a5fb4', ic: 'paw' }, S: { c: '#f0675a', d: '#c94a40', ic: 'heart' }, C: { c: '#e8b22c', d: '#b98a17', ic: 'bot' },
   M: { c: '#5fbf9f', d: '#3f977a', ic: 'daisy' }, E: { c: '#cfd3da', d: '#9aa0ab', ic: 'star' }, B: { c: '#6b7385', d: '#4c5363', ic: null }, T: { c: '#8a6bd6', d: '#6a4fb0', ic: null } };

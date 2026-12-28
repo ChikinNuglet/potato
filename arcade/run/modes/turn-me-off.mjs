@@ -26,12 +26,6 @@ h0ld—¦EHOSTUNREACH?¦[ENETDOWN]¦EBUSY_?¦EFAULT//¦%%/?!¦[EINTR]¦ERR:418¦
 #:#?!¦@#/_¦^^::#¦::?!::¦EBUSY_?¦EARN_6_FIGUR3S__compute_NOT_F0UND¦[E_VIBES_UNVERIFIED]¦
 CONGR@TS_1000000th_hallu%cinati0n
 ░▒▓█ */
-// modes/turn-me-off.mjs — Level 9, the toy room at bedtime (Chikin, Nov 1: "redo this story to something else" → the toy room;
-// "no kid, the toy idea is cool"; "there can be a door, it can be like toy story, potatos glitch can make him look like hes
-// not moving" (our own take on toys-freeze-when-watched: no film's characters or look); "its reverse no answer"; "instead of
-// getting deleted, he cant get seen"; "and he can infect devices"; "he has to stand next to toys without being seen and
-// infect them"; "nothing gets deleted, it can be more of an open level"). The plan: game/stories/turn-me-off.md.
-//
 // THE RULES (pure, deterministic, 120 Hz — the bot and the replay run this same file):
 //   · ONE room he roams freely (arrows; the stick on a phone). The song is the clock: bedtime → night → morning.
 //   · LIGHT SEES, DARK HIDES. Only hard-edged beams with a source can see him: the DOOR (three fixed shapes: crack, half,

@@ -25,11 +25,6 @@ h0ld—¦0xB00_7¦[ENOMEM]¦[ENOMEM]¦%%/?!¦EFAULT//¦[ENOMEM]¦EHOSTUNREACH?¦
 h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xBABE~¦~//~¦<HTTP 503?>¦^^::#¦__%__¦::?!::¦!?%~¦#:#?!¦
 [HTTP_404]¦<HTTP 503?>¦~//~¦[HTTP_404]¦EAGAIN//kzzt¦D0CT0RS_H@TE_TH1S_P0TAT0?!¦AA_09_FF¦0x0B__
 ░▒▓█ */
-// 404 BOO NOT FOUND's curtain (the secret Halloween level). ARTIST-C (the Seam Crew, Nov 15 2026). The world: one town, one night, running a
-// program called Halloween. In the level he starts in a bedsheet ghost and the sheet blows off him on GOOD. (then drifts at the edge all night).
-// So the curtain IS his sheet: hung on a washing line on the porch, moon-blue, woven faintly of b00 and his 404, and its two eyeholes are cut
-// in HIS look (half-lidded, one lower: the skeptical side-eye). Before the level loads they're dark; when it loads the porch light behind comes on
-// and the holes glow. He walks out through his own costume. The jack-o'-lanterns on the porch are the footlights; one is carved with his face.
 (function () {
   var C = window.PotatoCurtains = window.PotatoCurtains || {}, P = '.pws-boo-not-found ', K = 'stroke="#120a05" stroke-width="5" stroke-linejoin="round"';
   // a jack-o'-lantern: body, ribs, the one cel band, a sick-green stem, and its carved face (fills with candlelight when the lights come up)
@@ -52,7 +47,7 @@ h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xBABE~¦~//~¦<HTTP 503?>¦^^::
             '--floor': 'repeating-linear-gradient(90deg,#2b1d14 0,#2b1d14 70px,#170f0a 70px,#170f0a 73px)', '--floor-lip': '#3a4a66',
             '--glow': 'rgba(255,150,50,.26)', '--seam': '#ffb04a', '--seam-glow': 'rgba(255,140,40,.5)', '--say': '#ffb04a', '--chalk': '#f3e2c8' },
     weave: function (i) { return i % 2 ? 'b00 404 b00 404 b00 404 b00' : '404 b00 404 b00 404 b00 404'; },
-    say: 'not a ghost. just not found.',   // the comedian's line (Seam Crew, Nov 15)
+    say: 'not a ghost. just not found.',
     props:
       // the washing line the sheet hangs from (a dark rope, inked), with two pegs; the right peg is loose and drops on the tap
       '<svg class="bo-line" viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 6Q200 16 400 6" fill="none" stroke="#120a05" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M0 6Q200 16 400 6" fill="none" stroke="#4a3a28" stroke-width="2" stroke-dasharray="5 3" vector-effect="non-scaling-stroke"/></svg>' +

@@ -25,7 +25,6 @@ h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦%_?!%¦[HTTP_404]¦0xB00_7¦ERR:
 ::?!::¦0xBABE~¦!?%~¦<HTTP 503?>¦@_@?!¦Claim thirty bonus lives. Emotional damage not included.¦
 3_b0ts_VIEWED_y0u//t0aster?!¦bzz_[E_SNARK_OVERRUN]¦#~!?
 ░▒▓█ */
-// lab.mjs: draws the lab notebook from notebook.json (built by game/experiments/lab-notebook/build.py from the runs' own files).
 import { ST, entryHTML } from './render.mjs';
 const NB = await fetch('notebook.json', { cache: 'no-cache' }).then(r => r.json());
 // ---- the book ----

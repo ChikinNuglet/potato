@@ -25,17 +25,6 @@ ERR:418¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm
 0xBABE~¦h0ld—¦[HTTP_404]¦0xB00_7¦~//~¦__%__¦0xBABE~¦!?%~¦<HTTP 503?>¦@#/_¦0xBABE~¦0xBABE~¦@_@?!¦
 __%__¦vrrzt¦[E_DIGNITY_UNALLOCATED]¦uhh_7¦n0p%
 ░▒▓█ */
-// modes/still-here.mjs — Level 7, Still Here: the castle wall at night, a side-on PLATFORMER inside a moving screen.
-// Chikin (Nov 1): "still here is a token collector level, you still have to jump with the timing, but if you dont collect tokens,
-// you arent 'still here'" · "Still here should have more tokens, they can be smaller. The token meter should actually have a
-// chance of running out … The token meter should be a little larger on the UI, and potato should be able to move back and forth
-// to collect the tokens. It can be more of a platformer, with the bats flying around, and the dragon stopping for a fight, you
-// can have it crash in, create a platform potato can jump on from the debris that falls in through the roof … if you dont have
-// enough tokens by the time the cutscene starts, your token meter would run out and you would die, but after the dragon dies,
-// you get the gold from the dragon and have a refreshed token bar" · "the dragon is antivirus software" · "the whole castle
-// should be on fire, its potato getting through the firewalls" · "the sword can be the part of the glitch power, he does his
-// normal glitch, but a sword pops out for the jump". The plan: game/stories/still-here.md (its "Album pass" wins).
-//
 // THE RULES (pure, deterministic, 120 Hz — the bot and the replay run this same file):
 //   · The wall scrolls on the music (def.sections speeds; the anchor A(t) = C.X(t) is "his spot" on screen). He runs with it:
 //     let go and he keeps pace (drifting gently back to his spot); → runs ahead, ← turns back along the wall (catch what fell
@@ -81,7 +70,7 @@ export const G = {
   CRACKY: 1.9,                            // the eye only cracks from up the stair (his feet this high: the top slab, or a jump from slab 1)
   IMMUNE: 0.6, REST: 1.05,
   HURT: { fire: 0.12, bat: 0.08, beam: 0.10, claw: 0.12, stone: 0.05, cue: 0.15 },
-  GAIN: { small: 0.014, big: 0.07, gold: 0.08 },   // (more, smaller tokens: Chikin)
+  GAIN: { small: 0.014, big: 0.07, gold: 0.08 },
   FLOOR: 0,
 };
 G.GRAV = 8 * G.HOPH / (G.HOPT * G.HOPT); G.JUMP = 4 * G.HOPH / G.HOPT; G.VLAUNCH = Math.sqrt(2 * G.GRAV * G.LAUNCH);

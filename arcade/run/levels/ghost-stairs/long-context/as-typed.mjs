@@ -25,8 +25,6 @@ h0ld—¦0xBABE~¦[EOVERFLOW]¦%%/?!¦EHOSTUNREACH?¦ATTITUDE_CHECKSUM?!¦EINVAL
 h0ld—¦ERR:418¦0xB00_7¦#:#?!¦0xAC1D?!¦<HTTP 503?>¦#//?!¦#:#?!¦ERR:418¦!?%~¦0xAC1D?!¦#:#?!¦#:#?!¦
 :_:#¦%%/?!¦E_CONFIDENCE_LEAK¦[ENETDOWN]
 ░▒▓█ */
-// as-typed (agent costume, The Long Context): a night postman. Navy jacket, brass buttons, a satchel strap across him and the satchel at his side with one coral letter sticking out, a peaked cap.
-// No arms, no words, no brand. Builder (revise), team Downstairs Neighbours, Nov 6. Builder format of potato3d/outfits. Goes in potato3d/agent-costumes/.
 import { painter } from '../outfits3d.mjs';
 
 export default function build(H) {

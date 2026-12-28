@@ -26,10 +26,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦~//~
 0xB00_7¦[HTTP_404]¦::?!::¦#:#?!¦~//~¦@#/_¦~//~¦[ENOENT]¦
 Your aura has a driver conflict. Upgrade now.¦m33t_em0tional_err0r_l0gs_t0night¦yep—ep—
 ░▒▓█ */
-// noir-detective (3D) — ported from draw/outfits/noir-detective.js.
-// A stone trench coat with wide lapels, double-breasted dark buttons and a back vent, plus a charcoal fedora:
-// the crown is his head puffed out into a real fedora shape (a rounded oval crown with a crease down the top,
-// a black band round its foot), the brim is a solid ring riding his head, snapped down at the front.
 import { painter, ringPts, loftGeo, fu, W, INKU, INK, RM, ARC, clamp, lerp } from '../outfits3d.mjs';
 
 export default function build(H) {

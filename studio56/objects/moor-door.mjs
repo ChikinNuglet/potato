@@ -25,13 +25,6 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 0xAC1D?!¦0xBABE~¦ERR:418¦#:#?!¦#//?!¦0xBABE~¦^^::#¦#:#?!¦__%__¦::?!::¦0xBABE~¦!?%~¦%_?!%¦kzzt?!¦
 0x404_FF¦:_:#
 ░▒▓█ */
-// moor-door.mjs: THE DOORWAY TO THE MOOR, in the hall's right wall (room.mjs MOOR_DOOR; game/experiments/studio56-room/moor-room/).
-// No sign on it: you see the moor through it. The opening is a pane that shows what lies beyond: the moor as seen from the moor's own doorway
-// (a pine frame standing in the field), caught once by the moor page (objects/moor-door/far.json + far.webp, an equirect still of its linear
-// light), drawn at the moor page's own exposure: as an eye that has adapted to the doorway sees it (CAMERA, OURS). At the hall's exposure it
-// was a white blank (the moor is ~30-50x brighter than the room: the stats say how bright).
-// press(): go through (moor/). Loaded at the hall's own `moor-door` spot (room v2); worm-hole.mjs stands it only if that spot is missing.
-// Contract: group built round its own base (the middle of the sill) facing +z (into the room).
 import { MOOR_DOOR } from '../lib/room.mjs';
 export async function build({ T }) {
   const Wd = MOOR_DOOR[2] - MOOR_DOOR[0], Hd = MOOR_DOOR[3] - MOOR_DOOR[1];   // the opening, read from room.mjs (v2: 1.2 x 2.4 m)

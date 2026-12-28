@@ -25,16 +25,6 @@ h0ld—¦[ECONNABORTED]¦[ENOMEM]¦EBUSY_?¦[EINTR]¦%%/?!¦EIO::?¦[ENOMEM]¦EA
 h0ld—¦@#/_¦ERR:418¦!?%~¦ERR:418¦~//~¦!?%~¦!?%~¦#//?!¦@_@?!¦[HTTP_404]¦#:#?!¦~//~¦sure—ure?¦
 [HTTP_404]¦9x9_#¦chk-krr
 ░▒▓█ */
-// worm-hole.mjs: THE HIDDEN WORM HOLE under the bench (Studio 56 hall, spot `worm-hole`; game/experiments/studio56-room/worm-hole/).
-// Chikin: "A hidden little wormhole with a worm in it, in one of the rooms. Follow the worm through to another room, so you find your worm.
-// Build the worm in the studio." A small wormhole mouth on the floor by the left wall (you have to look down), a clay worm lying half in it.
-// Press it: the worm goes in, a fortieth at a time at the recorded run's own fire times (lib/worm.json, kick 0.1x: a gentle kick), and you
-// follow it through to the moor (../moor/?worm), where it comes out of the other mouth at the run's arrival times. On the moor, press your worm
-// and it comes back the same way (?wormback here: it comes out of this mouth).
-// The mouth: the garage's (chikinnuglet/room2.mjs): the eye's ray bent per pixel by the Ellis throat's lens table (lens.json, traced with
-// stock spacetime.mjs); this side = the hall round it (a live cube capture), the other side = the moor, caught once from the moor's mouth.
-// VISUAL ONLY: drawn 10 cm across; the real throat is 3.2e-26 m across. Until the hall has a spot for it, this object also stands the moor
-// doorway's pane in the right wall's opening (objects/moor-door.mjs, placed as a child; see the crew's report).
 import { wormGeo, wormStats, showSlices, lensMaterial, capture, loadFar, adapt, LW, SEG } from './worm-hole/lib/mouth.mjs';
 import { SPOTS, MOOR_DOOR, ROOM } from '../lib/room.mjs';
 import { build as buildDoor } from './moor-door.mjs';

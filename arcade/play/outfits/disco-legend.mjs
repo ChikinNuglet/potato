@@ -26,9 +26,6 @@ h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦::?!::¦@#/_¦~//~¦#//?!¦::?!:
 #//?!¦^^::#¦%_?!%¦s0__¦Your aura has a driver conflict. Upgrade now.¦chk-krr¦
 30_B0NUS_L1VES//damage_N0T_included
 ░▒▓█ */
-// DISCO LEGEND (3D port of draw/outfits/disco-legend.js): a big round dark curly afro — a shell of 3D curls round his
-// head, hanging past his ears at the sides and back, his face left clear — and a short purple sequin vest with a gold
-// neck band, a gold hem, gold collar points standing up either side of his chin, and a few sparkles.
 import { painter, fu, W, INKU, INK, RM, clamp } from '../outfits3d.mjs';
 
 const PURPLE = '#7a2bbf', SEQ = '#a65ee6', GOLD = '#efb52f', HEM = '#ffbe0a';

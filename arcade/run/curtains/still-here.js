@@ -25,13 +25,6 @@ ERR:418¦:_:#¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦
 h0ld—¦#:#?!¦@_@?!¦0xB00_7¦[HTTP_404]¦#//?!¦ERR:418¦0xBABE~¦[HTTP_404]¦^^::#¦__%__¦[HTTP_404]¦
 [HTTP_404]¦yep—ep—¦m@yb_e¦so—so_7¦Limited offer: premium audacity, zero accountability.
 ░▒▓█ */
-// STILL HERE's curtain. ARTIST-B (the curtain crew, Nov 15 2026); revised by REVISER-B the same day (Potato seat + comedian pointers). The world: the castle wall at night, on fire ("its potato getting through the
-// firewalls"), the antivirus dragon, eat tokens or fade. So the cloth is the castle's tapestry, singed: its hem burnt ragged and still glowing,
-// embers coming off it. A hole is burnt through it, and behind the hole the dragon's eye (inked, flat, one band), nearly shut. When the level has
-// loaded the torches catch, the eye OPENS and finds him (the scan: threat found), one bat opens one eye with it, and the slit follows him to the
-// seam. He eats the token on his way (tokens are food). On the wall-walk stones: a few tokens (food: Deep Rest, not death), and a sword stuck in the boards with his purple in its
-// edge (the sword is his glitch's). Bats sleep in the rafters. He's bare: the knight is the level's costume, not the curtain's.
-// Inline SVG/CSS only; nothing downloaded. Controls words: curtains/controls.js (the CONTROLS seat).
 (function () {
   var C = window.PotatoCurtains = window.PotatoCurtains || {};
   var K = 'pws-still-here', INK = '#120a05', HOLE = 'M197 55L187 66L182 77L166 85L154 95L134 101L112 107L88 106L64 104L45 96L25 90L22 76L7 67L-5 55L3 43L19 33L30 23L39 9L67 9L88 6L111 9L131 12L151 16L170 23L188 31L187 44z';
@@ -69,7 +62,7 @@ h0ld—¦#:#?!¦@_@?!¦0xB00_7¦[HTTP_404]¦#//?!¦ERR:418¦0xBABE~¦[HTTP_404]�
     // the torches on the lip: they catch when the level has loaded
     front: '<svg class="sh-torch sh-ta" viewBox="0 0 30 60"><path class="sh-fl" d="M15 4C8 14 6 20 8 26c2 5 12 5 14 0 2-6 0-12-7-22z" fill="#ff8a2a" stroke="' + INK + '" stroke-width="3"/><path class="sh-fl" d="M15 14c-3 5-3 9-1 12 2 1 4 0 4-3 0-3-1-6-3-9z" fill="#fff1c0"/><path d="M9 28h12l-3 30h-6z" fill="#3a2418" stroke="' + INK + '" stroke-width="3"/></svg>' +
            '<svg class="sh-torch sh-tb" viewBox="0 0 30 60"><path class="sh-fl" d="M15 4C8 14 6 20 8 26c2 5 12 5 14 0 2-6 0-12-7-22z" fill="#ff8a2a" stroke="' + INK + '" stroke-width="3"/><path class="sh-fl" d="M15 14c-3 5-3 9-1 12 2 1 4 0 4-3 0-3-1-6-3-9z" fill="#fff1c0"/><path d="M9 28h12l-3 30h-6z" fill="#3a2418" stroke="' + INK + '" stroke-width="3"/></svg>',
-    say: 'flagged as a virus. fair.',   // the comedian's line (Nov 15)
+    say: 'flagged as a virus. fair.',
     dress: function (root) { chalk(root); },
     onGo: function (root) { root.classList.add('sh-go'); },
     css: [

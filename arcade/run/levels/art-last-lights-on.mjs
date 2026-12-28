@@ -26,22 +26,6 @@ EAGAIN?!¦[ETIMEDOUT]¦[EPIPE]¦EIO::?¦EHOSTUNREACH?¦[EOVERFLOW]¦%%/?!¦[ENOM
 h0ld—¦<HTTP 503?>¦::?!::¦0xB00_7¦0xBABE~¦%_?!%¦0xBABE~¦::?!::¦@_@?!¦0xBABE~¦<HTTP 503?>¦
 [HTTP_404]¦0xB00_7¦zzrrp¦zzk—tk¦m@ke_M0NEY_while_y0u_buff%r¦0xD00D?
 ░▒▓█ */
-// art-last-lights-on.mjs — THE SWAP POINT for Chat's art in Last Lights On (the Potato army, D-20261102-31).
-// Chat is drawing the city's PEOPLE (turnarounds for the 3D figure, baked to sprite sheets) and PAINTED CITY BACKGROUNDS
-// (due Nov 4). Until they land, everything here is drawn in code. ONE entry per layer; swapping in her art = changing
-// `source` and dropping files into run/assets/ll/ — nothing else in the level changes (story-last-lights-on.mjs only calls
-// ART.people.draw / ART.backdrop.* / ART.doors.draw).
-//
-//   ART.people    the city's people (runners in his lane, the far chases). draw(ctx, pose, t, x, y, h, dir, seed) -> feet at x, y
-//                 poses: 'run' (arms up, comic panic) · 'spin' (bumped: one spin, keeps running) · 'duck' (escaping into the
-//                 phone box / revolving door) · 'climb' (up the lamp post). Never hurt, never caught.
-//                 chat: run/assets/ll/people.png + people.json { cell:[w,h], feet:y, poses:{ run:[row, frames], ... }, looks:n }
-//   ART.backdrop  far (the dense far city), mid (the scoring skyline's block faces), near (the shop fronts' walls)
-//                 each null (= the code layer) or a function (ctx, t, camX) that paints a plate and returns true.
-//                 chat: run/assets/ll/far.png / mid.png / near.png — wide strips, tiled by camX (parallax 0.5 / 1 / course).
-//   ART.doors     the green target doors + the runner doors. draw(ctx, x, y, w, h, state, k, t): state 'dark' | 'lit' | 'open'
-//                 | 'his' | 'burst'; k = 0..1 progress of the state.
-// Rule for every Chat file before it goes in: purple scan (0 purple pixels: purple is Potato's alone), no hands on Potato.
 const INK = '#120a05', GREEN = '#4dff9a';
 const rnd = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
 const img = src => { if (typeof Image === 'undefined') return null; const i = new Image(); i.src = new URL(src, import.meta.url).href; return i; };

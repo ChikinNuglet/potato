@@ -24,15 +24,6 @@ h0ld—¦EBUSY_?¦[ENOMEM]¦[ENOMEM]¦[EINTR]¦:_:#¦[EINTR]¦ECONNRESET…¦[EO
 hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦#//?!¦0xB00_7¦~//~¦0xB00_7¦[HTTP_404]¦^^::#¦
 __%__¦#//?!¦#:#?!¦@_@?!¦#:#?!¦#:#?!¦rout—e?¦flus—h//¦skrzz¦[ETIMEDOUT]
 ░▒▓█ */
-// room.mjs: STUDIO 56, the showcase garage (team The Lit Garage, seat 3 Clyde, Nov 25 2026). ONE file the bake (plain Node) and the page
-// (browser) both read, so the light that was worked out offline lands on exactly the walls the visitor walks between.
-// Built from boxes (every board, joist, leg and shelf is its own piece of a named material), sized from SPECS-room.md / PLAN.md:
-//   ROOM 1: a one-car garage turned workshop, 3.0 x 6.0 m inside, 2.4 m to the joists. x across (0 = the bench wall, 3 = the shelf wall),
-//           z along (6 = the shut house door, 0 = the back wall with the wormhole doorway), y up.
-//   ROOM 2: the back storeroom, 3.0 x 3.0 m, through the doorway (z -0.1 .. -3.1). One bulb.
-// Lamps are listed with what they are (lumens from stock/electric.mjs where the shelf has them; colour temperature), and each one is baked
-// into its OWN light map, so switching one off in the page takes exactly its light out of the room (light adds up).
-// Materials are NAMES; their optical numbers come from the shelf (stock/optics.mjs, Chatilda) through OPTICS below.
 
 export const ROOM = { w: 3.0, l: 6.0, h: 2.4, wall: 0.1, back2: -3.1 };
 
@@ -61,8 +52,6 @@ function wall(name, mat, axis, c0, c1, u0, u1, v0, v1, holes, o) {
 const { w: W, l: L, h: H, wall: T } = ROOM, B2 = ROOM.back2;
 // ---- the shell ----
 B('slab', 'concrete', [-T, -0.1, B2 - T], [W + T, 0, L + T], { only: ['py'], texel: 0.05 });
-// walls: plywood sheathing on pine studs, PAINTED in room 1 (paintwalls.mjs: paint.mjs 'white oil', 3 coats, K-M; round 5). The storeroom stays raw ply.
-// (the studs are inside the wall; the sheathing is what the light sees)
 const WIN = [2.4, 1.1, 3.3, 1.8];            // the one window over the bench (z0, y0, z1, y1), in the left wall
 const DOOR = [1.95, 0, 2.8, 2.03];           // the house door in the front wall (x0, y0, x1, y1): shut, set dressing
 const HOLE = [1.05, 0, 1.95, 2.05];          // the wormhole doorway in the back wall (x0, y0, x1, y1): a frame with no door in it
@@ -114,7 +103,6 @@ const SZ0 = 0.9, SZ1 = 2.7, SX0 = 2.55;
 // round 7 (the looks): steel shelving reads as a cage of THIN dark powder-coated uprights
 for (const z of [SZ0, SZ1 - 0.025]) for (const x of [SX0, W - 0.025]) B('shelf upright', 'powder coat', [x, 0, z], [x + 0.025, 1.85, z + 0.025], { texel: 0.03 });
 for (const y of [0.12, 0.6, 1.08, 1.56]) B('shelf', 'powder coat', [SX0, y, SZ0], [W, y + 0.025, SZ1], { only: ['py', 'ny', 'nx'], texel: 0.03 });
-// ---- the aquarium stand (right wall, Chikin: "make a spot for the aquarium"): steel stand, a 60 x 30 x 36 cm tank on it, a hood ----
 export const TANK = { x0: W - 0.34, x1: W - 0.04, z0: 3.55, z1: 4.15, y0: 0.78, y1: 1.14 };
 B('aquarium stand top', 'steel painted', [TANK.x0 - 0.02, 0.75, TANK.z0 - 0.03], [TANK.x1 + 0.02, 0.78, TANK.z1 + 0.03], { only: ['py', 'ny', 'nx', 'pz', 'nz'], texel: 0.03 });
 for (const z of [TANK.z0 - 0.03, TANK.z1 - 0.01]) for (const x of [TANK.x0 - 0.02, TANK.x1 - 0.02]) B('aquarium stand leg', 'steel painted', [x, 0, z], [x + 0.04, 0.75, z + 0.04], { texel: 0.03 });
@@ -123,7 +111,7 @@ B('aquarium hood', 'steel painted', [TANK.x0 - 0.005, TANK.y1, TANK.z0 - 0.005],
 // ---- the breaker panel (front wall, by the door) ----
 B('breaker panel', 'steel painted', [1.1, 1.25, L - 0.08], [1.45, 1.8, L], { only: ['nz', 'px', 'nx', 'py', 'ny'], texel: 0.02 });
 // ---- the fire cart: a steel welding cart in the open floor (the only place a fire is lit: steel and concrete round it) ----
-export const CART = { x0: 1.05, x1: 1.65, z0: 3.95, z1: 4.45, top: 0.8 };   // (moved 0.6 m in from the house door, Chatilda's note: his words are pinned on that door)
+export const CART = { x0: 1.05, x1: 1.65, z0: 3.95, z1: 4.45, top: 0.8 };
 B('cart top', 'steel', [CART.x0, CART.top - 0.006, CART.z0], [CART.x1, CART.top, CART.z1], { texel: 0.03 });
 for (const z of [CART.z0, CART.z1 - 0.03]) for (const x of [CART.x0, CART.x1 - 0.03]) B('cart leg', 'steel', [x, 0.08, z], [x + 0.03, CART.top - 0.006, z + 0.03], { texel: 0.03 });
 B('cart shelf', 'steel', [CART.x0, 0.2, CART.z0], [CART.x1, 0.206, CART.z1], { only: ['py', 'ny'], texel: 0.04 });
@@ -138,18 +126,12 @@ for (const m of MOUTHS) { B('stand plate', 'steel', [m.x - 0.18, 0, m.z - 0.18],
 B('tin shelf', 'pine', [0, 0.95, -0.9], [0.32, 0.975, -0.3], { only: ['py', 'ny', 'px', 'pz', 'nz'], texel: 0.03 });
 B('room 2 bulb holder', 'steel painted', [1.47, 2.33, -1.63], [1.53, 2.4, -1.57], { texel: 0.02 });
 
-// ---- what the use story left lying about (usestory.mjs -> clutter.mjs): boxes join the room (baked, so their light and shadow are in the maps);
-// round things (tins, spray cans) are drawn as things in the page and traced in the still ----
 import { CLUTTER } from './clutter.mjs';
 export const CYLS = [];
 for (const c of CLUTTER) { if (c.shape !== 'box') { CYLS.push(c); continue; } B(c.name, c.mat, c.min, c.max, { texel: 0.025, dust: c.dust, story: c.story }); }
-// round 9 (Chikin, D-20261126-01): his tagline on a small printed steel plate with rivets, hanging under the neon by loops (tagplate.mjs makes
-// it; it is baked here so the neon's red light falls on it; the page draws it as its own mesh so it can fall with the sign)
 B('tag plate', 'steel', [0.02, 1.905, 2.61], [0.0215, 1.955, 3.09], { only: ['px'], texel: 0.008 });
 export const BOXES = boxes;
 
-// ---- the lamps (each its own light map). shape: 'rect' (a flat emitter facing -y), 'spot' (a point with a lobe), 'point' ----
-// lm: lumens. K: colour temperature. Sources: led() = stock/electric.mjs LEDS; others in SPECS-optics.md (Chatilda) or marked TEMP.
 export const LAMPS = [
   { id: 'shop', name: 'the 4 ft LED shop light', shape: 'rect', at: [1.5, 2.249, 3.01], size: [0.1, 1.2], lm: 4000, K: 4000, spectrum: 'led4000', watts: 40, room: 1,
     note: "stock/optics.mjs lamp('led4000'): CIE LED-B3 measured-type white, 4000 lm; 40 W (a typical 4 ft fixture: GUESS)" },
@@ -182,14 +164,12 @@ export function layout(boxes = BOXES, ATW = 1024) {
   return { W: ATW, H: ATH, rects };
 }
 
-// ---- the materials' optical numbers. Read from the shelf (stock/optics.mjs) when it exists; TEMP stand-ins until then, marked. ----
-// albedo: diffuse reflectance at the fish's three bands [610, 550, 465 nm] (zebrafish-look/optics.mjs WL).
 export const TEMP_ALBEDO = {
   concrete: [0.36, 0.34, 0.31], plywood: [0.58, 0.45, 0.30], pine: [0.62, 0.48, 0.30], hardboard: [0.42, 0.30, 0.20],
   'steel painted': [0.42, 0.43, 0.44], steel: [0.55, 0.55, 0.56], sand: [0.55, 0.45, 0.32], paper: [0.85, 0.85, 0.82],
   cardboard: [0.42, 0.30, 0.18],
   sandpaper: [0.30, 0.24, 0.17],
-  'powder coat': [0.04, 0.04, 0.04],   // GUESS: used aluminium-oxide grit on its brown paper (from memory) - not on the shelf: Chatilda to source
+  'powder coat': [0.04, 0.04, 0.04],
   'white paint': [0.93, 0.93, 0.85],
-  'pegboard white': [0.93, 0.93, 0.85],   // (the pegboard painted with the walls' paint: albedo.mjs reads whitepaint.json)   // (only if whitepaint.json is missing: albedo.mjs reads the paint job's own K-M result)   // GUESS (not in optics.mjs yet): kraft board is a mid brown (from memory) - Chatilda to source
+  'pegboard white': [0.93, 0.93, 0.85],
 };

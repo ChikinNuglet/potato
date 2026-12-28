@@ -26,27 +26,8 @@ EBUSY_?¦ERR:418¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—in
 0xBABE~¦#:#?!¦!?%~¦^^::#¦@#/_¦0NE_TR1CK_l0se_ALL_TABS?!¦R1CH_0VERN1GHT?!_results_im@ginary¦
 think—ink…
 ░▒▓█ */
-// temperature.mjs: HOT AND COLD, Studio 56's temperature dial (team The Drip Line, the builder, Nov 20 2026 night; GENERIC, reuse anywhere).
-// ChikinNuglet, Nov 20: "we also need hot and cold. that will help with crystals too" / "we will have gases after that as well".
-//
-// WHAT IT DOES
-//  - PHASES: every shelf material that has a real melting / boiling / burning point, with where the number came from. Turn the dial
-//    (degrees C) and stateAt(material, T) says what it is now: solid, liquid, gas, or that it chars/burns/softens instead of melting.
-//  - WATER across the dial: ice below 0 C (stock material 'ice', a SOLID, 917 kg/m3, so it floats), water from 0 to 100 C (stock/water.mjs,
-//    a LIQUID; thicker when cold), and at 100 C it BOILS: the temperature stops climbing while the heat goes into turning it to steam.
-//    Steam is the gases crew's: boil() hands over HOW MUCH leaves (kg/s) and where, and nothing more (the door left open).
-//  - HEAT MOVES by conduction (Fourier's law), solved with the enthalpy method (each bit stores its heat; ice that is half melted sits at
-//    0 C until the latent heat is paid), on an axisymmetric grid: a cup seen cut in half from the side, the camera's own view.
-//
-//   import { PHASES, stateAt, cupFreeze, kettle, boilingPoint, WATER_HEAT } from '../stock/temperature.mjs';
-//   stateAt('paraffin wax', 70)          -> { phase: 'liquid', ... }
-//   const run = cupFreeze({ ml: 250, air: -18, h: 15 });   run.frames[i] = { t, ice: fraction, T: grid }
-//   kettle({ litres: 1, watts: 2000, from: 20 })           -> seconds to the boil, steam kg/s after (for the gases crew)
 
 const C2K = 273.15;
-// ---- water's heat numbers (rule 13). Searched Nov 20 2026: latent heats confirmed in physics textbooks (OpenStax College Physics, ch. 14.3:
-//      334 kJ/kg; 2256 kJ/kg at 100 C, Wikipedia's table 2264.7); ice's specific heat 2.108 kJ/kgK (Engineering ToolBox, found by search).
-//      Conductivities 0.598 (water, 20 C) and 2.22 W/mK (ice, 0 C) and water's 4.186 kJ/kgK: standard table values from memory, NOT re-checked. ----
 export const WATER_HEAT = {
   melt: 0, boil: 100,              // C at 1 atm
   Lf: 334e3, Lv: 2256e3,           // J/kg
@@ -63,8 +44,6 @@ export function waterViscosity(T) { return 2.414e-5 * Math.pow(10, 247.8 / (T + 
  *  (NIST-style constants, from memory). 101325 Pa -> 100.0 C; on a mountain at 70 kPa it boils near 90 C: "pressurize the room" works both ways. */
 export function boilingPoint(Pa = 101325) { const mmHg = Pa / 133.322; return 1730.63 / (8.07131 - Math.log10(mmHg)) - 233.426; }
 
-// ---- THE PHASE LIST: what each shelf material does when heated. Names match materials.mjs. 'from memory' = a standard handbook value Claude
-//      knows but did NOT look up tonight (rule 13 says look it up: these are logged as a gap to check, tools/gaps.py). ----
 export const PHASES = {
   'ice':            { melt: 0, boil: 100, becomes: 'water', note: 'melts to water (stock/water.mjs); latent heat 334 kJ/kg', source: 'searched (see WATER_HEAT)' },
   'water':          { freeze: 0, boil: 100, becomes: 'ice / steam', note: 'boils at 100 C at sea level (boilingPoint(Pa) for others); steam is the gases crew', source: 'searched' },
@@ -157,8 +136,6 @@ export function neumannFront(Tw, t) {
   let lo = 1e-6, hi = 2; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (m * Math.exp(m * m) * erf(m) < St / Math.sqrt(Math.PI)) lo = m; else hi = m; }
   return 2 * lo * Math.sqrt(a * t);
 }
-/** a kettle: litres of water from `from` C on `watts` (all of it into the water; real kettles lose ~10-20%: the efficiency dial).
- *  Returns seconds to the boil, then the steam it gives off: kg/s (the gases crew's input), and seconds to boil dry. */
 export function kettle(o = {}) {
   const L = o.litres ?? 1, P = (o.watts ?? 2000) * (o.efficiency ?? 1), T0 = o.from ?? 20, Tb = boilingPoint(o.pressure ?? 101325), m = L * waterDensity(T0) / 1000;
   const toBoil = m * W.cWater * (Tb - T0) / P, steam = P / W.Lv;

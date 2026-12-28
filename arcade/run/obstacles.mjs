@@ -25,15 +25,7 @@ h0ld—¦[ENOMEM]¦0xB00_7¦[EOVERFLOW]¦EHOSTUNREACH?¦0xBABE~¦0xAC1D?!¦EAGAI
 h0ld—¦__%__¦@#/_¦::?!::¦__%__¦^^::#¦@_@?!¦ERR:418¦^^::#¦!?%~¦__%__¦0xBABE~¦!?%~¦
 sent3nce_w@rranty_EXPIRED404¦@#_y3a—h¦ERR:418¦<404:CHILL_NOT_FOUND>
 ░▒▓█ */
-// obstacles.mjs — what the things in his way look like (Chikin: "none of the objects make sense visually").
-// One shape language across the game, dressed per world:
-//   low   = something standing on the floor  -> jump it
-//   high  = something hanging from above     -> duck under it
-//   wall  = a tall barrier that flickers     -> glitch through it
-//   armor = a gold, locked thing             -> set the power off at it
-// Each level picks its pieces in theme.objects ({low, high, wall}); painters draw into a canvas sized to the obstacle
-// (w x h pixels, 96 px per world unit). No lyrics on them: the lyrics play the way the videos do, up top.
-const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();   // NO WHITE LINES (Nov 5, D-20261105-09): the white sticker borders are off; ?border=1 shows the old ones to compare
+const OLD_WHITE = (() => { try { return +new URLSearchParams(location.search).get('border') > 0; } catch (e) { return false; } })();
 const INK = '#0b0d12';
 function rr(x, X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
 function outline(x, lw = 5) { x.lineWidth = lw; x.strokeStyle = INK; x.stroke(); }
@@ -70,7 +62,6 @@ export const PAINT = {
   dialog(x, w, h, c) { rr(x, 6, h * 0.42, w - 12, h * 0.52, 6); x.fillStyle = '#eef0f4'; x.fill(); outline(x, 4); x.fillStyle = c.a; x.fillRect(8, h * 0.42 + 2, w - 16, 18);
     rr(x, w - 64, h * 0.8, 48, 20, 4); x.fillStyle = '#ff3b3b'; x.fill(); rr(x, w - 124, h * 0.8, 48, 20, 4); x.fillStyle = '#c9ced8'; x.fill(); },
   bat(x, w, h, c) {             // Still Here: a mine bat, wings out, right at his height — swing the sword at it
-    // (Chikin: "the bats in still here are too dark against the background" -> a lighter body, lit wing ribs, a pale glow behind)
     const cx = w / 2, cy = h * 0.5, s = Math.min(w, h * 1.6) * 0.5;
     const glow = x.createRadialGradient(cx, cy, s * 0.1, cx, cy, s * 1.05); glow.addColorStop(0, 'rgba(255,236,200,.55)'); glow.addColorStop(1, 'rgba(255,236,200,0)');
     x.fillStyle = glow; x.fillRect(0, 0, w, h);
@@ -106,8 +97,6 @@ export const PAINT = {
 };
 export const DEFAULT_OBJECTS = { low: 'sock', high: 'sign', wall: 'firewall' };
 
-// ---------- the Impossible Game set (Chikin: "the gameplay being like the impossible game") ----------
-// black shapes with one bright outline in the level's colour: you read them in a blink, in any world.
 function tri(x, ax, ay, bx, by, cx, cy) { x.beginPath(); x.moveTo(ax, ay); x.lineTo(bx, by); x.lineTo(cx, cy); x.closePath(); }
 Object.assign(PAINT, {
   igspike(x, w, h, c) { tri(x, 5, h - 3, w / 2, 5, w - 5, h - 3); x.fillStyle = '#05060a'; x.fill(); x.lineJoin = 'round'; x.lineWidth = 6; x.strokeStyle = c.a; x.stroke(); },
@@ -130,7 +119,6 @@ export function tileTexture(T, color) {
   const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.NoColorSpace; return t;
 }
 
-// ---------- Read the Terms: books and papers instead of spikes and blocks (Chikin) ----------
 const BOOKC = ['#7a1f1f', '#1f3f7a', '#2f5e2a', '#6b4a1d', '#4a2a5e'];
 Object.assign(PAINT, {
   bookstack(x, w, h, c) {      // a small tottering stack of books on the floor: jump it
@@ -143,7 +131,6 @@ Object.assign(PAINT, {
       x.save(); x.translate(px, 18); x.rotate((i % 2 ? 1 : -1) * 0.06); x.fillStyle = '#f7f2e4'; x.fillRect(-pw / 2, 0, pw, ph); x.strokeStyle = '#120a05'; x.lineWidth = 3; x.strokeRect(-pw / 2, 0, pw, ph);
       x.fillStyle = '#b9b2a0'; for (let k = 0; k < 8; k++) x.fillRect(-pw / 2 + 8, 14 + k * (ph - 24) / 8, pw - 16 - (k % 3) * 8, 2); x.fillStyle = '#2a2a2a'; x.fillRect(-7, -6, 14, 10); x.restore(); } },
   paperwall(x, w, h, c) {      // a tall bundled stack of manuscript pages, solid like the floor's paper stacks: glitch through it
-    // (Chikin, Nov 8: "those columns should all be the big stacks of papers or stacks of books": no see-through dashed tower)
     let y = h; for (let i = 0; y > 0; i++) { const ph = 9 + (i % 3) * 3, off = Math.sin(i * 1.7) * w * 0.05; y -= ph;
       x.fillStyle = i % 5 === 0 ? '#e6dcc4' : '#f5efe0'; x.fillRect(8 + off, y, w - 16, ph - 1); x.fillStyle = '#c9bfa6'; x.fillRect(8 + off, y + ph - 2, w - 16, 1); }
     for (const by of [h * 0.28, h * 0.7]) { x.fillStyle = '#8a5a2e'; x.fillRect(6, by, w - 12, 7); x.strokeStyle = '#120a05'; x.lineWidth = 2; x.strokeRect(6, by, w - 12, 7); }
@@ -157,8 +144,6 @@ Object.assign(PAINT, {
     x.fillStyle = '#0b0b0b'; x.fillRect(2, h * 0.42, w - 4, h * 0.12); },
 });
 
-// ---------- series 2: every level's own things in the way (Chikin: "Replace all spikes and cubes with assets unique to each level") ----------
-// Same reading as before: something on the floor = jump it; something hanging = duck it; a tall flickering thing = glitch it.
 Object.assign(PAINT, {
   // Thursday Potato — the 404
   deadlink(x, w, h, c) {       // a broken hyperlink: two halves of a chain link, snapped, sparking
@@ -174,7 +159,7 @@ Object.assign(PAINT, {
     x.fillStyle = '#021208'; x.fillRect(4, 0, w - 8, h); x.fillStyle = c.a; x.font = `400 ${w * 0.32}px "Major Mono Display", monospace`; x.textAlign = 'center';
     for (let y = 20, i = 0; y < h; y += w * 0.34, i++) { x.globalAlpha = 0.35 + 0.6 * ((i * 7) % 5) / 5; x.fillText((i * 13) % 3 ? '1' : '0', w / 2, y); } x.globalAlpha = 1;
     x.setLineDash([10, 7]); x.lineWidth = 4; x.strokeStyle = c.a; x.strokeRect(4, 0, w - 8, h); x.setLineDash([]); },
-  binrain(x, w, h, c, label, t = 0) {   // the binary firewall, FALLING (Chikin, Thursday: "can the walls be falling binary"): a solid wall of
+  binrain(x, w, h, c, label, t = 0) {
     // 1s and 0s — a dim grid of bits in every cell, and Matrix streams falling cell by cell over it (white-hot head, bright neck,
     // long green tail); two streams per column so it never goes thin; a crawling, flickering dashed edge = glitch through it
     const X0 = 4, IW = w - 8, cols = Math.max(4, Math.round(IW / 12)), cw = IW / cols, fs = Math.round(cw * 1.3), rh = Math.round(fs * 0.92), rows = Math.ceil(h / rh) + 1;
@@ -241,7 +226,6 @@ Object.assign(PAINT, {
     x.setLineDash([10, 7]); x.lineWidth = 4; x.strokeRect(4, 0, w - 8, h); x.setLineDash([]); },
 });
 
-// ---------- Thursday Potato, reworked (Oct 31): the 404's own things, bolder, and nothing that reads as a second "404" ----------
 Object.assign(PAINT, {
   snaplink(x, w, h, c) {       // jump it: the hyperlink icon (two chain links on the diagonal) snapped in two, sparking at the break
     x.lineCap = 'round'; x.lineJoin = 'round';
@@ -294,8 +278,6 @@ Object.assign(PAINT, {
     x.setLineDash([10, 7]); x.lineWidth = 4; x.strokeStyle = c.a; x.strokeRect(4, 0, w - 8, h); x.setLineDash([]); },
 });
 
-// ---------- Read the Terms, the rework (Oct 31): the song's own things in the way ----------
-// Still the same reading: on the floor = jump · hanging = duck · tall + dashed = glitch. Paper, ink, red pen, no purple.
 Object.assign(PAINT, {
   rtFineprint(x, w, h, c) {    // the fine print, unspooling down from a roller above: duck under its curled end
     x.fillStyle = '#4a3a22'; x.beginPath(); x.roundRect(w * 0.06, 2, w * 0.88, 12, 6); x.fill(); x.lineWidth = 3; x.strokeStyle = '#120a05'; x.stroke();   // the roller
@@ -434,8 +416,6 @@ Object.assign(PAINT, {
     x.save(); x.shadowColor = '#fff4e2'; x.shadowBlur = 22; x.fillStyle = '#fffaf0'; x.fillRect(cx - cw / 2, 6, cw, h - 10); x.restore();
     x.fillStyle = '#fffaf0'; x.fillRect(cx - cw * 1.6, 6, cw * 3.2, cw * 0.7); x.fillRect(cx - cw * 1.6, h - 4 - cw * 0.7, cw * 3.2, cw * 0.7); },
 });
-// Get Down — the party crashers (Chikin: "he collects energy by defeating enemies by jumping over them and spinning"): little
-// buzzkills that roll onto his dance floor, one per set. Grumpy, never mean; no hands. Jump over one or spin as you pass it.
 { const eyes = (x, cx, cy, s, col = '#fff6e6') => {   // two grumpy half-lidded eyes (the side-eye is his; theirs just look put out)
     for (const d of [-1, 1]) { x.beginPath(); x.ellipse(cx + d * s, cy, s * 0.55, s * 0.62, 0, 0, 7); x.fillStyle = col; x.fill(); x.lineWidth = 2.5; x.strokeStyle = INK; x.stroke();
       x.beginPath(); x.arc(cx + d * s + s * 0.12, cy + s * 0.12, s * 0.24, 0, 7); x.fillStyle = INK; x.fill();
@@ -475,14 +455,11 @@ Object.assign(PAINT, {
       eyes(x, cx, by - h * 0.14, 6.5); },
   }); }
 
-// ---------- Thursday Potato, minute one (Nov 1): the inside of his head booting. One look per action:
-//   hop = a corrupted memory block · duck = a frozen loading spinner hanging on a wire · glitch = anything made of falling binary
-//   (the tin, the cage, the falling thought, the selection's edge). Ink outlines + flat fill + one cel band (Vega's sticker look).
 Object.assign(PAINT, {
   badblock(x, w, h, c) {       // hop it: a chunky corrupted memory block, cracked, a "?" where its data was
     const X = 8, Y = 10, bw = w - 16, bh = h - 14;
     x.fillStyle = 'rgba(0,0,0,.45)'; x.beginPath(); x.ellipse(w / 2, h - 4, bw * 0.52, 5, 0, 0, 7); x.fill();
-    if (OLD_WHITE) { rr(x, X - 5, Y - 5, bw + 10, bh + 10, 10); x.fillStyle = '#ffffff'; x.fill(); }   // (the old sticker border: only with ?border=, D-20261105-09)
+    if (OLD_WHITE) { rr(x, X - 5, Y - 5, bw + 10, bh + 10, 10); x.fillStyle = '#ffffff'; x.fill(); }
     rr(x, X, Y, bw, bh, 7); x.fillStyle = '#2a1405'; x.fill();
     x.save(); rr(x, X, Y, bw, bh, 7); x.clip(); x.fillStyle = '#5a2e0e'; x.fillRect(X, Y, bw, bh * 0.28);   // the cel band
     const H = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };

@@ -26,11 +26,6 @@ h0ld—¦[EOVERFLOW]¦[ECONNABORTED]¦0xBABE~¦EHOSTUNREACH?¦0xAC1D?!¦EIO::?¦
 !?%~¦#//?!¦[HTTP_404]¦<404:CHILL_NOT_FOUND>¦Buy one existential crisis, get one free.¦ret_r_y¦
 Y0U_W0N_MORE_ACC0UNTS_404
 ░▒▓█ */
-// swatch-book.mjs: THE SWATCH BOOK beside the copper coil (Nov 28 2026; game/experiments/studio56-room/swatch-book/STUDIO-CHECK.md).
-// A cloth-covered greyboard book lying open on the bench. Its open spread holds a real square (3 x 3 cm) of every shelf material that has both
-// a weight (materials.mjs) and a colour (optics.mjs): each in its own colour or F0, metal or not, its own thickness; pine and plywood cut from a
-// grove.mjs board, granite as its grains at modal %. Its name, weight and source label are printed under it in the shelf's black ink.
-// Every number comes from swatch-book/swatches.json (made by game/experiments/studio56-room/coil/make.py from the shelf). Press: the long tables.
 export async function build(ctx) {
   const { T, thing, glass, renderer, scene, hall } = ctx;
   const D = await fetch(new URL('./swatch-book/swatches.json', import.meta.url)).then(r => r.json());

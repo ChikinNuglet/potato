@@ -25,8 +25,6 @@ hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦#:#?!¦#:#?!¦@_@?!�
 ::?!::¦%_?!%¦0xB00_7¦#:#?!¦ERR:418¦0xAC1D?!¦PREM1UM_P0TAT0_upgrade_0xBAD¦
 Congratulations, your account has won more accounts.¦r1gh—0x00
 ░▒▓█ */
-// bot.mjs: plays the stairs like a careful human and writes ghost-stairs.demo.json. Builder, Downstairs Neighbours. Usage (from game/): node run/levels/ghost-stairs/bot.mjs [--dry] [--idle]
-// --idle: press nothing (the designer's test: the story must still arrive, nothing ends the run). Each press is a plain list: this is the performance, not a solver.
 import fs from 'fs';
 const G0 = new URL('../../../', import.meta.url).pathname, id = 'ghost-stairs';
 const { makeCourse, makeSim, DT } = await import(G0 + 'run/core.mjs');

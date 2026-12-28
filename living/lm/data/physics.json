@@ -1,5 +1,4 @@
 {
- "what": "Potato's body in the world, as numbers. LOADED by the engine (engine/body.mjs, physpose.mjs, senses.mjs). Moved here from design/physics.json in the Build round (that copy stays for tools/throw_numbers.mjs, the design calculator). Units: bh = body heights (150 px on the desktop), seconds, radians. Argue any number on the board.",
  "deadWeight": true,
  "deadWeight_note": "BOLD CHOICE, one flag. true = thrown again and again he goes limp and heavy (see grudge). false = every throw is the same.",
  "units": {
@@ -41,7 +40,6 @@
   "stick_frames": 6,
   "impact_event_min_speed": 0.8,
   "ground_drag_per_s": 3.0,
-  "ground_drag_note": "Build round, from the first real throw: with only spin damping he rolled 2.8 bh along the floor like a ball. This takes sideways speed while he is on the floor. 0 = the design-round behaviour (tools/throw_numbers.mjs).",
   "hold_min_speed": 2,
   "hold_per_speed": 4,
   "hold_frames_max": 3,
@@ -50,7 +48,6 @@
  },
  "squash": {
   "cap": 0.18,
-  "cap_note": "Chikin picked 0.18 from the squash ladder, Nov 12 2026 (\"0.18\"). Earlier: spudphys/squash.mjs canon guard: 0.12 until Chikin has seen the squash ladder stills (0.12 / 0.18 / 0.28). direction.json asks for up to 0.28 on a landing.",
   "stiffness": 260,
   "damping": 18.7,
   "full_at_speed": 12,
@@ -147,7 +144,6 @@
   "ledges": []
  },
  "judge_proposed": {
-  "note": "proposed additions to direction.json judge (the director decides; the animator asks for the same thing as argument 1). Free flight cannot pass a position-step limit (a hole throw moves 0.6 bh per frame), so in free mode judge the CHANGE of velocity instead. Measured in tools/throw_numbers.mjs: 0.45 bh/s per frame at most outside contact frames (gravity is 0.433).",
   "free_mode_exempt_from_position_step": true,
   "max_free_dv_bh_s_per_frame": 0.6,
   "max_roll_step_rad": 0.2
@@ -181,5 +177,5 @@
   "stretch_per_speed": 0.012,
   "blend_f": 4
  },
-  "drive": { "note": "YOU DRIVE (Nov 12 night, Chikin: he moved like he was in pudding). tempo = walk-cycle frames per tick, stride = step length x, jump_vx / jump_vy = the jump.", "tempo": 2, "stride": 3.0, "jump_vx": 2.8, "jump_vy": 8.2 }
+  "drive": { "tempo": 2, "stride": 3.0, "jump_vx": 2.8, "jump_vy": 8.2 }
 }

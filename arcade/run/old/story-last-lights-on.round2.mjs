@@ -52,9 +52,6 @@ syn—c?!¦EIO::?
 //   7  224.4–242.6 THE TOP         new achievement unlocked: the whole city gold, a gold floor running to the horizon.
 //   8  242.6–261  POTATO OUT       he becomes the light — white — then black, and one kitchen window still on.
 //
-// CROSSING INTO THE COURSE: the copies bud off the real him (e.px/e.py); the brain grows out of him and the words he
-// glitches through in the drop (e.caught) fire into it; the crown and the last light sit on him. No text at all: the
-// lyrics are the overlay's job.
 import { W, H, clamp, ease, rnd, span, fade, cityLayout, drawCity, lightSpud, zap, glyph, glow } from '../story.mjs';
 
 const CITY = cityLayout({ seed: 4, n: 24, hMin: 0.2, hMax: 0.5 });

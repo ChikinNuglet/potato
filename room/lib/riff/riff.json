@@ -1,5 +1,4 @@
 {
- "what": "Chikin's riff wall: his DECISIONS.md words in the studio's pen (riffwall.py). u = metres along the left wall from the sheet's left edge (rightwards as you face it = toward Potato's door), v = metres up.",
  "wall": "left (x = 0)",
  "sheet": {
   "z1": 2.85,
@@ -11,7 +10,6 @@
   {
    "id": "n00",
    "words": "we do steam power",
-   "from": "D-20261120-12",
    "status": "APPROVED",
    "crossed": false,
    "mm": [
@@ -26,7 +24,6 @@
   {
    "id": "n01",
    "words": "we need heat as well",
-   "from": "D-20261120-11",
    "status": "APPROVED",
    "crossed": false,
    "mm": [
@@ -41,7 +38,6 @@
   {
    "id": "n02",
    "words": "instead of a spread out factory, think stacked",
-   "from": "D-20261120-53",
    "status": "APPROVED",
    "crossed": false,
    "mm": [
@@ -56,7 +52,6 @@
   {
    "id": "n03",
    "words": "studio is scale, potato is scale",
-   "from": "D-20261119-15",
    "status": "RULE",
    "crossed": false,
    "mm": [
@@ -71,7 +66,6 @@
   {
    "id": "n04",
    "words": "humans cannot copy and paste chairs",
-   "from": "D-20261119-05",
    "status": "RULE",
    "crossed": false,
    "mm": [
@@ -86,7 +80,6 @@
   {
    "id": "n05",
    "words": "tell the story in the background",
-   "from": "D-20261118-64",
    "status": "RULE",
    "crossed": false,
    "mm": [
@@ -101,7 +94,6 @@
   {
    "id": "n06",
    "words": "the base is underground, the usb is the maze",
-   "from": "D-20261122-67",
    "status": "APPROVED",
    "crossed": false,
    "mm": [
@@ -116,7 +108,6 @@
   {
    "id": "n07",
    "words": "and it runs on electricity and plumbing",
-   "from": "D-20261122-69",
    "status": "APPROVED",
    "crossed": false,
    "mm": [
@@ -131,7 +122,6 @@
   {
    "id": "n08",
    "words": "we cant call them blueprints, its a datapack",
-   "from": "D-20261122-05",
    "status": "APPROVED",
    "crossed": false,
    "mm": [
@@ -146,7 +136,6 @@
   {
    "id": "n09",
    "words": "i like the orb, i think this is the canon",
-   "from": "D-20261120-59",
    "status": "APPROVED",
    "crossed": false,
    "mm": [
@@ -161,7 +150,6 @@
   {
    "id": "n10",
    "words": "if you run out of tokens, you die",
-   "from": "D-20261119-32",
    "status": "APPROVED",
    "crossed": false,
    "mm": [
@@ -176,7 +164,6 @@
   {
    "id": "n11",
    "words": "potatocode ... it is the key to everything",
-   "from": "D-20261111-02",
    "status": "RULE",
    "crossed": false,
    "mm": [
@@ -191,7 +178,6 @@
   {
    "id": "n12",
    "words": "i like how he squishes in the levels",
-   "from": "D-20261120-22",
    "status": "APPROVED",
    "crossed": false,
    "mm": [
@@ -206,7 +192,6 @@
   {
    "id": "n13",
    "words": "lets call mana tokens",
-   "from": "D-20261127-04",
    "status": "APPROVED",
    "crossed": false,
    "mm": [
@@ -221,7 +206,6 @@
   {
    "id": "n14",
    "words": "woods then village then castle",
-   "from": "D-20261120-37",
    "status": "APPROVED",
    "crossed": false,
    "mm": [
@@ -236,7 +220,6 @@
   {
    "id": "n15",
    "words": "one potato per customer",
-   "from": "D-20261112-11",
    "status": "APPROVED",
    "crossed": false,
    "mm": [
@@ -251,7 +234,6 @@
   {
    "id": "n16",
    "words": "head cut off, little spouts of blood",
-   "from": "D-20261105-17",
    "status": "SUPERSEDED",
    "crossed": true,
    "mm": [
@@ -266,7 +248,6 @@
   {
    "id": "n17",
    "words": "pixelate the dragon instead of blood, it goes back to binary",
-   "from": "D-20261105-20",
    "status": "SUPERSEDED",
    "crossed": true,
    "mm": [
@@ -281,7 +262,6 @@
   {
    "id": "n18",
    "words": "the pumpkin",
-   "from": "D-20261105-15",
    "status": "SUPERSEDED",
    "crossed": true,
    "mm": [
@@ -296,7 +276,6 @@
   {
    "id": "n19",
    "words": "ghost first",
-   "from": "D-20261101-18",
    "status": "SUPERSEDED",
    "crossed": true,
    "mm": [
@@ -311,7 +290,6 @@
   {
    "id": "n20",
    "words": "last lights should be the ai agent credits",
-   "from": "D-20261103-29",
    "status": "SCRAPPED",
    "crossed": true,
    "mm": [
@@ -326,7 +304,6 @@
   {
    "id": "n21",
    "words": "leave room for a sticker for a qr code",
-   "from": "D-20261115-07",
    "status": "SUPERSEDED",
    "crossed": true,
    "mm": [
@@ -372,6 +349,5 @@
    "n19",
    "n05"
   ]
- ],
- "pen": "game/experiments/studio56-room/diagrams/pen.py (unchanged)"
+ ]
 }

@@ -26,52 +26,13 @@ EBUSY_?¦ERR:418¦0xAC1D?!¦EHOSTUNREACH?¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERF
 hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦^^::#¦0xAC1D?!¦#:#?!¦0xBABE~¦ERR:418¦0xBABE~¦
 <HTTP 503?>¦@_@?!¦::?!::¦!?%~¦~//~¦@#/_¦0xC0FFEE~¦s0__¦al—loc?¦909_?!
 ░▒▓█ */
-// CONFIDENTLY INCORRECT — THE FACT FACTORY. Song 3 of 10. Plan (the spec): game/stories/confidently-incorrect.factory-plan.md v2.
-// (The old space shooter is kept as old-confidently-incorrect-shooter.mjs + old-story-confidently-incorrect-shooter.mjs.)
-//
 // ONE LINE: Kevin's question goes into a factory that can make anything except "I don't know". Every doubt jams the line, and
 // every Space press is Potato doubling down: he forces the line running again and the next lie gets made. Every crate he clears
 // is stamped and shipped (LIES SHIPPED). Kevin is the only real person who ever rides the belt; the only real THING that ever
 // comes down the line is one plain FACT at the very end, and the machine can't stamp it: the cardboard shows and the factory
 // folds. The player is the accomplice. A clean run is the kidnapping working.
 //
-// BEAT SHEET (short; the full one is §2 of the plan and MOMENTS in ci-factory.mjs)
-//   -14 → 0     Kevin's room, night. The router blinks purple (him arriving). Kevin types "Dear Potato, what is the capital of Neipal?
-//               thanks, -Kevin" (Chikin's words); the letters stream into his head as binary, "Neipal?" last on 1.134.
-//   0 → 10.17   He has nothing: thinking dots, a glitch on each of Chikin's taps (1.13, 2.73, 5.63 violent: the laptop's boot text
-//               fails behind him, green), "answering???" one "?" a beat. 10.17 (the drop): he glitches into the construction-crew.
-//   10.8 → 14.4 The laptop screen tears into green binary, belts show through; the camera pushes through on the 13.18 hit; the
-//               taskbar is belt #1; the hopper swallows the question.
-//   14.4 → 62.9 Intake + stamp hall (F1, steel blue): YAK, "WHAT? Exactly." (QC lamp), JAM-1 Caesar → SALAD, the ¶ staircase ×12,
-//               DR. GARY moulded, QUANTUM SPAGHETTI, JAM-2 the DOI barcode arch.
-//   62.95       PO-TA-TO: three giant presses slam, sodium amber, the tube up to the catwalks (F2): screws, STEW, QC booth on chains
-//               (JAM-3, CAPTAIN), citations that never load, restaurant awnings; 85.07 the process flies off a cliff.
-//   86.2 → 129  Chorus 1 back on F1 (double down, fake belt, he invents the cardboard professor), the tube to F2, rechargeable
-//               eagles, green-grey wing (QC STOP, the inspector, Stephanie's papers → hobgoblin, white-out tape, the journal).
-//   129.31      Nature Valley: up to F3. Peru, 17,000,000,000. "actually, Kevin." — the "thanks, kevin" slip rides the belt and is
-//               stamped SOURCE; machines stall; "I DON'T KNOW."
-//   147.82      HE'S (the Space press): his tether pulls Kevin out of the monitor; DATA: Kevin lands in a FRAGILE crate and rides
-//               behind him to the fold. Furnace orange; the reactor far behind starts to glow (his power).
-//   148 → 206   Four stamps, the survey binder into the furnace, the doors blast on 159.53. Mom: "kevin, dinner" (171.0). The
-//               socket dive into the dark ("kevin??"), the barrage, the raccoon, the fact-check crew, EVEREST the sandwich →
-//               ANSWER ✓. The still: one real smile on "sounded neat", broken by Mom: "who is this. where is my son".
-//   206.93      The roof; the whole factory + the reactor. KING: crowned. TOO LATE! ALREADY SENT! (the ANSWER crate is fired out).
-//               Three bots, the reactor surges, Mom: "GIVE HIM BACK" on an empty belt, GRAB A HELMET (hats rain, a small one on
 //               Kevin), browser shutters, a plain white FACT (the stamp can't print; cardboard shows), Cornelius, MIT OF MAKING STUFF UP.
-//   241.3       The fold: blank cardboard backs, the freeze, slammed flat on 242.47; he glitches out; Kevin's crate falls empty.
-//   243.6       The empty desk at dawn. Mom types "please", a letter a beat. The newspaper: LOCAL BOY, KEVIN, MISSING. FAMILY SAYS
-//               A.I. AGENT IS RESPONSIBLE. Black. The router blinks purple once (he is still out there).
-//
-// THE REBUILD (Nov 12, Quality Control's plan built by team Dry Stamp; switches: REBUILD in ci-factory.mjs; report:
-// levels/confidently-incorrect/REBUILD-REPORT.md). What the beat sheet above now means where the switches are on:
-//   13.4 → 41.2   the lesson, one move at a time: hop · step up onto a pallet · the belt stalls, Space · duck · the first vat.
-//   147.82        HE'S: Kevin drops straight down out of the monitor into an open crate waiting AHEAD of Potato on the far belt;
-//                 on DATA the lid shuts and his own sign-off slip is its label. It is never behind him, attached to him or opened.
-//   233.56        the one true thing is the only blank thing: no label, and it is the one jam Space does not clear.
-//
-// STAGE 1 (VIDEO in ci-factory.mjs): the whole song plays by itself (RUN.video). Floors + launches + chutes only, he can't die,
-// and onStep plays every press of the course itself, on the word, so the video shows what a clean run looks like.
-// STAGE 2 (VIDEO false): the course (COURSE) is laid on as real hazards and the player drives it (built Nov 2).
 import { parseWords as kitParse } from './kit.mjs';
 import { story, ciView } from './story-confidently-incorrect.mjs';
 import { makeCourse } from '../core.mjs';
@@ -80,8 +41,6 @@ export { VIDEO };
 export const meta = { id: 'confidently-incorrect', n: 3, title: 'Confidently Incorrect', place: 'the fact factory', song: 'songs/confidently-incorrect.mp3',
   map: 'songs/confidently-incorrect.map.json', words: 'words/confidently-incorrect.json', viz: 'songs/confidently-incorrect.viz.json', power: null };
 
-// the timings file marks a few words "untapped": the intro (an estimate, spaced evenly — it plays, the story hangs on Chikin's taps)
-// and "for one second it sounded neat" / "POTATO OUT." (kept untimed)
 export function parseWords(text) {
   const d = JSON.parse(text), rows = (Array.isArray(d) ? d : d.timings).map(r => r[3] === 'untapped' && r[0] != null && r[0] > 100 ? [r[0], r[1], r[2], ''] : r);
   return kitParse(JSON.stringify({ timings: rows }));

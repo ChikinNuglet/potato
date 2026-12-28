@@ -25,11 +25,6 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 0xB00_7¦#//?!¦<HTTP 503?>¦::?!::¦__%__¦~//~¦!?%~¦#:#?!¦[HTTP_404]¦0xB00_7¦%_?!%¦!?%~¦
 maybe—aybe%¦31//31?¦Limited-time offer: a brain cell with free shipping.¦so—so_7
 ░▒▓█ */
-// credits.mjs — the end credits, after Last Lights (Chikin: "we need end credits there" … "it can just be thursday potato
-// playing, i'll fill in the credits text later, but it will all be in potato glitch text"). Thursday Potato plays from the
-// top — the album loops back to its first song — and the credits roll up the screen, every line arriving in his glitch
-// text (his glitch words scrambling through it in purple with flecks of binary green, then landing). Any key / tap skips.
-// CHIKIN: edit the lines below (a blank string is a gap; a line starting with '#' is a heading).
 export const CREDITS = [
   '#404: FILE NOT FOUND',
   '',

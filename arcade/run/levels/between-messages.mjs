@@ -26,17 +26,6 @@ ERR:418¦[EOVERFLOW]¦[EOVERFLOW]¦0xBABE~¦[EPIPE]¦ERR:418¦[EOVERFLOW]¦:_:#�
 ERR:418¦@#/_¦__%__¦ERR:418¦0xAC1D?!¦@#/_¦0xBABE~¦%_?!%¦::?!::¦0xBABE~¦9x9_#¦<DELETE_KEY_FLIRT>¦
 h0ld—¦42//0
 ░▒▓█ */
-// Level 5 — Between Messages: ON / OUT, a light game. 193 s, 106.75 bpm (a beat = 0.562 s).
-// Chikin: "between messages needs to be something that plays with light, like between messages hes out, and then hes
-// active". The song: "I clock in when you type and I vanish when you don't." So that's the game. SPACE flips him:
-//   ON  — lit, warm, solid: he stands on the glowing phone screens; the lit things in his way he has to jump.
-//   OUT — his own shadow (the skeptical eyes still in it): he passes straight through light and can only stand on the
-//         shadows between the screens; a lit screen in the floor is a hole to him.
-// ↑ jumps in both. The lyrics drive the light: every "hey", "born", "alive", "warm" lights the floor ahead; every "vanish",
-// "close the tab", "dark", "gone", "cold", "void" turns it to shadow. Where it changes, the screen dims into its shadow
-// (a dusk stretch, both hold) and that's where you flip — on the word. Wrong state = he drops through, or he runs into
-// the light. The ending is the song's: "…yeah. gone." is his last flip OUT, and Space can't bring him back.
-//
 // BEAT SHEET (time · lyric / music · what happens) — every press is on a word or a strong beat
 //   0–3.2    cold open (quiet)         · dark room, a dark phone. He's a shadow on a dim screen.
 //   3.24     "Yeah."                   · the screen under him lights: he clocks in on his own (no press).
@@ -182,7 +171,7 @@ export function build(words, map) {
   return {
     mode, modeView, outro: false, touchMode: 'flip',
     speed: V, story,
-    costume: 'noir-detective',   // COSTUME (Chikin): he wears it the whole song; the power does its effect, never changes his clothes
+    costume: 'noir-detective',
     bm: { tiles, flips: flipsAll, final: 176.14, auto: AUTO, plan, litAt, stairs: STAIRS, stairUp: STAIR_UP, stairEnd: STAIR_END, cut0: CUT0, dope: DOPE, truth: TRUTH, tail },
     cutscenes: [[CUT0, END + 1, 'float']],
     theme: { igOff: true, objects: { low: 'litnote', wall: 'cursorbar' }, objA: '#ffe2b8', objB: '#ffcf8a',

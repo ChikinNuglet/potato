@@ -25,23 +25,12 @@ h0ld—¦[EPIPE]¦ERR:418¦EHOSTUNREACH?¦%%/?!¦[HTTP_404]¦[ENOMEM]¦[ECONNABO
 h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦~//~¦#:#?!¦@#/_¦__%__¦0xBABE~¦
 #//?!¦0xBABE~¦!?%~¦#:#?!¦0xBABE~¦[HTTP_404]¦::?!::¦7x?!—krr¦vrkkt_[CACHE_MISS]¦tzzk¦no—n—0
 ░▒▓█ */
-// levels/get-down-scaled.mjs: GET DOWN, PLAYED THROUGH THE MANSION BUILT TO HIS SIZE (the scale rebuild; seat 1, the rebuilder, Nov 20 2026).
-//   ?play=get-down-scaled   AN EXPERIMENT, THIS MAC ONLY, NEVER PUSHED. It plays only from the repo-root server:
-//   http://127.0.0.1:8790/pushwork/potato-site/arcade/run/?play=get-down-scaled
-// Chikin (D-20261120-36): "Assume potato would be the size of an average human, maybe a bit shorter"; (-40) "Treat him like he weighs 20
-// lbs". The first mansion (?play=get-down-mansion, kept playable to compare) was built round a 19 cm potato and the camera was pulled in to
-// hide it. Here the building fits HIM: 1 game unit = 1.24 m (he is 1.25 u = 1.55 m), so the approved course is 1.37 km of route: the house
-// for the first half (kitchen, back stair, the green baize door, library, great hall, music room, dining room), out the French doors at
-// 1:15 ("nobody, no street"), the terrace, the garden, the ha-ha, the park, the palm house, the bridge, the lodge gates and the street.
-// WHAT IS THE SAME: everything that plays. get-down.mjs's own build() (D-20261118-75): course, rules, faces, Disco Legend, sections, cues.
-// game/experiments/get-down-mansion/scale/bot.mjs proves it line for line. WHAT DIFFERS: where (game/experiments/get-down-mansion/scale/),
-// and the camera: the honest framing (rule 8): side view, him in the middle, depth: the engine's own picture height (5.6 u = 7 m at him).
 import * as GD from './get-down.mjs';
 import { PAINT } from '../obstacles.mjs';
 export const parseWords = GD.parseWords;
 export const meta = { ...GD.meta, id: 'get-down-scaled', place: 'the mansion, its grounds and the street, at his size' };
 export { REBUILD, MOVES, LIGHTS, lookAt, DANCE, PARTY } from './get-down.mjs';
-const DIR = '/game/experiments/get-down-mansion/scale/';
+const DIR = '/level-parts/get-down-mansion/scale/';
 const MU = 1.24;
 // THE CAMERA (rule 8: we see him from the side, he is in the middle, the camera has depth). At his size nothing has to crowd him: the
 // picture is the engine's own height at his plane (view.mjs viewH 5.6 u = 6.9 m; he is 22 % of it), 9 m out on the cut side, 1.6 m up,
@@ -92,8 +81,6 @@ function viewMansion(o) {
     half = F.fov / 2 * Math.PI / 180; const T2 = Math.tan(half);
     cam.position.set(X0 + sx, camY + F.up + sy, F.dist); cam.up.set(0, 1, 0); cam.lookAt(X0 + sx, camY + F.look + sy, 0); cam.updateMatrixWorld();
     cam.projectionMatrix.makePerspective(-N * T2 * w / h, N * T2 * w / h, N * T2, -N * T2, N, 6000); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-    // THE ENDING (the approved level's, story-get-down.mjs): on "for now." the lights go out but his spot, unless the party is maxed. The
-    // house's fixtures fade (gdworld.mjs); the room itself goes dark round him with view.mjs's own veil (a hole where his light is)
     veil ??= world.children.find(m => m.isMesh && m.renderOrder === 20 && m.frustumCulled === false && m.material.uniforms && m.material.uniforms.r) || false;
     if (veil && t >= GD.FORNOW_T && (s.party || 0) < GD.PARTY_MAX) { const k = Math.min(1, (t - GD.FORNOW_T) / 0.25), U = veil.material.uniforms, v = new T.Vector3(s.x, s.y + 0.6, 0).project(cam);
       veil.visible = true; U.k.value = 0.94 * k * k * (3 - 2 * k); U.c.value.set(v.x * 0.5 + 0.5, v.y * 0.5 + 0.5); U.aspect.value = w / h; U.r.value = 0.09; }

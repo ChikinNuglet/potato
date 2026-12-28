@@ -25,28 +25,9 @@ h0ld—¦[EPIPE]¦EIO::?¦[ENOMEM]¦[EOVERFLOW]¦EHOSTUNREACH?¦%%/?!¦[EOVERFLO
 h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦::?!::¦ERR:418¦#:#?!¦0xBABE~¦!?%~¦%_?!%¦@_@?!¦#//?!¦~//~¦
 %_?!%¦!?%~¦~//~¦hmm_73?!¦got—ot_7¦s0r—t@¦@#_y3a—h
 ░▒▓█ */
-// modes/ghost-stairs.mjs — Level 6 as a STAIRCASE OF PHONES (?ghost=stairs; team Downstairs Neighbours, Nov 6). Not the default Ghost until Chikin says so.
-// The rules + numbers: levels/ghost-stairs/STEPS.md · the chat: levels/ghost-stairs/SCRIPT.md + chat.mjs · the jokes: gags.mjs. The test: can a stranger follow the conversation with no effort?
-//
-// THE RULES (pure, 120 Hz; the bot runs this same code). World units; he's 1.25 tall; the view is 16.6 tall, never zooms.
-//  · One conversation, many phones. 14 lit phones step down the hill. One is live; the others are dim and have no letters.
-//  · Every phone: LAND, STAY, DOTS (the next phone types, the right wall opens), LEAVE (the input bar tips him out), DROP (a fixed arc, the keys don't steer it).
-//    He can't be left behind and he can't miss a phone. Nothing ends the run. A hit knocks him along the strip and takes his glitch for a beat.
-//  · He stands on the input bar, UNDER the words. The newest text lands over his head; older ones rise. The two newest texts are also platforms.
-//  · ← → walk · double tap: spin · ↑ hop · ↑ again: flip · ↓ off a bubble · Space: his glitch.
-//  · SPACE: on a text that glows (any time, anywhere on the phone), he blinks onto it and it's his. The words change on the sung word, not on the press. No glow: a fizz and a short phase
-//    (through anything). On a Kevin line: his purple slides off and nothing happens.
-//  · In the way: a line that shakes then falls (step aside) · something round that rolls (hop) · a wheel stuck in the door (spin next to it).
-//
-// THE REBUILD (Nov 12). Chikin, Nov 11: "more potato having to dodge what is coming from the right" · "the chat moves by too fast" · "the picture of 'biscuit' needs to be put in".
-// The plan is team Walkies' the crew's own notes, the change list); built and run after them. What changed in here:
-//  · a hit: he tears purple for R.TEAR and is carried up to R.KNOCK along the bar. Space still works. Nothing ends the run (item 5)
-//  · HAZ kind 'send': one of James's photos comes in from the right wall as a blank frame, a blue nose first. It shoves, it never tears (item 6)
-//  · HAZ `on`, `fx`, icon 'laugh' · row kind 'none', `from: 'right'`, `load` · a new row eases in over R.ANIM, one arrival at a time (items 4, 7)
-//  · gag kinds photo-load, photo-lean, silhouette-brighten, and the oneBrightLine switch (item 8) · Biscuit is Chikin's photo (item 49)
 import * as G0 from './ghost-in-the-group-chat.mjs';
 import { STEPS, WHO, HAZ, HUSH, SHORT_END, TORCHES } from '../levels/ghost-stairs/chat.mjs';
-const BISCUIT_PIC = 'levels/ghost-runner/biscuit/biscuit-04-WHINY-the-one.webp';   // Chikin's own picture of Biscuit (logged in ASSET-CREDITS.md). Never the ones in biscuit/not-him or biscuit/maybe
+const BISCUIT_PIC = 'levels/ghost-runner/biscuit/biscuit-04-WHINY-the-one.webp';
 import { GAGS, UNKNOWN_TYPES, UNKNOWN_DOTS } from '../levels/ghost-stairs/gags.mjs';
 const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 const ease5 = x => { x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (x * 6 - 15) + 10); };
@@ -65,7 +46,7 @@ export const R = {
   NEARLY: true,         // ★ the foreman's bold choice: dots have meant 'that's where you go next' all song. After Read 4:04 they start in Kevin's own thread, on the last phone, where there is no next, and they stop. Nothing is sent. Only if he pressed Read. false: gone
   NEARLY_IN: 0.5, NEARLY_FOR: 1.0,
   ECHO: true,           // his faint outline shows Space and the spin once, on the first phone
-  DOG_WALL_OLD: false,  // her wallpaper dog: false = redrawn from Biscuit's photo (the rebuild) · true = the Nov 6 side-on silhouette
+  DOG_WALL_OLD: false,
   TEAR: 0.5,            // a hit (Walkies, item 5): he tears purple this long while the thing carries him up to KNOCK along the bar. He can still press Space
   SEND_PEEK: 0.4,       // a photo on its way in (Walkies, item 6): how far its blue nose pokes through the right wall before it goes
   VH: 16.6, LEFT: 6, FLOOR: 0.617,                                                      // the view: the live phone's left edge from the screen's left, the floor's height on screen
@@ -288,14 +269,14 @@ const HIS = px => `400 ${Math.max(1, Math.round(px))}px "Major Mono Display", ui
 function rr(g, x, y, w, h, r) { r = Math.max(0, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2)); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 const mixC = (a, b, k) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',')})`; };
 function dogShape(x, cx, cy, r) { x.beginPath(); x.ellipse(cx, cy, r, r * 0.9, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(cx - r * 0.85, cy - r * 0.25, r * 0.3, r * 0.55, 0.4, 0, 7); x.fill(); x.beginPath(); x.ellipse(cx + r * 0.85, cy - r * 0.25, r * 0.3, r * 0.55, -0.4, 0, 7); x.fill(); }
-function dogWall(x, cx, cy, r) {   // her dog's outline, redrawn from Chikin's photo of Biscuit (Walkies' test 12: the old one was a grown dog side-on with a collar, and Biscuit is a small fluffy puppy sitting facing you, ears down, no collar). Flat, pale, behind the chat. R.DOG_WALL_OLD: true = the old one
+function dogWall(x, cx, cy, r) {
   if (R.DOG_WALL_OLD) return dogWallSide(x, cx, cy, r);
   const el = (a, b, rx, ry, rot = 0) => { x.beginPath(); x.ellipse(cx + a * r, cy + b * r, rx * r, ry * r, rot, 0, 7); x.fill(); };
   x.fillStyle = M.dog; el(0.04, 0.82, 0.74, 0.98); el(0.6, 1.42, 0.42, 0.4); el(-0.56, 1.46, 0.36, 0.34);   // the sitting body, the haunches
   for (const a of [-0.3, 0.22]) { x.fillRect(cx + (a - 0.17) * r, cy + 0.9 * r, 0.34 * r, 0.84 * r); el(a, 1.74, 0.23, 0.13); }   // two stubby front legs, paws
   el(0, -0.5, 0.64, 0.58);                                                                                     // the big round head
   x.fillStyle = M.dog2; el(-0.63, -0.3, 0.2, 0.44, 0.22); el(0.63, -0.3, 0.2, 0.44, -0.22); el(0, -0.3, 0.25, 0.19); }   // ears down each side, the muzzle
-function dogWallSide(x, cx, cy, r) {   // (the Nov 6 silhouette, kept) her dog's silhouette (Chikin: "the dog silhouette screensaver"), the wallpaper Petunia eats: sitting side-on, one flat shape, one ear, a collar. Pale, so it sits behind a chat
+function dogWallSide(x, cx, cy, r) {
   x.fillStyle = M.dog; const el = (a, b, rx, ry, rot = 0) => { x.beginPath(); x.ellipse(cx + a * r, cy + b * r, rx * r, ry * r, rot, 0, 7); x.fill(); };
   el(0.2, -0.5, 0.44, 0.42); el(0.72, -0.38, 0.36, 0.2, 0.12); el(-0.08, 0.5, 0.52, 0.88, 0.22); el(-0.45, 1.22, 0.58, 0.42); x.fillRect(cx + 0.12 * r, cy + 0.6 * r, 0.26 * r, 1.04 * r); x.fillRect(cx + 0.12 * r, cy + 1.54 * r, 0.42 * r, 0.12 * r);
   x.strokeStyle = M.dog; x.lineWidth = 0.16 * r; x.lineCap = 'round'; x.beginPath(); x.moveTo(cx - 0.9 * r, cy + 1.3 * r); x.quadraticCurveTo(cx - 1.4 * r, cy + 1.2 * r, cx - 1.3 * r, cy + 0.62 * r); x.stroke();
@@ -316,7 +297,7 @@ export const modeView = ({ T, world: W3, C, cam }) => {
   const tex = new T.CanvasTexture(cv); tex.colorSpace = T.NoColorSpace; tex.minFilter = T.LinearFilter;
   const mesh = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: tex, transparent: false, depthWrite: false, depthTest: false })); mesh.renderOrder = -5; mesh.frustumCulled = false; W3.add(mesh);
   const img = src => { if (typeof Image === 'undefined' || !src) return null; const im = new Image(); im.src = new URL('../' + src, import.meta.url).href; return im; };
-  const PICS = { pet1: img('easter/petunia-square.jpg'), pet2: img('easter/petunia-2-square.jpg'), pet3: img('easter/petunia-3-square.jpg'), pet4: img('easter/petunia-4-square.jpg'), pantry: photo('pantry'), dog: img(BISCUIT_PIC), dog0: photo('dog'), porch: photo('porch') };   // (dog0: the old code-drawn dog, only if Chikin's photo fails to load)
+  const PICS = { pet1: img('easter/petunia-square.jpg'), pet2: img('easter/petunia-2-square.jpg'), pet3: img('easter/petunia-3-square.jpg'), pet4: img('easter/petunia-4-square.jpg'), pantry: photo('pantry'), dog: img(BISCUIT_PIC), dog0: photo('dog'), porch: photo('porch') };
   const okImg = im => im && (im.getContext || (im.complete && im.naturalWidth));
   const iw = im => im.naturalWidth || im.width, ih = im => im.naturalHeight || im.height;
   let vw = 16, vh = 10, z = 1, cx = 0, cy = 0, u = 50, left = 0, top = 0;
@@ -360,7 +341,6 @@ export const modeView = ({ T, world: W3, C, cam }) => {
   // ---------------- a phone ----------------
   function shell(q, lit) { const c = lit ? OWN[q.owner] : mixC(OWN[q.owner] || '#555555', '#0a0c18', 0.8);
     g.setTransform(u, 0, 0, u, X(q.x0), Y(q.yt)); g.fillStyle = INK; rr(g, -0.1, -0.1, R.PW + 0.2, R.PH + 0.2, 0.74); g.fill(); g.fillStyle = c; rr(g, 0, 0, R.PW, R.PH, 0.68); g.fill(); g.fillStyle = lit ? M.scr : '#090a11'; rr(g, 0.16, 0.16, R.PW - 0.32, R.PH - 0.32, 0.54); g.fill(); }
-  // the light a white screen throws on the street: one flat band, no soft glow (Vega: flat colour + one band)
   function pool(q, a) { if (a <= 0) return; g.setTransform(u, 0, 0, u, X(q.x0), Y(q.yt)); g.globalAlpha = a; const m = 0.8; g.fillStyle = '#10152e'; rr(g, -m, -m, R.PW + 2 * m, R.PH + 2 * m, 0.74 + m); g.fill(); g.globalAlpha = 1; }
   // a screen going to sleep / waking: the glass comes over it
   function glass(q, a) { if (a <= 0) return; g.setTransform(u, 0, 0, u, X(q.x0), Y(q.yt)); g.fillStyle = '#090a11'; g.globalAlpha = a; rr(g, 0.16, 0.16, R.PW - 0.32, R.PH - 0.32, 0.54); g.fill(); g.globalAlpha = 1; }

@@ -27,52 +27,11 @@ ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—ink…¦hmm—mm//¦h0ld—¦[EOVER
 @#/_¦@#/_¦~//~¦0xB00_7¦#//?!¦<HTTP 503?>¦#//?!¦::?!::¦0xB00_7¦~//~¦0xBABE~¦9x9—m@yb_e¦kzzt?!¦
 vrkkt¦chk//[EPIPE]
 ░▒▓█ */
-// modes/ghost-in-the-group-chat.mjs — Level 6: James's phone, a real text thread with Sheila, and Potato inside it.
-// ROUND 5 (Nov 1, Chikin, after the rhythm typing): "ghost in the group chat isnt working still. we can zoom in so the phone just
-// takes up the screen, its just an illusion, then there is more room to work with to develop the game. Maybe its a moving
-// platformer like thursday and read the terms, but vertical" · "where you have to keep trying to stay at the bottom" · "yeah,
-// and he can glitch to them, they can read as sent, and you have until they read as read to glitch them" · "the text bubbles are
-// the platforms" · "the outlines of the boxes glow where potato is standing with little glitch energy" · "only the boxes he can
-// glitch" · "like digital glitching water".
-// Kept from before: the phone on the table, its lock screen glitching into him, Sheila's notification as we come in, "Thursday",
-// the upright phone, conversation 2 + its branches (ALT replies), the photos (a potato in each; the last one turns into Petunia),
-// the tapbacks, the BLOCKED banner, the group chat, the Sheet Ghost on the choruses, the power-off and his escape into the wifi.
-//
 // THE LOOK: the opening is the phone lying upright on the table. When Sheila's notification opens, the phone's screen keeps
 // growing until it fills the whole screen (the bezel ends up as a thin frame round the edge: the illusion) — a real iMessage
 // thread, big: the status bar and the Dynamic Island on top (the lyrics play in the island, in his glitch text), Sheila's name
 // and avatar, her grey bubbles on the left, James's blue ones on the right, typing dots, receipts, the input bar at the bottom.
 //
-// THE RULES (pure, 120 Hz; the bot runs the same code). Everything is in WORLD units round the screen's centre (S below).
-//   · The thread RISES like a real one: every new text comes in at the BOTTOM (on its time in THREAD — the song's beat) and pushes
-//     the whole conversation UP. The TEXT BUBBLES ARE THE PLATFORMS (one-way: you land on them from above, jump up through them).
-//   · Every row lands on the song's REAL beat (def.phone.grid: the nearest half beat — map.json's grid drifts ~0.3 s off by the end).
-//   · ← → walk (not past the conversation's sides) · ↑ hop · ↓ drop through the bubble you're on. Stay low: the bubble you stand on
-//     keeps rising; carried up into the OLD HISTORY = LOST: the phone goes dark and boots back up at the section's start (retry:
-//     'section'). The old history comes DOWN a step every time she reads one of his moments first (a grey "Read" band over the
-//     top of the thread), goes back up a step for every rewrite, and leans in a little by itself in the second half (histTop).
-//     (Before `grace` — the teaching verse — a miss costs nothing and the header just bonks him back down; also just after a restart.)
-//   · The input bar is no floor: fall past the newest text and the bar kicks him back up (higher every time in a row, no glitch
-//     back from it) — the fourth kick in a row throws him up into the old history.
-//   · SPACE = his GLITCH. Standing on one of James's texts he can still glitch: it becomes POTATO'S version (conversation 2) — and
-//     the bubble changes: a wider ledge (a bridge across, for the long ones); "You added Carol…" ones melt into grey lines (no
-//     floor). Anywhere else: he glitch-TELEPORTS TO the nearest text he can still glitch below him (Chikin: "he can glitch to them"),
-//     else the nearest bubble below (or ahead in the direction held: ← / → / ↓) — landing on one of James's glitchable texts
-//     glitches it too. One glitch, then it comes back when he LANDS on a bubble (walking/dropping/hopping, not glitching) or after
-//     two beats (the + in the input bar shows it). Nowhere to go = nothing happens.
-//   · JAMES'S texts carry a receipt: Sent → Delivered → Read (the timer: they come in early, she reads them just before she
-//     answers). Glitch it before Read and Sheila gets Potato's version and answers that (conversation 2); Read first and James's
-//     words stand — she answers those (ALT) and what only follows a glitch doesn't happen. A burst (James's photos, his double /
-//     triple texts) is one glitch: any bubble of it and the whole burst goes Potato's (a SUPER). The last photo turns into Petunia.
-//   · ONLY James's texts he can still glitch glow (a purple rim + a pixel crawl) — like digital glitching water where he stands
-//     (ghost-water.mjs); Sheila's and the Read ones stay plain under him. Their receipts are big, with a countdown ring.
-//   · SHEILA'S texts: solid ground. Her typing dots are little platforms that come and go (Carol's too). Her tapback targets: her
-//     bubble glows while the reaction menu is up — glitch it and the worst reaction lands; the badge is a BUMPER after.
-//   · The BLOCKED banner drops down the whole thread (36.30 → 37.96, on the real grid) — only if her block line is in the thread:
-//     glitch as it reaches him and it passes through him (a glitch makes him phase for PHASE s); touch it unglitched = blocked.
-//   · Score hooks (s.score): every text glitched before Read (+ on the beat), on-beat teleports, time spent low.
-//   · The end: 115.62 "slide to power off" — the slider goes on the beats, at 119.92 he leaps at us, 120.05 he's out; black; back
-//     over the table, the phone dark, the router's lights purple.
 import { SFX } from '../../play/sfx.mjs';
 const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 const ease5 = x => { x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (x * 6 - 15) + 10); };
@@ -132,21 +91,6 @@ export const SC = [OX + K * (G.X0 + G.X1) / 2, OY + K * (G.Y0 + G.Y1) / 2];   //
 // GLY: how far below him a text he can glitch pulls his glitch to it)
 export const F = { WALK: 7.2, ACCG: 70, ACCA: 42, GRAV: 44, HOP: 2.15, FALL: 20, DROP: 0.24, COY: 0.09, FOOT: 0.26, PHASE: 0.45, RECH: 2, TPX: 20, TPY: 9,
   BOUNCE: [3.3, 4.6, 6.0, 99], LOSE: 0.3, WARN: 3.2, X: 9.65, MISS: 1.6, BACK: 1.1, SUPER: 2.0, MAXH: 9.0, CREEP: 1.2, GLY: 6.5 };
-// THE PHONE'S JOLTS (Nov 3, Chikin: "he is on James phone, so the phone is glitching too, so the phone can give out little electric
-// glitches that move sheilas text, so the boxes and platforms can fall" · "it is part of the story"). On a sung word (def.phone.jolts,
-// on the real grid) the phone's frame builds a spark (warn: a beat or more early), it jumps to one of SHEILA's bubbles (picked at the
-// warning, then frozen), the bubble shakes loose (SHAKE) and FALLS: a drop (straight down, a hole where a step was) or a throw (flung
-// at where he stood at the warning; at least MINWARN s from the warning to where it can touch him). Its slot stays a gap (the climb
-// keeps its shape). A falling bubble is a platform from above (ride it down) — and hits him if it meets him: knocked off his bubble
-// (never the run), unless he's glitching (it passes through him, like the BLOCKED banner). Safe times: a flinch. Story run
-// (def.storyRun / ?story): every jolt shows, none touches the game.
-// (POP / DROP_POP: launch pop up · G: their gravity · VXMAX: a throw's sideways speed · LIFE: the longest a fall lasts · KNOCK_VY: his
-// knock down · ABOVE: the 'above' pick (its bottom this far above his feet … its top at most this) · AGE: she sent it at least this long
-// ago (a row pick: ROWAGE — just landed is enough: those are the lines written to be fried as she sends them) · HOLE: beats the empty slot's outline fades over ·
-// KNOCKSAFE: s after a knock that the bar's kicks don't build their streak (fix, Nov 3: a knock onto the bar mid-streak used to add the
-// kicks that flung him into the old history — a knock costs his bubble, maybe a text, NEVER the run) · MEND: s the story run's rebuild of
-// a knocked-out slot takes when he lands on it (fix, Nov 3: no invisible floor — his glitch holds her bubble up under him, on screen))
-// (MINWARN also covers drops now: lead beats · P + SHAKE must reach it, checked in prep — a drop gets 1.5 beats, a throw lobs higher)
 export const J = { POP: 2.6, DROP_POP: 1.5, G: 18, VXMAX: 12, SHAKE: 0.15, LIFE: 2.6, MINWARN: 1.0, KNOCK_VY: -5, ABOVE: [0.5, 7], AGE: 0.8, ROWAGE: 0.08, HOLE: 2,
   KNOCKSAFE: 2.5, MEND: 0.25 };
 const STORYQ = typeof location !== 'undefined' && /[?&]story(=|&|$)/.test(location.search || '');
@@ -165,8 +109,6 @@ function bubble(text, minW = 0) {   // a text bubble's size (as wide as its word
   return { lines, w: Math.min(maxw, Math.max(nat, 1.3, minW)), h: lines.length * S.LH + 2 * S.PADY };
 }
 const sysLine = text => ({ lines: [text], w: S.TW, h: S.SYSH });  // the phone's own grey line ("You added Carol…")
-// THE BEAT GRID: map.json's grid for this song drifts off the real song by up to ~150 ms by the bridge; the song's own snares and hats
-// sit on 0.61227 s / 0.275 (measured off the mp3). The level gives the real one (def.phone.grid).
 export const GRID = C => { const g = (C.def.phone && C.def.phone.grid) || {}; const P = g.P ?? C.P, OFF = g.OFF ?? C.OFF; return { P, OFF, beatOf: t => (t - OFF) / P, tOfBeat: b => OFF + b * P }; };
 export const beatOff = (R, t) => { const b = R.beatOf(t); return Math.abs(b - Math.round(b)) * R.P; };   // how far t is from the nearest beat (s)
 // is a row in the thread at all for this run? `re` (hand-tagged in THREAD): the moments it's a reaction to — it only happens if
@@ -177,8 +119,6 @@ const PREP = new WeakMap();
 export function prep(C) {
   if (PREP.has(C)) return PREP.get(C);
   const D = C.def.phone, R = GRID(C), P = R.P, O = openOf(D), alt = D.alt || {}, items = [], events = [];
-  // ON THE SONG'S REAL BEAT: THREAD's times were set on map.json's grid (0.61372 s), which drifts ~0.3 s off the song by the end, so
-  // every row lands on the real grid's nearest half beat (hb; a sung word moves ≤ 0.15 s); two that land together keep a quarter apart
   const hb = t => R.tOfBeat(Math.round(R.beatOf(t) * 2) / 2), upHB = t => R.tOfBeat(Math.ceil(R.beatOf(t) * 2 - 1e-6) / 2), upQ = t => R.tOfBeat(Math.ceil(R.beatOf(t) * 4 - 1e-6) / 4), Q = P / 4;
   const TH = D.thread.map(r => ({ ...r, t0: r.t, t: hb(r.t), ...(r.from != null ? { from: hb(r.from) } : {}) })).sort((a, b) => a.t - b.t || a.t0 - b.t0);
   for (let k = 1; k < TH.length; k++) if (TH[k].t < TH[k - 1].t + 0.1) TH[k].t = TH[k - 1].t + Q;
@@ -210,7 +150,7 @@ export function prep(C) {
   const reOf = r => r.re ? { re: r.re.map(evOf) } : {}, rowOfT = T => TH.find(q => Math.abs(q.t0 - T) < 0.005);
   const reRowOf = r => r.reRow != null ? { reRow: rowOfT(r.reRow).t.toFixed(3), reRowT: rowOfT(r.reRow).t } : {};
   const firstT = Math.min(O.wake, ...TH.map(r => r.t));
-  items.push({ who: 'X', a: Math.min(O.wake + 0.05, firstT - 0.01), text: 'Thursday 9:41 PM', ...sysLine('Thursday 9:41 PM'), stamp: true });   // (a new thread starts with the phone's own time stamp — Chikin: "it should be thursday")
+  items.push({ who: 'X', a: Math.min(O.wake + 0.05, firstT - 0.01), text: 'Thursday 9:41 PM', ...sysLine('Thursday 9:41 PM'), stamp: true });
   let lastS = null;
   const sRows = [...TH.map(r => ({ r })), ...altItems.map(a => ({ r: { t: a.t, w: 'S', x: a.x }, altOf: a.ev }))].sort((a, b) => a.r.t - b.r.t);
   for (const { r, altOf } of sRows) {
@@ -321,7 +261,6 @@ export function joltLaunch(j, box, aim, t0, warn) {
   if (j.kind === 'throw' && aim && aim[1] - cy < J.POP * J.POP / (2 * J.G) - 0.05) {
     let tau = (J.POP + Math.sqrt(J.POP * J.POP - 2 * J.G * (aim[1] - cy))) / J.G; vy = J.POP;
     const need = Math.max(J.MINWARN - (t0 - warn), Math.abs(aim[0] - cx) / J.VXMAX); if (tau < need) { tau = need; vy = (aim[1] - cy + J.G / 2 * tau * tau) / tau; }   // (a long way across: a higher lob, so it still lands on the mark)
-    // (fix, Nov 3: MINWARN counts to the first touch of his body where he stood, not to his middle — lob higher till it does)
     const touch = (tt, v) => { const ux = (aim[0] - cx) / tt; for (let d = 0; d < tt + 0.05; d += 1 / 120) { const x = cx + ux * d, y = cy + v * d - J.G / 2 * d * d, ly = aim[1] - 0.75;
       if (!(aim[0] + 0.6 < x - w / 2 || aim[0] - 0.6 > x + w / 2 || ly + 1.5 < y - h / 2 || ly >= y + h / 2 - 0.08)) return d; } return 1e9; };
     for (let n = 0; n < 12 && touch(tau, vy) + (t0 - warn) < J.MINWARN; n++) { tau += 0.05; vy = (aim[1] - cy + J.G / 2 * tau * tau) / tau; }
@@ -351,10 +290,6 @@ function joltStep(C, P, s, t, log) {
       if (!r) o.st = 'gone'; else { o.L = joltLaunch(j, r, o.aim, t, o.warnT); o.st = 'fly'; } }
     if (o.st === 'fly' && t >= o.L.end) { o.st = 'gone'; log('jgone', { j: j.i }); } }
 }
-// fair.mjs's look at the jolts (def.fair.jolts; fix pass, Nov 3): from the demo's run (base) — every jolt that fired: the warning
-// before the hit (a drop: lead + SHAKE) and, standing still where he was at the warning, how long till it could first touch him; either
-// under J.MINWARN is a 'jolt' flag. A knock the run didn't survive (a fail within KNOCKSAFE + 2 s) is a 'knock' flag. And the same
-// presses that win with the jolts off must not lose with them on (the jolts never decide the run) — a 'decides' flag.
 export function fairJolts(C, base, replay) {
   const P = prep(C), out = [], s = base;
   for (const j of P.jolts) { const o = s.jolt && s.jolt[j.i]; if (!o || o.id == null) continue; const L = o.L, q = P.items[o.id], what = `J${j.i + 1} "${j.word}" on “${q.text}”`;
@@ -388,8 +323,6 @@ export function pickTarget(P, s, plats, t, dir, down) {
   const top = histTop(s, t);
   for (const p of plats) { if (s.ground && p.id === s.onId) continue; if (p.y > ly + 0.35 || ly - p.y > F.TPY || p.y < S.BAR + 0.4 || p.y > top - 0.8) continue;
     const dx = lx < p.x0 ? p.x0 - lx : lx > p.x1 ? lx - p.x1 : 0, cx = (p.x0 + p.x1) / 2; if (dx > F.TPX) continue;
-    // (he glitches TO the texts he can still change — Chikin: "he can glitch to them": with nothing held, one in reach (F.GLY below
-    // him) beats any plain bubble; held ← / → / ↓ picks the way, a glitchable one still first among those)
     const gl = glitchEv(P, s, p.r.q, t) ? 1 : 0; let c;
     if (dir) { if ((cx - lx) * dir < 0.6 && !(dx > 0 && (dir > 0 ? p.x0 > lx : p.x1 < lx))) continue; c = Math.abs(ly - p.y) + 0.12 * dx - 3 * gl; }
     else if (down) { if (p.x1 < lx - 1.2 || p.x0 > lx + 1.2 || p.y > ly - 0.2) continue; c = ly - p.y - 3 * gl; }
@@ -609,7 +542,6 @@ export const modeView = ({ T, world, C, cam }) => {
   const fX = wx => (wx - (TB.cx - TB.w / 2)) * FS, fY = wy => (TB.cy + TB.h / 2 - wy) * FS;
   const X = wx => (wx - G.X0) * PX, Y = wy => (G.Y1 - wy) * PX;
   let fxLast = -9, fxZ = -1;
-  // Petunia (Chikin's cat, the real photo): the last picture of the level glitches a second time into her
   const petunia = { ok: false, im: null, cv: null }, petSrc = (D.thread.find(r => r.ph2) || {}).ph2;
   if (petSrc && typeof Image !== 'undefined') { const im = new Image(); im.onload = () => { petunia.ok = true; }; im.src = new URL('../' + petSrc, import.meta.url).href; petunia.im = im; }
   const petPic = (W, H) => { if (petunia.cv) return petunia.cv; const c = document.createElement('canvas'); c.width = Math.round(W); c.height = Math.round(H); const g = c.getContext('2d'), im = petunia.im;
@@ -786,7 +718,6 @@ export const modeView = ({ T, world, C, cam }) => {
     g.restore();
     if (Mk.k2 >= 1 && fail == null && P.jolts.length && s.jolt) drawJoltFrame(s, t);   // (the phone's own frame sparking: on the bezel, outside the glass)
   }
-  // ---------- the phone's jolts: it's glitching because he's in it (Nov 3). All on the phone, all local, his purples only ----------
   const jRow = (st, o) => st.find(r => r.q.id === o.id);
   const jFrameX = () => XI(-HW + S.FRAME * 0.5);   // (the left edge of the glass: the frame's inner side)
   function drawJoltFrame(s, t) {   // the knot of purple pixels building on the frame at the bubble's height (the warning), flaring on the hit
@@ -944,8 +875,6 @@ export const modeView = ({ T, world, C, cam }) => {
     g.restore();
     for (const m of menus) drawMenu(m.X0, m.Yt, m.e, tr);
   }
-  // a text bubble — his rewrite when his version went out (the void, his purple rim, his words in lilac; the stretch is his static).
-  // (pulled out of drawThread, Nov 3, so a bubble the phone knocks loose falls as exactly the same bubble)
   function drawBubble(s, t, tr, r, X0, Yt, W, H, tail) { const q = r.q;
     const mine = r.mine && r.k > 0.02, B = mine ? q.gl : q.nice || q, fill = mine ? '#160832' : q.who === 'S' ? GREY : BLUE, ink = mine ? PURP[3] : q.who === 'S' ? '#000000' : '#ffffff', Rr = Math.min(H / 2, 0.42 * U);
     g.save();
@@ -967,7 +896,7 @@ export const modeView = ({ T, world, C, cam }) => {
     if (mine && r.k < 1) glitchBlocks(g, X0, Yt, W, H, t, q.id, 1 - r.k);
     g.restore();
   }
-  function sticker(x, y, parts, align, a, t) {   // a sticker (Vega's style: white, a thick dark outline, a thin white border) — parts: [text, 'key' (a keycap) | '']
+  function sticker(x, y, parts, align, a, t) {
     if (a <= 0) return; g.save(); g.globalAlpha = a; const fs = 0.44 * U, pad = 0.22 * U, gap = 0.18 * U, h = 0.86 * U;
     const ws = parts.map(([tx, kind]) => { g.font = FONT(Math.round(kind ? fs * 0.9 : fs), kind ? 800 : 700); return g.measureText(tx).width + (kind ? 0.36 * U : 0); });
     const W = ws.reduce((p, w) => p + w, 0) + gap * (parts.length - 1) + 2 * pad, x0 = align === 'right' ? x - W : align === 'center' ? x - W / 2 : x, y0 = y - h / 2, wob = Math.sin(t * 5) * 0.015;

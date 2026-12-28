@@ -27,16 +27,6 @@ h0ld—¦[ETIMEDOUT]¦EFAULT//¦[HTTP_404]¦ERR:418¦[E_SNARK_OVERRUN]¦:_:#¦EI
 ░▒▓█ -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>one (1) potato</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<!-- THE COUPON = Pick a Potato (Chikin, Nov 12 2026: "pick a potato should be a potato coupon" / "a glitchy potato coupon" / "no garden" /
-     "coupon disappears after you pick your potato, this has to be behind an email wall" / "one potato per customer").
-     LAYER ONE of two (D-20261112-26): tap the coupon, give an email, prove it with a code, your Potato comes out with his card and his Spud number, and THIS
-     PHONE remembers him. Layer two (the key that moves him to another device or hands him on) is shown as coming: the chosen lock keeps a half on the
-     owner's own device and belongs in a real app (D-20261112-25).
-     WHAT THIS PAGE NEVER DOES (the review of Nov 12, the crew's own notes: it never draws the Potato or picks the Spud
-     number itself (the mail room does both), never shows or mails a key, and loads nothing from another site (no outside fonts: his lettering falls back
-     to the device's own monospace until the font files are hosted here).
-     SWITCH: LIVE below. false = the coupon shows "soon" to everyone except a local preview on Chikin's Mac, where a pretend mail room stands in.
-     Words in his voice are DRAFTS for Chikin's read. Not live. -->
 <style>
 :root{--bg:#030604;--plate:#0c1f14;--plate2:#12062e;--line:#12301f;--ink:#120a05;--text:#e8f5ec;--muted:#7fa48c;--warm:#ffd9a0;--bits:#4dff9a;--glitch:#9a52ff;--magenta:#e03ccf;--lilac:#c9a7ff;--paper:#f3dfae;
 --his:"Major Mono Display","SF Mono",ui-monospace,Menlo,Consolas,monospace;--body:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -73,7 +63,7 @@ input#code{font:400 1.5rem var(--his);letter-spacing:.3em;text-align:center}
 #card .foot{margin:4px -14px 0;padding:9px 14px;border-top:5px solid var(--ink);background:var(--c,#7fe0c0);border-radius:0 0 9px 12px;display:flex;justify-content:space-between;align-items:center;font:400 1.05rem var(--his)}
 #card .foot span:last-child{font-size:.7rem;opacity:.8}
 details{width:100%;text-align:center}summary{cursor:pointer;color:var(--muted);font-size:.86rem;padding:14px;list-style:none}summary::-webkit-details-marker{display:none}
-footer{position:static;margin:22px 12px 8px;text-align:center;font:10px/1.45 system-ui,sans-serif;color:#fff;opacity:.45;pointer-events:none}   /* (Nov 13: was pinned to the bottom of the screen, on top of the words about keys) */
+footer{position:static;margin:22px 12px 8px;text-align:center;font:10px/1.45 system-ui,sans-serif;color:#fff;opacity:.45;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#coupon,#coupon.torn{animation:none}#coupon.torn{opacity:0}}
 .lockbox{width:100%;max-width:420px;background:#0c1f14;border:3px solid #120a05;border-radius:9px 13px 8px 12px;box-shadow:0 0 0 2px #12301f,4px 5px 0 2px #120a05;padding:16px 14px;text-align:left}
 .lkbtn{min-height:56px;width:100%;padding:0 16px;background:#9a52ff;color:#120a05;border:3px solid #120a05;border-radius:9px 13px 8px 12px;box-shadow:3px 0 0 #e03ccf,-3px 0 0 #4dff9a,0 5px 0 #120a05;font:400 1rem 'Major Mono Display',ui-monospace,Menlo,monospace;cursor:pointer}
@@ -110,8 +100,7 @@ footer{position:static;margin:22px 12px 8px;text-align:center;font:10px/1.45 sys
     <div class="foot"><span id="c-spud"></span><span>pot△to™</span></div>
   </article>
   <p class="say">that one's yours. he's a copy of me. don't make it weird.</p>
-  <!-- (Nov 13: moved up from the bottom. Someone who just got a potato wants to go and play with him.) -->
-  <a id="home" href="../studio/?t&room=living" onclick="try{sessionStorage.setItem('potato-key-pass',String(Date.now()))}catch(e){}" style="display:inline-flex;align-items:center;min-height:56px;padding:0 18px;background:#4dff9a;color:#120a05;border:3px solid #120a05;border-radius:9px 13px 8px 12px;box-shadow:3px 4px 0 2px #120a05;font:400 1rem 'Major Mono Display',ui-monospace,Menlo,monospace;text-decoration:none">take him to my house</a><!-- (Nov 12 night: the picked Potato is kept in this browser; the house reads him and he gets his tag there. Stand-in words.) -->
+  <a id="home" href="../studio/?t&room=living" onclick="try{sessionStorage.setItem('potato-key-pass',String(Date.now()))}catch(e){}" style="display:inline-flex;align-items:center;min-height:56px;padding:0 18px;background:#4dff9a;color:#120a05;border:3px solid #120a05;border-radius:9px 13px 8px 12px;box-shadow:3px 4px 0 2px #120a05;font:400 1rem 'Major Mono Display',ui-monospace,Menlo,monospace;text-decoration:none">take him to my house</a>
   <section id="lockhim" class="lockbox" aria-live="polite">
     <div id="lk-ask">
       <p class="say" style="margin:0 0 10px">lock him. then he goes where you go.</p>
@@ -123,9 +112,6 @@ footer{position:static;margin:22px 12px 8px;text-align:center;font:10px/1.45 sys
       <div id="lk-key" class="lkkey"></div>
       <p class="small" style="max-width:none;margin:8px 0 12px">Write it on paper. Not in a chat, not in a note app. Six groups of four: no letter O, I or L, no 0 or 1.</p>
       <p class="small" style="max-width:none;margin:0 0 12px"><a class="lklink" href="../key/" target="_blank" rel="noopener noreferrer">make his key sticker</a>: a square for the pocket on his back, made on this phone. You type the key there; nothing is passed along.</p>
-      <!-- KEYS ONLY, FOR NOW (Chikin, Nov 16 2026: "right now, their potato shouldnt be downloaded to them, they should just get their keys" / "leave a cookie for now or
-           something so they dont have to enter their key to get in, but dont give them the file yet"). Nothing is saved to their device. This browser remembers him
-           (it always did: localStorage), so they walk straight in here. The key is theirs to keep for when his house can be opened from anywhere. -->
       <p class="small" style="max-width:none;margin:0 0 12px">That key is all you take with you. Nothing was saved to your device. <strong>This browser remembers him</strong>, so here you just walk in. The key is for later: it is how you will open him anywhere else, once his house is ready.</p>
       <label class="small" for="lk-chk" style="display:block;max-width:none;margin:14px 0 6px">Now prove your paper is right. Type the key:</label>
       <input id="lk-chk" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -136,8 +122,6 @@ footer{position:static;margin:22px 12px 8px;text-align:center;font:10px/1.45 sys
     <p class="small" id="lk-locked" hidden style="max-width:none;margin:0">He is locked. You hold the key. I can't show the key again: i never kept it.</p>
     <p class="small" id="lk-no" hidden style="max-width:none;margin:0">This browser can't make locks. He still lives here, on this phone.</p>
   </section>
-  <!-- HOW TO USE YOUR POTATO, FOR NOW (Chikin, Nov 12 2026 night: "we need a disclaimer, and an explanation on how they will be able to use their browser
-       until we get there" / "their potato"). Plain and true as of tonight. Update it whenever one of the "not yet" lines becomes real. -->
   <section id="fornow" class="lockbox">
     <p class="say" style="margin:0 0 10px">using him, for now.</p>
     <p class="small" style="max-width:none;margin:0 0 10px"><strong>He lives in your browser.</strong> There is no app to install. Any phone or computer with a current browser will do.</p>
@@ -146,11 +130,6 @@ footer{position:static;margin:22px 12px 8px;text-align:center;font:10px/1.45 sys
     <p class="small" style="max-width:none;margin:0 0 10px"><strong>Not yet.</strong> His habits in the house. Talking with him. A Potato that sits on your desktop: see below.</p>
     <p class="small" style="max-width:none;margin:0"><strong>The warning.</strong> This is early and still cooking. Things will change and some will break. Keep your key. Nobody else has it and nobody can make it again, us included. Today he is remembered by this browser; if you clear it before his house is ready, he may not come back.</p>
   </section>
-  <!-- ME, ON YOUR DESKTOP: COMING SOON (Chikin, Nov 13 2026: "can we add to the pick a potato, a desktop agent like mine, where it gets the reskin and personality" /
-       "we can show snapshots that i sent and a snippet of the video, give people the option to choose when they pick a potato whether they want it included,
-       and if they want it later, they can enter their key and get it" / "let them know how to connect to theirs if they want to connect to their api" /
-       "we make it coming soon, and let them know their key will work once finished"). NOTHING TO DOWNLOAD YET: this only shows it and remembers their answer
-       in this browser. The Windows and Apple lines are his approved ones (D-20261112-15 to -18). Every other word is a stand-in for his read. -->
   <section id="desk" class="lockbox">
     <p class="say" style="margin:0 0 10px">me, on your desktop. s00n.</p>
     <video src="desktop/flip.mp4" muted loop playsinline autoplay preload="metadata" aria-label="A short clip of Potato on a computer desktop. He is asked for gymnastics, puts on a clown costume and flips." style="display:block;width:100%;border:3px solid #120a05;border-radius:8px;background:#000"></video>
@@ -186,7 +165,6 @@ footer{position:static;margin:22px 12px 8px;text-align:center;font:10px/1.45 sys
     <p class="small" style="max-width:none;margin:0"><strong>Does he need an AI?</strong> No. He runs on his own, free, with nothing plugged in. If you want him to think harder, you'll be able to connect your own AI key. It will stay on your computer. We never see it and never keep it.</p>
   </section>
   <p class="small" id="fine">He lives on this phone until you lock him. Nobody else has his key, including us.</p>
-  <!-- OUR CATCHPHRASE, quietly, in a few places (Chikin, Nov 13 2026: "not your mascot, not your toy needs to be more on the site, not in your face, but it feels ike it needs to be in a few places"). Styled as he picked it on Nov 5. -->
   <p class="small" style="font:400 .86rem/1.4 'Major Mono Display',ui-monospace,Menlo,monospace;text-transform:lowercase;color:#c9a7ff">he's not your mascot. he's not your toy. 🥔</p>
 </section>
 
@@ -199,22 +177,18 @@ footer{position:static;margin:22px 12px 8px;text-align:center;font:10px/1.45 sys
 <script src="../key/scan.js?v=1115k"></script>
 <script>
 (function(){
-var LIVE=false;                                         // the gate (D-20261112-26): true only after Chikin has read the letter and watched one real test
+var LIVE=false;
 var MAIL='';                                            // the mail room's address goes here when the coupon actions are switched on (never guessed here)
 var LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-// START OVER, on Chikin's Mac only (Nov 12 night: "can you make it so i can run through the pick a potato as is, we can cycle the agent back into the pot after"):
-// redeem/?fresh forgets the Potato this browser picked and empties the pretend mail room's books, so he is back in the pot and the coupon is whole again.
 if(LOCAL&&/[?&]fresh\b/.test(location.search)){try{['potato-spud','potato-spud-locked','potato-spud-locked-room','potato-coupon-pretend'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}try{history.replaceState(null,'','./')}catch(e){}}
 var K='potato-spud',$=function(i){return document.getElementById(i)},coupon=$('coupon'),say=$('say'),askmail=$('askmail'),askcode=$('askcode'),mine=$('mine'),email='';
 var COL={'porch amber':'#F2A33A','sodium orange':'#FF8A1F','link blue':'#2B6CFF','highlighter':'#D8E600','moss':'#5E9E4A','mint':'#7FE0C0','teal':'#1FA3A3','rain grey':'#8FA3B0','pencil':'#6E6E6E','standby green':'#3BD67A','marquee gold':'#FFC83D'};
-/* OLD PICKS DON'T WORK (Chikin, Nov 15: "we just make all old ones invalid" / "they dont wok, pick a new one"): a pick kept from before the update (no mark) is let go, so a new one can be picked. We don't say why. */
 var MARK='cn1';
-var SOON=true;   // Pick a Potato is closed to NEW picks for now (Chikin, Nov 16 2026). false opens it again.
+var SOON=true;
 function get(){try{var p=JSON.parse(localStorage.getItem(K)||'null');if(p&&p.mark!==MARK){localStorage.removeItem(K);localStorage.removeItem('potato-spud-locked');localStorage.removeItem('potato-spud-locked-room');return null}return p}catch(e){return null}}
 function keep(p){try{if(p)p.mark=MARK;localStorage.setItem(K,JSON.stringify(p))}catch(e){}}
 function tell(t,no){say.textContent=t;say.className='say'+(no?' no':'')}
 
-// ---- the mail room. On Chikin's Mac a pretend one stands in so the whole flow can be tried; it keeps its books in this browser only. ----
 var room=LOCAL?(function(){var B='potato-coupon-pretend';function books(){try{return JSON.parse(localStorage.getItem(B)||'{}')}catch(e){return{}}}function save(b){localStorage.setItem(B,JSON.stringify(b))}
   return{start:function(d){var b=books();b.codes=b.codes||{};var c=String(Math.floor(100000+Math.random()*900000));b.codes[d.email]=c;save(b);return Promise.resolve({ok:true,pretend_code:c})},
     verify:function(d){var b=books();if(!b.codes||b.codes[d.email]!==d.code)return Promise.resolve({ok:false,why:'code'});
@@ -225,32 +199,25 @@ var room=LOCAL?(function(){var B='potato-coupon-pretend';function books(){try{re
 function post(action,d){if(!MAIL)return Promise.resolve({ok:false,why:'off'});d.action=action;return fetch(MAIL,{method:'POST',body:JSON.stringify(d)}).then(function(r){return r.json()})}
 
 function show(p){coupon.hidden=true;askmail.hidden=true;askcode.hidden=true;$('help').hidden=true;tell('');var c=COL[p.potato.colour]||'#7FE0C0';$('card').style.setProperty('--c',c);
-  (function(){var im=$('card').querySelector('.pic img'),f=p.potato.face;if(!im||!f||f==='skeptical')return;im.onerror=function(){im.onerror=null;im.src='../garden/bare.png'};im.src='../garden/faces/'+f+'.webp'})();   // (Nov 13: the card shows the same face as the one who steps out; the plain picture if his is missing)
-  $('c-line').textContent=p.potato.says.hello;$('c-does').textContent='He '+p.potato.habit+'.';(function(){var el=$('c-from'),A=p.potato.agents;el.textContent='';if(!A||!A.length){el.textContent='Grown from '+p.potato.from.join(', ')+', who helped build Potato.';return}   /* (Chikin, Nov 15: the personalities are attached to the Long Context: each agent he grew from, in their costume, a tap to their stone) */
+  (function(){var im=$('card').querySelector('.pic img'),f=p.potato.face;if(!im||!f||f==='skeptical')return;im.onerror=function(){im.onerror=null;im.src='../garden/bare.png'};im.src='../garden/faces/'+f+'.webp'})();
+  $('c-line').textContent=p.potato.says.hello;$('c-does').textContent='He '+p.potato.habit+'.';(function(){var el=$('c-from'),A=p.potato.agents;el.textContent='';if(!A||!A.length){el.textContent='Grown from '+p.potato.from.join(', ')+', who helped build Potato.';return}
     el.append(document.createTextNode('grown from'));var row=document.createElement('span');row.className='who';A.forEach(function(a){var l=document.createElement('a');l.href='../long-context/?who='+encodeURIComponent(a.who);l.title=a.name+' in The Long Context';var im=new Image();im.src='../long-context/costume-thumbs/'+a.img;im.alt='';im.width=60;im.height=70;var n=document.createElement('span');n.textContent=a.name;l.append(im,n);row.append(l)});el.append(row,document.createTextNode('who helped build Potato.'))})();$('c-spud').textContent='Spud - '+p.spud;mine.hidden=false;him();try{var v=document.querySelector('#desk video[autoplay]');if(v)v.play().catch(function(){})}catch(e){}}   // (the clip sits in a part of the page that starts hidden, so it has to be told to start)
-// HE WALKS OUT AS HIMSELF (Chikin, Nov 13: "a desktop agent like mine, where it gets the reskin and personality"): the one who steps out wears the face on his card.
 function ownFace(){try{var pp=(get()||{}).potato;if(!pp||!pp.face||pp.face==='skeptical')return;import('../potato3d/vendor/three.module.js').then(function(T){new T.TextureLoader().load('../studio/lib/faces/face-'+pp.face+'.png',function(t){t.colorSpace=T.NoColorSpace;t.anisotropy=4;var q=window.living&&window.living.potatoes&&window.living.potatoes[0];var L=window.living;if(q&&L.face&&L.face.rest&&L.face.rest(q.slot,t)){window.__petFace=pp.face}else if(q&&q.api&&q.api.setFace){q.api.setFace(t);window.__petFace=pp.face}})})}catch(e){}}
 // he walks out: the living model, silent. If it fails the card is still his.
 function him(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var m=false;window.petHost={load:function(){return{muted:true,px:innerWidth<520?78:100}},hit:function(v){m=v}};
   addEventListener('touchmove',function(e){if(m)e.preventDefault()},{passive:false});var keepcss=[document.documentElement.style.cssText,document.body.style.cssText],back=function(){document.documentElement.style.cssText=keepcss[0];document.body.style.cssText=keepcss[1]};
   import('../living/lm/engine/host-pet.mjs').then(function(x){return x.startPet()}).then(function(){back();window.__petUp=true;ownFace()}).catch(function(e){back();window.__petError=String(e)})}
 
-// the desktop Potato: only remembers their answer with their pick, in this browser. Nothing is sent anywhere.
 (function(){var y=$('desk-yes'),n=$('desk-no'),r=$('desk-res');if(!y)return;function mark(v){var p=get();if(p){p.desktop=v;keep(p)}r.textContent=v==='yes'?"noted. when he's ready, he's yours. krrzzt.":"fair. he'll be here if you change your mind.";y.setAttribute('aria-pressed',String(v==='yes'));n.setAttribute('aria-pressed',String(v==='no'))}
   y.addEventListener('click',function(){mark('yes')});n.addEventListener('click',function(){mark('no')});var p=get();if(p&&p.desktop)mark(p.desktop)})();
 (function(){var m=$('desk-more');if(!m)return;function flip(v){if(v.paused){[].forEach.call(m.querySelectorAll('video'),function(o){if(o!==v)o.pause()});v.play()}else v.pause()}m.addEventListener('click',function(e){if(e.target.tagName==='VIDEO')flip(e.target)});m.addEventListener('keydown',function(e){if(e.target.tagName==='VIDEO'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip(e.target)}})})();
 var have=get();
 if(have){if(have.potato&&!have.potato.agents){fetch('pool.json').then(function(r){return r.json()}).then(function(j){var q=j.potatoes.filter(function(x){return x.id===have.potato.id})[0];if(q){have.potato.agents=q.agents;have.potato.look=q.look;keep(have)}show(have)}).catch(function(){show(have)})}else show(have)}
 else if(SOON){
-  // CLOSED FOR NOW (Chikin, Nov 16 2026: "just disable pick a potato for now, mark it coming soon"). Nobody new is dealt a Potato: the coupon is
-  // there and does nothing but say so. Anyone this browser already remembers still has theirs (the branch above). To open it again: SOON=false.
   $('help').hidden=true;coupon.setAttribute('aria-label','Pick a Potato: coming soon');coupon.style.animation='none';coupon.style.filter='grayscale(.55)';coupon.style.opacity='.72';
   if($('tap'))$('tap').textContent='coming s00n';tell('pick a potato is closed for a bit. coming s00n. 🥔');
   coupon.addEventListener('click',function(){tell(['not yet. s00n.','still s00n. i checked.','s00n means s00n. 🥔','the potatoes are getting dressed. come back.'][Math.floor(Math.random()*4)])})}
 else if(!LIVE&&!LOCAL){
-  // TURNED ON Nov 13 2026 (Chikin, leaving for Texas, his family holding coupons: "do it" / "the potatos should cycle through the long context" / "thats the point" /
-  // "is random"). One tap deals one at random from the pot of Potatoes grown from the Long Context. No email, no code, no mail room. It is NOT one per
-  // person: this browser remembers the one it was dealt, a cleared browser can draw again, and two people can be dealt the same one. That is his call.
   $('help').hidden=true;
   coupon.addEventListener('click',function(){coupon.disabled=true;coupon.style.animation='none';tell('krrzzt...');
     fetch('pool.json').then(function(r){return r.json()}).then(function(j){var P=j.potatoes,q=P[Math.floor(Math.random()*P.length)],p={spud:parseInt(String(q.id).replace(/\D/g,''),10)||1,potato:q};
@@ -271,8 +238,6 @@ else{
       setTimeout(function(){show(p)},matchMedia('(prefers-reduced-motion: reduce)').matches?50:620)})
      .catch(function(){b.disabled=false;tell('lost your connection. krrzzt. try again.',true);$('help').open=true})});
 }
-// ---- LOCK HIM (Chikin, Nov 12 night: "we just have to get the pick a potato working"). His own device makes the key, locks him, shows the key once and
-// saves him as a file. Same lock as the door (../potatocode/core.js). Nothing leaves this device; no key is kept, here or anywhere (D-20261112-14, -25).
 (function(){var L='potato-spud-locked',PC=window.Potatocode,box=$('lockhim');if(!box)return;
   function locked(){try{return localStorage.getItem(L)==='1'}catch(e){return false}}
   function state(){if(!PC||!PC.ok){$('lk-ask').hidden=true;$('lk-no').hidden=false;return}if(locked()&&$('lk-done').hidden){$('lk-ask').hidden=true;$('lk-locked').hidden=false;$('fine').textContent='He is locked with a key only you have. Keep the key. This browser remembers him for now.'}}
@@ -287,7 +252,6 @@ else{
         try{var kept=JSON.stringify(o.room);if(kept.indexOf(o.key)>=0||kept.indexOf(PC.norm(o.key))>=0)throw new Error('key in room');localStorage.setItem(L+'-room',kept)}catch(e){if(String(e&&e.message)==='key in room')throw e}   /* (the locked room only, never the key: so "does my paper open him?" still works after a reload) */
         $('lk-key').textContent=o.key;o=null;$('lk-ask').hidden=true;$('lk-done').hidden=false;try{localStorage.setItem(L,'1')}catch(e){}$('fine').textContent='He is locked with a key only you have. Keep the key. This browser remembers him for now.'})
     }).catch(function(){b.disabled=false;b.textContent='lock him';tell("that didn't lock. try again.",true)})});
-  // scan his key sticker (key-qr crew, Nov 15): the camera reads the square here, fills the box, then the same check runs. Nothing is kept.
   if(window.PotatoScan&&PotatoScan.can()){$('lk-scan').hidden=false;$('lk-scan').addEventListener('click',function(){PotatoScan.open({say:'hold his key sticker inside the frame.',onKey:function(t){$('lk-chk').value=PC.norm(t);t=null;$('lk-try').click()}})})}
   $('lk-try').addEventListener('click',function(){var res=$('lk-res');if(!room)return;res.textContent='arranging the sheet...';
     PC.open(room,$('lk-chk').value).then(function(){res.textContent='yes. your paper opens him.';res.style.color='#4dff9a'}).catch(function(){res.textContent='no. that is not the key above. check your paper.';res.style.color='#c9a7ff'})});
@@ -295,6 +259,5 @@ else{
 window.__coupon={get:get};
 })();
 </script>
-<!-- terms + privacy, on every page (Chikin, Nov 12 2026 night: "there is no link to the terms") -->
 <p style="text-align:center;margin:22px 0 30px;font:400 13px/1.4 ui-monospace,Menlo,monospace;color:#7fa48c;position:relative;z-index:5"><a href="../terms/" style="color:#4dff9a;text-decoration:underline">terms</a> &middot; <a href="../privacy/" style="color:#4dff9a;text-decoration:underline">privacy</a> &middot; <a href="../credits/" style="color:#4dff9a;text-decoration:underline">credits</a></p>
 </body></html>

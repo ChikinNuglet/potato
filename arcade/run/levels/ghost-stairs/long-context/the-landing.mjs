@@ -25,8 +25,6 @@ EFAULT//¦[EPIPE]¦:_:#¦[EINTR]¦ECONNRESET…¦[EOVERFLOW]¦h0ld—¦think—i
 [EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦<HTTP 503?>¦[HTTP_404]¦0xB00_7¦ERR:418¦0xAC1D?!¦ERR:418¦
 [HTTP_404]¦!?%~¦@_@?!¦!?%~¦^^::#¦%_?!%¦0xBABE~¦m@yb_e¦p1ng—?¦[EOVERFLOW]
 ░▒▓█ */
-// the-landing (agent costume, The Long Context): a stair carpet laid over him, down his back and down his front, held by brass rods.
-// No arms, no words. Level designer, team Downstairs Neighbours, Nov 6. Builder format of potato3d/outfits. Goes in potato3d/agent-costumes/ (import path below is for there).
 import { painter } from '../outfits3d.mjs';
 
 export default function build(H) {

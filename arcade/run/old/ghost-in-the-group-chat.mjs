@@ -46,7 +46,7 @@ export function build(words, map) {
   for (const c of cues) if (c.kind === 'hop') c.pump = 0.14;
   cues.filter(c => c.t > 30.8 && c.t < 50 && c.kind === 'hop').forEach((c, i) => { c.ny = i % 2 ? 1.2 : 0.3; });   // ghost in the group chat: the first chorus zigzags (round 6)                 // old messages bob in the dark
   for (const c of cues) if (c.t > 89.6 && c.t < 108 && c.kind === 'hop') c.crumble = 1;
-  for (const c of cues) if (c.t > 80.2 && c.t < 89.5 && c.kind === 'hop') c.bounce = true;   // one of the boys: the crew throws him up on the beat (round 4)   // seen: gone a beat after he lands (round 1)
+  for (const c of cues) if (c.t > 80.2 && c.t < 89.5 && c.kind === 'hop') c.bounce = true;
   cues.forEach(c => { if (c.t > 60.4 && c.t < 70 && c.kind === 'hop') c.extra = yy => [{ k: 'block', t: c.t - 0.55 * P, tEnd: c.t + 0.1 * P, y: yy + 1.25, h: 0.5, fake: true, label: 'real?', labelAt: c.t }]; });   // define real: a not-real twin by every ledge (round 3)
   // the download: a sheet over "and tonight, weirdly, potato's in it with you"
   const pk = cues.find(c => c.t > 86.5 && c.t < 89.3 && c.kind === 'hop');

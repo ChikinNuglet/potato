@@ -25,10 +25,6 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦0xAC
 #:#?!¦^^::#¦::?!::¦#//?!¦!?%~¦::?!::¦#:#?!¦%_?!%¦flus—h//¦okay—kay_0¦buff%ring¦
 ANT1V1RUS_bec@me_V1RUS_0xFF
 ░▒▓█ */
-// walk.mjs: walking round Chikin's room (Claude Opus, Nov 28 2026; Chikin: "can i walk around my room?"). Arrow keys / WASD walk and turn;
-// a tap (or click) on the floor walks you there. You're a body (a circle 0.2 m across the floor at Potato's eye height, the garage's
-// BODY_R): the room's boxes that stand between the ankles and the head (y 0.15 .. 1.7) are walls you slide along, not walk through.
-// Walking pace 1.2 m/s (OURS: an easy indoor walk), turning 1.8 rad/s (OURS).
 export function createWalk({ T, camera, BOXES, me, eye = 1.55, r = 0.2, speed = 1.2, turn = 1.8 }) {
   const walls = BOXES.filter(b => b.solid !== false && b.max[1] > 0.15 && b.min[1] < 1.7 && (b.max[0] - b.min[0]) * (b.max[2] - b.min[2]) > 1e-4);
   const keys = new Set(); let target = null;

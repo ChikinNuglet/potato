@@ -26,23 +26,11 @@ think—ink…¦hmm—mm//¦h0ld—¦[EOVERFLOW]¦EIO::?¦0xBABE~¦h0ld—¦__%_
 ~//~¦__%__¦@_@?!¦#//?!¦ERR:418¦#:#?!¦[HTTP_404]¦Free trial: unlimited bad decisions.¦0xF00D//¦
 no—n—0¦::?!::
 ░▒▓█ */
-// potato-wander.mjs: POTATO WANDERS THE STUDIO 56 SHOWCASE (Nov 28 2026, D-20261128-65; game/experiments/studio56-room/potato/).
-// Chikin: "id like potato wandering around the studio as well, just the livng model, he doesnt need to be connected to api" / "all of the
-// items should obey the physics too, of the studio" / "if he knocks something over he should react" / "make sure his noise matches with
-// the physics of the room". Potato: "let me loose in the museum. i'll look at the lava lamp like it owes me money and stand too close to
-// the cyclotron. don't give me a brain for it."
-//
 // HIM: the LIVING model exactly as the house has it (../../studio/lib/living-spud.mjs and its living/ engine, imported, never copied or
 // changed): the engine's rig, walk, idle life, blinks, glances and face. No brain, no API, no words. This file only says WHERE he goes
 // (the house's way: "the house moves his pivot, the engine moves how he is") and asks for moves the engine already has.
 //
 //   G (where he stands in the hall, turned to his room frame) > pivot (x = how far he has walked: the engine's walk reads it) > holder > him
-//
-// HIS SIZE: 1.55 m tall (D-20261120-36). His model is 1 body height + 0.075 of feet (physics.json body.half_height 0.5375), so 1 unit =
-// 1.55 / 1.075 = 1.442 m (the same scale ground.mjs's foot nub uses: 0.245 m long). His outline is profile.json (Vega's turnaround):
-// 0.754 m half-width, 0.644 m half-depth at his widest. He is a big round potato in a room built for him.
-// HIS PACE: the engine's own driven walk (stride 3.0, his own), its tempo knob set to 0.75 = 1.0 body heights a second = 1.44 m/s (a
-// person's walk: the hall's VISITOR.walk is 1.4). His feet land where he is carried: no sliding. (OURS: the house uses 1.5 for its rooms.)
 //
 // HIS WANDERING (OURS, plain rules):
 //   1. Places: the front of every exhibit that is built (room.mjs SPOTS), the two drawings, two spots on the carpet runner.
@@ -66,25 +54,6 @@ no—n—0¦::?!::
 // like the visitor's: at most mu 0.6 x m g = 53 N (physics-hall.mjs VISITOR.grip). So a post (8.8 kg, tips at 26 N at 0.5 m) goes over
 // if he walks into it; a heavy thing stops him. The visitor's own feet already own their body's force, so the visitor is never pushed
 // by him: he gets bumped (the engine's 'bumped') and gives way. Plinths, walls and the stand are walls to him.
-//
-// HIS SOUND (Chikin: "make sure his noise matches with the physics of the room"): no recordings. Each foot plant is measured off the
-// model's own feet (their height every frame: the speed they come down at), each bump off the contact's closing speed. A plant squeezes
-// the air out from under his foot nub (the 'air pumping' of a soft tread): the nub (a sphere of the nub's bottom curvature, 0.184 m)
-// meets the floor in a Hertz contact (sound.mjs hertz: duration tau from his flesh and the floor's stiffness; its deepest squash delta);
-// the flattening nub pushes out the cap of air it squashes into (pi R delta^2) as a volume step smoothed over the contact (volumeStep),
-// radiating as a monopole on the floor (addMonopole, baffle 2). Concrete: a 16 ms contact, a soft low thump. The wool carpet: a ~3x longer
-// contact (a duller, lower thud) and most of the air goes down into the pile (GUESS 70 %), so ~10 dB quieter. What the physics says, plainly:
-// a 9 kg soft potato on bare nubs is a QUIET walker (about 35 dB peak at 3 m on concrete, nearly all of it under 100 Hz; a phone speaker
-// barely plays it). A body bump on a brass post rings the post's tube (barModes + strike, as stanchions.mjs's clang). Numbers:
-//   his flesh  E 3 MPa, nu 0.45 (RECALLED: raw potato tuber in food-engineering tables; NOT on the shelf: a GAP)
-//   foot share at a plant: m / 4 (GUESS: one foot of two takes his weight, half of that stops with it; the rest rides his squash);
-//              both feet at once (a landing): m / 2 each
-//   concrete   E 21.5 GPa (materials.mjs), nu 0.2 (RECALLED, as stanchions.mjs);   wool carpet pile E 0.2 MPa, nu 0.1 (GUESS: no E on the shelf)
-//   slate      E 50 GPa, nu 0.25 (RECALLED: slate 30-100 GPa; not on the shelf)
-// Sound goes out through hall.audio.play(samples, { at }) if the hall has its shared reverb (lib/audio.mjs: it adds 1/r, the delay and the
-// room), else dry through the hall's speaker (or our own sound.mjs speaker) with 1/r to the camera done here (it
-// waits for the visitor's first press). Each buffer is worked out at 1 m and scaled 1/r (air absorption under 1 kHz over 12 m is < 0.1 dB:
-// left out, said), cached by surface and speed (2 cm/s steps), so a footstep costs nothing after the first of its kind.
 //
 // HOOK (hall.mjs):  import { createWanderer } from './lib/potato-wander.mjs'; import * as ROOMMOD from './lib/room.mjs';
 //                   const potato = await createWanderer({ T, scene, hall: H, room: ROOMMOD, physics: PH });   // PH: makeHallPhysics(...) or null
@@ -206,7 +175,7 @@ export async function createWanderer({ T, scene, hall = null, room = null, physi
     const out = { pa: buf, tau: H.tau, dV, delta }; cache.set(key, out); if (cache.size > 200) cache.delete(cache.keys().next().value); return out; }
   function postBuffer(v, m) { const key = 'post|' + (Math.round(v * 50) / 50).toFixed(2); if (cache.has(key)) return cache.get(key);
     const ST = physics && physics.STANCHION; if (!ST || !ST.tube) return null;
-    const brass = { E: 110e9, nu: 0.331, rho: 8530, eta: 3e-4 };   // materials.mjs 'brass' (the bell crew's E, nu, eta)
+    const brass = { E: 110e9, nu: 0.331, rho: 8530, eta: 3e-4 };
     const modes = SND.barModes({ L: ST.postL, E: brass.E, rho: brass.rho, A: ST.tube.A, I: ST.tube.I, eta: brass.eta, count: 4 }), Srad = 2 * Math.PI * ST.postR * ST.postL;
     const body = { E: brass.E, nu: brass.nu, modes, S: Srad, a: Math.sqrt(Srad / (4 * Math.PI)) }, buf = SND.buffer(1.2);
     SND.strike(buf, body, { t: 0.005, r: 1, striker: { R: 0.5, m, ...MAT.potato }, v0: Math.max(0.05, v), e: 0.2, maxT: 1.2 });   // his body's curve there ~0.5 m (GUESS from profile.json)

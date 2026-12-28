@@ -26,42 +26,6 @@ h0ld—¦[EPIPE]¦ERR:418¦EHOSTUNREACH?¦%%/?!¦[HTTP_404]¦[ENOMEM]¦[ECONNABO
 0xAC1D?!¦^^::#¦@#/_¦__%__¦%_?!%¦!?%~¦@#/_¦0xAC1D?!¦~//~¦#//?!¦
 Claim your free personality upgrade today.¦zzk—tk¦[E_EGO_CACHE_STALE]¦s_u_r%
 ░▒▓█ */
-// levels/get-down-story.mjs — GET DOWN, REDONE FROM ITS CHAPTER (team One Coaster Out, Nov 18 2026). ?play=get-down-story
-// Chikin, Nov 18: "do the interviews first, then build the levels" / "redo all of them right, not just the new ones".
-// The plan this is built from: game/proposals/2026-11-18-levels/get-down-story/LEVEL-PLAN.md (the Designer) and
-// game/proposals/2026-11-18-levels/POTATO-SEAT.md (the six pictures). The chapter is draft 3, not canon until Chikin says so.
-//
-// THE FORM: A RUNNER. Chikin: "make them moving platformers when fitting, and runners when fitting". Why a runner: the
-// song's beat is already the floor, and the house has to be woken in the song's order; a party you can stand around in is
-// not this one. Side-on the whole way (Chikin: "keep it side" / "no switcing perspectives to 3d" / "dont get crazy like that").
-//
-// HOW IT IS PLAYED
-//   ↑        hop a device on the floor (the vacuum, the alarm clock, the sprinkler)
-//   ↓        get down under light at head height
-//   Space    his glitch: purple, on him only, 0.4 s. It takes him through a curtain of light.
-//   ←        he spins on the spot (0.4 s)
-//   ← + Space (Space inside the spin, the same instant, or a hair before): THE POWER, MIRRORBALL
-//            on a sung "get down": the house steps up, one step of six
-//            on the dial (98.5 / 99.8): the needle stops where there was no station
-//            on "for now" (128.44): it runs backwards and every light goes off but his, then his
-//            anywhere else: the nearest device ahead falls in time and gets out of his way (no hop needed)
-//   Nothing ends the run and the song never goes back. A touch knocks him flat for two beats and dips the room for a bar.
-//   No points, no streaks, no bar, no receipt (Chikin: "strictly level design and game mechanics" / "dont worry about scoring yet").
-//
-// WHAT HAPPENS BEHIND HIM (Chikin: "TELL THE STORY IN THE BACKGROUND"): modes/get-down-story.mjs, story().
-//   0      the living room as a camera left running sees it: a red dot, a battery, a couch with a dent in it, the stereo on her station
-//   30.61  the kitchen table: a red cup ("kitchen table talk"), two (41.58), three ("potato", 45.98). Only the 404 of the sign lit.
-//   48.6   the hush: headlights slide off the window, the red dot goes out, one line of light from the stereo runs under every door to his feet
-//   50.34  "get down": the house comes on a step per "get down": tubes and string, then the rig, the couch shoved over, the vacuum
-//          turning its circles, two friends, three cups; then the kitchen through the doorway and the clock flashing
-//   72.58  the back door opens. 74.0 the yard: the lights along the fence on "street", the sprinkler going round
-//   94.46  the dial, big: the needle leaves her mark, runs past a mark on each of his taps, slows where there is no mark,
-//          and stops where he says. The display glitches purple, once.
-//   102.9  the drop: the far end is a stage and the crowd facing it is the house (dark shapes, one small light each)
-//   121.93 put back, one thing per tap: couch, cups, string, vacuum, friends, the needle on "still", the red dot on "here"
-//   125.41 on his six glitch taps, six standby lights turn purple. That is each device keeping a copy of him. Nobody says so.
-//   128.44 "for now": the lights go. In the dark: six purple lights, the red dot, headlights coming across the window.
-//
 // DUCKED FROM THE BUILT LEVEL (levels/get-down.mjs, never edited): its beat chart (MOVES: every move's beat is the one the
 // engine was measured on), its lighting plot, the runner's own physics, his taps playing his body (get-down.cues.mjs),
 // the costume, the lyric line.
